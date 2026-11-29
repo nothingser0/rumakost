@@ -83,6 +83,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initTicketTimelineCards();
   initDataTables();
   initLedgerTables();
+  initEmptyStates();
+  initAuditBadges();
 });
 
 function initSegmentedArcGauges() {
@@ -354,7 +356,7 @@ function renderFieldError(wrapper, targetEl, message, isStatic = false) {
   err.setAttribute('role', 'alert');
   const errId = `${(targetEl && targetEl.id) || 'field'}-err`;
   err.id = errId;
-  err.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+  err.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
   const textNode = document.createElement('span');
   textNode.className = 'error-message-text';
   textNode.textContent = message;
@@ -526,162 +528,913 @@ function initDropzones() {
   });
 }
 
-function initSearchDemo() {
-  const input = document.getElementById('cmp17-search-input');
-  const clearBtn = document.getElementById('cmp17-clear-btn');
-  const rows = document.querySelectorAll('[data-search-item]');
-  const emptyBox = document.getElementById('cmp17-empty');
-  if (!input || !clearBtn) return;
-
-  function applyFilter() {
-    const q = input.value.trim().toLowerCase();
-    clearBtn.style.display = q ? 'inline-flex' : 'none';
-    let visible = 0;
-    rows.forEach(row => {
-      const text = row.getAttribute('data-search-item').toLowerCase();
-      const match = !q || text.includes(q);
-      row.style.display = match ? 'flex' : 'none';
-      if (match) visible++;
-    });
-    if (emptyBox) emptyBox.style.display = visible === 0 ? 'block' : 'none';
+function renderHighlightText(el, rawQuery) {
+  const original = el.getAttribute('data-hl-text') || el.textContent || '';
+  const q = rawQuery.trim();
+  while (el.firstChild) el.removeChild(el.firstChild);
+  if (!q) {
+    el.appendChild(document.createTextNode(original));
+    return;
   }
 
-  input.addEventListener('input', applyFilter);
-  clearBtn.addEventListener('click', () => {
+  const lower = original.toLowerCase();
+  const qLower = q.toLowerCase();
+  let cursor = 0;
+  let idx = lower.indexOf(qLower, cursor);
+  while (idx !== -1) {
+    if (idx > cursor) {
+      el.appendChild(document.createTextNode(original.slice(cursor, idx)));
+    }
+    const mark = document.createElement('mark');
+    mark.className = 'search-highlight';
+    mark.textContent = original.slice(idx, idx + q.length);
+    el.appendChild(mark);
+    cursor = idx + q.length;
+    idx = lower.indexOf(qLower, cursor);
+  }
+  if (cursor < original.length) {
+    el.appendChild(document.createTextNode(original.slice(cursor)));
+  }
+}
+
+function initSearchDemo() {
+  const root = document.getElementById('cmp-17');
+  const input = document.getElementById('cmp17-search-input');
+  const clearBtn = document.getElementById('cmp17-clear-btn');
+  const resetBtn = document.getElementById('cmp17-reset-btn');
+  const emptyBox = document.getElementById('cmp17-empty');
+  const emptyDesc = document.getElementById('cmp17-empty-desc');
+  const countEl = document.getElementById('cmp17-result-count');
+  const spinnerWrap = document.getElementById('cmp17-spinner');
+  const loadingToggle = document.getElementById('cmp17-loading-toggle');
+  const skeletonBox = document.getElementById('cmp17-skeleton');
+  if (!root || !input || !clearBtn) return;
+
+  const rows = Array.from(root.querySelectorAll('[data-search-item]'));
+  const presetBtns = Array.from(root.querySelectorAll('[data-search-preset]'));
+  let loadingTimer = null;
+
+  const syncLabel = loadingToggle ? loadingToggle.querySelector('[data-sync-label]') : null;
+
+  function setSyncButtonState(isSyncing) {
+    if (!loadingToggle) return;
+    loadingToggle.setAttribute('aria-pressed', isSyncing ? 'true' : 'false');
+    loadingToggle.classList.toggle('is-syncing', isSyncing);
+    if (syncLabel) {
+      syncLabel.textContent = isSyncing ? 'Menyinkronkan...' : 'Segarkan';
+    }
+  }
+
+  function clearLoadingState() {
+    if (loadingTimer) {
+      clearTimeout(loadingTimer);
+      loadingTimer = null;
+    }
+    if (spinnerWrap) spinnerWrap.hidden = true;
+    if (skeletonBox) skeletonBox.hidden = true;
+    input.removeAttribute('aria-busy');
+    setSyncButtonState(false);
+  }
+
+  function syncPresetActive() {
+    const val = input.value.trim().toLowerCase();
+    presetBtns.forEach(btn => {
+      const preset = (btn.getAttribute('data-search-preset') || '').toLowerCase();
+      btn.classList.toggle('active', val === preset);
+    });
+  }
+
+  function applyFilter() {
+    clearLoadingState();
+    const raw = input.value;
+    const q = raw.trim().toLowerCase();
+    clearBtn.hidden = raw.length === 0;
+
+    const visibleRows = [];
+    rows.forEach(row => {
+      const text = (row.getAttribute('data-search-item') || '').toLowerCase();
+      const match = !q || text.includes(q);
+      row.hidden = !match;
+      row.classList.remove('is-last-visible');
+      row.querySelectorAll('[data-hl-text]').forEach(el => {
+        renderHighlightText(el, match ? raw.trim() : '');
+      });
+      if (match) visibleRows.push(row);
+    });
+
+    if (visibleRows.length > 0) {
+      visibleRows[visibleRows.length - 1].classList.add('is-last-visible');
+    }
+
+    if (countEl && (!spinnerWrap || spinnerWrap.hidden)) {
+      countEl.textContent = 'Menampilkan ' + visibleRows.length + ' dari ' + rows.length + ' unit';
+    }
+
+    if (emptyBox) {
+      emptyBox.hidden = visibleRows.length > 0;
+      if (emptyDesc) {
+        emptyDesc.textContent = visibleRows.length === 0 && q
+          ? 'Tidak ada unit atau penghuni yang cocok dengan "' + raw.trim() + '".'
+          : 'Tidak ada hasil yang cocok dengan kata kunci pencarian.';
+      }
+    }
+
+    syncPresetActive();
+  }
+
+  function clearSearch() {
     input.value = '';
     applyFilter();
     input.focus();
+  }
+
+  input.addEventListener('input', applyFilter);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && input.value.length > 0) {
+      e.preventDefault();
+      clearSearch();
+    }
+  });
+  clearBtn.addEventListener('click', clearSearch);
+  if (resetBtn) resetBtn.addEventListener('click', clearSearch);
+
+  presetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      input.value = btn.getAttribute('data-search-preset') || '';
+      applyFilter();
+      input.focus();
+    });
+  });
+
+  rows.forEach(row => {
+    row.addEventListener('click', () => {
+      const label = row.getAttribute('data-row-label') || 'unit kamar';
+      if (typeof window.showToast === 'function') {
+        window.showToast('Membuka ringkasan ' + label + '.', 'info');
+      }
+    });
+  });
+
+  if (loadingToggle && spinnerWrap) {
+    const stopLoading = () => {
+      clearLoadingState();
+      applyFilter();
+    };
+
+    loadingToggle.addEventListener('click', () => {
+      if (!spinnerWrap.hidden) {
+        stopLoading();
+        return;
+      }
+      spinnerWrap.hidden = false;
+      rows.forEach(row => { row.hidden = true; });
+      if (emptyBox) emptyBox.hidden = true;
+      if (skeletonBox) skeletonBox.hidden = false;
+      input.setAttribute('aria-busy', 'true');
+      setSyncButtonState(true);
+      if (countEl) countEl.textContent = 'Menyinkronkan direktori kamar...';
+      loadingTimer = setTimeout(stopLoading, 1200);
+    });
+  }
+
+  applyFilter();
+
+  // Varian 2: Inset Search inside White Card
+  const insetInput = document.getElementById('cmp17-inset-input');
+  const insetClear = document.getElementById('cmp17-inset-clear');
+  const insetReset = document.getElementById('cmp17-inset-reset-btn');
+  const insetEmpty = document.getElementById('cmp17-inset-empty');
+  const insetCount = document.getElementById('cmp17-inset-count');
+  const insetItems = Array.from(root.querySelectorAll('[data-inset-search-item]'));
+
+  if (insetInput && insetClear) {
+    const applyInsetFilter = () => {
+      const raw = insetInput.value;
+      const q = raw.trim().toLowerCase();
+      insetClear.hidden = raw.length === 0;
+      const visible = [];
+      insetItems.forEach(item => {
+        const text = (item.getAttribute('data-inset-search-item') || '').toLowerCase();
+        const match = !q || text.includes(q);
+        item.hidden = !match;
+        item.classList.remove('is-last-visible');
+        if (match) visible.push(item);
+      });
+      if (visible.length > 0) visible[visible.length - 1].classList.add('is-last-visible');
+      if (insetCount) insetCount.textContent = visible.length + ' antrean';
+      if (insetEmpty) insetEmpty.hidden = visible.length > 0;
+    };
+
+    const clearInset = () => {
+      insetInput.value = '';
+      applyInsetFilter();
+      insetInput.focus();
+    };
+
+    insetInput.addEventListener('input', applyInsetFilter);
+    insetInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && insetInput.value.length > 0) {
+        e.preventDefault();
+        clearInset();
+      }
+    });
+    insetClear.addEventListener('click', clearInset);
+    if (insetReset) insetReset.addEventListener('click', clearInset);
+    applyInsetFilter();
+  }
+
+  // Varian 3A & 3B: Public Hero Search Bars (Orange Atmospheric & Photo Backdrop SCR-001)
+  const heroCatalog = [
+    { branch: 'Cilandak', branchKey: 'cilandak', type: 'standard', label: 'Standard AC', price: 1450000 },
+    { branch: 'Cilandak', branchKey: 'cilandak', type: 'deluxe', label: 'Deluxe Balkon', price: 1950000 },
+    { branch: 'Cilandak', branchKey: 'cilandak', type: 'suite', label: 'Suite Executive', price: 2650000 },
+    { branch: 'Setiabudi', branchKey: 'setiabudi', type: 'standard', label: 'Standard AC', price: 1550000 },
+    { branch: 'Setiabudi', branchKey: 'setiabudi', type: 'deluxe', label: 'Deluxe Balkon', price: 2150000 },
+    { branch: 'Kemang', branchKey: 'kemang', type: 'suite', label: 'Suite Executive', price: 2800000 }
+  ];
+
+  function bindHeroSearchShowcase({ inputId, clearId, selectWrapId, submitId, feedbackId, filterKey, matchBadgeClass, emptyBadgeClass }) {
+    const hInput = document.getElementById(inputId);
+    const hClear = document.getElementById(clearId);
+    const hSelectWrap = document.getElementById(selectWrapId);
+    const hSubmit = document.getElementById(submitId);
+    const hFeedback = document.getElementById(feedbackId);
+    if (!hInput || !hClear || !hFeedback) return;
+
+    const hiddenSelect = hSelectWrap ? hSelectWrap.querySelector('input.select-value') : null;
+
+    const renderFeedback = (announceToast) => {
+      const raw = hInput.value.trim();
+      const q = raw.toLowerCase();
+      const filterVal = hiddenSelect ? hiddenSelect.value : 'all';
+      hClear.hidden = hInput.value.length === 0;
+
+      const matches = heroCatalog.filter(item => {
+        const keyOk = filterVal === 'all' || item[filterKey] === filterVal;
+        const text = (item.branch + ' ' + item.label).toLowerCase();
+        const queryOk = !q || text.includes(q);
+        return keyOk && queryOk;
+      });
+
+      while (hFeedback.firstChild) hFeedback.removeChild(hFeedback.firstChild);
+      const summary = document.createElement('span');
+      const badge = document.createElement('span');
+
+      if (matches.length === 0) {
+        summary.textContent = 'Belum ada unit siap huni untuk kata kunci "' + (raw || filterVal) + '".';
+        badge.className = 'badge ' + (emptyBadgeClass || 'badge-neutral') + ' badge-sm';
+        badge.textContent = '0 unit cocok';
+      } else {
+        const minPrice = Math.min(...matches.map(m => m.price));
+        const branches = Array.from(new Set(matches.map(m => m.branch))).join(', ');
+        summary.textContent = matches.length + ' unit siap huni ditemukan di ' + branches;
+        badge.className = 'badge ' + (matchBadgeClass || 'badge-brand') + ' badge-sm';
+        badge.textContent = 'Mulai Rp ' + minPrice.toLocaleString('id-ID') + '/bln';
+      }
+
+      hFeedback.appendChild(summary);
+      hFeedback.appendChild(badge);
+
+      if (announceToast && typeof window.showToast === 'function') {
+        window.showToast(
+          matches.length > 0
+            ? 'Menemukan ' + matches.length + ' unit tersedia yang cocok.'
+            : 'Tidak ada unit tersedia untuk filter tersebut.',
+          matches.length > 0 ? 'success' : 'info'
+        );
+      }
+    };
+
+    const clearHero = () => {
+      hInput.value = '';
+      renderFeedback(false);
+      hInput.focus();
+    };
+
+    hInput.addEventListener('input', () => renderFeedback(false));
+    hInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && hInput.value.length > 0) {
+        e.preventDefault();
+        clearHero();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        renderFeedback(true);
+      }
+    });
+    hClear.addEventListener('click', clearHero);
+    if (hiddenSelect) hiddenSelect.addEventListener('change', () => renderFeedback(false));
+    if (hSubmit) hSubmit.addEventListener('click', () => renderFeedback(true));
+
+    renderFeedback(false);
+  }
+
+  bindHeroSearchShowcase({
+    inputId: 'cmp17-hero-input',
+    clearId: 'cmp17-hero-clear',
+    selectWrapId: 'cmp17-hero-type-select',
+    submitId: 'cmp17-hero-submit',
+    feedbackId: 'cmp17-hero-feedback',
+    filterKey: 'type',
+    matchBadgeClass: 'badge-white',
+    emptyBadgeClass: 'badge-white'
+  });
+
+  bindHeroSearchShowcase({
+    inputId: 'cmp17-photo-input',
+    clearId: 'cmp17-photo-clear',
+    selectWrapId: 'cmp17-photo-branch-select',
+    submitId: 'cmp17-photo-submit',
+    feedbackId: 'cmp17-photo-feedback',
+    filterKey: 'branchKey',
+    matchBadgeClass: 'badge-brand',
+    emptyBadgeClass: 'badge-neutral'
   });
 }
 
 function initPermissionGateDemo() {
-  const buttons = document.querySelectorAll('[data-role-switch]');
-  const protectedArea = document.getElementById('rbac-protected-actions');
-  const lockedNotice = document.getElementById('rbac-locked-notice');
-  const roleBadge = document.getElementById('rbac-active-role');
-  if (!buttons.length || !protectedArea || !lockedNotice) return;
+  const root = document.getElementById('cmp18-permission-gate');
+  if (!root) return;
 
-  const allowedRoles = ['owner', 'finance'];
-  buttons.forEach(btn => {
+  const buttons = Array.from(root.querySelectorAll('[data-role-switch]'));
+  const roleBadge = document.getElementById('rbac-active-role');
+  const roleCodeEl = document.getElementById('rbac-role-code');
+  const roleScopeEl = document.getElementById('rbac-role-scope');
+
+  const bankAllowPanel = root.querySelector('[data-rbac-panel="bank-allow"]');
+  const bankDenyPanel = root.querySelector('[data-rbac-panel="bank-deny"]');
+  const bankBadgeEl = document.getElementById('gate-bank-badge');
+  const bankDenyTextEl = document.getElementById('gate-bank-deny-text');
+
+  const voidOwnerPanel = root.querySelector('[data-rbac-panel="void-owner"]');
+  const voidFinancePanel = root.querySelector('[data-rbac-panel="void-finance"]');
+  const voidDenyPanel = root.querySelector('[data-rbac-panel="void-deny"]');
+  const voidBadgeEl = document.getElementById('gate-void-badge');
+  const voidDenyTextEl = document.getElementById('gate-void-deny-text');
+
+  const rateEditBtn = document.getElementById('gate-rate-edit-btn');
+  const rateBadgeEl = document.getElementById('gate-rate-badge');
+  const rateCaptionEl = document.getElementById('gate-rate-caption');
+
+  const kycDataPanel = root.querySelector('[data-rbac-panel="kyc-data"]');
+  const kycDenyPanel = root.querySelector('[data-rbac-panel="kyc-deny"]');
+  const kycBadgeEl = document.getElementById('gate-kyc-badge');
+  const kycNikEl = document.getElementById('gate-kyc-nik');
+  const kycMaskPillEl = document.getElementById('gate-kyc-mask-pill');
+  const kycFullBtn = document.getElementById('gate-kyc-full-btn');
+  const kycAuditBtn = document.getElementById('gate-kyc-audit-btn');
+  const kycCaptionEl = document.getElementById('gate-kyc-caption');
+  const kycDenyTextEl = document.getElementById('gate-kyc-deny-text');
+
+  const ROLE_POLICIES = {
+    owner: {
+      code: 'ROL-02',
+      label: 'Owner',
+      scope: 'Kendali penuh seluruh cabang properti, rekening bank resmi, & otorisasi transaksi kas.',
+      bank: { allowed: true, badge: 'Akses Penuh', tone: 'badge-brand' },
+      void: { mode: 'owner', badge: 'Otorisasi Langsung', tone: 'badge-dark' },
+      rate: { allowed: true, badge: 'Kontrol Aktif', tone: 'badge-brand', caption: 'Tombol pengelolaan tarif dan kontrak ditampilkan penuh untuk Owner & Branch Manager.' },
+      kyc: { mode: 'full', badge: 'Data Penuh', tone: 'badge-brand', nik: '3273014508960004', caption: 'Foto KTP diakses melalui tautan aman terenkripsi.' }
+    },
+    branch_manager: {
+      code: 'ROL-03',
+      label: 'Branch Manager',
+      scope: 'Operasional cabang tugas: inventaris kamar, tarif, handover, tiket, & data penghuni cabang.',
+      bank: { allowed: false, badge: 'Terkunci', tone: 'badge-neutral', deny: 'Ditolak (403) — Branch Manager tidak dapat mengubah rekening bank resmi cabang.' },
+      void: { mode: 'deny', badge: 'Akses Diblokir', tone: 'badge-error', deny: 'Modul void buku kas hanya untuk Finance (ajukan) & Owner (persetujuan).' },
+      rate: { allowed: true, badge: 'Kontrol Aktif', tone: 'badge-brand', caption: 'Branch Manager dapat memperbarui tarif kamar & kontrak di cabang penugasannya.' },
+      kyc: { mode: 'full', badge: 'Data Penuh', tone: 'badge-brand', nik: '3273014508960004', caption: 'Foto KTP penghuni cabang diakses melalui tautan terenkripsi.' }
+    },
+    finance: {
+      code: 'ROL-04',
+      label: 'Finance',
+      scope: 'Verifikasi bukti transfer, kelola invoice, & pengajuan void kas dengan aturan Zero Self-Approval.',
+      bank: { allowed: false, badge: 'Terkunci', tone: 'badge-neutral', deny: 'Ditolak (403) — Finance tidak berwenang mengubah rekening bank cabang.' },
+      void: { mode: 'finance', badge: 'Butuh Approval', tone: 'badge-brand' },
+      rate: { allowed: false, badge: 'Disembunyikan', tone: 'badge-neutral', caption: 'Tombol ubah tarif & kontrak dihilangkan oleh PermissionGate; hanya ringkasan baca-saja yang tampil.' },
+      kyc: { mode: 'deny', badge: 'Dibatasi UU PDP', tone: 'badge-neutral', deny: 'Finance memeriksa bukti pembayaran & invoice tanpa akses dokumen KTP penghuni.' }
+    },
+    caretaker: {
+      code: 'ROL-05',
+      label: 'Caretaker',
+      scope: 'Pencatatan meteran listrik + foto, housekeeping checklist, tamu, & progres tiket tanpa akses kas/KTP.',
+      bank: { allowed: false, badge: 'Terkunci', tone: 'badge-neutral', deny: 'Hanya Owner yang berwenang mengakses konfigurasi rekening cabang.' },
+      void: { mode: 'deny', badge: 'Akses Diblokir', tone: 'badge-error', deny: 'Segregation of Duties — Caretaker dilarang menyentuh transaksi kas atau pembatalan.' },
+      rate: { allowed: false, badge: 'Disembunyikan', tone: 'badge-neutral', caption: 'Aksi ubah tarif & kontrak dihilangkan dari toolbar staf lapangan.' },
+      kyc: { mode: 'masked', badge: 'Masking UU PDP', tone: 'badge-neutral', nik: '3273********0004', caption: 'Foto KTP disembunyikan (ZERO ACCESS) — Caretaker hanya melihat NIK ter-mask.' }
+    },
+    tenant: {
+      code: 'ROL-06',
+      label: 'Tenant',
+      scope: 'Portal mandiri penghuni (Anti-IDOR): hanya lihat kontrak, tagihan, bukti meteran, & tiket milik sendiri.',
+      bank: { allowed: false, badge: 'Baca Rekening', tone: 'badge-neutral', deny: 'Penghuni hanya melihat rekening tujuan transfer resmi (hanya-baca) pada invoice.' },
+      void: { mode: 'deny', badge: 'Akses Diblokir', tone: 'badge-error', deny: 'Penghuni tidak memiliki akses ke buku kas operasional cabang.' },
+      rate: { allowed: false, badge: 'Disembunyikan', tone: 'badge-neutral', caption: 'Kontrol manajemen tarif internal tidak pernah dimuat di portal penghuni.' },
+      kyc: { mode: 'deny', badge: 'Anti-IDOR', tone: 'badge-neutral', deny: 'Tenant tidak dapat mengakses data identitas atau KTP penghuni kamar lain.' }
+    },
+    super_admin: {
+      code: 'ROL-01',
+      label: 'Super Admin',
+      scope: 'Administrasi tenant platform & pengawasan audit global; mutasi kas & operasional harian milik Owner.',
+      bank: { allowed: false, badge: 'Milik Owner', tone: 'badge-neutral', deny: 'Perubahan rekening cabang dikunci khusus untuk Owner organisasi terkait.' },
+      void: { mode: 'deny', badge: 'Akses Diblokir', tone: 'badge-error', deny: 'Void transaksi kas merupakan wewenang operasional internal organisasi Owner.' },
+      rate: { allowed: false, badge: 'Disembunyikan', tone: 'badge-neutral', caption: 'Konfigurasi tarif sewa kamar cabang dikelola langsung oleh Owner / Branch Manager.' },
+      kyc: { mode: 'audited', badge: 'Teraudit Global', tone: 'badge-dark', nik: '3273014508960004', caption: 'Akses KTP lintas Owner memicu tautan sementara & wajib tercatat di audit log platform.' }
+    }
+  };
+
+  function setBadgeTone(el, label, toneClass) {
+    if (!el) return;
+    el.textContent = label;
+    el.className = 'badge badge-sm ' + toneClass;
+  }
+
+  function applyRolePolicy(roleKey) {
+    const policy = ROLE_POLICIES[roleKey];
+    if (!policy) return;
+
+    buttons.forEach(btn => {
+      const isMatch = btn.getAttribute('data-role-switch') === roleKey;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      btn.setAttribute('tabindex', isMatch ? '0' : '-1');
+    });
+
+    if (roleBadge) roleBadge.textContent = policy.label;
+    if (roleCodeEl) roleCodeEl.textContent = policy.code;
+    if (roleScopeEl) roleScopeEl.textContent = policy.scope;
+
+    if (bankAllowPanel) bankAllowPanel.hidden = !policy.bank.allowed;
+    if (bankDenyPanel) bankDenyPanel.hidden = policy.bank.allowed;
+    setBadgeTone(bankBadgeEl, policy.bank.badge, policy.bank.tone);
+    if (bankDenyTextEl && policy.bank.deny) bankDenyTextEl.textContent = policy.bank.deny;
+
+    if (voidOwnerPanel) voidOwnerPanel.hidden = policy.void.mode !== 'owner';
+    if (voidFinancePanel) voidFinancePanel.hidden = policy.void.mode !== 'finance';
+    if (voidDenyPanel) voidDenyPanel.hidden = policy.void.mode !== 'deny';
+    setBadgeTone(voidBadgeEl, policy.void.badge, policy.void.tone);
+    if (voidDenyTextEl && policy.void.deny) voidDenyTextEl.textContent = policy.void.deny;
+
+    if (rateEditBtn) rateEditBtn.hidden = !policy.rate.allowed;
+    setBadgeTone(rateBadgeEl, policy.rate.badge, policy.rate.tone);
+    if (rateCaptionEl) rateCaptionEl.textContent = policy.rate.caption;
+
+    const hasKycAccess = policy.kyc.mode !== 'deny';
+    if (kycDataPanel) kycDataPanel.hidden = !hasKycAccess;
+    if (kycDenyPanel) kycDenyPanel.hidden = hasKycAccess;
+    setBadgeTone(kycBadgeEl, policy.kyc.badge, policy.kyc.tone);
+    if (hasKycAccess) {
+      if (kycNikEl) kycNikEl.textContent = policy.kyc.nik;
+      if (kycMaskPillEl) kycMaskPillEl.hidden = policy.kyc.mode !== 'masked';
+      if (kycFullBtn) kycFullBtn.hidden = policy.kyc.mode !== 'full';
+      if (kycAuditBtn) kycAuditBtn.hidden = policy.kyc.mode !== 'audited';
+      if (kycCaptionEl) kycCaptionEl.textContent = policy.kyc.caption;
+    } else if (kycDenyTextEl && policy.kyc.deny) {
+      kycDenyTextEl.textContent = policy.kyc.deny;
+    }
+  }
+
+  buttons.forEach((btn, index) => {
     btn.addEventListener('click', () => {
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const role = btn.getAttribute('data-role-switch');
-      if (roleBadge) roleBadge.textContent = btn.textContent.trim();
-      const canAccess = allowedRoles.includes(role);
-      protectedArea.style.display = canAccess ? 'flex' : 'none';
-      lockedNotice.style.display = canAccess ? 'none' : 'flex';
+      applyRolePolicy(btn.getAttribute('data-role-switch'));
+    });
+
+    btn.addEventListener('keydown', (e) => {
+      let nextIndex = null;
+      if (e.key === 'ArrowRight') nextIndex = (index + 1) % buttons.length;
+      else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + buttons.length) % buttons.length;
+      else if (e.key === 'Home') nextIndex = 0;
+      else if (e.key === 'End') nextIndex = buttons.length - 1;
+      if (nextIndex === null) return;
+      e.preventDefault();
+      const targetBtn = buttons[nextIndex];
+      applyRolePolicy(targetBtn.getAttribute('data-role-switch'));
+      targetBtn.focus();
     });
   });
+
+  root.addEventListener('click', (e) => {
+    const toastTrigger = e.target.closest('[data-rbac-toast]');
+    if (!toastTrigger) return;
+    const msg = toastTrigger.getAttribute('data-rbac-toast');
+    const tone = toastTrigger.getAttribute('data-rbac-tone') || 'neutral';
+    if (msg && typeof window.showToast === 'function') {
+      window.showToast(msg, tone, false);
+    }
+  });
+
+  applyRolePolicy('owner');
 }
 
 function initSupervisorOverride() {
-  const pinInput = document.getElementById('override-pin-input');
+  const modal = document.getElementById('modal-override-demo');
+  if (!modal) return;
+
+  const iconEl = document.getElementById('override-modal-icon');
+  const titleEl = document.getElementById('modal-override-title');
+  const subtitleEl = document.getElementById('modal-override-subtitle');
+  const targetBoxEl = document.getElementById('override-target-box');
+  const targetTitleEl = document.getElementById('override-target-title');
+  const targetSubEl = document.getElementById('override-target-sub');
+  const targetAmtEl = document.getElementById('override-target-amt');
+
+  const pinPanel = document.getElementById('override-pin-panel');
+  const pinSlots = Array.from(modal.querySelectorAll('[data-override-pin-slot]'));
+  const pinToggle = document.getElementById('override-pin-toggle');
+
+  const passwordPanel = document.getElementById('override-password-panel');
+  const passwordInput = document.getElementById('override-password-input');
+  const passwordToggle = document.getElementById('override-password-toggle');
+
+  const reasonPanel = document.getElementById('override-reason-panel');
   const reasonInput = document.getElementById('override-reason-input');
   const submitBtn = document.getElementById('override-submit-btn');
-  const errorBox = document.getElementById('override-error-msg');
-  if (!pinInput || !reasonInput || !submitBtn) return;
+  if (!pinPanel || !pinSlots.length || !passwordInput || !reasonInput || !submitBtn) return;
 
-  submitBtn.addEventListener('click', () => {
-    const pin = pinInput.value.trim();
-    const reason = reasonInput.value.trim();
-    if (!/^\d{6}$/.test(pin)) {
-      if (errorBox) {
-        errorBox.textContent = 'PIN Otorisasi Owner harus 6 digit angka (contoh demo: 123456).';
-        errorBox.style.display = 'flex';
-      }
-      pinInput.focus();
-      return;
+  const SCENARIOS = {
+    bad_debt: {
+      authMode: 'pin',
+      iconTone: 'icon-box-error',
+      title: 'Otorisasi Penghapusan Piutang Macet',
+      subtitle: 'Memerlukan PIN 6-digit Owner & alasan audit permanen.',
+      targetWhisper: false,
+      targetTitle: '#INV-088 • Tunggakan Kamar 204 (Skip-Out)',
+      targetSub: 'Diajukan oleh: Finance • Rina A. • Cabang Cilandak',
+      targetAmt: 'Rp 4.200.000',
+      submitLabel: 'Setujui Write-Off',
+      submitClass: 'btn-destructive-solid',
+      successToast: 'Otorisasi Owner disetujui: penghapusan #INV-088 tercatat di audit trail.'
+    },
+    void_cash: {
+      authMode: 'pin',
+      iconTone: 'icon-box-dark',
+      title: 'Otorisasi Void Transaksi Kas',
+      subtitle: 'Pembatalan entri kas berstatus VOIDED & memerlukan PIN 6-digit Owner.',
+      targetWhisper: false,
+      targetTitle: '#KAS-083 • Setoran Kamar 201',
+      targetSub: 'Pelaksana: Owner • Buku Kas Cabang Cilandak',
+      targetAmt: '- Rp 2.650.000',
+      submitLabel: 'Setujui Void Kas',
+      submitClass: 'btn-destructive-solid',
+      successToast: 'Otorisasi Owner disetujui: entri kas #KAS-083 ditandai VOIDED.'
+    },
+    bank_policy: {
+      authMode: 'password',
+      iconTone: 'icon-box-brand',
+      title: 'Re-Autentikasi Ubah Rekening Resmi',
+      subtitle: 'Konfirmasi kata sandi Owner sebelum mengganti rekening transfer cabang.',
+      targetWhisper: true,
+      targetTitle: 'Rekening Resmi Cabang Cilandak',
+      targetSub: 'Perubahan ke: Bank Mandiri a.n. PT RumaKost',
+      targetAmt: 'BCA → Mandiri',
+      submitLabel: 'Konfirmasi Perubahan',
+      submitClass: 'btn-primary',
+      successToast: 'Re-autentikasi Owner terverifikasi: perubahan rekening cabang tercatat di audit trail.'
     }
-    if (reason.length < 5) {
-      if (errorBox) {
-        errorBox.textContent = 'Alasan otorisasi wajib diisi minimal 5 karakter.';
-        errorBox.style.display = 'flex';
-      }
-      reasonInput.focus();
-      return;
+  };
+
+  let activeScenarioKey = 'bad_debt';
+
+  function getPinValue() {
+    return pinSlots.map(slot => slot.value).join('');
+  }
+
+  function clearPinErrorUI() {
+    clearFieldError(pinPanel, null);
+    pinSlots.forEach(slot => {
+      slot.classList.remove('has-error');
+      slot.removeAttribute('aria-invalid');
+    });
+  }
+
+  function setPinVisibility(showDigits) {
+    pinSlots.forEach(slot => {
+      slot.type = showDigits ? 'text' : 'password';
+    });
+    if (pinToggle) {
+      pinToggle.setAttribute('aria-pressed', String(showDigits));
+      pinToggle.textContent = showDigits ? 'Sembunyikan PIN' : 'Tampilkan PIN';
     }
-    if (errorBox) errorBox.style.display = 'none';
-    const modal = submitBtn.closest('.modal-backdrop');
-    if (modal) modal.classList.remove('is-open');
-    pinInput.value = '';
+  }
+
+  function resetOverrideState() {
+    pinSlots.forEach(slot => {
+      slot.value = '';
+      slot.classList.remove('is-filled', 'has-error');
+      slot.removeAttribute('aria-invalid');
+    });
+    setPinVisibility(false);
+    clearFieldError(pinPanel, null);
+
+    passwordInput.value = '';
+    if (passwordInput.type === 'text' && passwordToggle) {
+      passwordToggle.click();
+    } else {
+      passwordInput.type = 'password';
+    }
+    clearFieldError(passwordPanel, passwordInput);
+
     reasonInput.value = '';
-    if (window.showToast) {
-      window.showToast('Otorisasi Supervisor disetujui dan tercatat di audit trail.', 'brand', false);
+    reasonInput.dispatchEvent(new Event('input'));
+    clearFieldError(reasonPanel, reasonInput);
+  }
+
+  function applyScenario(scenarioKey) {
+    activeScenarioKey = SCENARIOS[scenarioKey] ? scenarioKey : 'bad_debt';
+    const cfg = SCENARIOS[activeScenarioKey];
+    const isPassword = cfg.authMode === 'password';
+
+    if (iconEl) iconEl.className = 'icon-box icon-box-md is-circle ' + cfg.iconTone;
+    if (titleEl) titleEl.textContent = cfg.title;
+    if (subtitleEl) subtitleEl.textContent = cfg.subtitle;
+    if (targetBoxEl) targetBoxEl.classList.toggle('is-whisper-target', cfg.targetWhisper);
+    if (targetTitleEl) targetTitleEl.textContent = cfg.targetTitle;
+    if (targetSubEl) targetSubEl.textContent = cfg.targetSub;
+    if (targetAmtEl) targetAmtEl.textContent = cfg.targetAmt;
+
+    pinPanel.hidden = isPassword;
+    passwordPanel.hidden = !isPassword;
+
+    submitBtn.textContent = cfg.submitLabel;
+    submitBtn.className = 'btn ' + cfg.submitClass;
+  }
+
+  modal.addEventListener('modal:opening', (e) => {
+    resetOverrideState();
+    const opener = e.detail && e.detail.opener;
+    const scenario = opener && opener.getAttribute('data-override-scenario')
+      ? opener.getAttribute('data-override-scenario')
+      : (opener && opener.closest('#cmp-18') ? 'void_cash' : 'bad_debt');
+    applyScenario(scenario);
+  });
+
+  modal.addEventListener('modal:closed', resetOverrideState);
+
+  pinSlots.forEach((slot, idx) => {
+    slot.addEventListener('input', (e) => {
+      const cleaned = slot.value.replace(/\D/g, '');
+      slot.value = cleaned ? cleaned.charAt(0) : '';
+      slot.classList.toggle('is-filled', slot.value.length === 1);
+      clearPinErrorUI();
+      if (slot.value && idx < pinSlots.length - 1 && e.inputType !== 'deleteContentBackward') {
+        pinSlots[idx + 1].focus();
+      }
+    });
+
+    slot.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !slot.value && idx > 0) {
+        e.preventDefault();
+        pinSlots[idx - 1].value = '';
+        pinSlots[idx - 1].classList.remove('is-filled');
+        pinSlots[idx - 1].focus();
+        clearPinErrorUI();
+      } else if (e.key === 'ArrowLeft' && idx > 0) {
+        e.preventDefault();
+        pinSlots[idx - 1].focus();
+      } else if (e.key === 'ArrowRight' && idx < pinSlots.length - 1) {
+        e.preventDefault();
+        pinSlots[idx + 1].focus();
+      }
+    });
+
+    slot.addEventListener('paste', (e) => {
+      const pasted = (e.clipboardData || window.clipboardData).getData('text') || '';
+      const digits = pasted.replace(/\D/g, '').slice(0, pinSlots.length);
+      if (!digits) return;
+      e.preventDefault();
+      pinSlots.forEach((s, i) => {
+        s.value = digits[i] || '';
+        s.classList.toggle('is-filled', s.value.length === 1);
+      });
+      clearPinErrorUI();
+      const focusIdx = Math.min(digits.length, pinSlots.length - 1);
+      pinSlots[focusIdx].focus();
+    });
+  });
+
+  if (pinToggle) {
+    pinToggle.addEventListener('click', () => {
+      const nextShow = pinToggle.getAttribute('aria-pressed') !== 'true';
+      setPinVisibility(nextShow);
+    });
+  }
+
+  passwordInput.addEventListener('input', () => {
+    if (passwordInput.value.trim().length >= 6) {
+      clearFieldError(passwordPanel, passwordInput);
     }
   });
+
+  reasonInput.addEventListener('input', () => {
+    if (reasonInput.value.trim().length >= 5) {
+      clearFieldError(reasonPanel, reasonInput);
+    }
+  });
+
+  submitBtn.addEventListener('click', () => {
+    const cfg = SCENARIOS[activeScenarioKey] || SCENARIOS.bad_debt;
+    const reason = reasonInput.value.trim();
+    let firstInvalidEl = null;
+
+    if (cfg.authMode === 'password') {
+      if (passwordInput.value.trim().length < 6) {
+        renderFieldError(passwordPanel, passwordInput, 'Kata sandi Owner wajib diisi minimal 6 karakter.');
+        firstInvalidEl = passwordInput;
+      } else {
+        clearFieldError(passwordPanel, passwordInput);
+      }
+    } else {
+      const pin = getPinValue();
+      if (!/^\d{6}$/.test(pin)) {
+        renderFieldError(pinPanel, null, 'PIN Otorisasi Owner harus lengkap 6 digit angka.');
+        pinSlots.forEach(slot => {
+          slot.classList.add('has-error');
+          slot.setAttribute('aria-invalid', 'true');
+        });
+        firstInvalidEl = pinSlots.find(s => !s.value) || pinSlots[0];
+      } else {
+        clearPinErrorUI();
+      }
+    }
+
+    if (reason.length < 5) {
+      renderFieldError(reasonPanel, reasonInput, 'Alasan otorisasi audit wajib diisi minimal 5 karakter.');
+      if (!firstInvalidEl) firstInvalidEl = reasonInput;
+    } else {
+      clearFieldError(reasonPanel, reasonInput);
+    }
+
+    if (firstInvalidEl) {
+      firstInvalidEl.focus();
+      return;
+    }
+
+    if (typeof window.closeActiveModal === 'function') {
+      window.closeActiveModal(modal);
+    } else {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      resetOverrideState();
+    }
+
+    if (window.showToast) {
+      window.showToast(cfg.successToast, 'brand', false);
+    }
+  });
+
+  applyScenario('bad_debt');
 }
 
 function initConfirmDialog() {
   const keywordInput = document.getElementById('confirm-keyword-input');
   const reasonInput = document.getElementById('confirm-reason-input');
   const submitBtn = document.getElementById('confirm-destructive-btn');
+  const keywordHint = document.querySelector('[data-confirm-keyword-hint]');
   if (!keywordInput || !reasonInput || !submitBtn) return;
+
+  const modal = submitBtn.closest('.modal-backdrop');
 
   function syncConfirmState() {
     const keywordOk = keywordInput.value.trim() === 'HAPUS';
     const reasonOk = reasonInput.value.trim().length >= 5;
     submitBtn.disabled = !(keywordOk && reasonOk);
+    if (keywordHint) {
+      keywordHint.textContent = keywordOk
+        ? 'Kata kunci HAPUS terverifikasi.'
+        : 'Harus persis huruf kapital: HAPUS';
+      keywordHint.classList.toggle('is-confirmed', keywordOk);
+    }
+  }
+
+  function resetConfirmFields() {
+    keywordInput.value = '';
+    reasonInput.value = '';
+    reasonInput.dispatchEvent(new Event('input'));
+    syncConfirmState();
   }
 
   keywordInput.addEventListener('input', syncConfirmState);
   reasonInput.addEventListener('input', syncConfirmState);
 
+  if (modal) {
+    modal.addEventListener('modal:closed', resetConfirmFields);
+  }
+
   submitBtn.addEventListener('click', () => {
-    const modal = submitBtn.closest('.modal-backdrop');
-    if (modal) modal.classList.remove('is-open');
-    keywordInput.value = '';
-    reasonInput.value = '';
-    syncConfirmState();
+    if (modal && typeof window.closeActiveModal === 'function') {
+      window.closeActiveModal(modal);
+    } else if (modal) {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      resetConfirmFields();
+    }
     if (window.showToast) {
-      window.showToast('Transaksi #INV-2026-089 berhasil di-void dan dicatat ke audit trail.', 'brand', false);
+      window.showToast('Entri kas #KAS-083 ditandai VOIDED permanen dan dicatat ke audit trail.', 'brand', false);
     }
   });
+
+  syncConfirmState();
 }
 
 function initModals() {
   const openButtons = document.querySelectorAll('[data-modal-open]');
   const closeButtons = document.querySelectorAll('[data-modal-close]');
+  const modalBackdrops = document.querySelectorAll('.modal-backdrop');
   let lastFocusedElement = null;
+
+  const getFocusableElements = (modal) => {
+    const selector = 'a[href], button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+    return Array.from(modal.querySelectorAll(selector)).filter(el => el.offsetParent !== null);
+  };
+
+  function openModal(modal, opener) {
+    if (!modal) return;
+    lastFocusedElement = opener || document.activeElement;
+    modal.dispatchEvent(new CustomEvent('modal:opening', { detail: { opener: opener || null } }));
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-modal-open');
+
+    const firstInput = Array.from(
+      modal.querySelectorAll('.modal-body input:not(:disabled):not([type="hidden"]), .modal-body textarea:not(:disabled), .modal-body select:not(:disabled)')
+    ).find(el => el.offsetParent !== null);
+    const focusable = getFocusableElements(modal);
+    if (firstInput) {
+      firstInput.focus();
+    } else if (focusable.length > 0) {
+      focusable[0].focus();
+    }
+  }
+
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+
+    if (!document.querySelector('.modal-backdrop.is-open')) {
+      document.body.classList.remove('is-modal-open');
+    }
+
+    modal.querySelectorAll('form').forEach(f => f.reset());
+    modal.dispatchEvent(new CustomEvent('modal:closed'));
+
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
+    lastFocusedElement = null;
+  }
+
+  window.closeActiveModal = closeModal;
 
   openButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const modalId = btn.getAttribute('data-modal-open');
-      const modal = document.getElementById(modalId);
-      if (!modal) return;
-
-      lastFocusedElement = document.activeElement;
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-
-      const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-      if (focusable.length > 0) focusable[0].focus();
+      openModal(document.getElementById(modalId), btn);
     });
   });
 
   closeButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      const modal = btn.closest('.modal-backdrop');
-      if (!modal) return;
-      closeModal(modal);
+      closeModal(btn.closest('.modal-backdrop'));
+    });
+  });
+
+  modalBackdrops.forEach(backdrop => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) {
+        closeModal(backdrop);
+      }
     });
   });
 
   window.addEventListener('keydown', (e) => {
+    const openModalEl = document.querySelector('.modal-backdrop.is-open');
+    if (!openModalEl) return;
+
     if (e.key === 'Escape') {
       if (document.querySelector('.datepicker-container.is-open, .custom-select-wrapper.is-open, .popover-menu-wrapper.is-open')) {
         return;
       }
-      const openModal = document.querySelector('.modal-backdrop.is-open');
-      if (openModal) closeModal(openModal);
+      closeModal(openModalEl);
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusable = getFocusableElements(openModalEl);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey) {
+        if (document.activeElement === first || !openModalEl.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !openModalEl.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
-
-  function closeModal(modal) {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    if (lastFocusedElement) lastFocusedElement.focus();
-  }
 }
 
 function initToasts() {
@@ -690,36 +1443,128 @@ function initToasts() {
     container = document.createElement('div');
     container.className = 'toast-container';
     container.setAttribute('aria-live', 'polite');
-    container.setAttribute('aria-atomic', 'true');
+    container.setAttribute('aria-atomic', 'false');
     document.body.appendChild(container);
   }
 
-  window.showToast = function(message, type = 'info', persistent = false) {
+  const TOAST_META = {
+    brand: {
+      title: 'Berhasil',
+      cls: 'toast-brand',
+      iconCls: 'icon-box-brand',
+      svg: '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>'
+    },
+    success: {
+      title: 'Berhasil',
+      cls: 'toast-brand',
+      iconCls: 'icon-box-brand',
+      svg: '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>'
+    },
+    neutral: {
+      title: 'Informasi',
+      cls: 'toast-neutral',
+      iconCls: 'icon-box-neutral',
+      svg: '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+    },
+    info: {
+      title: 'Informasi',
+      cls: 'toast-neutral',
+      iconCls: 'icon-box-neutral',
+      svg: '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+    },
+    error: {
+      title: 'Perlu Perhatian',
+      cls: 'toast-error',
+      iconCls: 'icon-box-error',
+      svg: '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+    },
+    offline: {
+      title: 'Mode Offline',
+      cls: 'toast-offline',
+      iconCls: 'toast-offline-icon',
+      svg: '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>'
+    }
+  };
+
+  window.showToast = function(message, type = 'neutral', persistent = false) {
+    const meta = TOAST_META[type] || TOAST_META.neutral;
+    const isPersistent = Boolean(persistent) || type === 'error' || type === 'offline';
+
+    while (container.children.length >= 4) {
+      const oldestTransient = container.querySelector('.toast:not([data-persistent="true"])');
+      (oldestTransient || container.firstElementChild).remove();
+    }
+
     const toast = document.createElement('div');
-    toast.className = `toast toast-${type}`;
+    toast.className = `toast ${meta.cls}`;
+    toast.setAttribute('data-persistent', String(isPersistent));
+    toast.setAttribute('role', isPersistent ? 'alert' : 'status');
+    toast.setAttribute('aria-live', isPersistent ? 'assertive' : 'polite');
+
     toast.innerHTML = `
-      <div style="flex:1">
-        <div style="font-weight:600;font-size:0.875rem;margin-bottom:0.25rem">${type.toUpperCase()}</div>
-        <div style="font-size:0.8125rem;color:var(--color-text-secondary)">${message}</div>
+      <div class="icon-box icon-box-sm ${meta.iconCls} is-circle" aria-hidden="true">${meta.svg}</div>
+      <div class="toast-body">
+        <div class="toast-head">
+          <span class="toast-title"></span>
+        </div>
+        <p class="toast-message"></p>
       </div>
-      <button class="btn btn-ghost btn-sm" aria-label="Tutup notifikasi" style="min-height:auto;padding:0.25rem">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      <button type="button" class="toast-close-btn" aria-label="Tutup notifikasi">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     `;
 
-    const closeBtn = toast.querySelector('button');
-    closeBtn.addEventListener('click', () => toast.remove());
+    toast.querySelector('.toast-title').textContent = meta.title;
+    toast.querySelector('.toast-message').textContent = String(message || '');
+
+    let hideTimer = null;
+    const dismiss = () => {
+      if (hideTimer) clearTimeout(hideTimer);
+      toast.classList.add('is-leaving');
+      setTimeout(() => toast.remove(), 180);
+    };
+
+    const startAutoDismiss = () => {
+      if (isPersistent) return;
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(dismiss, 4500);
+    };
+
+    const pauseAutoDismiss = () => {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    };
+
+    toast.querySelector('.toast-close-btn').addEventListener('click', dismiss);
+    if (!isPersistent) {
+      toast.addEventListener('mouseenter', pauseAutoDismiss);
+      toast.addEventListener('mouseleave', startAutoDismiss);
+      toast.addEventListener('focusin', pauseAutoDismiss);
+      toast.addEventListener('focusout', (e) => {
+        if (!toast.contains(e.relatedTarget)) startAutoDismiss();
+      });
+      startAutoDismiss();
+    }
 
     container.appendChild(toast);
-
-    if (!persistent && type !== 'error') {
-      setTimeout(() => {
-        toast.style.transition = 'opacity 200ms ease';
-        toast.style.opacity = '0';
-        setTimeout(() => toast.remove(), 200);
-      }, 4500);
-    }
   };
+
+  document.querySelectorAll('[data-toast-trigger]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tone = btn.getAttribute('data-toast-trigger') || 'neutral';
+      const msg = btn.getAttribute('data-toast-msg') || '';
+      const persistent = btn.getAttribute('data-toast-persistent') === 'true';
+      window.showToast(msg, tone, persistent);
+    });
+  });
+
+  document.querySelectorAll('[data-toast-preview-close]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      window.showToast('Ini kartu pratinjau statis. Gunakan tombol trigger untuk uji toast melayang.', 'neutral', false);
+    });
+  });
 }
 
 function isEmailValid(val) {
@@ -958,6 +1803,10 @@ function initForms() {
           submitBtn.classList.remove('is-loading');
           submitBtn.removeAttribute('aria-busy');
           submitBtn.innerHTML = origHtml;
+          const parentModal = form.closest('.modal-backdrop');
+          if (parentModal && typeof window.closeActiveModal === 'function') {
+            window.closeActiveModal(parentModal);
+          }
           if (window.showToast) {
             window.showToast(successToast, successTone, false);
           }
@@ -2812,6 +3661,8 @@ function initDataTables() {
     const searchInput = container.querySelector('[data-table-search]');
     const clearBtn = container.querySelector('[data-table-search-clear]');
     const filterBtns = Array.from(container.querySelectorAll('[data-table-filter]'));
+    const typeSelectWrap = container.querySelector('[data-table-type-select]');
+    const typeHiddenInput = typeSelectWrap ? typeSelectWrap.querySelector('input.select-value') : null;
     const sortBtns = Array.from(container.querySelectorAll('[data-sort-col]'));
     const tbody = container.querySelector('[data-table-body]');
     const emptyRow = container.querySelector('[data-table-empty]');
@@ -2834,6 +3685,7 @@ function initDataTables() {
     const pageSize = Math.max(1, Number(container.getAttribute('data-page-size') || 5));
     const dataRows = Array.from(tbody.querySelectorAll('tr:not([data-table-empty])'));
     let activeFilter = 'all';
+    let activeType = 'all';
     let sortCol = '';
     let sortDir = 'none';
     let currentPage = 1;
@@ -2874,8 +3726,9 @@ function initDataTables() {
         const status = row.getAttribute('data-status') || '';
         const haystack = (row.getAttribute('data-search') || row.textContent || '').toLowerCase();
         const matchStatus = activeFilter === 'all' || status === activeFilter;
+        const matchType = activeType === 'all' || haystack.includes(activeType);
         const matchQuery = q.length === 0 || haystack.includes(q);
-        if (matchStatus && matchQuery) {
+        if (matchStatus && matchType && matchQuery) {
           matchedRows.push(row);
           matchedSum += Number(row.getAttribute('data-amount') || 0);
         }
@@ -2953,11 +3806,30 @@ function initDataTables() {
       });
     }
 
+    if (typeHiddenInput) {
+      typeHiddenInput.addEventListener('change', () => {
+        activeType = (typeHiddenInput.value || 'all').toLowerCase();
+        currentPage = 1;
+        applyFilterAndSummary();
+      });
+    }
+
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         activeFilter = 'all';
+        activeType = 'all';
         currentPage = 1;
         if (searchInput) searchInput.value = '';
+        if (typeSelectWrap && typeHiddenInput) {
+          typeHiddenInput.value = 'all';
+          const lbl = typeSelectWrap.querySelector('.select-label-text');
+          if (lbl) lbl.textContent = 'Semua Tipe';
+          typeSelectWrap.querySelectorAll('.select-option').forEach(opt => {
+            const isAll = opt.getAttribute('data-value') === 'all';
+            opt.classList.toggle('is-selected', isAll);
+            opt.setAttribute('aria-selected', String(isAll));
+          });
+        }
         filterBtns.forEach(b => {
           const match = b.getAttribute('data-table-filter') === 'all';
           b.classList.toggle('active', match);
@@ -3121,4 +3993,134 @@ function initLedgerTables() {
 
     syncUi();
   });
+}
+
+function initEmptyStates() {
+  document.querySelectorAll('[data-empty-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const msg = btn.getAttribute('data-empty-action') || '';
+      const tone = btn.getAttribute('data-empty-tone') || 'neutral';
+      if (msg && window.showToast) {
+        window.showToast(msg, tone, false);
+      }
+    });
+  });
+}
+
+function initAuditBadges() {
+  const wrappers = Array.from(document.querySelectorAll('[data-audit-badge]'));
+  if (!wrappers.length) return;
+
+  const positionTooltip = (wrapper) => {
+    const trigger = wrapper.querySelector('button.badge, [aria-describedby]');
+    const tooltip = wrapper.querySelector('.audit-tooltip');
+    if (!trigger || !tooltip) return;
+
+    const tr = trigger.getBoundingClientRect();
+    const tipW = tooltip.offsetWidth || 280;
+    const tipH = tooltip.offsetHeight || 140;
+    const pad = 12;
+
+    const spaceAbove = tr.top - pad;
+    const spaceBelow = window.innerHeight - tr.bottom - pad;
+    const useBelow = spaceAbove < tipH + 16 && spaceBelow > spaceAbove;
+    tooltip.classList.toggle('is-below', useBelow);
+
+    const cx = tr.left + tr.width / 2;
+    let shift = 0;
+    if (cx - tipW / 2 < pad) {
+      shift = pad - (cx - tipW / 2);
+    } else if (cx + tipW / 2 > window.innerWidth - pad) {
+      shift = window.innerWidth - pad - (cx + tipW / 2);
+    }
+    const maxArrowOffset = Math.max(0, tipW / 2 - 18);
+    shift = Math.max(-maxArrowOffset, Math.min(maxArrowOffset, shift));
+    tooltip.style.setProperty('--audit-shift', `${Math.round(shift)}px`);
+  };
+
+  const setExpanded = (wrapper, expanded) => {
+    const trigger = wrapper.querySelector('button.badge, [aria-describedby]');
+    if (trigger) trigger.setAttribute('aria-expanded', String(expanded));
+  };
+
+  const closeAll = (exceptWrapper) => {
+    wrappers.forEach(w => {
+      if (w === exceptWrapper) return;
+      w.classList.remove('is-open');
+      setExpanded(w, false);
+    });
+  };
+
+  wrappers.forEach(wrapper => {
+    const trigger = wrapper.querySelector('button.badge, [aria-describedby]');
+    if (!trigger) return;
+
+    wrapper.addEventListener('mouseenter', () => {
+      wrapper.classList.remove('is-dismissed');
+      positionTooltip(wrapper);
+      setExpanded(wrapper, true);
+    });
+
+    wrapper.addEventListener('mouseleave', () => {
+      wrapper.classList.remove('is-dismissed');
+      if (!wrapper.classList.contains('is-open') && !wrapper.contains(document.activeElement)) {
+        setExpanded(wrapper, false);
+      }
+    });
+
+    wrapper.addEventListener('focusin', () => {
+      wrapper.classList.remove('is-dismissed');
+      positionTooltip(wrapper);
+      setExpanded(wrapper, true);
+    });
+
+    wrapper.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && wrapper.contains(e.relatedTarget)) return;
+      wrapper.classList.remove('is-open', 'is-dismissed');
+      setExpanded(wrapper, false);
+    });
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !wrapper.classList.contains('is-open');
+      closeAll(wrapper);
+      if (willOpen) {
+        wrapper.classList.remove('is-dismissed');
+        positionTooltip(wrapper);
+        wrapper.classList.add('is-open');
+        setExpanded(wrapper, true);
+      } else {
+        wrapper.classList.remove('is-open');
+        wrapper.classList.add('is-dismissed');
+        setExpanded(wrapper, false);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    wrappers.forEach(w => {
+      if (w.classList.contains('is-open') || w.contains(document.activeElement) || w.matches(':hover')) {
+        w.classList.remove('is-open');
+        w.classList.add('is-dismissed');
+        setExpanded(w, false);
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-audit-badge]')) {
+      closeAll(null);
+    }
+  });
+
+  const repositionActive = () => {
+    wrappers.forEach(w => {
+      if (w.classList.contains('is-open') || w.matches(':hover') || w.contains(document.activeElement)) {
+        positionTooltip(w);
+      }
+    });
+  };
+  window.addEventListener('resize', repositionActive);
+  window.addEventListener('scroll', repositionActive, { passive: true });
 }

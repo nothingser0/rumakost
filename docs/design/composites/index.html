@@ -38,12 +38,11 @@
         <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Selesai • Locked</span>
       </div>
       <h2 class="cmp-title">FormField Wrapper &amp; Validasi Terintegrasi</h2>
-      <p class="cmp-desc">Komposisi Label (<code>14px</code> SemiBold + tanda wajib <code>*</code> <code>#C2410C</code> / opsional) + Kontrol (Input/Select <code>CMP-02/04</code> radius <code>12px</code> borderless, Textarea <code>CMP-03</code>, &amp; Checkbox <code>CMP-06</code>) + Error Message (<code>14px</code> / &ge;13px WCAG AA, <code>#B91C1C</code>, <code>role="alert"</code>) + Hint yang terhubung atribut <code>aria-describedby</code> &amp; <code>aria-invalid</code>. Mendukung kanvas <code>#F4F5F7</code>, kartu putih <code>#FFFFFF</code>, layout horizontal pengaturan, state <code>Read-Only</code> vs <code>Disabled</code>, serta SubmitButton Rule.</p>
+      <p class="cmp-desc">Komposisi Label (<code>14px</code> SemiBold + tanda wajib <code>*</code> <code>#C2410C</code> / opsional) + Kontrol (Input/Select <code>CMP-02/04</code> radius <code>12px</code> borderless putih <code>#FFFFFF</code>, Textarea <code>CMP-03</code>, &amp; Checkbox <code>CMP-06</code>) + Error Message (<code>13px</code> WCAG AA, <code>#B91C1C</code>, <code>role="alert"</code>) + Hint yang terhubung atribut <code>aria-describedby</code> &amp; <code>aria-invalid</code>. Mendukung permukaan putih <code>#FFFFFF</code> maupun kanvas <code>#F4F5F7</code>, layout horizontal pengaturan, state <code>Read-Only</code> vs <code>Disabled</code>, serta SubmitButton Rule.</p>
 
-      <!-- Sub 1: Anatomi & Matriks Status FormField di Atas Kanvas Estify -->
-      <div class="text-caption text-muted mb-2" style="font-weight:700;letter-spacing:0.05em">1. ANATOMI &amp; MATRIKS STATUS FORMFIELD (BORDERLESS DI KANVAS #F4F5F7)</div>
-      <div class="showcase-canvas is-borderless mb-6">
-        <div class="mid-subgrid" style="grid-template-columns: 1fr 1fr; gap: 1.25rem">
+      <!-- Sub 1: Anatomi & Matriks Status FormField di Permukaan Putih -->
+      <div class="text-caption text-muted mb-2" style="font-weight:700;letter-spacing:0.05em">1. ANATOMI &amp; MATRIKS STATUS FORMFIELD (BORDERLESS DI PERMUKAAN #FFFFFF)</div>
+      <div class="mid-subgrid mb-6" style="grid-template-columns: 1fr 1fr; gap: 1.25rem">
           <div class="input-wrapper" style="margin-bottom:0">
             <label for="ff-anat-default">Nama Pemilik Kontrak <span class="required" aria-hidden="true">*</span></label>
             <input id="ff-anat-default" class="input-pill" type="text" value="Rina Wijaya" required aria-describedby="ff-anat-default-hint">
@@ -65,7 +64,7 @@
               <input id="ff-email-err" type="email" value="budi.santoso@gmail" required aria-invalid="true" aria-describedby="ff-email-err-msg ff-email-hint" data-validate-email data-error-target="ff-email-err-msg">
             </div>
             <span id="ff-email-err-msg" class="error-message" data-static-error="true">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               <span class="error-message-text">Alamat email wajib memuat '@' dan nama domain (.com).</span>
             </span>
             <span id="ff-email-hint" class="input-hint">Live recovery aktif — ketik <code>.com</code> untuk memulihkan status valid.</span>
@@ -83,7 +82,7 @@
           <div class="input-wrapper" style="margin-bottom:0">
             <label for="ff-kyc-locked">Nomor Induk Kependudukan (Disabled)</label>
             <input id="ff-kyc-locked" class="input-pill tabular" type="text" value="3171012345670001 — Terverifikasi" disabled aria-describedby="ff-kyc-hint">
-            <span id="ff-kyc-hint" class="input-hint">Nonaktif total (<code>#E2E8F0</code> kontras jelas di atas kanvas <code>#F4F5F7</code>).</span>
+            <span id="ff-kyc-hint" class="input-hint">Nonaktif total (<code>#F1F5F9</code> di atas permukaan putih <code>#FFFFFF</code>).</span>
           </div>
 
           <div class="input-wrapper" style="margin-bottom:0">
@@ -119,10 +118,9 @@
                 </div>
               </div>
             </div>
-            <span id="ff-checkin-hint" class="input-hint">Integrasi wrapper <code>FormField</code> dengan kalender <code>CMP-02</code>.</span>
+            <span id="ff-checkin-hint" class="input-hint">Integrasi pembungkus kolom isian dengan pemilih tanggal.</span>
           </div>
         </div>
-      </div>
 
       <!-- Sub 2: Layout Horizontal Split di Atas Kartu Putih #FFFFFF (Pengaturan Kebijakan SCR-039) -->
       <div class="text-caption text-muted mb-2" style="font-weight:700;letter-spacing:0.05em">2. LAYOUT HORIZONTAL SPLIT &amp; PERMUKAAN KARTU PUTIH (#FFFFFF — PENGATURAN CABANG)</div>
@@ -135,8 +133,8 @@
             </div>
             <div class="form-field-control">
               <div class="input-wrapper">
-                <div class="pill-input-box is-readonly">
-                  <input id="ff-policy-bank" class="tabular" type="text" value="BCA • 5210-8842-19 (RumaKost Cilandak)" readonly aria-describedby="ff-policy-bank-hint">
+                <div class="pill-input-box is-disabled">
+                  <input id="ff-policy-bank" class="tabular" type="text" value="BCA • 5210-8842-19 (RumaKost Cilandak)" disabled aria-describedby="ff-policy-bank-hint">
                   <span class="input-readonly-tag">Terverifikasi</span>
                 </div>
               </div>
@@ -229,7 +227,7 @@
             <div class="input-wrapper" style="margin-bottom:0">
               <label for="ff-tenant-email">Email Pengiriman Invoice <span class="required" aria-hidden="true">*</span></label>
               <input id="ff-tenant-email" class="input-pill" type="email" placeholder="Contoh: budi.santoso@email.id" required data-error-msg="Email pengiriman invoice wajib diisi." data-email-error-msg="Format email tidak valid; wajib memuat '@' dan nama domain (.com / .id)." aria-describedby="ff-tenant-email-hint">
-              <span id="ff-tenant-email-hint" class="input-hint">Penerima faktur sewa bulanan &amp; kwitansi lunas (cek langsung saat <code>blur</code>).</span>
+              <span id="ff-tenant-email-hint" class="input-hint">Penerima faktur sewa bulanan &amp; kwitansi lunas (divalidasi otomatis saat pindah kolom).</span>
             </div>
           </div>
 
@@ -248,7 +246,7 @@
               <span class="checkbox-box"></span>
               <span>Penghuni telah membaca dan menyetujui tata tertib serta ketentuan deposit cabang kos <span class="required" aria-hidden="true">*</span></span>
             </label>
-            <span id="ff-consent-hint" class="input-hint" style="padding-left:0">Wajib dicentang sebagai bukti persetujuan kontrak penghuni baru.</span>
+            <span id="ff-consent-hint" class="input-hint" style="padding-left:2rem;margin-top:-0.25rem">Wajib dicentang sebagai bukti persetujuan kontrak penghuni baru.</span>
           </div>
 
           <div class="form-error-summary" role="alert" data-form-error-summary>
@@ -259,7 +257,7 @@
           <div class="form-actions-bar">
             <span class="text-caption text-muted">Klik Simpan untuk uji validasi instan &amp; fokus otomatis, atau Reset untuk mengosongkan status error.</span>
             <div class="form-actions-group">
-              <button type="reset" class="btn btn-ghost">Reset</button>
+              <button type="reset" class="btn btn-secondary">Reset</button>
               <button type="submit" class="btn btn-primary" data-submit-btn>
                 Simpan Data Penghuni
               </button>
@@ -2219,11 +2217,37 @@
               </div>
 
               <div class="table-filter-group">
-                <div class="btn-group is-compact is-dark-pills" role="tablist" aria-label="Filter status tagihan">
+                <div class="btn-group" role="tablist" aria-label="Filter status tagihan">
                   <button type="button" class="btn-group-item active" role="tab" aria-selected="true" data-table-filter="all">Semua (6)</button>
                   <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-table-filter="paid">Lunas (2)</button>
                   <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-table-filter="pending">Menunggu &amp; Cek (3)</button>
                   <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-table-filter="overdue">Terlambat (1)</button>
+                </div>
+
+                <div class="custom-select-wrapper is-pill has-value" id="cmp12-type-select" data-table-type-select>
+                  <div id="cmp12-type-trigger" class="pill-input-box select-trigger is-pill is-subtle has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="cmp12-type-listbox" aria-label="Filter tipe kamar tagihan">
+                    <span class="select-label-text">Semua Tipe</span>
+                    <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                  <input type="hidden" name="cmp12_room_type" class="select-value" value="all">
+                  <div id="cmp12-type-listbox" class="select-popover" role="listbox" aria-label="Filter tipe kamar tagihan">
+                    <div class="select-option is-selected" data-value="all" role="option" aria-selected="true">
+                      <span class="option-title">Semua Tipe</span>
+                      <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="select-option" data-value="deluxe" role="option" aria-selected="false">
+                      <span class="option-title">Deluxe</span>
+                      <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="select-option" data-value="standard" role="option" aria-selected="false">
+                      <span class="option-title">Standard</span>
+                      <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="select-option" data-value="suite" role="option" aria-selected="false">
+                      <span class="option-title">Suite</span>
+                      <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2507,7 +2531,7 @@
                 <p class="card-subtitle">Nov 2026 • Tanpa hapus permanen; koreksi dicatat sebagai status VOIDED</p>
               </div>
             </div>
-            <div class="btn-group is-compact is-dark-pills" role="tablist" aria-label="Filter jenis mutasi buku kas">
+            <div class="btn-group" role="tablist" aria-label="Filter jenis mutasi buku kas">
               <button type="button" class="btn-group-item active" role="tab" aria-selected="true" data-ledger-filter="all">Semua</button>
               <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-ledger-filter="inflow">Masuk</button>
               <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-ledger-filter="outflow">Keluar</button>
@@ -2594,172 +2618,1137 @@
       </div>
     </div>
 
-    <!-- CMP-13 & CMP-14: Modal & ConfirmDialog -->
+    <!-- CMP-13 & CMP-14: Modal & ConfirmDialog (LOCKED 2026-11-29) -->
     <div class="cmp-card" id="cmp-13-14">
-      <span class="cmp-badge">CMP-13 & CMP-14</span>
-      <h2 class="cmp-title">Modal & Destructive ConfirmDialog</h2>
-      <p class="cmp-desc">Overlay dialog dengan backdrop blur (<code>z-50</code>), focus management, tombol <code>ESC</code> untuk menutup, serta guard konfirmasi destruktif wajib ketik <code>HAPUS</code> dan isi alasan audit.</p>
+      <div class="flex items-center gap-2 mb-2" style="flex-wrap:wrap">
+        <span class="cmp-badge" style="margin-bottom:0">CMP-13 &amp; CMP-14</span>
+        <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Selesai • Locked</span>
+      </div>
+      <h2 class="cmp-title">Modal &amp; Destructive ConfirmDialog</h2>
+      <p class="cmp-desc">Overlay dialog <strong>100% borderless</strong> (<code>border: none</code>, separator <code>inset</code>, backdrop blur <code>z-50</code>) dengan focus-trap <code>Tab</code>/<code>Shift+Tab</code>, penutupan via <code>ESC</code> atau klik backdrop, validasi formulir <code>CMP-10</code>, serta guard destruktif wajib ketik <code>HAPUS</code> dan isi alasan audit.</p>
 
-      <div class="flex items-center gap-3" style="flex-wrap:wrap">
-        <button type="button" class="btn btn-primary" data-modal-open="modal-standard-demo">
-          Buka Modal Tambah Pengeluaran (CMP-13)
-        </button>
-        <button type="button" class="btn btn-destructive" data-modal-open="modal-confirm-demo">
-          Buka ConfirmDialog Void Transaksi (CMP-14)
-        </button>
+      <div class="showcase-canvas is-borderless">
+        <div class="modal-demo-grid">
+          <div class="modal-demo-card">
+            <div class="modal-demo-card-head">
+              <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="13" y2="14"/></svg>
+              </div>
+              <div>
+                <div class="modal-demo-card-title">Modal Formulir Operasional (CMP-13)</div>
+                <p class="modal-demo-card-desc">Input pengeluaran kas cabang lengkap dengan validasi wajib isi &amp; spinner <code>CMP-10</code>.</p>
+              </div>
+            </div>
+            <div class="modal-demo-card-foot">
+              <span class="modal-demo-meta">Focus-trap • ESC • Input CMP-02/03</span>
+              <button type="button" class="btn btn-primary btn-sm" data-modal-open="modal-standard-demo">
+                Buka Modal Pengeluaran
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-demo-card">
+            <div class="modal-demo-card-head">
+              <div class="icon-box icon-box-sm icon-box-error is-circle" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <div class="modal-demo-card-title">Destructive ConfirmDialog (CMP-14)</div>
+                <p class="modal-demo-card-desc">Konfirmasi permanen untuk void entri kas <code>#KAS-083</code> (wajib ketik <code>HAPUS</code> &amp; alasan audit).</p>
+              </div>
+            </div>
+            <div class="modal-demo-card-foot">
+              <span class="modal-demo-meta">Wajib HAPUS • Min. 5 karakter</span>
+              <button type="button" class="btn btn-destructive btn-sm" data-modal-open="modal-confirm-demo">
+                Buka ConfirmDialog Void
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- CMP-15: Toast -->
+    <!-- CMP-15: Toast (LOCKED 2026-11-29) -->
     <div class="cmp-card" id="cmp-15">
-      <span class="cmp-badge">CMP-15</span>
+      <div class="flex items-center gap-2 mb-2" style="flex-wrap:wrap">
+        <span class="cmp-badge" style="margin-bottom:0">CMP-15</span>
+        <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Selesai • Locked</span>
+      </div>
       <h2 class="cmp-title">Toast Notification System (z-60)</h2>
-      <p class="cmp-desc">Umpan balik status real-time. Toast sukses dan info otomatis menghilang setelah 4.5 detik, sedangkan toast error <strong>tidak pernah auto-dismiss</strong> hingga ditutup manual oleh pengguna.</p>
+      <p class="cmp-desc">Notifikasi umpan balik <strong>100% borderless</strong> (<code>border: none</code>, Pure 4-Color, ikon status bulat, tombol tutup target sentuh <code>44px</code>). Varian sukses &amp; info otomatis menghilang setelah 4,5 detik (jeda saat hover/fokus), sedangkan varian <strong>error &amp; mode offline persisten</strong> memakai <code>role="alert"</code> dan tidak pernah auto-dismiss.</p>
 
-      <div class="flex items-center gap-3" style="flex-wrap:wrap">
-        <button type="button" class="btn btn-primary" onclick="showToast('Pembayaran sewa Kamar 101 sebesar Rp 2.200.000 berhasil diverifikasi.', 'brand', false)">
-          Trigger Toast Sukses (Oranye)
-        </button>
-        <button type="button" class="btn btn-secondary" onclick="showToast('Jadwal pembersihan unit 103 dipindahkan ke pukul 14:00 WIB.', 'neutral', false)">
-          Trigger Toast Info (Netral)
-        </button>
-        <button type="button" class="btn btn-destructive" onclick="showToast('Gagal terhubung ke gateway pembayaran VA. Periksa koneksi jaringan Anda.', 'error', true)">
-          Trigger Toast Error (Persisten)
-        </button>
-      </div>
-    </div>
+      <div class="showcase-canvas is-borderless">
+        <div class="toast-showcase-grid">
+          <div class="toast toast-brand is-preview">
+            <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="toast-body">
+              <div class="toast-head">
+                <span class="toast-title">Berhasil</span>
+                <span class="badge badge-brand badge-sm tabular">Auto 4,5 dtk</span>
+              </div>
+              <p class="toast-message">Pembayaran sewa Kamar 101 sebesar Rp 2.500.000 berhasil diverifikasi.</p>
+            </div>
+            <button type="button" class="toast-close-btn" data-toast-preview-close aria-label="Contoh tombol tutup notifikasi berhasil">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
 
-    <!-- CMP-16: EmptyState -->
-    <div class="cmp-card" id="cmp-16">
-      <span class="cmp-badge">CMP-16</span>
-      <h2 class="cmp-title">EmptyState (Data Kosong & Filter 0 Hasil)</h2>
-      <p class="cmp-desc">Tampilan informatif saat koleksi data belum tersedia atau pencarian tidak menemukan hasil, menggunakan Lucide SVG (zero emoji) dan tombol aksi pemulihan.</p>
+          <div class="toast toast-neutral is-preview">
+            <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </div>
+            <div class="toast-body">
+              <div class="toast-head">
+                <span class="toast-title">Informasi</span>
+                <span class="badge badge-neutral badge-sm tabular">Auto 4,5 dtk</span>
+              </div>
+              <p class="toast-message">Jadwal pembersihan unit 103 dipindahkan ke pukul 14:00 WIB.</p>
+            </div>
+            <button type="button" class="toast-close-btn" data-toast-preview-close aria-label="Contoh tombol tutup notifikasi informasi">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
 
-      <div class="empty-state">
-        <div class="icon-box icon-box-lg icon-box-neutral mb-4">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          <div class="toast toast-error is-preview">
+            <div class="icon-box icon-box-sm icon-box-error is-circle" aria-hidden="true">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="toast-body">
+              <div class="toast-head">
+                <span class="toast-title">Perlu Perhatian</span>
+                <span class="badge badge-error is-solid badge-sm">Persisten</span>
+              </div>
+              <p class="toast-message">Gagal terhubung ke layanan pembayaran VA. Periksa koneksi jaringan Anda.</p>
+            </div>
+            <button type="button" class="toast-close-btn" data-toast-preview-close aria-label="Contoh tombol tutup notifikasi error">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div class="toast toast-offline is-preview">
+            <div class="icon-box icon-box-sm toast-offline-icon is-circle" aria-hidden="true">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            </div>
+            <div class="toast-body">
+              <div class="toast-head">
+                <span class="toast-title">Mode Offline</span>
+                <span class="badge badge-sm toast-offline-badge">Persisten</span>
+              </div>
+              <p class="toast-message">Koneksi terputus. Perubahan menunggu tersambung kembali ke internet.</p>
+            </div>
+            <button type="button" class="toast-close-btn" data-toast-preview-close aria-label="Contoh tombol tutup notifikasi mode offline">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
         </div>
-        <h3 style="font-size:1.0625rem;font-weight:700;color:#000000;margin-bottom:0.375rem">Tidak Ada Kamar yang Sesuai Filter</h3>
-        <p class="text-small text-muted" style="max-width:420px;line-height:1.5;margin-bottom:1.25rem">Pencarian untuk kriteria lantai dan status saat ini tidak menemukan unit kamar. Coba atur ulang filter atau tambahkan unit baru.</p>
-        <div class="flex items-center gap-3" style="flex-wrap:wrap;justify-content:center">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="showToast('Filter pencarian telah diatur ulang.', 'neutral', false)">Reset Filter</button>
-          <button type="button" class="btn btn-primary btn-sm">+ Tambah Unit Kamar</button>
-        </div>
-      </div>
-    </div>
 
-    <!-- CMP-17: SearchInput -->
-    <div class="cmp-card" id="cmp-17">
-      <span class="cmp-badge">CMP-17</span>
-      <h2 class="cmp-title">SearchInput (Live Pill Search & Clear Action)</h2>
-      <p class="cmp-desc">Kolom pencarian unit kamar dan direktori penghuni ber-radius pill (9999px) dengan tombol hapus cepat (ClearButton) dan penyaringan langsung.</p>
-
-      <div class="input-wrapper" style="margin-bottom:1.25rem">
-        <label for="cmp17-search-input">Cari Unit Kamar atau Nama Penghuni</label>
-        <div class="pill-input-box is-search" style="padding-left:1rem;padding-right:0.25rem">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="cmp17-search-input" type="search" placeholder="Ketik nomor kamar atau nama (misal: 101, Budi, Suite)...">
-          <button id="cmp17-clear-btn" type="button" class="input-icon-btn" aria-label="Bersihkan pencarian" style="display:none;color:#64748B">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <div class="toast-trigger-bar">
+          <button type="button" class="btn btn-primary btn-sm" data-toast-trigger="brand" data-toast-msg="Pembayaran sewa Kamar 101 sebesar Rp 2.500.000 berhasil diverifikasi.">
+            Trigger Toast Sukses
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-toast-trigger="neutral" data-toast-msg="Jadwal pembersihan unit 103 dipindahkan ke pukul 14:00 WIB.">
+            Trigger Toast Info
+          </button>
+          <button type="button" class="btn btn-destructive btn-sm" data-toast-trigger="error" data-toast-persistent="true" data-toast-msg="Gagal terhubung ke layanan pembayaran VA. Periksa koneksi jaringan Anda.">
+            Trigger Error Persisten
+          </button>
+          <button type="button" class="btn btn-solid-dark btn-sm" data-toast-trigger="offline" data-toast-persistent="true" data-toast-msg="Koneksi terputus. Perubahan menunggu tersambung kembali ke internet.">
+            Trigger Mode Offline
           </button>
         </div>
       </div>
+    </div>
 
-      <div style="display:flex;flex-direction:column">
-        <div data-search-item="Kamar 101 Deluxe Budi Santoso" style="display:flex;align-items:center;justify-content:space-between;padding:0.625rem 0;border-bottom:1px solid #F1F5F9">
-          <span class="text-small" style="font-weight:500">Kamar 101 • Deluxe — Budi Santoso</span>
-          <span class="badge badge-dark badge-sm">Terisi</span>
+    <!-- CMP-16: EmptyState (LOCKED 2026-11-29) -->
+    <div class="cmp-card" id="cmp-16">
+      <div class="flex items-center gap-2 mb-2" style="flex-wrap:wrap">
+        <span class="cmp-badge" style="margin-bottom:0">CMP-16</span>
+        <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Selesai • Locked</span>
+      </div>
+      <h2 class="cmp-title">EmptyState (Data Kosong, Onboarding &amp; Filter 0 Hasil)</h2>
+      <p class="cmp-desc">Tampilan status kosong <strong>100% borderless</strong> (<code>border: none</code>, Pure 4-Color, bebas dot-pattern): memadukan ilustrasi <em>duotone wireframe</em> <code>.empty-visual</code> senada <code>CMP-06</code>, label <em>eyebrow</em>, varian hangat <code>.is-whisper</code> untuk <em>onboarding</em> cabang baru + 3 chip langkah, varian horizontal ringkas <code>.is-compact</code>, serta strip pemulihan error <code>.is-error</code>.</p>
+
+      <div class="showcase-canvas is-borderless">
+        <div class="empty-state-grid">
+          <!-- 1. Filter 0 Hasil (White Clean + Wireframe Pencarian) -->
+          <div class="empty-state">
+            <div class="empty-visual" aria-hidden="true">
+              <svg aria-hidden="true" width="88" height="60" viewBox="0 0 88 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="9" width="68" height="42" rx="8" fill="#FFFFFF"/>
+                <circle cx="21" cy="21" r="4" fill="#CBD5E1"/>
+                <rect x="29" y="19" width="24" height="4" rx="2" fill="#E2E8F0"/>
+                <circle cx="21" cy="34" r="4" fill="#E2E8F0"/>
+                <rect x="29" y="32" width="18" height="4" rx="2" fill="#F1F5F9"/>
+                <circle cx="62" cy="38" r="10" fill="#000000"/>
+                <circle cx="61" cy="37" r="3.75" stroke="#FFFFFF" stroke-width="1.6"/>
+                <line x1="63.8" y1="39.8" x2="66" y2="42" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="empty-state-eyebrow">Hasil Filter • 0 Unit</span>
+            <h3 class="empty-state-title">Tidak Ada Kamar yang Sesuai Filter</h3>
+            <p class="empty-state-desc">Pencarian untuk kriteria lantai dan status saat ini tidak menemukan unit kamar. Atur ulang filter untuk melihat seluruh kamar aktif.</p>
+            <div class="empty-state-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-empty-action="Filter pencarian diatur ulang ke semua unit kamar." data-empty-tone="neutral">Reset Filter</button>
+              <button type="button" class="btn btn-solid-dark btn-sm" data-empty-action="Menampilkan seluruh 24 unit kamar cabang." data-empty-tone="brand">Tampilkan Semua</button>
+            </div>
+          </div>
+
+          <!-- 2. Koleksi Kosong Onboarding Cabang Baru (Whisper Gradient + Step Pills) -->
+          <div class="empty-state is-whisper">
+            <div class="empty-visual is-brand" aria-hidden="true">
+              <svg aria-hidden="true" width="88" height="60" viewBox="0 0 88 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="9" width="68" height="42" rx="8" fill="#FFFFFF"/>
+                <rect x="16" y="16" width="25" height="22" rx="5" fill="#FFF7ED"/>
+                <rect x="21" y="21" width="15" height="3.5" rx="1.75" fill="#EA580C"/>
+                <rect x="21" y="27" width="10" height="3" rx="1.5" fill="#FDBA74"/>
+                <rect x="45" y="16" width="27" height="10" rx="4" fill="#F1F5F9"/>
+                <rect x="45" y="29" width="18" height="9" rx="4" fill="#F8FAFC"/>
+                <circle cx="63" cy="39" r="9.5" fill="#F97316"/>
+                <path d="M63 35.5v7M59.5 39h7" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="empty-state-eyebrow is-brand">Mulai Cabang Baru</span>
+            <h3 class="empty-state-title">Belum Ada Unit Kamar Terdaftar</h3>
+            <div class="empty-state-steps" aria-label="Tahapan aktivasi cabang baru">
+              <span class="empty-step-pill"><span class="empty-step-num tabular">1</span>Tambah Kamar</span>
+              <span class="empty-step-pill"><span class="empty-step-num tabular">2</span>Atur Tarif</span>
+              <span class="empty-step-pill"><span class="empty-step-num tabular">3</span>Aktifkan Kontrak</span>
+            </div>
+            <p class="empty-state-desc">Tambahkan unit kamar pertama agar penagihan sewa, sub-meter listrik kWh, dan kontrak penghuni aktif otomatis.</p>
+            <div class="empty-state-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-empty-action="Membuka formulir tambah unit kamar baru." data-empty-tone="brand">+ Tambah Unit Kamar</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-empty-action="Menggunakan template konfigurasi kamar cabang standar." data-empty-tone="neutral">Salin Template</button>
+            </div>
+          </div>
         </div>
-        <div data-search-item="Kamar 102 Standard Siti Rahmawati" style="display:flex;align-items:center;justify-content:space-between;padding:0.625rem 0;border-bottom:1px solid #F1F5F9">
-          <span class="text-small" style="font-weight:500">Kamar 102 • Standard — Siti Rahmawati</span>
-          <span class="badge badge-neutral badge-sm">Menunggu</span>
+
+        <div class="empty-state-strips">
+          <!-- 3. Varian Compact Horizontal (Untuk Panel Sempit / Antrean Kosong) -->
+          <div class="empty-state is-compact">
+            <div class="empty-state-compact-lead">
+              <div class="icon-box icon-box-md icon-box-neutral is-circle" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+              </div>
+              <div class="empty-state-compact-body">
+                <h3 class="empty-state-title">Antrean Tiket Perbaikan Kosong</h3>
+                <p class="empty-state-desc">Seluruh laporan kerusakan fasilitas kamar di Cabang Cilandak sudah selesai ditangani.</p>
+              </div>
+            </div>
+            <div class="empty-state-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-empty-action="Membuka arsip riwayat servis fasilitas cabang." data-empty-tone="neutral">Lihat Riwayat</button>
+            </div>
+          </div>
+
+          <!-- 4. Varian Error / Muat Ulang Data (Whisper Error) -->
+          <div class="empty-state is-compact is-error">
+            <div class="empty-state-compact-lead">
+              <div class="icon-box icon-box-md icon-box-error is-circle" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="empty-state-compact-body">
+                <h3 class="empty-state-title">Gagal Memuat Daftar Kamar</h3>
+                <p class="empty-state-desc">Terjadi gangguan jaringan saat menyinkronkan status hunian terbaru. Muat ulang data cabang.</p>
+              </div>
+            </div>
+            <div class="empty-state-actions">
+              <button type="button" class="btn btn-destructive btn-sm" data-empty-action="Memuat ulang daftar kamar Cabang Cilandak..." data-empty-tone="brand">Coba Lagi</button>
+            </div>
+          </div>
         </div>
-        <div data-search-item="Kamar 201 Suite Executive Dimas Pratama" style="display:flex;align-items:center;justify-content:space-between;padding:0.625rem 0">
-          <span class="text-small" style="font-weight:500">Kamar 201 • Suite Executive — Dimas Pratama</span>
-          <span class="badge badge-error badge-sm">Terlambat</span>
-        </div>
-        <div id="cmp17-empty" class="text-small text-muted" style="display:none;padding:1rem 0;text-align:center">Tidak ada hasil yang cocok dengan kata kunci pencarian.</div>
       </div>
     </div>
 
-    <!-- CMP-18: PermissionGate -->
+    <!-- CMP-17: SearchInput (LOCKED 2026-11-29) -->
+    <div class="cmp-card" id="cmp-17">
+      <div class="flex items-center gap-2 mb-2" style="flex-wrap:wrap">
+        <span class="cmp-badge" style="margin-bottom:0">CMP-17</span>
+        <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Selesai • Locked</span>
+      </div>
+      <h2 class="cmp-title">SearchInput (Live Pill Search &amp; Context Variants)</h2>
+      <p class="cmp-desc">Pencarian unit kamar dan direktori penghuni berbentuk kapsul pill (<code>9999px</code>) <strong>100% borderless</strong>: <em>Directory Live Search</em> berfoto penghuni &amp; kamar, <em>Inset Search</em> di kartu putih + state terkunci, serta <em>Landing Hero Search</em> (<strong>Brand Orange + Bangunan 3D</strong> dan <strong>Photo Card Arsitektur Terbuka</strong> <code>SCR-001</code>).</p>
+
+      <div class="showcase-canvas is-borderless">
+        <div class="search-demo-sections">
+          <!-- 1. Directory Live Search (Canvas #F4F5F7) -->
+          <div class="search-demo-section">
+            <div class="search-demo-wrap">
+              <div class="input-wrapper search-demo-field">
+                <div class="search-demo-label-row">
+                  <label for="cmp17-search-input">1. Directory Live Search — Unit Kamar &amp; Penghuni</label>
+                  <span id="cmp17-result-count" class="search-result-count" aria-live="polite">Menampilkan 5 dari 5 unit</span>
+                </div>
+                <div class="pill-input-box is-search">
+                  <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="cmp17-search-input" type="search" placeholder="Ketik nomor kamar, tipe, atau nama penghuni (misal: 101, Budi, Suite)..." autocomplete="off">
+                  <div class="search-pill-trailing">
+                    <span id="cmp17-spinner" class="search-inline-spinner" hidden aria-hidden="true">
+                      <span class="spinner spinner-sm spinner-brand"></span>
+                    </span>
+                    <button id="cmp17-clear-btn" type="button" class="input-icon-btn" aria-label="Bersihkan kata kunci pencarian" hidden>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="search-quick-bar">
+                <div class="btn-group" role="group" aria-label="Filter kata kunci cepat">
+                  <button type="button" class="btn-group-item active" data-search-preset="">Semua</button>
+                  <button type="button" class="btn-group-item" data-search-preset="Suite">Suite</button>
+                  <button type="button" class="btn-group-item" data-search-preset="Terlambat">Terlambat</button>
+                  <button type="button" class="btn-group-item" data-search-preset="Tersedia">Tersedia</button>
+                  <button type="button" class="btn-group-item" data-search-preset="Lantai 2">Lantai 2</button>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm search-sync-btn" id="cmp17-loading-toggle" aria-pressed="false">
+                  <svg class="search-sync-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  <span data-sync-label>Segarkan</span>
+                </button>
+              </div>
+
+              <div class="search-results-card" id="cmp17-results-list">
+                <button type="button" class="search-result-row" data-search-item="Kamar 101 Deluxe Budi Santoso Lantai 1 Terisi" data-row-label="Kamar 101 • Budi Santoso">
+                  <div class="search-result-lead">
+                    <div class="search-row-avatar-slot" aria-hidden="true">
+                      <div class="avatar avatar-md">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=96&h=96&fit=crop" alt="" loading="lazy">
+                      </div>
+                    </div>
+                    <div class="search-result-main">
+                      <span class="search-result-title"><span data-hl-text="Kamar 101">Kamar 101</span> <span class="search-result-type">• <span data-hl-text="Deluxe">Deluxe</span></span></span>
+                      <span class="search-result-sub"><span data-hl-text="Budi Santoso">Budi Santoso</span> • <span data-hl-text="Lantai 1">Lantai 1</span></span>
+                    </div>
+                  </div>
+                  <div class="search-result-meta">
+                    <span class="search-result-price">Rp 1.850.000/bln</span>
+                    <span class="badge badge-dark badge-sm">Terisi</span>
+                    <span class="search-row-arrow" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                  </div>
+                </button>
+
+                <button type="button" class="search-result-row" data-search-item="Kamar 102 Standard Siti Rahmawati Lantai 1 Menunggu" data-row-label="Kamar 102 • Siti Rahmawati">
+                  <div class="search-result-lead">
+                    <div class="search-row-avatar-slot" aria-hidden="true">
+                      <div class="avatar avatar-md">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop" alt="" loading="lazy">
+                      </div>
+                    </div>
+                    <div class="search-result-main">
+                      <span class="search-result-title"><span data-hl-text="Kamar 102">Kamar 102</span> <span class="search-result-type">• <span data-hl-text="Standard">Standard</span></span></span>
+                      <span class="search-result-sub"><span data-hl-text="Siti Rahmawati">Siti Rahmawati</span> • <span data-hl-text="Lantai 1">Lantai 1</span></span>
+                    </div>
+                  </div>
+                  <div class="search-result-meta">
+                    <span class="search-result-price">Rp 1.350.000/bln</span>
+                    <span class="badge badge-neutral badge-sm">Menunggu</span>
+                    <span class="search-row-arrow" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                  </div>
+                </button>
+
+                <button type="button" class="search-result-row" data-search-item="Kamar 201 Suite Executive Dimas Pratama Lantai 2 Terlambat" data-row-label="Kamar 201 • Dimas Pratama">
+                  <div class="search-result-lead">
+                    <div class="search-row-avatar-slot" aria-hidden="true">
+                      <div class="avatar avatar-md avatar-initials-brand">DP</div>
+                    </div>
+                    <div class="search-result-main">
+                      <span class="search-result-title"><span data-hl-text="Kamar 201">Kamar 201</span> <span class="search-result-type">• <span data-hl-text="Suite Executive">Suite Executive</span></span></span>
+                      <span class="search-result-sub"><span data-hl-text="Dimas Pratama">Dimas Pratama</span> • <span data-hl-text="Lantai 2">Lantai 2</span></span>
+                    </div>
+                  </div>
+                  <div class="search-result-meta">
+                    <span class="search-result-price">Rp 2.650.000/bln</span>
+                    <span class="badge badge-error badge-sm">Terlambat</span>
+                    <span class="search-row-arrow" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                  </div>
+                </button>
+
+                <button type="button" class="search-result-row" data-search-item="Kamar 204 Deluxe Balkon Nadia Kusuma Lantai 2 Terisi" data-row-label="Kamar 204 • Nadia Kusuma">
+                  <div class="search-result-lead">
+                    <div class="search-row-avatar-slot" aria-hidden="true">
+                      <div class="avatar avatar-md">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop" alt="" loading="lazy">
+                      </div>
+                    </div>
+                    <div class="search-result-main">
+                      <span class="search-result-title"><span data-hl-text="Kamar 204">Kamar 204</span> <span class="search-result-type">• <span data-hl-text="Deluxe Balkon">Deluxe Balkon</span></span></span>
+                      <span class="search-result-sub"><span data-hl-text="Nadia Kusuma">Nadia Kusuma</span> • <span data-hl-text="Lantai 2">Lantai 2</span></span>
+                    </div>
+                  </div>
+                  <div class="search-result-meta">
+                    <span class="search-result-price">Rp 2.100.000/bln</span>
+                    <span class="badge badge-dark badge-sm">Terisi</span>
+                    <span class="search-row-arrow" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                  </div>
+                </button>
+
+                <button type="button" class="search-result-row is-last-visible" data-search-item="Kamar 302 Standard AC Unit Siap Huni Lantai 3 Tersedia" data-row-label="Kamar 302 • Unit Siap Huni">
+                  <div class="search-result-lead">
+                    <div class="search-row-avatar-slot" aria-hidden="true">
+                      <div class="search-row-thumb">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=160&h=160&fit=crop" alt="" loading="lazy">
+                      </div>
+                    </div>
+                    <div class="search-result-main">
+                      <span class="search-result-title"><span data-hl-text="Kamar 302">Kamar 302</span> <span class="search-result-type">• <span data-hl-text="Standard AC">Standard AC</span></span></span>
+                      <span class="search-result-sub"><span data-hl-text="Unit Siap Huni">Unit Siap Huni</span> • <span data-hl-text="Lantai 3">Lantai 3</span></span>
+                    </div>
+                  </div>
+                  <div class="search-result-meta">
+                    <span class="search-result-price">Rp 1.450.000/bln</span>
+                    <span class="badge badge-neutral badge-sm">Tersedia</span>
+                    <span class="search-row-arrow" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                  </div>
+                </button>
+
+                <div class="search-skeleton-list" id="cmp17-skeleton" hidden aria-hidden="true">
+                  <div class="search-skeleton-row">
+                    <span class="search-skel-circle"></span>
+                    <div class="search-skel-lines">
+                      <span class="search-skel-line is-title"></span>
+                      <span class="search-skel-line is-sub"></span>
+                    </div>
+                    <span class="search-skel-pill"></span>
+                  </div>
+                  <div class="search-skeleton-row">
+                    <span class="search-skel-circle"></span>
+                    <div class="search-skel-lines">
+                      <span class="search-skel-line is-title-alt"></span>
+                      <span class="search-skel-line is-sub-alt"></span>
+                    </div>
+                    <span class="search-skel-pill"></span>
+                  </div>
+                  <div class="search-skeleton-row">
+                    <span class="search-skel-circle"></span>
+                    <div class="search-skel-lines">
+                      <span class="search-skel-line is-title"></span>
+                      <span class="search-skel-line is-sub"></span>
+                    </div>
+                    <span class="search-skel-pill"></span>
+                  </div>
+                </div>
+
+                <div class="empty-state is-subtle is-compact" id="cmp17-empty" hidden>
+                  <div class="empty-state-compact-lead">
+                    <div class="icon-box icon-box-md icon-box-neutral is-circle" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </div>
+                    <div class="empty-state-compact-body">
+                      <h3 class="empty-state-title">Unit atau Penghuni Tidak Ditemukan</h3>
+                      <p class="empty-state-desc" id="cmp17-empty-desc">Tidak ada hasil yang cocok dengan kata kunci pencarian.</p>
+                    </div>
+                  </div>
+                  <div class="empty-state-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="cmp17-reset-btn">Reset Pencarian</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Search inside White Card (#FFFFFF) & Disabled State -->
+          <div class="search-demo-section">
+            <div class="search-inset-grid">
+              <div class="search-white-card">
+                <div class="search-demo-subhead">
+                  <span class="search-demo-sublabel">2. Search di Dalam Kartu Putih (#FFFFFF)</span>
+                  <span id="cmp17-inset-count" class="search-result-count" aria-live="polite">3 antrean</span>
+                </div>
+                <div class="input-wrapper search-demo-field">
+                  <label for="cmp17-inset-input" class="sr-only">Cari tiket perbaikan atau tagihan</label>
+                  <div class="pill-input-box is-search is-inset">
+                    <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input id="cmp17-inset-input" type="search" placeholder="Cari tiket atau tagihan (misal: AC, WiFi, INV)..." autocomplete="off">
+                    <button id="cmp17-inset-clear" type="button" class="input-icon-btn" aria-label="Bersihkan pencarian antrean" hidden>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="search-inset-list" id="cmp17-inset-list">
+                  <div class="search-inset-item" data-inset-search-item="#TKT-204 Servis AC Kamar 103 Mendesak">
+                    <div class="search-inset-main">
+                      <span class="search-inset-title">#TKT-204 • Servis AC Bocor</span>
+                      <span class="search-inset-sub">Kamar 103 • Ditugaskan ke Teknisi</span>
+                    </div>
+                    <span class="badge badge-error badge-sm">Mendesak</span>
+                  </div>
+                  <div class="search-inset-item" data-inset-search-item="#INV-091 Tagihan Sewa Mei Kamar 102 Menunggu">
+                    <div class="search-inset-main">
+                      <span class="search-inset-title">#INV-091 • Verifikasi Transfer</span>
+                      <span class="search-inset-sub">Kamar 102 • Rp 1.350.000</span>
+                    </div>
+                    <span class="badge badge-neutral badge-sm">Menunggu</span>
+                  </div>
+                  <div class="search-inset-item is-last-visible" data-inset-search-item="#TKT-209 Penggantian Router WiFi Lantai 2 Selesai">
+                    <div class="search-inset-main">
+                      <span class="search-inset-title">#TKT-209 • Reset Router WiFi</span>
+                      <span class="search-inset-sub">Lantai 2 • Selesai dicek</span>
+                    </div>
+                    <span class="badge badge-brand badge-sm">Selesai</span>
+                  </div>
+                </div>
+
+                <div class="empty-state is-subtle is-compact" id="cmp17-inset-empty" hidden>
+                  <div class="empty-state-compact-lead">
+                    <div class="empty-state-compact-body">
+                      <h3 class="empty-state-title">Antrean tidak ditemukan</h3>
+                      <p class="empty-state-desc">Tidak ada tiket atau tagihan yang sesuai.</p>
+                    </div>
+                  </div>
+                  <div class="empty-state-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="cmp17-inset-reset-btn">Reset</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="search-white-card">
+                <div class="search-demo-subhead">
+                  <span class="search-demo-sublabel">State Terkunci (Disabled)</span>
+                  <span class="badge badge-neutral badge-sm">Tutup Buku</span>
+                </div>
+                <div class="input-wrapper search-demo-field">
+                  <label for="cmp17-disabled-input">Pencarian Cabang Nonaktif</label>
+                  <div class="pill-input-box is-search is-disabled">
+                    <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <input id="cmp17-disabled-input" type="search" value="Cabang Kemang (Arsip)" disabled>
+                  </div>
+                </div>
+                <p class="search-disabled-caption">Pencarian dinonaktifkan sementara selama proses tutup buku cabang bulan ini berjalan.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3A. Public Hero Search Bar — Brand Orange Atmospheric Gradient (SCR-001) -->
+          <div class="search-demo-section">
+            <div class="search-demo-subhead">
+              <span class="search-demo-sublabel">3A. Public Hero Search — Brand Orange &amp; 3D Bangunan (SCR-001)</span>
+            </div>
+            <div class="search-hero-banner">
+              <div class="search-hero-backdrop" aria-hidden="true">
+                <svg class="search-hero-clouds" aria-hidden="true" viewBox="0 0 800 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 245 C140 198 250 228 380 182 C510 138 640 165 800 108 L800 320 L0 320 Z" fill="#FFF7ED" fill-opacity="0.14"/>
+                  <path d="M160 320 C310 250 440 272 585 218 C675 184 745 194 800 164 L800 320 Z" fill="#FFFFFF" fill-opacity="0.12"/>
+                </svg>
+                <img class="search-hero-cutout" src="../../../assets/images/hero-kost-building.png" width="578" height="432" alt="" loading="lazy">
+              </div>
+
+              <div class="search-hero-content">
+                <div class="search-hero-head">
+                  <span class="badge badge-white badge-sm"><span class="badge-dot"></span>Cari Hunian Tersedia</span>
+                  <h3 class="search-hero-title">Temukan Kamar Kos Nyaman di Cabang Favorit Anda</h3>
+                  <p class="search-hero-desc">Pilih lokasi cabang dan tipe hunian siap huni bulan ini.</p>
+                </div>
+
+                <div class="search-hero-dock">
+                  <label for="cmp17-hero-input" class="sr-only">Cari cabang atau tipe kamar tersedia</label>
+                  <div class="pill-input-box is-search is-hero-flat">
+                    <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <input id="cmp17-hero-input" type="search" placeholder="Cari cabang atau tipe kamar..." autocomplete="off">
+                    <button id="cmp17-hero-clear" type="button" class="input-icon-btn" aria-label="Bersihkan pencarian hero" hidden>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                  </div>
+
+                  <span class="search-hero-divider" aria-hidden="true"></span>
+
+                  <div class="custom-select-wrapper is-pill has-value" id="cmp17-hero-type-select">
+                    <div id="cmp17-hero-type-trigger" class="pill-input-box select-trigger is-pill is-subtle has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="cmp17-hero-type-listbox" aria-label="Filter Tipe Kamar">
+                      <span class="select-label-text">Semua Tipe</span>
+                      <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <input type="hidden" name="hero_room_type" class="select-value" value="all">
+                    <div id="cmp17-hero-type-listbox" class="select-popover" role="listbox" aria-label="Filter Tipe Kamar">
+                      <div class="select-option is-selected" data-value="all" role="option" aria-selected="true">
+                        <span class="option-title">Semua Tipe</span>
+                        <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="select-option" data-value="standard" role="option" aria-selected="false">
+                        <span class="option-title">Standard AC</span>
+                        <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="select-option" data-value="deluxe" role="option" aria-selected="false">
+                        <span class="option-title">Deluxe Balkon</span>
+                        <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="select-option" data-value="suite" role="option" aria-selected="false">
+                        <span class="option-title">Suite Executive</span>
+                        <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="btn btn-solid-dark" id="cmp17-hero-submit">Cari Kamar</button>
+                </div>
+
+                <div class="search-hero-meta" id="cmp17-hero-feedback" aria-live="polite">
+                  <span>6 unit siap huni tersedia di Cilandak, Setiabudi, &amp; Kemang</span>
+                  <span class="badge badge-white badge-sm">Mulai Rp 1.450.000/bln</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3B. Architectural Photo Card Search — Uncovered Photography + Floating White Search Capsule -->
+            <div class="search-demo-subhead" style="margin-top:0.5rem">
+              <span class="search-demo-sublabel">3B. Photo Card Search — Foto Properti Terbuka &amp; Floating Dock</span>
+            </div>
+            <div class="search-photo-card">
+              <div class="search-photo-cover">
+                <img class="search-photo-hero-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&h=640&fit=crop" width="1200" height="640" alt="Fasad eksterior hunian modern RumaKost" loading="lazy">
+                <div class="search-photo-cover-top">
+                  <span class="badge badge-white badge-sm"><span class="badge-dot"></span>Foto Properti Terverifikasi</span>
+                  <span class="badge badge-dark badge-sm">Cilandak • Setiabudi • Kemang</span>
+                </div>
+              </div>
+
+              <div class="search-photo-dock-wrap">
+                <div class="search-hero-dock">
+                  <label for="cmp17-photo-input" class="sr-only">Cari cabang atau tipe kamar di galeri foto</label>
+                  <div class="pill-input-box is-search is-hero-flat">
+                    <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input id="cmp17-photo-input" type="search" placeholder="Ketik kawasan atau tipe (misal: Balkon, Suite, Kemang)..." autocomplete="off">
+                    <button id="cmp17-photo-clear" type="button" class="input-icon-btn" aria-label="Bersihkan pencarian galeri foto" hidden>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                  </div>
+
+                  <span class="search-hero-divider" aria-hidden="true"></span>
+
+                  <div class="custom-select-wrapper is-pill has-value" id="cmp17-photo-branch-select">
+                    <div id="cmp17-photo-branch-trigger" class="pill-input-box select-trigger is-pill is-subtle has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="cmp17-photo-branch-listbox" aria-label="Filter Cabang Galeri">
+                      <span class="select-label-text">Semua Cabang</span>
+                      <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <input type="hidden" name="photo_hero_branch" class="select-value" value="all">
+                    <div id="cmp17-photo-branch-listbox" class="select-popover" role="listbox" aria-label="Filter Cabang Galeri">
+                      <div class="select-option is-selected" data-value="all" role="option" aria-selected="true">
+                        <span class="option-title">Semua Cabang</span>
+                        <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="select-option" data-value="cilandak" role="option" aria-selected="false">
+                        <span class="option-title">Cabang Cilandak</span>
+                        <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="select-option" data-value="setiabudi" role="option" aria-selected="false">
+                        <span class="option-title">Cabang Setiabudi</span>
+                        <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="select-option" data-value="kemang" role="option" aria-selected="false">
+                        <span class="option-title">Cabang Kemang</span>
+                        <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="btn btn-primary" id="cmp17-photo-submit">Cari Unit</button>
+                </div>
+              </div>
+
+              <div class="search-photo-body">
+                <h3 class="search-photo-title">Jelajahi Unit Kos Asli Sebelum Survei Lokasi</h3>
+                <div class="search-photo-meta" id="cmp17-photo-feedback" aria-live="polite">
+                  <span>6 unit siap huni tersedia di Cilandak, Setiabudi, &amp; Kemang</span>
+                  <span class="badge badge-brand badge-sm">Mulai Rp 1.450.000/bln</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CMP-18: PermissionGate (LOCKED 2026-11-29) -->
     <div class="cmp-card" id="cmp-18">
-      <span class="cmp-badge">CMP-18</span>
+      <div class="flex items-center gap-2 mb-2" style="flex-wrap:wrap">
+        <span class="cmp-badge" style="margin-bottom:0">CMP-18</span>
+        <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Selesai • Locked</span>
+      </div>
       <h2 class="cmp-title">PermissionGate (Proteksi Visual 6-Role RBAC)</h2>
-      <p class="cmp-desc">Pembungkus kontrol akses berbasis peran RBAC. Pilih simulasi peran di bawah untuk melihat bagaimana aksi finansial sensitif (Void Kas &amp; Ubah Tarif) diproteksi.</p>
+      <p class="cmp-desc">Pembungkus hak akses berbasis 6 peran resmi (<code>Owner</code>, <code>Branch Manager</code>, <code>Finance</code>, <code>Caretaker</code>, <code>Tenant</code>, &amp; <code>Super Admin</code>) <strong>100% borderless</strong> — menampilkan pola akses penuh, eskalasi <em>Zero Self-Approval</em>, penghilangan tombol aman (<em>omit</em>), serta masking NIK/KTP sesuai UU PDP.</p>
 
-      <div class="flex items-center justify-between mb-4" style="flex-wrap:wrap;gap:1rem">
-        <div class="btn-group">
-          <button type="button" class="btn-group-item active" data-role-switch="owner">Owner</button>
-          <button type="button" class="btn-group-item" data-role-switch="branch_manager">Branch Manager</button>
-          <button type="button" class="btn-group-item" data-role-switch="finance">Finance</button>
-          <button type="button" class="btn-group-item" data-role-switch="caretaker">Caretaker</button>
-          <button type="button" class="btn-group-item" data-role-switch="maintenance">Maintenance</button>
-          <button type="button" class="btn-group-item" data-role-switch="tenant">Tenant</button>
+      <div class="showcase-canvas is-borderless">
+        <div class="rbac-showcase" id="cmp18-permission-gate">
+          <div class="rbac-toolbar">
+            <div class="btn-group rbac-role-tabs" role="tablist" aria-label="Pilih peran simulasi RBAC">
+              <button type="button" class="btn-group-item active" role="tab" aria-selected="true" data-role-switch="owner">Owner</button>
+              <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-role-switch="branch_manager">Branch Manager</button>
+              <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-role-switch="finance">Finance</button>
+              <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-role-switch="caretaker">Caretaker</button>
+              <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-role-switch="tenant">Tenant</button>
+              <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-role-switch="super_admin">Super Admin</button>
+            </div>
+            <div class="rbac-active-meta">
+              <span class="badge badge-dark badge-sm tabular" id="rbac-role-code">ROL-02</span>
+              <span class="rbac-active-name">Peran Aktif: <strong id="rbac-active-role">Owner</strong></span>
+            </div>
+          </div>
+
+          <div class="rbac-role-summary" aria-live="polite">
+            <span class="rbac-role-summary-label">Cakupan Wewenang</span>
+            <p class="rbac-role-summary-text" id="rbac-role-scope">Kendali penuh seluruh cabang properti, rekening bank resmi, &amp; otorisasi transaksi kas.</p>
+          </div>
+
+          <div class="rbac-gates-grid">
+            <!-- Gate 1: Strict Single-Role + Fallback Strip (SCR-039 Rekening Bank) -->
+            <section class="rbac-gate-card" aria-labelledby="gate-bank-title">
+              <div class="rbac-gate-head">
+                <div class="rbac-gate-title-wrap">
+                  <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+                  </div>
+                  <div>
+                    <span class="rbac-gate-eyebrow">Gate Tunggal • Pemilik</span>
+                    <h3 class="rbac-gate-title" id="gate-bank-title">Rekening Bank Resmi Cabang</h3>
+                  </div>
+                </div>
+                <span class="badge badge-brand badge-sm" id="gate-bank-badge">Akses Penuh</span>
+              </div>
+
+              <div class="rbac-context-strip tabular">
+                <span class="rbac-context-label">Rekening Terkunci</span>
+                <span class="rbac-context-value">BCA Cilandak • 5270-8812-90</span>
+              </div>
+
+              <div class="rbac-gate-body">
+                <div class="rbac-action-row" data-rbac-panel="bank-allow">
+                  <button type="button" class="btn btn-primary btn-sm" data-rbac-toast="Membuka pengaturan rekening bank resmi cabang (wajib verifikasi kata sandi)." data-rbac-tone="brand">Ubah Rekening Cabang</button>
+                  <span class="rbac-gate-caption">Wajib re-autentikasi &amp; tercatat audit log</span>
+                </div>
+                <div class="rbac-fallback-strip" data-rbac-panel="bank-deny" hidden>
+                  <svg class="rbac-lock-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span id="gate-bank-deny-text">Hanya Owner yang berwenang mengubah nomor rekening bank resmi cabang.</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Gate 2: Multi-Tier Escalation / Zero Self-Approval (SCR-035 & SCR-042 Void Kas) -->
+            <section class="rbac-gate-card" aria-labelledby="gate-void-title">
+              <div class="rbac-gate-head">
+                <div class="rbac-gate-title-wrap">
+                  <div class="icon-box icon-box-sm icon-box-error is-circle" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  </div>
+                  <div>
+                    <span class="rbac-gate-eyebrow">Eskalasi Zero Self-Approval</span>
+                    <h3 class="rbac-gate-title" id="gate-void-title">Void &amp; Reversal Transaksi Kas</h3>
+                  </div>
+                </div>
+                <span class="badge badge-dark badge-sm" id="gate-void-badge">Otorisasi Langsung</span>
+              </div>
+
+              <div class="rbac-context-strip tabular">
+                <span class="rbac-context-label">Target Buku Kas</span>
+                <span class="rbac-context-value">#KAS-083 • Setoran Kamar 201 (Rp 2.650.000)</span>
+              </div>
+
+              <div class="rbac-gate-body">
+                <div class="rbac-action-row" data-rbac-panel="void-owner">
+                  <button type="button" class="btn btn-destructive btn-sm" data-modal-open="modal-override-demo">Void Transaksi Kas</button>
+                  <span class="rbac-gate-caption">Terhubung dialog otorisasi PIN Pemilik</span>
+                </div>
+                <div class="rbac-action-row" data-rbac-panel="void-finance" hidden>
+                  <button type="button" class="btn btn-secondary btn-sm" data-rbac-toast="Permintaan void #KAS-083 dikirim ke antrean persetujuan Owner." data-rbac-tone="info">Ajukan Void ke Owner</button>
+                  <span class="rbac-gate-caption">Tidak bisa menyetujui pembatalan buatan sendiri</span>
+                </div>
+                <div class="rbac-fallback-strip is-denied" data-rbac-panel="void-deny" hidden>
+                  <svg class="rbac-lock-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span id="gate-void-deny-text">Akses void &amp; buku kas operasional diblokir untuk peran ini.</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Gate 3: Silent Omit / Hide Sensitive Control inside Toolbar (SCR-019) -->
+            <section class="rbac-gate-card" aria-labelledby="gate-rate-title">
+              <div class="rbac-gate-head">
+                <div class="rbac-gate-title-wrap">
+                  <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+                  </div>
+                  <div>
+                    <span class="rbac-gate-eyebrow">Mode Sembunyi • Kontrol Aksi</span>
+                    <h3 class="rbac-gate-title" id="gate-rate-title">Tarif &amp; Kontrak Kamar Cabang</h3>
+                  </div>
+                </div>
+                <span class="badge badge-brand badge-sm" id="gate-rate-badge">Kontrol Aktif</span>
+              </div>
+
+              <div class="rbac-context-strip tabular">
+                <span class="rbac-context-label">Unit Cabang Cilandak</span>
+                <span class="rbac-context-value">Kamar Deluxe • Rp 1.850.000/bln</span>
+              </div>
+
+              <div class="rbac-gate-body">
+                <div class="rbac-toolbar-preview">
+                  <button type="button" class="btn btn-secondary btn-sm" data-rbac-toast="Menampilkan ringkasan daftar unit & tarif dasar kamar." data-rbac-tone="neutral">Lihat Ringkasan</button>
+                  <button type="button" class="btn btn-black btn-sm" id="gate-rate-edit-btn" data-rbac-toast="Membuka pengaturan tarif sewa & perpanjangan kontrak cabang." data-rbac-tone="brand">Atur Tarif &amp; Kontrak</button>
+                </div>
+                <p class="rbac-gate-caption" id="gate-rate-caption">Tombol pengelolaan tarif dan kontrak ditampilkan penuh untuk Owner &amp; Branch Manager.</p>
+              </div>
+            </section>
+
+            <!-- Gate 4: Field-Level Masking UU PDP (SCR-018 Data KTP & NIK) -->
+            <section class="rbac-gate-card" aria-labelledby="gate-kyc-title">
+              <div class="rbac-gate-head">
+                <div class="rbac-gate-title-wrap">
+                  <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>
+                  </div>
+                  <div>
+                    <span class="rbac-gate-eyebrow">Perlindungan Data • UU PDP</span>
+                    <h3 class="rbac-gate-title" id="gate-kyc-title">Identitas NIK &amp; Foto KTP Penghuni</h3>
+                  </div>
+                </div>
+                <span class="badge badge-brand badge-sm" id="gate-kyc-badge">Data Penuh</span>
+              </div>
+
+              <div class="rbac-gate-body" data-rbac-panel="kyc-data">
+                <div class="rbac-context-strip is-kyc tabular">
+                  <div>
+                    <span class="rbac-context-label">NIK — Budi Santoso (Kamar 101)</span>
+                    <span class="rbac-kyc-nik" id="gate-kyc-nik">3273014508960004</span>
+                  </div>
+                  <span class="badge badge-neutral badge-sm" id="gate-kyc-mask-pill" hidden>Dimasking UU PDP</span>
+                </div>
+                <div class="rbac-action-row">
+                  <button type="button" class="btn btn-secondary btn-sm" id="gate-kyc-full-btn" data-rbac-toast="Membuka pratinjau KTP penghuni via tautan aman berbatas waktu." data-rbac-tone="info">Lihat Foto KTP</button>
+                  <button type="button" class="btn btn-black btn-sm" id="gate-kyc-audit-btn" data-rbac-toast="Akses KTP lintas organisasi dibuka dan dicatat di Audit Trail Platform." data-rbac-tone="info" hidden>Akses KTP (Teraudit)</button>
+                  <span class="rbac-gate-caption" id="gate-kyc-caption">Foto KTP diakses melalui tautan aman terenkripsi.</span>
+                </div>
+              </div>
+
+              <div class="rbac-fallback-strip" data-rbac-panel="kyc-deny" hidden>
+                <svg class="rbac-lock-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span id="gate-kyc-deny-text">Akses direktori NIK dan dokumen KTP lintas penghuni dibatasi untuk menjaga privasi.</span>
+              </div>
+            </section>
+          </div>
         </div>
-        <span class="text-caption text-muted">Peran Aktif: <strong id="rbac-active-role" style="color:#000000">Owner</strong></span>
-      </div>
-
-      <div id="rbac-protected-actions" class="flex items-center gap-3" style="flex-wrap:wrap;padding:1rem 1.25rem;background:#FFF7ED;border:1px solid #FFEDD5;border-radius:16px">
-        <span class="badge badge-brand badge-sm">Akses Finansial Diberikan</span>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="showToast('Membuka pengaturan tarif sewa cabang.', 'neutral', false)">Ubah Tarif Kamar</button>
-        <button type="button" class="btn btn-destructive btn-sm" data-modal-open="modal-override-demo">Void Transaksi Kas</button>
-      </div>
-
-      <div id="rbac-locked-notice" class="items-center justify-between" style="display:none;flex-wrap:wrap;gap:1rem;padding:1rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px">
-        <div class="flex items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span class="text-small" style="color:#475569;font-weight:500">Aksi finansial sensitif (Ubah Tarif &amp; Void Kas) disembunyikan oleh PermissionGate untuk peran ini.</span>
-        </div>
-        <span class="badge badge-neutral badge-sm">RBAC Protected</span>
       </div>
     </div>
 
-    <!-- CMP-19: SupervisorOverrideModal -->
+    <!-- CMP-19: SupervisorOverrideModal (LOCKED 2026-11-29) -->
     <div class="cmp-card" id="cmp-19">
-      <span class="cmp-badge">CMP-19</span>
-      <h2 class="cmp-title">SupervisorOverrideModal (Otorisasi PIN Pemilik)</h2>
-      <p class="cmp-desc">Dialog otorisasi ber-PIN 6 digit milik Owner beserta catatan alasan wajib untuk tindakan berisiko tinggi seperti void transaksi kas atau penghapusan piutang macet.</p>
+      <div class="cmp-badge-row">
+        <span class="cmp-badge">CMP-19</span>
+        <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Selesai • Locked</span>
+      </div>
+      <h2 class="cmp-title">SupervisorOverrideModal (Otorisasi PIN &amp; Re-Auth Pemilik)</h2>
+      <p class="cmp-desc">Dialog otorisasi ber-keamanan ganda milik <code>Owner</code> <strong>100% borderless</strong> (<code>#FFFFFF</code>, separator <code>inset</code>, backdrop blur <code>z-50</code>) dengan input <strong>Segmented PIN 6-Digit</strong>, mode <strong>Re-Autentikasi Kata Sandi</strong> (<code>SCR-039</code>), ringkasan target berisiko tinggi, serta alasan audit wajib ber-penghitung karakter.</p>
 
-      <button type="button" class="btn btn-black" data-modal-open="modal-override-demo">
-        Buka SupervisorOverrideModal (CMP-19)
-      </button>
+      <div class="showcase-canvas is-borderless">
+        <div class="modal-demo-grid">
+          <div class="modal-demo-card">
+            <div class="modal-demo-card-head">
+              <div class="icon-box icon-box-sm icon-box-error is-circle" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div>
+                <div class="modal-demo-card-title">Otorisasi PIN 6-Digit Pemilik (SCR-042)</div>
+                <p class="modal-demo-card-desc">Persetujuan penghapusan piutang macet atau pembatalan kas dengan 6 kotak PIN &amp; catatan alasan audit.</p>
+              </div>
+            </div>
+            <div class="modal-demo-card-foot">
+              <span class="modal-demo-meta">Segmented PIN • Target #INV-088</span>
+              <button type="button" class="btn btn-black btn-sm" data-modal-open="modal-override-demo" data-override-scenario="bad_debt">
+                Buka Override PIN
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-demo-card">
+            <div class="modal-demo-card-head">
+              <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div>
+                <div class="modal-demo-card-title">Re-Autentikasi Rekening Bank Resmi (SCR-039)</div>
+                <p class="modal-demo-card-desc">Verifikasi kata sandi akun Owner beserta jejak audit sebelum mengganti rekening transfer cabang.</p>
+              </div>
+            </div>
+            <div class="modal-demo-card-foot">
+              <span class="modal-demo-meta">Re-Auth Sandi • Khusus Owner</span>
+              <button type="button" class="btn btn-primary btn-sm" data-modal-open="modal-override-demo" data-override-scenario="bank_policy">
+                Buka Re-Auth Rekening
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- CMP-20: AuditActionBadge -->
+    <!-- CMP-20: AuditActionBadge (LOCKED 2026-11-29) -->
     <div class="cmp-card" id="cmp-20">
-      <span class="cmp-badge">CMP-20</span>
+      <div class="cmp-badge-row">
+        <span class="cmp-badge">CMP-20</span>
+        <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Selesai • Locked</span>
+      </div>
       <h2 class="cmp-title">AuditActionBadge (Keabadian Audit Trail UU PDP)</h2>
-      <p class="cmp-desc">Badge status terhubung tooltip metadata jejak audit (Author, Timestamp, dan IP Address) saat di-hover atau difokuskan via keyboard.</p>
+      <p class="cmp-desc">Lencana jejak audit <strong>100% borderless</strong> (<code>border: none</code>, Hybrid Pure 4-Color tanpa gradien) dengan tooltip putih mengambang berbayangan lembut berisi metadata permanen (<em>Ref Audit</em>, <em>Staf/Sistem &amp; Peran</em>, <em>Timestamp WIB</em>, <em>IP Address</em>, serta <em>Before → After snapshot</em>), mendukung ukuran padat tabel (<code>.badge-sm</code>), posisi anti-terpotong tepi layar, sentuh mobile, dan navigasi keyboard (<code>Tab</code> / <code>Enter</code> / <code>Esc</code>).</p>
 
-      <div class="flex items-center gap-4" style="flex-wrap:wrap">
-        <div class="audit-badge-wrapper" tabindex="0">
-          <span class="badge badge-brand is-interactive">
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            Diverifikasi • Budi S.
-          </span>
-          <div class="audit-tooltip" role="tooltip">
-            <div style="font-weight:700;margin-bottom:0.375rem;color:#F97316">Audit Trail #AUD-2026-0941</div>
-            <div class="audit-tooltip-row"><span class="audit-tooltip-label">Staf</span><span class="audit-tooltip-value">Budi Santoso</span></div>
-            <div class="audit-tooltip-row"><span class="audit-tooltip-label">Waktu</span><span class="audit-tooltip-value tabular">25 Nov 2026, 09:42 WIB</span></div>
-            <div class="audit-tooltip-row"><span class="audit-tooltip-label">IP Address</span><span class="audit-tooltip-value tabular">103.147.22.19</span></div>
+      <div class="showcase-canvas is-borderless" id="cmp20-audit-showcase">
+        <div class="audit-showcase-grid">
+          <!-- 1. Galeri 4 Varian Pure 4-Color -->
+          <div class="audit-showcase-panel">
+            <div class="audit-panel-head">
+              <div>
+                <h3 class="audit-panel-title">1. Galeri 4 Varian Status Audit (Pure 4-Color)</h3>
+                <p class="audit-panel-sub">Sesuai cakupan verifikasi pembayaran, perubahan operasional, pembatalan kas, dan pengawasan akses data UU PDP.</p>
+              </div>
+              <span class="badge badge-neutral badge-sm">Immutable Log</span>
+            </div>
+
+            <div class="audit-badge-gallery">
+              <!-- Varian 1: Brand -->
+              <div class="audit-badge-wrapper" data-audit-badge>
+                <button type="button" class="badge badge-brand is-interactive" id="audit-trig-1" aria-describedby="audit-tt-1" aria-expanded="false">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  Diverifikasi • Budi S.
+                </button>
+                <div class="audit-tooltip" id="audit-tt-1" role="tooltip">
+                  <div class="audit-tooltip-head">
+                    <span class="audit-tooltip-title">Jejak Verifikasi</span>
+                    <span class="audit-tooltip-ref is-brand tabular">#AUD-2026-0941</span>
+                  </div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">Staf</span><span class="audit-tooltip-value">Budi Santoso • Finance</span></div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">Waktu</span><span class="audit-tooltip-value is-muted tabular">25 Nov 2026, 09:42 WIB</span></div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">IP Address</span><span class="audit-tooltip-value is-muted tabular">103.147.22.19</span></div>
+                  <div class="audit-tooltip-diff">
+                    <span class="audit-tooltip-diff-before tabular">Menunggu</span>
+                    <span class="audit-tooltip-diff-arrow" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                    <span class="sr-only">menjadi</span>
+                    <span class="audit-tooltip-diff-after is-brand tabular">Lunas</span>
+                  </div>
+                  <div class="audit-tooltip-note">Validasi bukti transfer rekening resmi cabang.</div>
+                </div>
+              </div>
+
+              <!-- Varian 2: Neutral -->
+              <div class="audit-badge-wrapper" data-audit-badge>
+                <button type="button" class="badge badge-neutral is-interactive" id="audit-trig-2" aria-describedby="audit-tt-2" aria-expanded="false">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Diubah • Rina A.
+                </button>
+                <div class="audit-tooltip" id="audit-tt-2" role="tooltip">
+                  <div class="audit-tooltip-head">
+                    <span class="audit-tooltip-title">Pembaruan Data</span>
+                    <span class="audit-tooltip-ref is-neutral tabular">#AUD-2026-0938</span>
+                  </div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">Staf</span><span class="audit-tooltip-value">Rina Agustina • Branch Mgr</span></div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">Waktu</span><span class="audit-tooltip-value is-muted tabular">24 Nov 2026, 17:15 WIB</span></div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">IP Address</span><span class="audit-tooltip-value is-muted tabular">103.147.22.44</span></div>
+                  <div class="audit-tooltip-diff">
+                    <span class="audit-tooltip-diff-before tabular">24 Nov 2026</span>
+                    <span class="audit-tooltip-diff-arrow" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                    <span class="sr-only">menjadi</span>
+                    <span class="audit-tooltip-diff-after tabular">26 Nov 2026</span>
+                  </div>
+                  <div class="audit-tooltip-note">Penyesuaian jadwal serah terima Kamar 204.</div>
+                </div>
+              </div>
+
+              <!-- Varian 3: Error / Void -->
+              <div class="audit-badge-wrapper" data-audit-badge>
+                <button type="button" class="badge badge-error is-interactive" id="audit-trig-3" aria-describedby="audit-tt-3" aria-expanded="false">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                  Voided • Pak Hendra
+                </button>
+                <div class="audit-tooltip" id="audit-tt-3" role="tooltip">
+                  <div class="audit-tooltip-head">
+                    <span class="audit-tooltip-title">Otorisasi Void Kas</span>
+                    <span class="audit-tooltip-ref is-error tabular">#AUD-2026-0942</span>
+                  </div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">Staf</span><span class="audit-tooltip-value">Hendra Wijaya • Owner</span></div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">Waktu</span><span class="audit-tooltip-value is-muted tabular">28 Nov 2026, 14:18 WIB</span></div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">IP Address</span><span class="audit-tooltip-value is-muted tabular">103.147.22.05</span></div>
+                  <div class="audit-tooltip-diff">
+                    <span class="audit-tooltip-diff-before tabular">Rp 2.650.000</span>
+                    <span class="audit-tooltip-diff-arrow" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                    <span class="sr-only">menjadi</span>
+                    <span class="audit-tooltip-diff-after is-error tabular">VOIDED</span>
+                  </div>
+                  <div class="audit-tooltip-note">Pembatalan teraudit #KAS-083 via PIN 6-digit.</div>
+                </div>
+              </div>
+
+              <!-- Varian 4: Dark / UU PDP -->
+              <div class="audit-badge-wrapper" data-audit-badge>
+                <button type="button" class="badge badge-dark is-interactive" id="audit-trig-4" aria-describedby="audit-tt-4" aria-expanded="false">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Teraudit UU PDP • Root
+                </button>
+                <div class="audit-tooltip" id="audit-tt-4" role="tooltip">
+                  <div class="audit-tooltip-head">
+                    <span class="audit-tooltip-title">Akses Privasi KTP</span>
+                    <span class="audit-tooltip-ref is-dark tabular">#AUD-2026-0945</span>
+                  </div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">Staf</span><span class="audit-tooltip-value">Super Admin Platform</span></div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">Waktu</span><span class="audit-tooltip-value is-muted tabular">29 Nov 2026, 10:05 WIB</span></div>
+                  <div class="audit-tooltip-row"><span class="audit-tooltip-label">IP Address</span><span class="audit-tooltip-value is-muted tabular">182.253.88.12</span></div>
+                  <div class="audit-tooltip-diff">
+                    <span class="audit-tooltip-diff-before tabular">Terkunci</span>
+                    <span class="audit-tooltip-diff-arrow" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                    <span class="sr-only">menjadi</span>
+                    <span class="audit-tooltip-diff-after tabular">Tautan 15 mnt</span>
+                  </div>
+                  <div class="audit-tooltip-note">Tautan privat dokumen identitas berlaku 15 menit.</div>
+                </div>
+              </div>
+            </div>
+
+            <p class="audit-gallery-hint">Arahkan kursor, ketuk di layar sentuh, atau tekan Tab / Enter pada badge untuk memeriksa detail (tekan Esc untuk menutup).</p>
+          </div>
+
+          <!-- 2. Konteks Log Audit Operasional & Mode Tabel Padat (SCR-044, SCR-035, SCR-018 & F-13) -->
+          <div class="audit-showcase-panel">
+            <div class="audit-panel-head">
+              <div>
+                <h3 class="audit-panel-title">2. Penempatan Kontekstual &amp; Mode Tabel Padat (SCR-044, SCR-035 &amp; SCR-018)</h3>
+                <p class="audit-panel-sub">Simulasi badge ukuran padat (<code>.badge-sm</code>) di baris histori permanen termasuk aktor otomasi sistem tagihan (<code>F-13</code>) lengkap dengan salinan ID referensi.</p>
+              </div>
+              <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>4 Log Terbaru</span>
+            </div>
+
+            <div class="audit-context-list">
+              <div class="audit-context-row">
+                <div class="audit-context-main">
+                  <div class="audit-context-title">#INV-088 • Pelunasan Sewa Kamar 204</div>
+                  <div class="audit-context-meta">Cabang Cilandak • Rekening BCA Resmi</div>
+                </div>
+                <div class="audit-context-actions">
+                  <span class="audit-context-amt is-brand tabular">+ Rp 2.450.000</span>
+                  <div class="audit-badge-wrapper" data-audit-badge>
+                    <button type="button" class="badge badge-brand badge-sm is-interactive" id="audit-ctx-trig-1" aria-describedby="audit-ctx-tt-1" aria-expanded="false">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                      Diverifikasi • Budi S.
+                    </button>
+                    <div class="audit-tooltip" id="audit-ctx-tt-1" role="tooltip">
+                      <div class="audit-tooltip-head">
+                        <span class="audit-tooltip-title">Jejak Verifikasi</span>
+                        <span class="audit-tooltip-ref is-brand tabular">#AUD-2026-0941</span>
+                      </div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">Staf</span><span class="audit-tooltip-value">Budi Santoso • Finance</span></div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">Waktu</span><span class="audit-tooltip-value is-muted tabular">25 Nov 2026, 09:42 WIB</span></div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">IP Address</span><span class="audit-tooltip-value is-muted tabular">103.147.22.19</span></div>
+                      <div class="audit-tooltip-diff">
+                        <span class="audit-tooltip-diff-before tabular">Menunggu</span>
+                        <span class="audit-tooltip-diff-arrow" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                        <span class="sr-only">menjadi</span>
+                        <span class="audit-tooltip-diff-after is-brand tabular">Lunas</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="kivo-copy-btn tabular" data-copy-text="#AUD-2026-0941" data-copied-label="Disalin" data-copy-toast="ID jejak audit #AUD-2026-0941 disalin." aria-label="Salin ID Audit #AUD-2026-0941">Salin #AUD-0941</button>
+                </div>
+              </div>
+
+              <div class="audit-context-row">
+                <div class="audit-context-main">
+                  <div class="audit-context-title">#INV-091 • Penerbitan Tagihan Periode Des 2026</div>
+                  <div class="audit-context-meta">Cabang Cilandak • Otomasi Tagihan Terpadu (F-13)</div>
+                </div>
+                <div class="audit-context-actions">
+                  <span class="audit-context-amt tabular">Rp 2.450.000</span>
+                  <div class="audit-badge-wrapper" data-audit-badge>
+                    <button type="button" class="badge badge-neutral badge-sm is-interactive" id="audit-ctx-trig-4" aria-describedby="audit-ctx-tt-4" aria-expanded="false">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      Otomatis • Sistem Cron
+                    </button>
+                    <div class="audit-tooltip" id="audit-ctx-tt-4" role="tooltip">
+                      <div class="audit-tooltip-head">
+                        <span class="audit-tooltip-title">Penerbitan Otomatis</span>
+                        <span class="audit-tooltip-ref is-neutral tabular">#AUD-2026-0940</span>
+                      </div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">Aktor</span><span class="audit-tooltip-value">Sistem Billing • Cron F-13</span></div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">Waktu</span><span class="audit-tooltip-value is-muted tabular">26 Nov 2026, 00:01 WIB</span></div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">Asal</span><span class="audit-tooltip-value is-muted tabular">Penjadwal Terpusat</span></div>
+                      <div class="audit-tooltip-diff">
+                        <span class="audit-tooltip-diff-before tabular">Draft</span>
+                        <span class="audit-tooltip-diff-arrow" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                        <span class="sr-only">menjadi</span>
+                        <span class="audit-tooltip-diff-after tabular">Terbit</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="kivo-copy-btn tabular" data-copy-text="#AUD-2026-0940" data-copied-label="Disalin" data-copy-toast="ID jejak audit #AUD-2026-0940 disalin." aria-label="Salin ID Audit #AUD-2026-0940">Salin #AUD-0940</button>
+                </div>
+              </div>
+
+              <div class="audit-context-row">
+                <div class="audit-context-main">
+                  <div class="audit-context-title">#KAS-083 • Void Setoran Kamar 201</div>
+                  <div class="audit-context-meta">Buku Kas Append-Only • Status VOIDED permanen</div>
+                </div>
+                <div class="audit-context-actions">
+                  <span class="audit-context-amt is-error tabular">- Rp 2.650.000</span>
+                  <div class="audit-badge-wrapper" data-audit-badge>
+                    <button type="button" class="badge badge-error badge-sm is-interactive" id="audit-ctx-trig-2" aria-describedby="audit-ctx-tt-2" aria-expanded="false">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                      Voided • Owner
+                    </button>
+                    <div class="audit-tooltip" id="audit-ctx-tt-2" role="tooltip">
+                      <div class="audit-tooltip-head">
+                        <span class="audit-tooltip-title">Otorisasi Void Kas</span>
+                        <span class="audit-tooltip-ref is-error tabular">#AUD-2026-0942</span>
+                      </div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">Staf</span><span class="audit-tooltip-value">Hendra Wijaya • Owner</span></div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">Waktu</span><span class="audit-tooltip-value is-muted tabular">28 Nov 2026, 14:18 WIB</span></div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">IP Address</span><span class="audit-tooltip-value is-muted tabular">103.147.22.05</span></div>
+                      <div class="audit-tooltip-diff">
+                        <span class="audit-tooltip-diff-before tabular">Rp 2.650.000</span>
+                        <span class="audit-tooltip-diff-arrow" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                        <span class="sr-only">menjadi</span>
+                        <span class="audit-tooltip-diff-after is-error tabular">VOIDED</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="kivo-copy-btn tabular" data-copy-text="#AUD-2026-0942" data-copied-label="Disalin" data-copy-toast="ID jejak audit #AUD-2026-0942 disalin." aria-label="Salin ID Audit #AUD-2026-0942">Salin #AUD-0942</button>
+                </div>
+              </div>
+
+              <div class="audit-context-row">
+                <div class="audit-context-main">
+                  <div class="audit-context-title">#KYC-018 • Pratinjau e-KTP &amp; NIK Penghuni</div>
+                  <div class="audit-context-meta">Kamar 101 • Pengawasan Kepatuhan UU PDP</div>
+                </div>
+                <div class="audit-context-actions">
+                  <span class="audit-context-amt tabular">Tautan 15 mnt</span>
+                  <div class="audit-badge-wrapper" data-audit-badge>
+                    <button type="button" class="badge badge-dark badge-sm is-interactive" id="audit-ctx-trig-3" aria-describedby="audit-ctx-tt-3" aria-expanded="false">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      Teraudit • UU PDP
+                    </button>
+                    <div class="audit-tooltip" id="audit-ctx-tt-3" role="tooltip">
+                      <div class="audit-tooltip-head">
+                        <span class="audit-tooltip-title">Akses Privasi KTP</span>
+                        <span class="audit-tooltip-ref is-dark tabular">#AUD-2026-0945</span>
+                      </div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">Staf</span><span class="audit-tooltip-value">Super Admin Platform</span></div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">Waktu</span><span class="audit-tooltip-value is-muted tabular">29 Nov 2026, 10:05 WIB</span></div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">IP Address</span><span class="audit-tooltip-value is-muted tabular">182.253.88.12</span></div>
+                      <div class="audit-tooltip-diff">
+                        <span class="audit-tooltip-diff-before tabular">Terkunci</span>
+                        <span class="audit-tooltip-diff-arrow" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                        <span class="sr-only">menjadi</span>
+                        <span class="audit-tooltip-diff-after tabular">Tautan 15 mnt</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="kivo-copy-btn tabular" data-copy-text="#AUD-2026-0945" data-copied-label="Disalin" data-copy-toast="ID jejak audit #AUD-2026-0945 disalin." aria-label="Salin ID Audit #AUD-2026-0945">Salin #AUD-0945</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-
-        <div class="audit-badge-wrapper" tabindex="0">
-          <span class="badge badge-neutral is-interactive">
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Diubah • Rina A.
-          </span>
-          <div class="audit-tooltip" role="tooltip">
-            <div style="font-weight:700;margin-bottom:0.375rem;color:#FFFFFF">Audit Trail #AUD-2026-0938</div>
-            <div class="audit-tooltip-row"><span class="audit-tooltip-label">Staf</span><span class="audit-tooltip-value">Rina Agustina</span></div>
-            <div class="audit-tooltip-row"><span class="audit-tooltip-label">Waktu</span><span class="audit-tooltip-value tabular">24 Nov 2026, 17:15 WIB</span></div>
-            <div class="audit-tooltip-row"><span class="audit-tooltip-label">IP Address</span><span class="audit-tooltip-value tabular">103.147.22.44</span></div>
-          </div>
-        </div>
-
-        <span class="text-caption text-muted">Arahkan kursor atau tekan Tab pada badge untuk melihat detail audit trail.</span>
       </div>
     </div>
 
@@ -2769,99 +3758,153 @@
   <div class="modal-backdrop" id="modal-standard-demo" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-std-title">
     <div class="modal-content">
       <div class="modal-header">
-        <div>
-          <h3 id="modal-std-title" class="modal-title">Catat Pengeluaran Operasional</h3>
-          <p class="text-caption text-muted">Tambahkan biaya perawatan fasilitas ke buku kas cabang.</p>
-        </div>
-        <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="input-wrapper">
-          <label for="mdl-exp-title">Deskripsi Pengeluaran <span class="required">*</span></label>
-          <input id="mdl-exp-title" class="input-pill" type="text" placeholder="Contoh: Servis cuci AC Kamar 101 & 102">
-        </div>
-        <div class="input-wrapper" style="margin-bottom:0">
-          <label for="mdl-exp-amount">Nominal Biaya (IDR) <span class="required">*</span></label>
-          <div class="pill-input-box">
-            <span class="pill-prefix-badge">Rp</span>
-            <input id="mdl-exp-amount" type="text" inputmode="numeric" class="tabular" placeholder="250.000" data-currency-input data-max-digits="13">
+        <div class="modal-header-lead">
+          <div class="icon-box icon-box-md icon-box-brand is-circle" aria-hidden="true">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+          </div>
+          <div>
+            <h3 id="modal-std-title" class="modal-title">Catat Pengeluaran Operasional</h3>
+            <p class="modal-subtitle">Tambahkan biaya perawatan fasilitas ke buku kas cabang.</p>
           </div>
         </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
-        <button type="button" class="btn btn-primary" data-modal-close onclick="showToast('Pengeluaran operasional berhasil dicatat.', 'brand', false)">Simpan Pengeluaran</button>
-      </div>
+      <form data-validate novalidate data-success-toast="Pengeluaran operasional berhasil dicatat ke buku kas cabang." data-success-tone="brand">
+        <div class="modal-body">
+          <div class="input-wrapper">
+            <label for="mdl-exp-title">Deskripsi Pengeluaran <span class="required" aria-hidden="true">*</span></label>
+            <input id="mdl-exp-title" class="input-pill" type="text" required aria-required="true" placeholder="Contoh: Servis cuci AC Kamar 101 &amp; 102" data-error-msg="Deskripsi pengeluaran wajib diisi.">
+          </div>
+          <div class="input-wrapper">
+            <label for="mdl-exp-amount">Nominal Biaya (IDR) <span class="required" aria-hidden="true">*</span></label>
+            <div class="pill-input-box">
+              <span class="pill-prefix-badge">Rp</span>
+              <input id="mdl-exp-amount" type="text" inputmode="numeric" class="tabular" required aria-required="true" placeholder="250.000" data-currency-input data-max-digits="13" data-error-msg="Nominal biaya pengeluaran wajib diisi.">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
+          <button type="submit" class="btn btn-primary" data-loading-text="Menyimpan...">Simpan Pengeluaran</button>
+        </div>
+      </form>
     </div>
   </div>
 
   <!-- Live Modal: CMP-14 ConfirmDialog -->
-  <div class="modal-backdrop" id="modal-confirm-demo" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+  <div class="modal-backdrop" id="modal-confirm-demo" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title" aria-describedby="modal-confirm-desc">
     <div class="modal-content">
       <div class="modal-header">
-        <div class="flex items-center gap-3">
-          <div class="icon-box icon-box-md icon-box-error">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div class="modal-header-lead">
+          <div class="icon-box icon-box-md icon-box-error is-circle" aria-hidden="true">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
           <div>
-            <h3 id="modal-confirm-title" class="modal-title">Void Transaksi Kas #INV-2026-089</h3>
-            <p class="text-caption text-muted">Tindakan permanen ini akan dicatat ke log audit trail.</p>
+            <h3 id="modal-confirm-title" class="modal-title">Void Permanen Entri Kas #KAS-083</h3>
+            <p id="modal-confirm-desc" class="modal-subtitle">Entri asli tidak dihapus permanen, melainkan ditandai <code>VOIDED</code> dengan jejak audit.</p>
           </div>
         </div>
         <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="modal-body">
-        <div class="input-wrapper">
-          <label for="confirm-keyword-input">Ketik <strong>HAPUS</strong> untuk konfirmasi <span class="required">*</span></label>
-          <input id="confirm-keyword-input" class="input-pill" type="text" placeholder="Ketik HAPUS dengan huruf kapital">
+        <div class="confirm-target-box">
+          <div>
+            <div class="confirm-target-title">#KAS-083 • Beli Freon R32 &amp; Pipa AC</div>
+            <div class="confirm-target-sub">Petugas: Caretaker • Andi P. • 28 Nov 11:40 WIB</div>
+          </div>
+          <span class="confirm-target-amt tabular">- Rp 185.000</span>
         </div>
-        <div class="input-wrapper" style="margin-bottom:0">
-          <label for="confirm-reason-input">Alasan Audit (Min. 5 karakter) <span class="required">*</span></label>
-          <textarea id="confirm-reason-input" class="textarea-rounded" rows="2" placeholder="Contoh: Salah input nominal transfer ganda dari penghuni..."></textarea>
+
+        <div class="input-wrapper">
+          <label for="confirm-keyword-input">Ketik <strong>HAPUS</strong> untuk konfirmasi <span class="required" aria-hidden="true">*</span></label>
+          <input id="confirm-keyword-input" class="input-pill" type="text" autocomplete="off" aria-required="true" aria-describedby="confirm-keyword-hint" placeholder="Ketik HAPUS dengan huruf kapital">
+          <span id="confirm-keyword-hint" class="input-hint" data-confirm-keyword-hint>Harus persis huruf kapital: HAPUS</span>
+        </div>
+
+        <div class="input-wrapper">
+          <div class="input-header-row">
+            <label for="confirm-reason-input" class="input-label">Alasan Audit (Min. 5 karakter) <span class="required" aria-hidden="true">*</span></label>
+            <span id="confirm-reason-counter" class="text-caption text-muted tabular">0 / 200 karakter</span>
+          </div>
+          <textarea id="confirm-reason-input" class="textarea-rounded" rows="2" maxlength="200" autocomplete="off" aria-required="true" aria-describedby="confirm-reason-counter" data-char-counter="confirm-reason-counter" placeholder="Contoh: Salah input nominal nota belanja material cabang..."></textarea>
         </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
-        <button type="button" class="btn btn-destructive" id="confirm-destructive-btn" disabled>Void Permanen</button>
+        <button type="button" class="btn btn-destructive-solid" id="confirm-destructive-btn" disabled>Void Permanen</button>
       </div>
     </div>
   </div>
 
   <!-- Live Modal: CMP-19 SupervisorOverrideModal -->
-  <div class="modal-backdrop" id="modal-override-demo" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-override-title">
+  <div class="modal-backdrop" id="modal-override-demo" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-override-title" aria-describedby="modal-override-subtitle">
     <div class="modal-content">
       <div class="modal-header">
-        <div class="flex items-center gap-3">
-          <div class="icon-box icon-box-md icon-box-dark">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div class="modal-header-lead">
+          <div class="icon-box icon-box-md icon-box-error is-circle" id="override-modal-icon" aria-hidden="true">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
           <div>
-            <h3 id="modal-override-title" class="modal-title">Otorisasi Supervisor (Owner PIN)</h3>
-            <p class="text-caption text-muted">Diperlukan untuk penghapusan piutang macet atau void kas.</p>
+            <h3 id="modal-override-title" class="modal-title">Otorisasi Penghapusan Piutang Macet</h3>
+            <p id="modal-override-subtitle" class="modal-subtitle">Memerlukan PIN 6-digit Owner &amp; alasan audit permanen.</p>
           </div>
         </div>
         <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="modal-body">
-        <div class="input-wrapper">
-          <label for="override-pin-input">PIN 6-Digit Owner <span class="required">*</span></label>
-          <input id="override-pin-input" class="input-pill tabular" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan 6 digit PIN (demo: 123456)">
+        <div class="confirm-target-box" id="override-target-box">
+          <div>
+            <div class="confirm-target-title" id="override-target-title">#INV-088 • Tunggakan Kamar 204 (Skip-Out)</div>
+            <div class="confirm-target-sub" id="override-target-sub">Diajukan oleh: Finance • Rina A. • Cabang Cilandak</div>
+          </div>
+          <span class="confirm-target-amt tabular" id="override-target-amt">Rp 4.200.000</span>
         </div>
-        <div class="input-wrapper" style="margin-bottom:0">
-          <label for="override-reason-input">Alasan Otorisasi Audit <span class="required">*</span></label>
-          <textarea id="override-reason-input" class="textarea-rounded" rows="2" placeholder="Jelaskan alasan penghapusan atau koreksi kas..."></textarea>
+
+        <div class="input-wrapper" id="override-pin-panel">
+          <div class="input-header-row">
+            <label for="override-pin-digit-1" class="input-label">PIN 6-Digit Owner <span class="required" aria-hidden="true">*</span></label>
+            <button type="button" class="override-pin-toggle" id="override-pin-toggle" aria-pressed="false">Tampilkan PIN</button>
+          </div>
+          <div class="override-pin-grid" role="group" aria-label="Masukkan 6 digit PIN Owner" aria-describedby="override-pin-hint">
+            <input id="override-pin-digit-1" class="override-pin-digit tabular" type="password" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit PIN 1 dari 6" data-override-pin-slot="0">
+            <input id="override-pin-digit-2" class="override-pin-digit tabular" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit PIN 2 dari 6" data-override-pin-slot="1">
+            <input id="override-pin-digit-3" class="override-pin-digit tabular" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit PIN 3 dari 6" data-override-pin-slot="2">
+            <input id="override-pin-digit-4" class="override-pin-digit tabular" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit PIN 4 dari 6" data-override-pin-slot="3">
+            <input id="override-pin-digit-5" class="override-pin-digit tabular" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit PIN 5 dari 6" data-override-pin-slot="4">
+            <input id="override-pin-digit-6" class="override-pin-digit tabular" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit PIN 6 dari 6" data-override-pin-slot="5">
+          </div>
+          <span id="override-pin-hint" class="input-hint is-flush">Masukkan atau tempel 6 angka PIN otorisasi pemilik sebelum menyetujui.</span>
         </div>
-        <span id="override-error-msg" class="error-message" style="display:none;margin-top:0.75rem"></span>
+
+        <div class="input-wrapper" id="override-password-panel" hidden>
+          <label for="override-password-input">Kata Sandi Akun Owner <span class="required" aria-hidden="true">*</span></label>
+          <div class="pill-input-box">
+            <input id="override-password-input" type="password" autocomplete="current-password" aria-required="true" aria-describedby="override-password-hint" placeholder="Masukkan kata sandi pemilik (min. 6 karakter)">
+            <button type="button" id="override-password-toggle" class="input-icon-btn" data-password-toggle="override-password-input" aria-label="Tampilkan kata sandi" aria-pressed="false">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span id="override-password-hint" class="input-hint">Verifikasi ulang kata sandi pemilik wajib sebelum mengubah rekening transfer cabang.</span>
+        </div>
+
+        <div class="input-wrapper" id="override-reason-panel">
+          <div class="input-header-row">
+            <label for="override-reason-input" class="input-label">Alasan Otorisasi Audit (Min. 5 karakter) <span class="required" aria-hidden="true">*</span></label>
+            <span id="override-reason-counter" class="text-caption text-muted tabular">0 / 200 karakter</span>
+          </div>
+          <textarea id="override-reason-input" class="textarea-rounded" rows="2" maxlength="200" autocomplete="off" aria-required="true" aria-describedby="override-reason-counter override-reason-hint" data-char-counter="override-reason-counter" placeholder="Jelaskan alasan penghapusan, pembatalan kas, atau perubahan kebijakan..."></textarea>
+          <span id="override-reason-hint" class="input-hint">Disimpan permanen ke log audit sistem dan tidak dapat dihapus.</span>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
-        <button type="button" class="btn btn-black" id="override-submit-btn">Setujui Otorisasi</button>
+        <button type="button" class="btn btn-destructive-solid" id="override-submit-btn">Setujui Write-Off</button>
       </div>
     </div>
   </div>
