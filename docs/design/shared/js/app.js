@@ -3,6 +3,15 @@
  * Accessible, WCAG AA Compliant UI Interactivity
  */
 
+function setButtonLoadingContent(btn, spinnerTheme, text) {
+  const spinner = document.createElement('span');
+  spinner.className = `spinner spinner-sm ${spinnerTheme}`;
+  spinner.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span');
+  label.textContent = text;
+  btn.replaceChildren(spinner, label);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initModals();
   initToasts();
@@ -22,16 +31,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-loading-demo]').forEach(btn => {
     btn.addEventListener('click', () => {
       if (btn.classList.contains('is-loading')) return;
-      const origContent = btn.innerHTML;
+      const origNodes = Array.from(btn.childNodes).map(n => n.cloneNode(true));
       const loadingText = btn.getAttribute('data-loading-text') || 'Memproses...';
       const spinnerTheme = btn.classList.contains('btn-secondary') ? 'spinner-brand' : 'spinner-white';
       btn.classList.add('is-loading');
       btn.setAttribute('aria-busy', 'true');
-      btn.innerHTML = `<span class="spinner spinner-sm ${spinnerTheme}" aria-hidden="true"></span><span>${loadingText}</span>`;
+      setButtonLoadingContent(btn, spinnerTheme, loadingText);
       setTimeout(() => {
         btn.classList.remove('is-loading');
         btn.removeAttribute('aria-busy');
-        btn.innerHTML = origContent;
+        btn.replaceChildren(...origNodes);
       }, 2000);
     });
   });
@@ -40,14 +49,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnDemoLoading) {
     btnDemoLoading.addEventListener('click', () => {
       if (btnDemoLoading.classList.contains('is-loading')) return;
-      const origContent = btnDemoLoading.innerHTML;
+      const origNodes = Array.from(btnDemoLoading.childNodes).map(n => n.cloneNode(true));
       btnDemoLoading.classList.add('is-loading');
       btnDemoLoading.setAttribute('aria-busy', 'true');
-      btnDemoLoading.innerHTML = '<span class="spinner spinner-sm spinner-brand" aria-hidden="true"></span><span>Menyimpan Kontrak...</span>';
+      setButtonLoadingContent(btnDemoLoading, 'spinner-brand', 'Menyimpan Kontrak...');
       setTimeout(() => {
         btnDemoLoading.classList.remove('is-loading');
         btnDemoLoading.removeAttribute('aria-busy');
-        btnDemoLoading.innerHTML = origContent;
+        btnDemoLoading.replaceChildren(...origNodes);
         if (window.showToast) {
           window.showToast('Data kontrak sewa berhasil disimpan! (Async 2s Selesai)', 'brand', false);
         }
@@ -85,12 +94,14 @@ document.addEventListener('DOMContentLoaded', () => {
   initLedgerTables();
   initEmptyStates();
   initAuditBadges();
+  initDemoActionTriggers();
+  initAvatarFallbacks();
 });
 
 function initSegmentedArcGauges() {
   const svgNs = 'http://www.w3.org/2000/svg';
   const tonePalette = {
-    brand: ['#F46812', '#EF5E12', '#EA580C'],
+    brand: ['#FF8A24', '#F97316', '#EA580C'],
     dark: ['#000000'],
     error: ['#B91C1C']
   };
@@ -249,8 +260,8 @@ function initSteppers() {
 }
 
 function initPasswordToggles() {
-  const eyeOpenSvg = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
-  const eyeClosedSvg = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+  const eyeOpenSvg = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const eyeClosedSvg = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 
   document.querySelectorAll('[data-password-toggle]').forEach(btn => {
     const target = document.getElementById(btn.getAttribute('data-password-toggle'));
@@ -270,10 +281,18 @@ function initSearchClears() {
     const input = document.getElementById(btn.getAttribute('data-search-clear'));
     if (!input) return;
     const syncVisibility = () => {
-      btn.style.display = input.value ? 'inline-flex' : 'none';
+      btn.hidden = !input.value;
     };
     syncVisibility();
     input.addEventListener('input', syncVisibility);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && input.value) {
+        e.preventDefault();
+        input.value = '';
+        syncVisibility();
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
     btn.addEventListener('click', () => {
       input.value = '';
       syncVisibility();
@@ -887,7 +906,7 @@ function initPermissionGateDemo() {
 
   const ROLE_POLICIES = {
     owner: {
-      code: 'ROL-02',
+      code: 'Otoritas Utama',
       label: 'Owner',
       scope: 'Kendali penuh seluruh cabang properti, rekening bank resmi, & otorisasi transaksi kas.',
       bank: { allowed: true, badge: 'Akses Penuh', tone: 'badge-brand' },
@@ -896,7 +915,7 @@ function initPermissionGateDemo() {
       kyc: { mode: 'full', badge: 'Data Penuh', tone: 'badge-brand', nik: '3273014508960004', caption: 'Foto KTP diakses melalui tautan aman terenkripsi.' }
     },
     branch_manager: {
-      code: 'ROL-03',
+      code: 'Manajemen Cabang',
       label: 'Branch Manager',
       scope: 'Operasional cabang tugas: inventaris kamar, tarif, handover, tiket, & data penghuni cabang.',
       bank: { allowed: false, badge: 'Terkunci', tone: 'badge-neutral', deny: 'Ditolak (403) — Branch Manager tidak dapat mengubah rekening bank resmi cabang.' },
@@ -905,7 +924,7 @@ function initPermissionGateDemo() {
       kyc: { mode: 'full', badge: 'Data Penuh', tone: 'badge-brand', nik: '3273014508960004', caption: 'Foto KTP penghuni cabang diakses melalui tautan terenkripsi.' }
     },
     finance: {
-      code: 'ROL-04',
+      code: 'Keuangan Cabang',
       label: 'Finance',
       scope: 'Verifikasi bukti transfer, kelola invoice, & pengajuan void kas dengan aturan Zero Self-Approval.',
       bank: { allowed: false, badge: 'Terkunci', tone: 'badge-neutral', deny: 'Ditolak (403) — Finance tidak berwenang mengubah rekening bank cabang.' },
@@ -914,7 +933,7 @@ function initPermissionGateDemo() {
       kyc: { mode: 'deny', badge: 'Dibatasi UU PDP', tone: 'badge-neutral', deny: 'Finance memeriksa bukti pembayaran & invoice tanpa akses dokumen KTP penghuni.' }
     },
     caretaker: {
-      code: 'ROL-05',
+      code: 'Operasional Unit',
       label: 'Caretaker',
       scope: 'Pencatatan meteran listrik + foto, housekeeping checklist, tamu, & progres tiket tanpa akses kas/KTP.',
       bank: { allowed: false, badge: 'Terkunci', tone: 'badge-neutral', deny: 'Hanya Owner yang berwenang mengakses konfigurasi rekening cabang.' },
@@ -923,7 +942,7 @@ function initPermissionGateDemo() {
       kyc: { mode: 'masked', badge: 'Masking UU PDP', tone: 'badge-neutral', nik: '3273********0004', caption: 'Foto KTP disembunyikan (ZERO ACCESS) — Caretaker hanya melihat NIK ter-mask.' }
     },
     tenant: {
-      code: 'ROL-06',
+      code: 'Portal Penghuni',
       label: 'Tenant',
       scope: 'Portal mandiri penghuni (Anti-IDOR): hanya lihat kontrak, tagihan, bukti meteran, & tiket milik sendiri.',
       bank: { allowed: false, badge: 'Baca Rekening', tone: 'badge-neutral', deny: 'Penghuni hanya melihat rekening tujuan transfer resmi (hanya-baca) pada invoice.' },
@@ -932,7 +951,7 @@ function initPermissionGateDemo() {
       kyc: { mode: 'deny', badge: 'Anti-IDOR', tone: 'badge-neutral', deny: 'Tenant tidak dapat mengakses data identitas atau KTP penghuni kamar lain.' }
     },
     super_admin: {
-      code: 'ROL-01',
+      code: 'Audit Platform',
       label: 'Super Admin',
       scope: 'Administrasi tenant platform & pengawasan audit global; mutasi kas & operasional harian milik Owner.',
       bank: { allowed: false, badge: 'Milik Owner', tone: 'badge-neutral', deny: 'Perubahan rekening cabang dikunci khusus untuk Owner organisasi terkait.' },
@@ -1038,6 +1057,7 @@ function initSupervisorOverride() {
   const targetAmtEl = document.getElementById('override-target-amt');
 
   const pinPanel = document.getElementById('override-pin-panel');
+  const pinGrid = document.getElementById('override-pin-grid');
   const pinSlots = Array.from(modal.querySelectorAll('[data-override-pin-slot]'));
   const pinToggle = document.getElementById('override-pin-toggle');
 
@@ -1099,10 +1119,12 @@ function initSupervisorOverride() {
   }
 
   function clearPinErrorUI() {
-    clearFieldError(pinPanel, null);
+    clearFieldError(pinPanel, pinGrid);
+    if (pinGrid) pinGrid.setAttribute('aria-describedby', 'override-pin-hint');
     pinSlots.forEach(slot => {
       slot.classList.remove('has-error');
       slot.removeAttribute('aria-invalid');
+      slot.removeAttribute('aria-describedby');
     });
   }
 
@@ -1245,11 +1267,22 @@ function initSupervisorOverride() {
     } else {
       const pin = getPinValue();
       if (!/^\d{6}$/.test(pin)) {
-        renderFieldError(pinPanel, null, 'PIN Otorisasi Owner harus lengkap 6 digit angka.');
-        pinSlots.forEach(slot => {
-          slot.classList.add('has-error');
-          slot.setAttribute('aria-invalid', 'true');
-        });
+        renderFieldError(pinPanel, pinGrid, 'PIN Otorisasi Owner harus lengkap 6 digit angka.');
+        if (pinGrid) {
+          prependDescribedById(pinGrid, 'override-pin-hint');
+          const errNode = pinPanel.querySelector('.error-message');
+          const errId = errNode ? errNode.id : 'override-pin-grid-err';
+          pinSlots.forEach(slot => {
+            slot.classList.add('has-error');
+            slot.setAttribute('aria-invalid', 'true');
+            slot.setAttribute('aria-describedby', errId);
+          });
+        } else {
+          pinSlots.forEach(slot => {
+            slot.classList.add('has-error');
+            slot.setAttribute('aria-invalid', 'true');
+          });
+        }
         firstInvalidEl = pinSlots.find(s => !s.value) || pinSlots[0];
       } else {
         clearPinErrorUI();
@@ -1501,21 +1534,37 @@ function initToasts() {
     toast.setAttribute('role', isPersistent ? 'alert' : 'status');
     toast.setAttribute('aria-live', isPersistent ? 'assertive' : 'polite');
 
-    toast.innerHTML = `
-      <div class="icon-box icon-box-sm ${meta.iconCls} is-circle" aria-hidden="true">${meta.svg}</div>
-      <div class="toast-body">
-        <div class="toast-head">
-          <span class="toast-title"></span>
-        </div>
-        <p class="toast-message"></p>
-      </div>
-      <button type="button" class="toast-close-btn" aria-label="Tutup notifikasi">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    `;
+    const parser = new DOMParser();
+    const parseStaticSvg = (markup) => {
+      const doc = parser.parseFromString(markup, 'image/svg+xml');
+      return document.importNode(doc.documentElement, true);
+    };
 
-    toast.querySelector('.toast-title').textContent = meta.title;
-    toast.querySelector('.toast-message').textContent = String(message || '');
+    const iconWrap = document.createElement('div');
+    iconWrap.className = `icon-box icon-box-sm ${meta.iconCls} is-circle`;
+    iconWrap.setAttribute('aria-hidden', 'true');
+    iconWrap.appendChild(parseStaticSvg(meta.svg));
+
+    const body = document.createElement('div');
+    body.className = 'toast-body';
+    const head = document.createElement('div');
+    head.className = 'toast-head';
+    const titleEl = document.createElement('span');
+    titleEl.className = 'toast-title';
+    titleEl.textContent = meta.title;
+    head.appendChild(titleEl);
+    const msgEl = document.createElement('p');
+    msgEl.className = 'toast-message';
+    msgEl.textContent = String(message || '');
+    body.append(head, msgEl);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'toast-close-btn';
+    closeBtn.setAttribute('aria-label', 'Tutup notifikasi');
+    closeBtn.appendChild(parseStaticSvg('<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'));
+
+    toast.append(iconWrap, body, closeBtn);
 
     let hideTimer = null;
     const dismiss = () => {
@@ -1792,17 +1841,17 @@ function initForms() {
       }
 
       if (submitBtn) {
-        const origHtml = submitBtn.innerHTML;
+        const origNodes = Array.from(submitBtn.childNodes).map(n => n.cloneNode(true));
         const loadingText = submitBtn.getAttribute('data-loading-text') || 'Menyimpan...';
         const successToast = form.getAttribute('data-success-toast') || 'Data penghuni berhasil disimpan ke sistem.';
         const successTone = form.getAttribute('data-success-tone') || 'success';
         submitBtn.classList.add('is-loading');
         submitBtn.setAttribute('aria-busy', 'true');
-        submitBtn.innerHTML = `<span class="spinner spinner-sm spinner-white" aria-hidden="true"></span><span>${loadingText}</span>`;
+        setButtonLoadingContent(submitBtn, 'spinner-white', loadingText);
         setTimeout(() => {
           submitBtn.classList.remove('is-loading');
           submitBtn.removeAttribute('aria-busy');
-          submitBtn.innerHTML = origHtml;
+          submitBtn.replaceChildren(...origNodes);
           const parentModal = form.closest('.modal-backdrop');
           if (parentModal && typeof window.closeActiveModal === 'function') {
             window.closeActiveModal(parentModal);
@@ -2728,15 +2777,15 @@ function initBadges() {
     btn.addEventListener('click', () => {
       const label = btn.getAttribute('data-badge-dismiss') || 'Filter';
       const restoreBtn = row.querySelector('[data-badge-restore]');
-      tag.style.display = 'none';
+      tag.hidden = true;
 
       const remainingVisibleDismissBtns = Array.from(row.querySelectorAll('[data-dismissible-badge]'))
-        .filter(el => el.style.display !== 'none')
+        .filter(el => !el.hidden)
         .map(el => el.querySelector('.badge-close-btn'))
         .filter(Boolean);
 
       if (restoreBtn) {
-        restoreBtn.style.display = 'inline-flex';
+        restoreBtn.hidden = false;
       }
 
       if (remainingVisibleDismissBtns.length > 0) {
@@ -2777,9 +2826,9 @@ function initBadges() {
       if (!row) return;
       const tags = Array.from(row.querySelectorAll('[data-dismissible-badge]'));
       tags.forEach(t => {
-        t.style.display = 'inline-flex';
+        t.hidden = false;
       });
-      restoreBtn.style.display = 'none';
+      restoreBtn.hidden = true;
       const firstClose = tags[0] && tags[0].querySelector('.badge-close-btn');
       if (firstClose) firstClose.focus();
       if (window.showToast) {
@@ -2801,7 +2850,7 @@ function initBooleanControls() {
       indetChk.indeterminate = true;
       indetChk.setAttribute('aria-checked', 'mixed');
       if (indetLabel) indetLabel.textContent = 'Pilih Semua Kamar Terisi (8 dari 12 Terpilih)';
-      if (resetIndetBtn) resetIndetBtn.style.display = 'none';
+      if (resetIndetBtn) resetIndetBtn.hidden = true;
     };
 
     applyIndeterminateState();
@@ -2815,7 +2864,7 @@ function initBooleanControls() {
           : 'Pilih Semua Kamar Terisi (0 dari 12 Terpilih)';
       }
       if (resetIndetBtn) {
-        resetIndetBtn.style.display = 'inline-flex';
+        resetIndetBtn.hidden = false;
       }
     });
 
@@ -3588,7 +3637,7 @@ function initTicketTimelineCards() {
     const receiptBtn = card.querySelector('[data-ticket-receipt-btn]');
     const completeBtn = card.querySelector('[data-ticket-complete-btn]');
 
-    const checkSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+    const checkSvg = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>';
     let isDone = false;
 
     const syncUi = () => {
@@ -4123,4 +4172,78 @@ function initAuditBadges() {
   };
   window.addEventListener('resize', repositionActive);
   window.addEventListener('scroll', repositionActive, { passive: true });
+}
+
+function initDemoActionTriggers() {
+  document.querySelectorAll('[data-pill-group]').forEach(group => {
+    const items = Array.from(group.querySelectorAll('.btn-group-item'));
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        items.forEach(b => {
+          const isTarget = b === item;
+          b.classList.toggle('active', isTarget);
+          b.setAttribute('aria-pressed', String(isTarget));
+        });
+      });
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-demo-toast]');
+    if (!trigger) return;
+    const copyVal = trigger.getAttribute('data-demo-copy');
+    if (copyVal && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyVal).catch(() => {});
+    }
+    const msg = trigger.getAttribute('data-demo-toast');
+    const tone = trigger.getAttribute('data-demo-toast-tone') || 'neutral';
+    const persistent = trigger.getAttribute('data-demo-toast-persistent') === 'true';
+    if (msg && typeof window.showToast === 'function') {
+      window.showToast(msg, tone, persistent);
+    }
+  });
+
+  document.addEventListener('change', (e) => {
+    const sw = e.target.closest('[data-demo-switch-toast]');
+    if (!sw) return;
+    const msg = sw.checked
+      ? sw.getAttribute('data-toast-on')
+      : sw.getAttribute('data-toast-off');
+    if (msg && typeof window.showToast === 'function') {
+      window.showToast(msg, sw.checked ? 'brand' : 'neutral', false);
+    }
+  });
+}
+
+function initAvatarFallbacks() {
+  const applyFallback = (img) => {
+    const avatar = img.closest('.avatar');
+    if (!avatar || img.dataset.fallbackApplied === 'true') return;
+    img.dataset.fallbackApplied = 'true';
+    img.hidden = true;
+    const explicitInitials = avatar.getAttribute('data-avatar-initials');
+    const cleanAlt = (img.getAttribute('alt') || '')
+      .replace(/^(foto|penghuni|profil|avatar)\s+/i, '')
+      .trim();
+    const parts = cleanAlt.split(/\s+/).filter(Boolean);
+    const derived = parts.length >= 2
+      ? (parts[0][0] + parts[1][0]).toUpperCase()
+      : (cleanAlt.slice(0, 2) || 'RK').toUpperCase();
+    avatar.classList.add('avatar-initials-neutral');
+    if (!avatar.querySelector('.avatar-fallback-label')) {
+      const span = document.createElement('span');
+      span.className = 'avatar-fallback-label';
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = explicitInitials || derived;
+      avatar.appendChild(span);
+    }
+  };
+
+  document.querySelectorAll('.avatar img').forEach(img => {
+    if (img.complete && img.naturalWidth === 0) {
+      applyFallback(img);
+    } else {
+      img.addEventListener('error', () => applyFallback(img), { once: true });
+    }
+  });
 }

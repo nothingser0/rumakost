@@ -4,7 +4,7 @@
    Benchmark: Estify Real Estate Dashboard (01-dashboard-flat.png & 03-mobile-view.png)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
   /* Brand Palette (ref-03 Kunci Rumah) */
@@ -28,8 +28,8 @@
 
   /* Typography Colors (04-typography-sheet.png) */
   --color-text-primary: #000000;
-  --color-text-secondary: #64748B;
-  --color-text-muted: #94A3B8;
+  --color-text-secondary: #475569;
+  --color-text-muted: #475569;
   --color-text-inverse: #FFFFFF;
 
   /* Semantic Status Palette (Pure 4-Color Architecture: Orange, Black, Neutral, Red Void) */
@@ -81,6 +81,10 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -216,7 +220,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--color-canvas);
+  border: none;
+  box-shadow: 0 0 0 2px var(--color-canvas);
 }
 
 .user-profile-pill {
@@ -225,7 +230,8 @@ a {
   gap: 0.75rem;
   padding: 0.375rem 0.875rem 0.375rem 0.375rem;
   background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   border-radius: var(--radius-pill);
   cursor: pointer;
 }
@@ -309,13 +315,16 @@ a {
   pointer-events: none;
 }
 
-/* Primary Action: Flat Solid Warm Orange */
+/* Primary Action: Flat Solid Warm Orange (#F97316 -> #EA580C -> #C2410C) */
 .btn-primary {
   background-color: var(--color-brand);
   color: #FFFFFF;
 }
 .btn-primary:hover {
   background-color: var(--color-brand-hover);
+}
+.btn-primary:active {
+  background-color: #C2410C;
 }
 
 /* Secondary Action: Flat Solid White */
@@ -326,6 +335,9 @@ a {
 }
 .btn-secondary:hover {
   background-color: var(--color-surface-hover);
+}
+.btn-secondary:active {
+  background-color: #F1F5F9;
 }
 
 /* Solid Dark Pill: Pure Black (#000000) with .btn-black legacy alias */
@@ -339,10 +351,10 @@ a {
   background-color: var(--color-dark-hover);
 }
 
-/* Subtle Tone: Flat Soft Orange Tint */
+/* Subtle Tone: Flat Soft Orange Tint (#C2410C on #FFF7ED 4.88:1 WCAG AA) */
 .btn-subtle {
   background-color: var(--color-brand-subtle);
-  color: var(--color-brand-hover);
+  color: #C2410C;
 }
 .btn-subtle:hover {
   background-color: #FFEDD5;
@@ -373,8 +385,8 @@ a {
   min-width: 0;
   width: 100%;
   background-color: #F8FAFC;
-  border: 1px dashed #CBD5E1;
-  border-radius: 16px;
+  border: none;
+  border-radius: 20px;
   padding: 1.25rem;
   overflow-x: auto;
 }
@@ -419,14 +431,18 @@ a {
   padding-right: 0.5rem;
 }
 
-.btn-primary.is-hover-preview,
-.btn-primary.is-active-preview {
+.btn-primary.is-hover-preview {
   background-color: var(--color-brand-hover);
 }
+.btn-primary.is-active-preview {
+  background-color: #C2410C;
+}
 
-.btn-secondary.is-hover-preview,
-.btn-secondary.is-active-preview {
+.btn-secondary.is-hover-preview {
   background-color: var(--color-surface-hover);
+}
+.btn-secondary.is-active-preview {
+  background-color: #F1F5F9;
 }
 
 .btn-solid-dark.is-hover-preview,
@@ -535,7 +551,7 @@ a {
   color: #000000;
 }
 
-/* Arrow Oranye: Default Oranye -> Hover Oranye Gelap */
+/* Arrow Oranye: Default Oranye -> Hover Oranye Gelap -> Active */
 .circle-arrow-btn.arrow-orange,
 .circle-arrow-btn.on-orange {
   background-color: var(--color-brand);
@@ -546,11 +562,16 @@ a {
 .circle-arrow-btn.on-orange:hover {
   background-color: var(--color-brand-hover);
 }
+.circle-arrow-btn.arrow-orange:active,
+.circle-arrow-btn.on-orange:active {
+  background-color: #C2410C;
+}
 
 /* Segmented Pill Group (Container Halus Terintegrasi) */
 .btn-group {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   background-color: #F1F5F9;
   border-radius: var(--radius-pill);
   padding: 4px;
@@ -1110,7 +1131,8 @@ a {
   margin-left: 0.125rem;
 }
 
-.input-readonly-tag {
+.input-readonly-tag,
+.input-status-tag {
   display: inline-flex;
   align-items: center;
   padding: 0.125rem 0.5rem;
@@ -1153,7 +1175,11 @@ a {
   justify-content: center;
   border-radius: var(--radius-pill);
   flex-shrink: 0;
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.input-icon-btn:active {
+  transform: scale(0.98);
 }
 
 .input-icon-btn:hover {
@@ -1353,7 +1379,9 @@ a {
 .pill-input-box.is-disabled input,
 .pill-input-box input:disabled,
 .pill-input-box.is-disabled .input-readonly-tag,
-.pill-input-box:has(input:disabled) .input-readonly-tag {
+.pill-input-box:has(input:disabled) .input-readonly-tag,
+.pill-input-box.is-disabled .input-status-tag,
+.pill-input-box:has(input:disabled) .input-status-tag {
   color: #475569 !important;
   cursor: not-allowed;
   pointer-events: none;
@@ -1553,7 +1581,9 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 .form-surface-white .pill-input-box.is-disabled .input-readonly-tag,
-.form-surface-white .pill-input-box:has(input:disabled) .input-readonly-tag {
+.form-surface-white .pill-input-box:has(input:disabled) .input-readonly-tag,
+.form-surface-white .pill-input-box.is-disabled .input-status-tag,
+.form-surface-white .pill-input-box:has(input:disabled) .input-status-tag {
   background-color: #FFFFFF;
   color: #475569 !important;
 }
@@ -1730,7 +1760,7 @@ input[type="search"]::-webkit-search-decoration {
   left: 0;
   width: min(320px, calc(100vw - 3rem));
   background-color: #FFFFFF;
-  border: 1px solid var(--color-border);
+  border: none;
   border-radius: 20px;
   box-shadow: var(--shadow-dropdown);
   padding: 1.25rem;
@@ -1865,16 +1895,20 @@ input[type="search"]::-webkit-search-decoration {
 .datepicker-day.is-today:not(.is-selected) {
   border: none;
   background-color: #FFF7ED;
-  box-shadow: inset 0 0 0 1.5px var(--color-brand);
+  box-shadow: inset 0 0 0 1.5px var(--color-brand-hover);
   color: #C2410C;
   font-weight: 600;
 }
 
 .datepicker-day.is-selected {
-  background: linear-gradient(135deg, #FF8A24 0%, #F97316 100%);
+  background: var(--color-dark-solid);
   color: #FFFFFF !important;
   font-weight: 700;
   box-shadow: none;
+}
+
+.datepicker-day.is-selected:hover {
+  background: var(--color-dark-hover);
 }
 
 .datepicker-footer {
@@ -1883,10 +1917,12 @@ input[type="search"]::-webkit-search-decoration {
   justify-content: space-between;
   margin-top: 0.75rem;
   padding-top: 0.625rem;
-  border-top: 1px solid #F1F5F9;
+  border: none;
+  box-shadow: inset 0 1px 0 #F1F5F9;
 }
 
 .datepicker-today-btn {
+  position: relative;
   background-color: #FFF7ED;
   color: #C2410C;
   border: none;
@@ -1896,14 +1932,33 @@ input[type="search"]::-webkit-search-decoration {
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.datepicker-today-btn::after,
+.datepicker-clear-btn::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
 }
 
 .datepicker-today-btn:hover {
   background-color: #FFEDD5;
 }
 
+.datepicker-today-btn:active,
+.datepicker-clear-btn:active {
+  transform: scale(0.98);
+}
+
+.datepicker-today-btn:focus-visible,
+.datepicker-clear-btn:focus-visible {
+  outline: 2px solid var(--color-brand-hover);
+  outline-offset: 2px;
+}
+
 .datepicker-clear-btn {
+  position: relative;
   background: transparent;
   color: #475569;
   border: none;
@@ -1911,8 +1966,9 @@ input[type="search"]::-webkit-search-decoration {
   font-size: 0.75rem;
   font-weight: 500;
   padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .datepicker-clear-btn:hover {
@@ -1966,11 +2022,16 @@ input[type="search"]::-webkit-search-decoration {
   color: #FFFFFF !important;
   background-color: var(--color-brand) !important;
   cursor: pointer;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .compact-file-upload .btn:hover {
   background-color: var(--color-brand-hover) !important;
+}
+
+.compact-file-upload .btn:active {
+  background-color: #C2410C !important;
+  transform: scale(0.98);
 }
 
 .dropzone-card {
@@ -2274,7 +2335,7 @@ input[type="search"]::-webkit-search-decoration {
 
 /* Solid Pure 4-Color Badge Modifiers (Oranye, Putih, Hitam .badge-dark, Merah — High-Emphasis Pill Extension) */
 .badge-brand.is-solid {
-  background-color: var(--color-brand); /* #F97316 White-on-Orange (2.80:1, senada .card-bento-pill.is-brand) */
+  background-color: var(--color-brand); /* #F97316 White-on-Orange (Brand Exception, senada .card-bento-pill.is-brand) */
   color: #FFFFFF;
 }
 
@@ -3377,7 +3438,7 @@ button.badge.badge-destructive:focus-visible,
   border-radius: var(--radius-pill);
   background-color: #C2410C;
   color: #FFFFFF;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1;
   display: inline-flex;
@@ -4226,7 +4287,7 @@ button.card-base.is-selected:focus-visible {
 }
 
 .osler-vfill.is-brand {
-  background: linear-gradient(180deg, #F46812 0%, #EA580C 100%);
+  background: linear-gradient(180deg, #F97316 0%, #EA580C 100%);
 }
 
 /* Pattern 2: 7 Weekly Status Rings (osler Sleep style) */
@@ -4311,8 +4372,7 @@ button.card-base.is-selected:focus-visible {
 
 /* CMP-11 (3): Standard Content Card (SCR-006 — White Flat x Bento Minimalis, Zero Dot-Matrix) */
 .card-bento-tile.is-warm {
-  background-color: var(--color-brand-subtle); /* #FFF7ED */
-  background-image: var(--gradient-whisper-brand);
+  background-color: var(--color-brand-subtle); /* #FFF7ED solid datar */
 }
 
 .card-bento-sub {
@@ -5030,7 +5090,7 @@ button.card-base.is-selected:focus-visible {
   display: block;
   font-size: var(--font-size-caption);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.94);
+  color: #FFFFFF;
   letter-spacing: 0.01em;
 }
 
@@ -5045,7 +5105,7 @@ button.card-base.is-selected:focus-visible {
 
 .hero-orange-desc {
   font-size: var(--font-size-small);
-  color: rgba(255, 255, 255, 0.96);
+  color: #FFFFFF;
   font-weight: 500;
   line-height: 1.5;
   margin: 0.5rem 0 0;
@@ -5825,7 +5885,7 @@ button.card-list-row.is-interactive.is-brand:focus-visible .circle-arrow-btn.on-
 }
 
 .auth-inline-link:hover {
-  color: var(--color-brand-hover);
+  color: #9A3412;
   text-decoration: underline;
 }
 
@@ -6387,18 +6447,15 @@ button.card-list-row.is-interactive.is-brand:focus-visible .circle-arrow-btn.on-
   border: none;
   border-radius: 14px;
   background-color: var(--color-brand-subtle);
-  background-image: var(--gradient-whisper-brand);
   transition: background-color var(--transition-fast);
 }
 
 .checklist-row:hover:not(.is-disabled):not(.is-checked) {
   background-color: #FFEDD5;
-  background-image: none;
 }
 
 .checklist-row.is-checked {
   background-color: #F8FAFC;
-  background-image: none;
 }
 
 .checklist-row.is-checked:hover:not(.is-disabled) {
@@ -6875,17 +6932,14 @@ button.card-list-row.is-interactive.is-brand:focus-visible .circle-arrow-btn.on-
 
 .table-estify tbody tr[data-status="overdue"] td {
   background-color: var(--color-error-bg);
-  background-image: linear-gradient(180deg, #FFFBFB 0%, #FEF2F2 100%);
 }
 
 .table-estify tbody tr[data-status="overdue"]:hover td {
   background-color: var(--color-error-hover);
-  background-image: none;
 }
 
 .table-estify tbody tr.is-row-selected:not(.table-empty-row) td {
   background-color: var(--color-brand-subtle);
-  background-image: linear-gradient(180deg, #FFFBF7 0%, #FFF7ED 100%);
 }
 
 .table-estify th.table-check-col,
@@ -7350,7 +7404,6 @@ button.card-list-row.is-interactive.is-brand:focus-visible .circle-arrow-btn.on-
 
 .table-ledger-footer.is-whisper {
   background-color: var(--color-brand-subtle);
-  background-image: var(--gradient-whisper-brand);
   box-shadow: none;
 }
 
@@ -7433,11 +7486,9 @@ button.card-list-row.is-interactive.is-brand:focus-visible .circle-arrow-btn.on-
   }
   .table-estify tbody tr[data-status="overdue"] {
     background-color: var(--color-error-bg);
-    background-image: var(--gradient-whisper-error);
   }
   .table-estify tbody tr.is-row-selected {
     background-color: var(--color-brand-subtle);
-    background-image: var(--gradient-whisper-brand);
   }
   .table-estify tbody tr:not(.table-empty-row) td,
   .table-estify tbody tr[data-status="overdue"] td,
@@ -7653,7 +7704,7 @@ body.is-modal-open {
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .modal-close-btn::after {
@@ -7665,6 +7716,10 @@ body.is-modal-open {
 .modal-close-btn:hover {
   background-color: #E2E8F0;
   color: #000000;
+}
+
+.modal-close-btn:active {
+  transform: scale(0.98);
 }
 
 .modal-close-btn:focus-visible {
@@ -7898,7 +7953,7 @@ body.is-modal-open {
   justify-content: center;
   flex-shrink: 0;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .toast-close-btn::after {
@@ -7910,6 +7965,10 @@ body.is-modal-open {
 .toast-close-btn:hover {
   background-color: #F1F5F9;
   color: #000000;
+}
+
+.toast-close-btn:active {
+  transform: scale(0.98);
 }
 
 .toast-close-btn:focus-visible {
@@ -8031,7 +8090,6 @@ body.is-modal-open {
 
 .empty-state.is-error {
   background-color: var(--color-error-bg);
-  background-image: var(--gradient-whisper-error);
 }
 
 .empty-state.is-subtle {
@@ -8150,7 +8208,7 @@ body.is-modal-open {
   border-radius: var(--radius-pill);
   background-color: var(--color-brand-subtle);
   color: #C2410C;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -8596,7 +8654,7 @@ mark.search-highlight {
 }
 
 .search-row-arrow {
-  color: #94A3B8;
+  color: #64748B;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -8771,7 +8829,7 @@ mark.search-highlight {
 
 .search-hero-desc {
   font-size: var(--font-size-small);
-  color: rgba(255, 255, 255, 0.94);
+  color: #FFFFFF;
   font-weight: 500;
   line-height: 1.5;
   max-width: 500px;
@@ -8845,15 +8903,6 @@ mark.search-highlight {
   border-radius: 18px;
   overflow: hidden;
   background: linear-gradient(135deg, #FFFBF7 0%, #F1F5F9 100%);
-}
-
-.search-photo-cover::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 46%;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 100%);
-  pointer-events: none;
 }
 
 .search-photo-hero-img {
@@ -9755,7 +9804,7 @@ mark.search-highlight {
     radial-gradient(ellipse 45% 90% at 4% 100%, rgba(203, 213, 225, 0.22) 0%, transparent 65%);
   background-size: 100% 100%, 100% 100%;
   border-radius: var(--radius-card);
-  border: 1px solid var(--color-border);
+  border: none;
   padding: 1.75rem 2rem;
   margin-bottom: 2rem;
   box-shadow: var(--shadow-card);
@@ -9773,8 +9822,9 @@ mark.search-highlight {
   width: 320px;
   height: 320px;
   border-radius: 50%;
-  border: 1.5px solid rgba(249, 115, 22, 0.12);
+  border: none;
   box-shadow:
+    inset 0 0 0 1.5px rgba(249, 115, 22, 0.12),
     0 0 0 42px rgba(249, 115, 22, 0.025),
     0 0 0 43.5px rgba(249, 115, 22, 0.08);
   pointer-events: none;
@@ -9793,8 +9843,8 @@ mark.search-highlight {
 .showcase-canvas {
   background-color: var(--color-canvas);
   padding: 1.75rem;
-  border-radius: var(--radius-inner);
-  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  border: none;
 }
 
 .showcase-canvas.is-borderless {
@@ -9809,7 +9859,7 @@ mark.search-highlight {
 .cmp-card {
   background: var(--color-surface);
   border-radius: var(--radius-card);
-  border: 1px solid var(--color-border);
+  border: none;
   padding: 2rem;
   margin-bottom: 2rem;
   box-shadow: var(--shadow-card);
@@ -9832,7 +9882,7 @@ mark.search-highlight {
 }
 
 .cmp-badge {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.75rem;
   font-weight: 700;
   background: #F1F5F9;
@@ -9841,6 +9891,54 @@ mark.search-highlight {
   border-radius: 6px;
   display: inline-block;
   margin-bottom: 0.5rem;
+}
+
+.cmp-row-divider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 0;
+  border: none;
+  box-shadow: inset 0 -1px 0 #F1F5F9;
+}
+
+.cmp-row-divider:last-child {
+  box-shadow: none;
+}
+
+.card-legend-dot.is-brand {
+  background-color: var(--color-brand);
+}
+
+.is-interactive-cursor {
+  cursor: pointer;
+}
+
+.pill-input-box.datepicker-trigger {
+  padding-right: 0.75rem;
+  cursor: pointer;
+}
+
+.pill-input-box.is-search.is-demo-search {
+  padding-left: 1rem;
+  padding-right: 0.25rem;
+}
+
+.datepicker-trigger-icon {
+  color: var(--color-brand-hover);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cmp-popover-card-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 .cmp-title {

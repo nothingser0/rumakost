@@ -16,7 +16,7 @@
     <div class="tier-header">
       <div class="flex items-center gap-4">
         <a href="../components/index.html" class="flex items-center gap-3" aria-label="RumaKost" style="text-decoration:none;flex-shrink:0">
-          <img src="../../../assets/logo/favicon.svg" alt="" style="width:38px;height:38px;display:block">
+          <img src="../../../assets/logo/favicon.svg" width="38" height="38" alt="Logo RumaKost" style="display:block">
           <span style="font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:-0.03em;line-height:1;color:#000000">Ruma<span style="color:#F97316">Kost</span></span>
         </a>
         <div style="width:1px;height:32px;background:#E2E8F0;flex-shrink:0"></div>
@@ -82,18 +82,18 @@
           <div class="input-wrapper" style="margin-bottom:0">
             <label for="ff-kyc-locked">Nomor Induk Kependudukan (Disabled)</label>
             <input id="ff-kyc-locked" class="input-pill tabular" type="text" value="3171012345670001 — Terverifikasi" disabled aria-describedby="ff-kyc-hint">
-            <span id="ff-kyc-hint" class="input-hint">Nonaktif total (<code>#F1F5F9</code> di atas permukaan putih <code>#FFFFFF</code>).</span>
+            <span id="ff-kyc-hint" class="input-hint">Nonaktif total; kolom dikunci dan tidak dapat diubah oleh staf cabang.</span>
           </div>
 
           <div class="input-wrapper" style="margin-bottom:0">
             <label id="lbl-ff-checkin" for="ff-checkin-trigger">Tanggal Mulai Sewa <span class="required" aria-hidden="true">*</span></label>
             <div class="datepicker-container" id="ff-checkin-picker">
-              <div id="ff-checkin-trigger" class="pill-input-box datepicker-trigger" tabindex="0" role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-required="true" aria-controls="ff-checkin-popover" aria-labelledby="lbl-ff-checkin ff-checkin-sr" aria-describedby="ff-checkin-hint" style="padding-right:0.75rem;cursor:pointer">
+              <div id="ff-checkin-trigger" class="pill-input-box datepicker-trigger" tabindex="0" role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-required="true" aria-controls="ff-checkin-popover" aria-labelledby="lbl-ff-checkin ff-checkin-sr" aria-describedby="ff-checkin-hint">
                 <span id="ff-checkin-sr" class="sr-only datepicker-sr-value">Rabu, 25 Nov 2026</span>
-                <input id="ff-checkin-display" class="datepicker-display tabular" type="text" placeholder="Pilih tanggal mulai sewa..." value="Rabu, 25 Nov 2026" readonly tabindex="-1" aria-hidden="true" style="cursor:pointer">
+                <input id="ff-checkin-display" class="datepicker-display tabular is-interactive-cursor" type="text" placeholder="Pilih tanggal mulai sewa..." value="Rabu, 25 Nov 2026" readonly tabindex="-1" aria-hidden="true">
                 <input id="ff-checkin-input" class="datepicker-value" type="hidden" value="2026-11-25">
-                <span aria-hidden="true" style="color:var(--color-brand);display:flex;align-items:center;flex-shrink:0">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span class="datepicker-trigger-icon" aria-hidden="true">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </span>
               </div>
               <div id="ff-checkin-popover" class="datepicker-popover" role="dialog" aria-modal="false" aria-label="Kalender Tanggal Mulai Sewa">
@@ -135,7 +135,7 @@
               <div class="input-wrapper">
                 <div class="pill-input-box is-disabled">
                   <input id="ff-policy-bank" class="tabular" type="text" value="BCA • 5210-8842-19 (RumaKost Cilandak)" disabled aria-describedby="ff-policy-bank-hint">
-                  <span class="input-readonly-tag">Terverifikasi</span>
+                  <span class="input-status-tag">Terverifikasi</span>
                 </div>
               </div>
             </div>
@@ -183,9 +183,9 @@
               <label id="ff-branch-label" for="ff-branch-trigger">Cabang Properti Penempatan <span class="required" aria-hidden="true">*</span></label>
               <div class="custom-select-wrapper" id="ff-branch-select-wrap">
                 <div id="ff-branch-trigger" class="pill-input-box select-trigger" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-required="true" aria-controls="ff-branch-listbox" aria-labelledby="ff-branch-label" aria-describedby="ff-branch-hint">
-                  <svg class="select-prefix-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 21h18M3 7v14M21 7v14M6 11h.01M6 15h.01M10 11h.01M10 15h.01M14 11h.01M14 15h.01M18 11h.01M18 15h.01M9 21V3h6v18"/></svg>
+                  <svg class="select-prefix-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 7v14M21 7v14M6 11h.01M6 15h.01M10 11h.01M10 15h.01M14 11h.01M14 15h.01M18 11h.01M18 15h.01M9 21V3h6v18"/></svg>
                   <input id="ff-branch-select" class="select-display" type="text" placeholder="Pilih cabang properti..." readonly tabindex="-1" aria-hidden="true" style="cursor:pointer">
-                  <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="6 9 12 15 18 9"/></svg>
+                  <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </div>
                 <input type="hidden" name="ff_branch" class="select-value" value="" required data-error-msg="Cabang properti penempatan wajib dipilih.">
                 <div id="ff-branch-listbox" class="select-popover" role="listbox" aria-labelledby="ff-branch-label">
@@ -289,14 +289,14 @@
                 </div>
                 <h3 class="card-title">Okupansi Cabang</h3>
               </div>
-              <button type="button" class="circle-arrow-btn on-header" aria-label="Buka laporan detail okupansi cabang" title="Detail Okupansi" onclick="showToast('Membuka laporan detail okupansi cabang Cilandak.', 'brand', false)">
+              <button type="button" class="circle-arrow-btn on-header" aria-label="Buka laporan detail okupansi cabang" title="Detail Okupansi" data-demo-toast="Membuka laporan detail okupansi cabang Cilandak." data-demo-toast-tone="brand">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
               </button>
             </header>
             <div class="card-content" style="padding-bottom:1.5rem">
               <div class="card-insight-strip">
                 <span class="card-insight-icon" aria-hidden="true">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                 </span>
                 <span>Keterisian cabang Cilandak <strong>92%</strong> — melampaui target 85% bulan ini.</span>
               </div>
@@ -324,7 +324,10 @@
                 <div class="card-bento-tile">
                   <div class="card-bento-head">
                     <span class="card-bento-label">Kamar Terisi</span>
-                    <span class="card-bento-pill is-brand tabular">+2 ↗</span>
+                    <span class="card-bento-pill is-brand tabular">
+                      +2
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </span>
                   </div>
                   <div class="card-bento-val tabular">22</div>
                 </div>
@@ -414,7 +417,7 @@
             <footer class="card-footer is-recessed">
               <div class="card-legend">
                 <span class="card-legend-item">
-                  <span class="card-legend-dot" style="background-color:var(--color-brand)"></span>
+                  <span class="card-legend-dot is-brand"></span>
                   Pendapatan sewa
                 </span>
                 <span class="card-legend-item">
@@ -422,9 +425,9 @@
                   Utilitas &amp; parkir
                 </span>
               </div>
-              <button type="button" class="btn btn-primary btn-sm" onclick="showToast('Membuka rekap arus kas cabang Cilandak.', 'brand', false)">
+              <button type="button" class="btn btn-primary btn-sm" data-demo-toast="Membuka rekap arus kas cabang Cilandak." data-demo-toast-tone="brand">
                 Unduh Rekap
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
               </button>
             </footer>
           </article>
@@ -487,7 +490,7 @@
                 </div>
                 <span class="kpi-gauge-title">Kamar Terisi</span>
               </div>
-              <button type="button" class="circle-arrow-btn on-header" aria-label="Buka inventaris kamar terisi" title="Lihat Detail" onclick="showToast('Membuka peta okupansi 22 dari 24 kamar aktif.', 'brand', false)">
+              <button type="button" class="circle-arrow-btn on-header" aria-label="Buka inventaris kamar terisi" title="Lihat Detail" data-demo-toast="Membuka peta okupansi 22 dari 24 kamar aktif." data-demo-toast-tone="brand">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
               </button>
             </div>
@@ -508,7 +511,7 @@
             </div>
 
             <div class="kpi-seg-trend tabular">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
               <span>+2 kamar dari bulan lalu</span>
             </div>
           </article>
@@ -522,7 +525,7 @@
                 </div>
                 <span class="kpi-gauge-title">Arus Kas Bersih</span>
               </div>
-              <button type="button" class="circle-arrow-btn on-header" aria-label="Buka laporan arus kas bersih" title="Lihat Detail" onclick="showToast('Membuka laporan Arus Kas & Target Rp 52,8 Jt.', 'neutral', false)">
+              <button type="button" class="circle-arrow-btn on-header" aria-label="Buka laporan arus kas bersih" title="Lihat Detail" data-demo-toast="Membuka laporan Arus Kas & Target Rp 52,8 Jt." data-demo-toast-tone="neutral">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
               </button>
             </div>
@@ -543,7 +546,7 @@
             </div>
 
             <div class="kpi-seg-trend tabular">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
               <span>+15% dari bulan lalu</span>
             </div>
           </article>
@@ -557,7 +560,7 @@
                 </div>
                 <span class="kpi-gauge-title">Tunggakan Sewa</span>
               </div>
-              <button type="button" class="circle-arrow-btn on-header" aria-label="Buka daftar tagihan tertunggak" title="Lihat Detail" onclick="showToast('Membuka daftar 2 tagihan jatuh tempo untuk penagihan WA.', 'error', true)">
+              <button type="button" class="circle-arrow-btn on-header" aria-label="Buka daftar tagihan tertunggak" title="Lihat Detail" data-demo-toast="Membuka daftar 2 tagihan jatuh tempo untuk penagihan WA." data-demo-toast-tone="error" data-demo-toast-persistent="true">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
               </button>
             </div>
@@ -592,11 +595,11 @@
             <div class="osler-head">
               <div class="osler-title-wrap">
                 <span class="osler-icon is-brand" aria-hidden="true">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                 </span>
                 <span class="osler-title">Tiket Perbaikan</span>
               </div>
-              <button type="button" class="osler-link-btn" onclick="showToast('Membuka 4 tiket perbaikan aktif 7 hari terakhir.', 'brand', false)">
+              <button type="button" class="osler-link-btn" data-demo-toast="Membuka 4 tiket perbaikan aktif 7 hari terakhir." data-demo-toast-tone="brand">
                 Hari ini
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
@@ -628,11 +631,11 @@
             <div class="osler-head">
               <div class="osler-title-wrap">
                 <span class="osler-icon is-neutral" aria-hidden="true">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                 </span>
                 <span class="osler-title">Verifikasi Transfer</span>
               </div>
-              <button type="button" class="osler-link-btn" onclick="showToast('Membuka 6 slip pembayaran menunggu rekonsiliasi mutasi.', 'neutral', false)">
+              <button type="button" class="osler-link-btn" data-demo-toast="Membuka 6 slip pembayaran menunggu rekonsiliasi mutasi." data-demo-toast-tone="neutral">
                 7 Hari
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
@@ -649,37 +652,37 @@
 
               <div class="osler-chart" role="img" aria-label="Status kelengkapan verifikasi transfer Senin sampai Minggu: 5 selesai, 2 menunggu">
                 <div class="osler-col" aria-hidden="true">
-                  <span class="osler-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span class="osler-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
                   <svg class="osler-mini-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#EA580C" stroke-width="2.25"/></svg>
                   <span class="osler-day">S</span>
                 </div>
                 <div class="osler-col" aria-hidden="true">
-                  <span class="osler-mark is-pending"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  <span class="osler-mark is-pending"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
                   <svg class="osler-mini-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#E2E8F0" stroke-width="2.25"/><circle cx="8" cy="8" r="5.5" fill="none" stroke="#EA580C" stroke-width="2.25" stroke-linecap="round" pathLength="100" stroke-dasharray="55 100" transform="rotate(-90 8 8)"/></svg>
                   <span class="osler-day">S</span>
                 </div>
                 <div class="osler-col" aria-hidden="true">
-                  <span class="osler-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span class="osler-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
                   <svg class="osler-mini-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#EA580C" stroke-width="2.25"/></svg>
                   <span class="osler-day">R</span>
                 </div>
                 <div class="osler-col" aria-hidden="true">
-                  <span class="osler-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span class="osler-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
                   <svg class="osler-mini-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#EA580C" stroke-width="2.25"/></svg>
                   <span class="osler-day">K</span>
                 </div>
                 <div class="osler-col" aria-hidden="true">
-                  <span class="osler-mark is-pending"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  <span class="osler-mark is-pending"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
                   <svg class="osler-mini-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#E2E8F0" stroke-width="2.25"/><circle cx="8" cy="8" r="5.5" fill="none" stroke="#EA580C" stroke-width="2.25" stroke-linecap="round" pathLength="100" stroke-dasharray="65 100" transform="rotate(-90 8 8)"/></svg>
                   <span class="osler-day">J</span>
                 </div>
                 <div class="osler-col" aria-hidden="true">
-                  <span class="osler-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span class="osler-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
                   <svg class="osler-mini-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#EA580C" stroke-width="2.25"/></svg>
                   <span class="osler-day">S</span>
                 </div>
                 <div class="osler-col" aria-hidden="true">
-                  <span class="osler-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span class="osler-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
                   <svg class="osler-mini-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#EA580C" stroke-width="2.25"/></svg>
                   <span class="osler-day">M</span>
                 </div>
@@ -692,11 +695,11 @@
             <div class="osler-head">
               <div class="osler-title-wrap">
                 <span class="osler-icon is-error" aria-hidden="true">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                 </span>
                 <span class="osler-title">Prioritas Penagihan</span>
               </div>
-              <button type="button" class="osler-link-btn" onclick="showToast('Membuka antrean 2 tagihan prioritas pengingat WhatsApp.', 'error', true)">
+              <button type="button" class="osler-link-btn" data-demo-toast="Membuka antrean 2 tagihan prioritas pengingat WhatsApp." data-demo-toast-tone="error" data-demo-toast-persistent="true">
                 H+3
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
@@ -768,14 +771,14 @@
               <div class="access-strip">
                 <div class="access-strip-lead">
                   <span class="card-insight-icon" aria-hidden="true">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
                   </span>
                   <div style="min-width:0">
                     <span class="access-strip-label">Wi-Fi Kamar 102</span>
                     <span class="access-strip-code">Rumakost_102 • ruma2026</span>
                   </div>
                 </div>
-                <button type="button" class="kivo-copy-btn is-on-warm" onclick="navigator.clipboard?.writeText('ruma2026'); showToast('Sandi Wi-Fi ruma2026 berhasil disalin.', 'brand', false)">Salin Sandi</button>
+                <button type="button" class="kivo-copy-btn is-on-warm" data-demo-copy="ruma2026" data-demo-toast="Sandi Wi-Fi ruma2026 berhasil disalin." data-demo-toast-tone="brand">Salin Sandi</button>
               </div>
 
               <div class="card-bento-3">
@@ -808,9 +811,9 @@
 
             <footer class="card-footer">
               <span class="text-caption text-muted tabular">Kontrak #KTR-102</span>
-              <button type="button" class="btn btn-black btn-sm" onclick="showToast('Membuka dokumen kontrak sewa digital.', 'neutral', false)">
+              <button type="button" class="btn btn-black btn-sm" data-demo-toast="Membuka dokumen kontrak sewa digital." data-demo-toast-tone="neutral">
                 Lihat Kontrak
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
               </button>
             </footer>
           </article>
@@ -829,7 +832,7 @@
               </div>
               <div class="card-header-actions">
                 <span class="badge badge-neutral badge-sm tabular">Periode 6 / 12</span>
-                <button type="button" class="circle-arrow-btn on-header" aria-label="Buka ringkasan kontrak Kamar 101" title="Lihat Detail" onclick="showToast('Membuka ringkasan kontrak Kamar 101.', 'brand', false)">
+                <button type="button" class="circle-arrow-btn on-header" aria-label="Buka ringkasan kontrak Kamar 101" title="Lihat Detail" data-demo-toast="Membuka ringkasan kontrak Kamar 101." data-demo-toast-tone="brand">
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </button>
               </div>
@@ -861,9 +864,9 @@
 
             <footer class="card-footer">
               <span class="text-caption text-muted">Rekening Resmi • Terverifikasi</span>
-              <button type="button" class="btn btn-primary btn-sm" onclick="showToast('Membuka rincian tagihan &amp; kwitansi Kamar 101.', 'brand', false)">
+              <button type="button" class="btn btn-primary btn-sm" data-demo-toast="Membuka rincian tagihan &amp; kwitansi Kamar 101." data-demo-toast-tone="brand">
                 Detail Tagihan
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
               </button>
             </footer>
           </article>
@@ -875,11 +878,11 @@
         <div class="room-tile-grid">
 
           <!-- Tile 1: Terisi (Occupied) -->
-          <button type="button" class="card-base is-interactive room-tile" onclick="showToast('Membuka detail Kamar 101 • Budi Santoso.', 'neutral', false)">
+          <button type="button" class="card-base is-interactive room-tile" data-demo-toast="Membuka detail Kamar 101 • Budi Santoso." data-demo-toast-tone="neutral">
             <div class="room-tile-top">
               <div class="room-tile-lead">
                 <span class="room-tile-thumb" aria-hidden="true">
-                  <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=640&h=400&fit=crop" alt="" loading="lazy">
+                  <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=640&h=400&fit=crop" width="640" height="400" alt="" loading="lazy">
                 </span>
                 <div class="room-tile-id">
                   <span class="room-tile-num tabular">101</span>
@@ -907,11 +910,11 @@
           </button>
 
           <!-- Tile 2: Siap Huni (Available — Gradien Oranye Lembut + Thumbnail) -->
-          <button type="button" class="card-base is-interactive room-tile is-available" onclick="showToast('Membuka detail Kamar 102 • Siap Huni.', 'brand', false)">
+          <button type="button" class="card-base is-interactive room-tile is-available" data-demo-toast="Membuka detail Kamar 102 • Siap Huni." data-demo-toast-tone="brand">
             <div class="room-tile-top">
               <div class="room-tile-lead">
                 <span class="room-tile-thumb" aria-hidden="true">
-                  <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=640&h=400&fit=crop" alt="" loading="lazy">
+                  <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=640&h=400&fit=crop" width="640" height="400" alt="" loading="lazy">
                 </span>
                 <div class="room-tile-id">
                   <span class="room-tile-num tabular">102</span>
@@ -939,7 +942,7 @@
           </button>
 
           <!-- Tile 3: Pembersihan (Fallback Icon Visual + Progress Bar) -->
-          <button type="button" class="card-base is-interactive room-tile" onclick="showToast('Membuka checklist housekeeping Kamar 103.', 'neutral', false)">
+          <button type="button" class="card-base is-interactive room-tile" data-demo-toast="Membuka checklist housekeeping Kamar 103." data-demo-toast-tone="neutral">
             <div class="room-tile-top">
               <div class="room-tile-lead">
                 <span class="room-tile-thumb is-neutral" aria-hidden="true">
@@ -974,11 +977,11 @@
           </button>
 
           <!-- Tile 4: Dipesan (Booked w/ Architecture Photo) -->
-          <button type="button" class="card-base is-interactive room-tile" onclick="showToast('Membuka reservasi Kamar 104 • Nadia Putri.', 'neutral', false)">
+          <button type="button" class="card-base is-interactive room-tile" data-demo-toast="Membuka reservasi Kamar 104 • Nadia Putri." data-demo-toast-tone="neutral">
             <div class="room-tile-top">
               <div class="room-tile-lead">
                 <span class="room-tile-thumb" aria-hidden="true">
-                  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=640&h=400&fit=crop" alt="" loading="lazy">
+                  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=640&h=400&fit=crop" width="640" height="400" alt="" loading="lazy">
                 </span>
                 <div class="room-tile-id">
                   <span class="room-tile-num tabular">104</span>
@@ -1006,7 +1009,7 @@
           </button>
 
           <!-- Tile 5: Perbaikan (Maintenance — Gradien Merah Void Lembut + Ikon SLA) -->
-          <button type="button" class="card-base is-interactive room-tile is-maintenance" onclick="showToast('Membuka tiket SLA Kamar 201 • Servis AC.', 'error', true)">
+          <button type="button" class="card-base is-interactive room-tile is-maintenance" data-demo-toast="Membuka tiket SLA Kamar 201 • Servis AC." data-demo-toast-tone="error" data-demo-toast-persistent="true">
             <div class="room-tile-top">
               <div class="room-tile-lead">
                 <span class="room-tile-thumb is-error" aria-hidden="true">
@@ -1037,11 +1040,11 @@
           </button>
 
           <!-- Tile 6: Terisi (Menunggu Tagihan H-3 Tempo) -->
-          <button type="button" class="card-base is-interactive room-tile" onclick="showToast('Membuka detail Kamar 202 • Dimas Pratama (Tempo H-3).', 'brand', false)">
+          <button type="button" class="card-base is-interactive room-tile" data-demo-toast="Membuka detail Kamar 202 • Dimas Pratama (Tempo H-3)." data-demo-toast-tone="brand">
             <div class="room-tile-top">
               <div class="room-tile-lead">
                 <span class="room-tile-thumb" aria-hidden="true">
-                  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=640&h=400&fit=crop" alt="" loading="lazy">
+                  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=640&h=400&fit=crop" width="640" height="400" alt="" loading="lazy">
                 </span>
                 <div class="room-tile-id">
                   <span class="room-tile-num tabular">202</span>
@@ -1107,7 +1110,7 @@
                   <span class="hero-pop-kpi-label" data-hero-field="revenueLabel">Pendapatan Nov</span>
                   <div class="hero-pop-kpi-val tabular" data-hero-field="revenueVal">Rp 52,8 Jt</div>
                   <span class="badge badge-brand badge-sm hero-pop-status-pill tabular">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                     <span data-hero-field="revenueTrend">+8,4% vs Okt</span>
                   </span>
                 </div>
@@ -1123,19 +1126,19 @@
                 <circle cx="402" cy="58" r="16" fill="#FFF7ED" fill-opacity="0.14"/>
               </svg>
             </div>
-            <img class="hero-pop-cutout" src="../../../assets/images/hero-kost-building.png" alt="Render bangunan properti Rumakost Cilandak Executive" loading="lazy">
+            <img class="hero-pop-cutout" src="../../../assets/images/hero-kost-building.png" width="578" height="432" alt="Render bangunan properti Rumakost Cilandak Executive" loading="lazy">
 
             <div class="hero-pop-left-stack">
               <div class="hero-pop-tenants">
                 <div class="avatar-group" aria-label="Ringkasan penghuni cabang">
                   <div class="avatar avatar-sm">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" alt="Foto penghuni Rina Novita" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" width="32" height="32" alt="Foto penghuni Rina Novita" loading="lazy">
                   </div>
                   <div class="avatar avatar-sm">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="Foto penghuni Budi Santoso" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" width="32" height="32" alt="Foto penghuni Budi Santoso" loading="lazy">
                   </div>
                   <div class="avatar avatar-sm">
-                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="Foto penghuni Dewi Kartika" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" width="32" height="32" alt="Foto penghuni Dewi Kartika" loading="lazy">
                   </div>
                   <div class="avatar avatar-sm avatar-counter" data-hero-field="tenantCounter" aria-label="Penghuni lainnya">+20</div>
                 </div>
@@ -1145,7 +1148,7 @@
               <button type="button" class="btn btn-solid-dark hero-pop-cta" data-hero-cta>
                 <span>Lihat Cabang</span>
                 <span class="hero-pop-cta-badge" aria-hidden="true">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </span>
               </button>
 
@@ -1183,12 +1186,12 @@
 
             <div class="hero-orange-white-sheet">
               <div class="hero-sheet-actions">
-                <button type="button" class="btn btn-primary hero-sheet-btn-primary" onclick="showToast('Menjalankan simulasi penagihan bulanan otomatis.', 'brand', false)">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><polyline points="20 6 9 17 4 12"/></svg>
+                <button type="button" class="btn btn-primary hero-sheet-btn-primary" data-demo-toast="Menjalankan simulasi penagihan bulanan otomatis." data-demo-toast-tone="brand">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                   Jalankan Simulasi
                 </button>
-                <button type="button" class="btn hero-sheet-btn-icon" aria-label="Reset pratinjau simulasi tagihan" title="Reset Simulasi" onclick="showToast('Pratinjau simulasi tagihan direset.', 'neutral', false)">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                <button type="button" class="btn hero-sheet-btn-icon" aria-label="Reset pratinjau simulasi tagihan" title="Reset Simulasi" data-demo-toast="Pratinjau simulasi tagihan direset." data-demo-toast-tone="neutral">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
                 </button>
               </div>
               <div class="hero-sheet-meta tabular">
@@ -1205,9 +1208,9 @@
         <div class="property-grid-3">
 
           <!-- Media Card 1: Siap Huni (Foto Kamar Asli) -->
-          <button type="button" class="card-base is-interactive property-card is-available" aria-label="Lihat detail Kamar 102 — Standard Single, Siap Huni" onclick="showToast('Membuka profil Kamar 102 — Standard Single.', 'brand', false)">
+          <button type="button" class="card-base is-interactive property-card is-available" aria-label="Lihat detail Kamar 102 — Standard Single, Siap Huni" data-demo-toast="Membuka profil Kamar 102 — Standard Single." data-demo-toast-tone="brand">
             <div class="property-media-box">
-              <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=640&h=400&fit=crop" alt="Interior Kamar 102 Standard Single Rumakost Cilandak" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=640&h=400&fit=crop" width="640" height="400" alt="Interior Kamar 102 Standard Single Rumakost Cilandak" loading="lazy">
               <span class="badge badge-brand badge-sm property-media-badge"><span class="badge-dot"></span>Siap Huni</span>
               <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -1216,22 +1219,22 @@
             <div class="property-body">
               <div>
                 <div class="property-loc">
-                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                   Cabang Cilandak • Lantai 1
                 </div>
                 <div class="property-title tabular">Kamar 102 — Standard Single</div>
               </div>
               <div class="property-specs tabular">
                 <span class="property-spec-item">
-                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
                   12 m²
                 </span>
                 <span class="property-spec-item">
-                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
                   Wi-Fi + AC
                 </span>
                 <span class="property-spec-item">
-                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.5 3 4 3.5 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" y1="5" x2="8" y2="7"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg>
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.5 3 4 3.5 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" y1="5" x2="8" y2="7"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg>
                   KM Dalam
                 </span>
               </div>
@@ -1246,9 +1249,9 @@
           </button>
 
           <!-- Media Card 2: Terisi (Foto Fasad Arsitektur Asli) -->
-          <button type="button" class="card-base is-interactive property-card" aria-label="Lihat detail Suite 301 — Executive Balcony, Terisi oleh Raka Mahendra" onclick="showToast('Membuka detail Suite 301 — Executive Balcony.', 'neutral', false)">
+          <button type="button" class="card-base is-interactive property-card" aria-label="Lihat detail Suite 301 — Executive Balcony, Terisi oleh Raka Mahendra" data-demo-toast="Membuka detail Suite 301 — Executive Balcony." data-demo-toast-tone="neutral">
             <div class="property-media-box">
-              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=640&h=400&fit=crop" alt="Fasad Suite 301 Executive Balcony Rumakost Cilandak" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=640&h=400&fit=crop" width="640" height="400" alt="Fasad Suite 301 Executive Balcony Rumakost Cilandak" loading="lazy">
               <span class="badge badge-dark badge-sm property-media-badge"><span class="badge-dot"></span>Terisi</span>
               <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -1257,18 +1260,18 @@
             <div class="property-body">
               <div>
                 <div class="property-loc">
-                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                   Cabang Cilandak • Lantai 3
                 </div>
                 <div class="property-title tabular">Suite 301 — Executive Balcony</div>
               </div>
               <div class="property-specs tabular">
                 <span class="property-spec-item">
-                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
                   24 m²
                 </span>
                 <span class="property-spec-item">
-                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                   Raka Mahendra
                 </span>
               </div>
@@ -1283,7 +1286,7 @@
           </button>
 
           <!-- Media Card 3: Dipesan (Fallback State Tanpa Foto / 16:10 Placeholder) -->
-          <button type="button" class="card-base is-interactive property-card" aria-label="Lihat reservasi Kamar 104 — Deluxe Queen, Dipesan oleh Nadia Putri" onclick="showToast('Membuka reservasi DP Hold Kamar 104 — Nadia Putri.', 'neutral', false)">
+          <button type="button" class="card-base is-interactive property-card" aria-label="Lihat reservasi Kamar 104 — Deluxe Queen, Dipesan oleh Nadia Putri" data-demo-toast="Membuka reservasi DP Hold Kamar 104 — Nadia Putri." data-demo-toast-tone="neutral">
             <div class="property-media-box">
               <div class="property-media-fallback">
                 <div class="icon-box icon-box-md icon-box-brand" aria-hidden="true">
@@ -1299,18 +1302,18 @@
             <div class="property-body">
               <div>
                 <div class="property-loc">
-                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                   Cabang Setiabudi • Lantai 1
                 </div>
                 <div class="property-title tabular">Kamar 104 — Deluxe Queen</div>
               </div>
               <div class="property-specs tabular">
                 <span class="property-spec-item">
-                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
                   16 m²
                 </span>
                 <span class="property-spec-item">
-                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                   Nadia Putri
                 </span>
               </div>
@@ -1345,7 +1348,7 @@
                   <p class="card-subtitle">Update real-time • Cabang Cilandak</p>
                 </div>
               </div>
-              <button type="button" class="card-header-action" onclick="showToast('Membuka seluruh antrean verifikasi &amp; otorisasi.', 'neutral', false)">
+              <button type="button" class="card-header-action" data-demo-toast="Membuka seluruh antrean verifikasi &amp; otorisasi." data-demo-toast-tone="neutral">
                 Lihat Semua
               </button>
             </header>
@@ -1358,10 +1361,10 @@
               </div>
 
               <div class="card-list">
-                <button type="button" class="card-list-row is-interactive is-urgent" onclick="showToast('Membuka antrean tiket SLA Suite 201.', 'error', true)">
+                <button type="button" class="card-list-row is-interactive is-urgent" data-demo-toast="Membuka antrean tiket SLA Suite 201." data-demo-toast-tone="error" data-demo-toast-persistent="true">
                   <div class="card-list-main">
                     <div class="icon-box icon-box-md queue-row-icon-white" aria-hidden="true">
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                     </div>
                     <div style="min-width:0">
                       <div class="card-list-title">Suite 201 • Tiket Servis AC</div>
@@ -1376,7 +1379,7 @@
                   </div>
                 </button>
 
-                <button type="button" class="card-list-row is-interactive is-brand" onclick="showToast('Membuka verifikasi bukti bayar Budi Santoso.', 'brand', false)">
+                <button type="button" class="card-list-row is-interactive is-brand" data-demo-toast="Membuka verifikasi bukti bayar Budi Santoso." data-demo-toast-tone="brand">
                   <div class="card-list-main">
                     <div class="avatar avatar-md avatar-initials-brand">BS</div>
                     <div style="min-width:0">
@@ -1392,10 +1395,10 @@
                   </div>
                 </button>
 
-                <button type="button" class="card-list-row is-interactive" onclick="showToast('Membuka otorisasi Supervisor Void #INV-2026-089.', 'neutral', false)">
+                <button type="button" class="card-list-row is-interactive" data-demo-toast="Membuka otorisasi Supervisor Void #INV-2026-089." data-demo-toast-tone="neutral">
                   <div class="card-list-main">
                     <div class="icon-box icon-box-md icon-box-dark" aria-hidden="true">
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                     </div>
                     <div style="min-width:0">
                       <div class="card-list-title">Void Kas #INV-2026-089</div>
@@ -1414,7 +1417,7 @@
 
             <footer class="card-footer">
               <span class="text-caption text-muted tabular">Target respons SLA &lt; 2 jam</span>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="showToast('Membuka filter antrean prioritas SLA.', 'neutral', false)">Tinjau Antrean</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-demo-toast="Membuka filter antrean prioritas SLA." data-demo-toast-tone="neutral">Tinjau Antrean</button>
             </footer>
           </article>
 
@@ -1479,7 +1482,7 @@
 
             <footer class="card-footer">
               <span class="text-caption text-muted">Verifikasi otomatis setelah upload</span>
-              <button type="button" class="btn btn-primary btn-sm" onclick="showToast('Membuka unggah bukti transfer #INV-2026-1102.', 'brand', false)">Unggah Bukti Bayar</button>
+              <button type="button" class="btn btn-primary btn-sm" data-demo-toast="Membuka unggah bukti transfer #INV-2026-1102." data-demo-toast-tone="brand">Unggah Bukti Bayar</button>
             </footer>
           </article>
 
@@ -1515,7 +1518,7 @@
                 <div class="notice-card-desc">Keluhan kebocoran pipa Kamar 205 melewati batas respons 4 jam dan otomatis dieskalasi ke daftar pantauan Pemilik.</div>
               </div>
             </div>
-            <button type="button" class="btn btn-destructive btn-sm notice-card-action" onclick="showToast('Membuka eskalasi tiket #TK-205.', 'error', true)">Tinjau Eskalasi</button>
+            <button type="button" class="btn btn-destructive btn-sm notice-card-action" data-demo-toast="Membuka eskalasi tiket #TK-205." data-demo-toast-tone="error" data-demo-toast-persistent="true">Tinjau Eskalasi</button>
           </div>
 
           <!-- Notice 3: Neutral / Online-First Offline Mode Notice -->
@@ -1554,7 +1557,7 @@
                 </div>
               </div>
               <label class="toggle-switch">
-                <input type="checkbox" role="switch" checked aria-label="Aktifkan katalog Sewa Kulkas Mini 90L" onchange="showToast('Katalog Sewa Kulkas Mini 90L ' + (this.checked ? 'diaktifkan.' : 'dinonaktifkan.'), this.checked ? 'brand' : 'neutral', false)">
+                <input type="checkbox" role="switch" checked aria-label="Aktifkan katalog Sewa Kulkas Mini 90L" data-demo-switch-toast data-toast-on="Katalog Sewa Kulkas Mini 90L diaktifkan." data-toast-off="Katalog Sewa Kulkas Mini 90L dinonaktifkan.">
                 <span class="toggle-slider"></span>
               </label>
             </article>
@@ -1573,7 +1576,7 @@
                 </div>
               </div>
               <label class="toggle-switch">
-                <input type="checkbox" role="switch" checked aria-label="Aktifkan katalog Layanan Laundry Bulanan" onchange="showToast('Katalog Layanan Laundry Bulanan ' + (this.checked ? 'diaktifkan.' : 'dinonaktifkan.'), this.checked ? 'brand' : 'neutral', false)">
+                <input type="checkbox" role="switch" checked aria-label="Aktifkan katalog Layanan Laundry Bulanan" data-demo-switch-toast data-toast-on="Katalog Layanan Laundry Bulanan diaktifkan." data-toast-off="Katalog Layanan Laundry Bulanan dinonaktifkan.">
                 <span class="toggle-slider"></span>
               </label>
             </article>
@@ -1614,12 +1617,12 @@
               <div class="input-wrapper">
                 <div class="input-header-row">
                   <label for="cmp11-auth-pass" style="margin-bottom:0">Kata Sandi <span class="required" aria-hidden="true">*</span></label>
-                  <button type="button" class="auth-inline-link" onclick="showToast('Tautan pemulihan kata sandi dikirim ke email terdaftar.', 'neutral', false)">Lupa sandi?</button>
+                  <button type="button" class="auth-inline-link" data-demo-toast="Tautan pemulihan kata sandi dikirim ke email terdaftar." data-demo-toast-tone="neutral">Lupa sandi?</button>
                 </div>
                 <div class="pill-input-box" style="padding-right:0.25rem">
                   <input id="cmp11-auth-pass" type="password" value="Ruma2026!" placeholder="Masukkan kata sandi" required data-error-msg="Kata sandi wajib diisi.">
                   <button type="button" class="input-icon-btn" aria-label="Tampilkan kata sandi" aria-pressed="false" data-password-toggle="cmp11-auth-pass">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                   </button>
                 </div>
               </div>
@@ -1671,7 +1674,7 @@
                     </div>
                   </div>
                 </div>
-                <button type="button" class="circle-arrow-btn on-header" aria-label="Buka laporan laba rugi konsolidasi" title="Detail Laba Rugi" onclick="showToast('Membuka laporan Laba Rugi Konsolidasi.', 'brand', false)">
+                <button type="button" class="circle-arrow-btn on-header" aria-label="Buka laporan laba rugi konsolidasi" title="Detail Laba Rugi" data-demo-toast="Membuka laporan Laba Rugi Konsolidasi." data-demo-toast-tone="brand">
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </button>
               </div>
@@ -1709,7 +1712,7 @@
             <footer class="card-footer is-recessed">
               <div class="card-legend">
                 <span class="card-legend-item">
-                  <span class="card-legend-dot" style="background-color:var(--color-brand)"></span>
+                  <span class="card-legend-dot is-brand"></span>
                   Pendapatan sewa
                 </span>
                 <span class="card-legend-item">
@@ -1785,7 +1788,7 @@
                     <span class="condition-item-count is-error tabular">1 unit</span>
                   </div>
                   <div class="condition-track" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="100" aria-label="1 dari 24 kamar membutuhkan perbaikan mendesak SLA">
-                    <div class="condition-fill is-error" style="width: 8%"></div>
+                    <div class="condition-fill is-error" style="width: 4%"></div>
                   </div>
                   <div class="condition-item-sub">Suite 201 keluhan AC • Sisa SLA 1 jam</div>
                 </div>
@@ -1793,7 +1796,7 @@
             </div>
 
             <footer class="card-footer is-borderless">
-              <button type="button" class="btn btn-black w-full" onclick="showToast('Membuka papan pemantauan perawatan &amp; SLA fasilitas.', 'neutral', false)">
+              <button type="button" class="btn btn-black w-full" data-demo-toast="Membuka papan pemantauan perawatan &amp; SLA fasilitas." data-demo-toast-tone="neutral">
                 Detail Maintenance
               </button>
             </footer>
@@ -1831,8 +1834,8 @@
 
               <!-- Real Photo Preview Viewport (16:10, Borderless, Top Scrim) -->
               <div class="proof-media-box">
-                <img src="../../../assets/images/proof-transfer-bca.jpg" alt="Foto bukti transfer m-Banking sebesar Rp 2.905.000 ke rekening PT RumaKost Cilandak" data-proof-panel="transfer" loading="lazy">
-                <img src="../../../assets/images/proof-kwh-meter.jpg" alt="Foto angka sub-meter listrik digital Kamar 202 menunjukkan 01250.4 kWh" data-proof-panel="meter" hidden loading="lazy">
+                <img src="../../../assets/images/proof-transfer-bca.jpg" width="1376" height="768" alt="Foto bukti transfer m-Banking sebesar Rp 2.905.000 ke rekening PT RumaKost Cilandak" data-proof-panel="transfer" loading="lazy">
+                <img src="../../../assets/images/proof-kwh-meter.jpg" width="1376" height="768" alt="Foto angka sub-meter listrik digital Kamar 202 menunjukkan 01250.4 kWh" data-proof-panel="meter" hidden loading="lazy">
                 <span class="badge badge-overlay badge-sm tabular" data-proof-timestamp>28 Nov • 14:10 WIB</span>
                 <button type="button" class="circle-arrow-btn on-photo proof-zoom-btn" data-proof-zoom aria-label="Perbesar pratinjau dokumen bukti" title="Perbesar Bukti">
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
@@ -1912,8 +1915,8 @@
                 <div class="kyc-privacy-head">
                   <div class="kyc-privacy-lead">
                     <div class="icon-box icon-box-sm icon-box-neutral" data-kyc-vault-icon aria-hidden="true">
-                      <svg data-kyc-lock-icon xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                      <svg data-kyc-shield-icon hidden xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                      <svg aria-hidden="true" data-kyc-lock-icon xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      <svg aria-hidden="true" data-kyc-shield-icon hidden xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                     </div>
                     <div style="min-width:0">
                       <div class="kyc-privacy-title" data-kyc-vault-title>Arsip e-KTP Terenkripsi</div>
@@ -2046,7 +2049,7 @@
               <!-- Panel 2: Immutable Locked Handover (F-06 Read-Only Record) -->
               <div class="checklist-stack" data-checklist-panel="handover" hidden>
                 <div class="checklist-lock-banner" role="status">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                   <span>Berita acara check-in terkunci permanen (disetujui bersama 01 Nov 2026).</span>
                 </div>
 
@@ -2115,7 +2118,7 @@
               <ol class="timeline-list" aria-label="Riwayat progres perbaikan tiket #TK-205">
                 <li class="timeline-item is-done">
                   <span class="timeline-marker" aria-hidden="true">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                   </span>
                   <div class="timeline-body">
                     <div class="timeline-head">
@@ -2128,7 +2131,7 @@
 
                 <li class="timeline-item is-done">
                   <span class="timeline-marker" aria-hidden="true">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                   </span>
                   <div class="timeline-body">
                     <div class="timeline-head">
@@ -2208,10 +2211,10 @@
             <div class="table-toolbar-controls">
               <div class="table-search-wrap">
                 <div class="pill-input-box is-search" style="padding-left:0.9375rem;padding-right:0.25rem">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                   <input id="cmp12-table-search" type="search" placeholder="Cari kamar, penghuni, atau invoice..." aria-label="Cari baris tagihan dalam tabel" data-table-search>
                   <button type="button" class="input-icon-btn" aria-label="Hapus pencarian tabel" data-table-search-clear hidden>
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                   </button>
                 </div>
               </div>
@@ -2266,20 +2269,20 @@
                   <th aria-sort="none">
                     <button type="button" class="table-sort-btn" data-sort-col="unit" data-sort-type="text">
                       <span>Penghuni &amp; Unit</span>
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
                     </button>
                   </th>
                   <th>Rincian Biaya</th>
                   <th aria-sort="none">
                     <button type="button" class="table-sort-btn" data-sort-col="due" data-sort-type="text">
                       <span>Jatuh Tempo</span>
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
                     </button>
                   </th>
                   <th class="align-right" aria-sort="none">
                     <button type="button" class="table-sort-btn is-right" data-sort-col="amount" data-sort-type="number">
                       <span>Nominal</span>
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
                     </button>
                   </th>
                   <th>Status</th>
@@ -2313,7 +2316,7 @@
                   <td data-label="Aksi" class="table-action-cell">
                     <button type="button" class="table-verb-link is-quiet" data-verb-toast="Membuka kwitansi PDF resmi #INV-1101 (Kamar 101)." data-verb-tone="brand" aria-label="Lihat kwitansi #INV-1101 Budi Santoso">
                       <span>Kwitansi</span>
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><polyline points="9 18 15 12 9 6"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                   </td>
                 </tr>
@@ -2344,7 +2347,7 @@
                   <td data-label="Aksi" class="table-action-cell">
                     <button type="button" class="table-verb-link is-brand" data-verb-toast="Membuka verifikasi bukti bayar #INV-1102 (Kamar 202)." data-verb-tone="brand" aria-label="Cek bukti transfer #INV-1102 Dimas Pratama">
                       <span>Cek Bukti</span>
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><polyline points="9 18 15 12 9 6"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                   </td>
                 </tr>
@@ -2375,7 +2378,7 @@
                   <td data-label="Aksi" class="table-action-cell">
                     <button type="button" class="table-verb-link is-neutral" data-verb-toast="Mengirim pengingat tagihan #INV-1104 via WhatsApp." data-verb-tone="brand" aria-label="Ingatkan tagihan #INV-1104 Siti Rahmawati">
                       <span>Ingatkan</span>
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><polyline points="9 18 15 12 9 6"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                   </td>
                 </tr>
@@ -2406,7 +2409,7 @@
                   <td data-label="Aksi" class="table-action-cell">
                     <button type="button" class="table-verb-link is-error" data-verb-toast="Mengirim penagihan tunggakan #INV-1100 via WhatsApp." data-verb-tone="error" aria-label="Tagih via WhatsApp #INV-1100 Rafi Akbar">
                       <span>Tagih WA</span>
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><polyline points="9 18 15 12 9 6"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                   </td>
                 </tr>
@@ -2437,7 +2440,7 @@
                   <td data-label="Aksi" class="table-action-cell">
                     <button type="button" class="table-verb-link is-neutral" data-verb-toast="Mengirim pengingat tagihan #INV-1105 via WhatsApp." data-verb-tone="brand" aria-label="Ingatkan tagihan #INV-1105 Nadia Kusuma">
                       <span>Ingatkan</span>
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><polyline points="9 18 15 12 9 6"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                   </td>
                 </tr>
@@ -2468,7 +2471,7 @@
                   <td data-label="Aksi" class="table-action-cell">
                     <button type="button" class="table-verb-link is-quiet" data-verb-toast="Membuka kwitansi PDF resmi #INV-1099 (Kamar 105)." data-verb-tone="brand" aria-label="Lihat kwitansi #INV-1099 Tari Anggraini">
                       <span>Kwitansi</span>
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><polyline points="9 18 15 12 9 6"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                   </td>
                 </tr>
@@ -2496,7 +2499,7 @@
               <button type="button" class="btn btn-primary btn-sm" data-bulk-remind>Kirim WA</button>
               <button type="button" class="btn btn-secondary btn-sm" data-bulk-mark-paid>Tandai Lunas</button>
               <button type="button" class="table-bulk-close" data-bulk-clear aria-label="Batalkan semua pilihan">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
           </div>
@@ -2691,7 +2694,7 @@
               <p class="toast-message">Pembayaran sewa Kamar 101 sebesar Rp 2.500.000 berhasil diverifikasi.</p>
             </div>
             <button type="button" class="toast-close-btn" data-toast-preview-close aria-label="Contoh tombol tutup notifikasi berhasil">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
 
@@ -2707,7 +2710,7 @@
               <p class="toast-message">Jadwal pembersihan unit 103 dipindahkan ke pukul 14:00 WIB.</p>
             </div>
             <button type="button" class="toast-close-btn" data-toast-preview-close aria-label="Contoh tombol tutup notifikasi informasi">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
 
@@ -2723,7 +2726,7 @@
               <p class="toast-message">Gagal terhubung ke layanan pembayaran VA. Periksa koneksi jaringan Anda.</p>
             </div>
             <button type="button" class="toast-close-btn" data-toast-preview-close aria-label="Contoh tombol tutup notifikasi error">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
 
@@ -2739,7 +2742,7 @@
               <p class="toast-message">Koneksi terputus. Perubahan menunggu tersambung kembali ke internet.</p>
             </div>
             <button type="button" class="toast-close-btn" data-toast-preview-close aria-label="Contoh tombol tutup notifikasi mode offline">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
         </div>
@@ -2841,7 +2844,7 @@
             </div>
           </div>
 
-          <!-- 4. Varian Error / Muat Ulang Data (Whisper Error) -->
+          <!-- 4. Varian Error / Muat Ulang Data (Solid Error Tint #FEF2F2) -->
           <div class="empty-state is-compact is-error">
             <div class="empty-state-compact-lead">
               <div class="icon-box icon-box-md icon-box-error is-circle" aria-hidden="true">
@@ -2880,7 +2883,7 @@
                   <span id="cmp17-result-count" class="search-result-count" aria-live="polite">Menampilkan 5 dari 5 unit</span>
                 </div>
                 <div class="pill-input-box is-search">
-                  <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                   <input id="cmp17-search-input" type="search" placeholder="Ketik nomor kamar, tipe, atau nama penghuni (misal: 101, Budi, Suite)..." autocomplete="off">
                   <div class="search-pill-trailing">
                     <span id="cmp17-spinner" class="search-inline-spinner" hidden aria-hidden="true">
@@ -2912,7 +2915,7 @@
                   <div class="search-result-lead">
                     <div class="search-row-avatar-slot" aria-hidden="true">
                       <div class="avatar avatar-md">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=96&h=96&fit=crop" alt="" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=96&h=96&fit=crop" width="40" height="40" alt="Foto Budi Santoso" loading="lazy">
                       </div>
                     </div>
                     <div class="search-result-main">
@@ -2933,7 +2936,7 @@
                   <div class="search-result-lead">
                     <div class="search-row-avatar-slot" aria-hidden="true">
                       <div class="avatar avatar-md">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop" alt="" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop" width="40" height="40" alt="Foto Siti Rahmawati" loading="lazy">
                       </div>
                     </div>
                     <div class="search-result-main">
@@ -2973,7 +2976,7 @@
                   <div class="search-result-lead">
                     <div class="search-row-avatar-slot" aria-hidden="true">
                       <div class="avatar avatar-md">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop" alt="" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop" width="40" height="40" alt="Foto Nadia Kusuma" loading="lazy">
                       </div>
                     </div>
                     <div class="search-result-main">
@@ -2994,7 +2997,7 @@
                   <div class="search-result-lead">
                     <div class="search-row-avatar-slot" aria-hidden="true">
                       <div class="search-row-thumb">
-                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=160&h=160&fit=crop" alt="" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=160&h=160&fit=crop" width="40" height="40" alt="Thumbnail Kamar 302 Standard AC" loading="lazy">
                       </div>
                     </div>
                     <div class="search-result-main">
@@ -3070,7 +3073,7 @@
                     <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     <input id="cmp17-inset-input" type="search" placeholder="Cari tiket atau tagihan (misal: AC, WiFi, INV)..." autocomplete="off">
                     <button id="cmp17-inset-clear" type="button" class="input-icon-btn" aria-label="Bersihkan pencarian antrean" hidden>
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                     </button>
                   </div>
                 </div>
@@ -3153,7 +3156,7 @@
                 <div class="search-hero-dock">
                   <label for="cmp17-hero-input" class="sr-only">Cari cabang atau tipe kamar tersedia</label>
                   <div class="pill-input-box is-search is-hero-flat">
-                    <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                     <input id="cmp17-hero-input" type="search" placeholder="Cari cabang atau tipe kamar..." autocomplete="off">
                     <button id="cmp17-hero-clear" type="button" class="input-icon-btn" aria-label="Bersihkan pencarian hero" hidden>
                       <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -3215,7 +3218,7 @@
                 <div class="search-hero-dock">
                   <label for="cmp17-photo-input" class="sr-only">Cari cabang atau tipe kamar di galeri foto</label>
                   <div class="pill-input-box is-search is-hero-flat">
-                    <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     <input id="cmp17-photo-input" type="search" placeholder="Ketik kawasan atau tipe (misal: Balkon, Suite, Kemang)..." autocomplete="off">
                     <button id="cmp17-photo-clear" type="button" class="input-icon-btn" aria-label="Bersihkan pencarian galeri foto" hidden>
                       <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -3288,7 +3291,7 @@
               <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-role-switch="super_admin">Super Admin</button>
             </div>
             <div class="rbac-active-meta">
-              <span class="badge badge-dark badge-sm tabular" id="rbac-role-code">ROL-02</span>
+              <span class="badge badge-dark badge-sm tabular" id="rbac-role-code">Otoritas Utama</span>
               <span class="rbac-active-name">Peran Aktif: <strong id="rbac-active-role">Owner</strong></span>
             </div>
           </div>
@@ -3613,7 +3616,7 @@
             <div class="audit-panel-head">
               <div>
                 <h3 class="audit-panel-title">2. Penempatan Kontekstual &amp; Mode Tabel Padat (SCR-044, SCR-035 &amp; SCR-018)</h3>
-                <p class="audit-panel-sub">Simulasi badge ukuran padat (<code>.badge-sm</code>) di baris histori permanen termasuk aktor otomasi sistem tagihan (<code>F-13</code>) lengkap dengan salinan ID referensi.</p>
+                <p class="audit-panel-sub">Simulasi badge ukuran padat (<code>.badge-sm</code>) di baris histori permanen termasuk aktor otomasi sistem tagihan terjadwal lengkap dengan salinan ID referensi.</p>
               </div>
               <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>4 Log Terbaru</span>
             </div>
@@ -3654,7 +3657,7 @@
               <div class="audit-context-row">
                 <div class="audit-context-main">
                   <div class="audit-context-title">#INV-091 • Penerbitan Tagihan Periode Des 2026</div>
-                  <div class="audit-context-meta">Cabang Cilandak • Otomasi Tagihan Terpadu (F-13)</div>
+                  <div class="audit-context-meta">Cabang Cilandak • Otomasi Tagihan Terpadu • Jadwal Cron</div>
                 </div>
                 <div class="audit-context-actions">
                   <span class="audit-context-amt tabular">Rp 2.450.000</span>
@@ -3668,7 +3671,7 @@
                         <span class="audit-tooltip-title">Penerbitan Otomatis</span>
                         <span class="audit-tooltip-ref is-neutral tabular">#AUD-2026-0940</span>
                       </div>
-                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">Aktor</span><span class="audit-tooltip-value">Sistem Billing • Cron F-13</span></div>
+                      <div class="audit-tooltip-row"><span class="audit-tooltip-label">Aktor</span><span class="audit-tooltip-value">Sistem Billing • Cron Bulanan</span></div>
                       <div class="audit-tooltip-row"><span class="audit-tooltip-label">Waktu</span><span class="audit-tooltip-value is-muted tabular">26 Nov 2026, 00:01 WIB</span></div>
                       <div class="audit-tooltip-row"><span class="audit-tooltip-label">Asal</span><span class="audit-tooltip-value is-muted tabular">Penjadwal Terpusat</span></div>
                       <div class="audit-tooltip-diff">
@@ -3755,7 +3758,7 @@
   </div>
 
   <!-- Live Modal: CMP-13 Standard Modal -->
-  <div class="modal-backdrop" id="modal-standard-demo" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-std-title">
+  <div class="modal-backdrop" id="modal-standard-demo" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-std-title" aria-describedby="modal-std-subtitle">
     <div class="modal-content">
       <div class="modal-header">
         <div class="modal-header-lead">
@@ -3764,11 +3767,11 @@
           </div>
           <div>
             <h3 id="modal-std-title" class="modal-title">Catat Pengeluaran Operasional</h3>
-            <p class="modal-subtitle">Tambahkan biaya perawatan fasilitas ke buku kas cabang.</p>
+            <p id="modal-std-subtitle" class="modal-subtitle">Tambahkan biaya perawatan fasilitas ke buku kas cabang.</p>
           </div>
         </div>
         <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog">
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <form data-validate novalidate data-success-toast="Pengeluaran operasional berhasil dicatat ke buku kas cabang." data-success-tone="brand">
@@ -3807,7 +3810,7 @@
           </div>
         </div>
         <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog">
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="modal-body">
@@ -3854,7 +3857,7 @@
           </div>
         </div>
         <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog">
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="modal-body">
@@ -3871,7 +3874,7 @@
             <label for="override-pin-digit-1" class="input-label">PIN 6-Digit Owner <span class="required" aria-hidden="true">*</span></label>
             <button type="button" class="override-pin-toggle" id="override-pin-toggle" aria-pressed="false">Tampilkan PIN</button>
           </div>
-          <div class="override-pin-grid" role="group" aria-label="Masukkan 6 digit PIN Owner" aria-describedby="override-pin-hint">
+          <div id="override-pin-grid" class="override-pin-grid" role="group" aria-label="Masukkan 6 digit PIN Owner" aria-describedby="override-pin-hint">
             <input id="override-pin-digit-1" class="override-pin-digit tabular" type="password" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit PIN 1 dari 6" data-override-pin-slot="0">
             <input id="override-pin-digit-2" class="override-pin-digit tabular" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit PIN 2 dari 6" data-override-pin-slot="1">
             <input id="override-pin-digit-3" class="override-pin-digit tabular" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit PIN 3 dari 6" data-override-pin-slot="2">
@@ -3887,7 +3890,7 @@
           <div class="pill-input-box">
             <input id="override-password-input" type="password" autocomplete="current-password" aria-required="true" aria-describedby="override-password-hint" placeholder="Masukkan kata sandi pemilik (min. 6 karakter)">
             <button type="button" id="override-password-toggle" class="input-icon-btn" data-password-toggle="override-password-input" aria-label="Tampilkan kata sandi" aria-pressed="false">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
           </div>
           <span id="override-password-hint" class="input-hint">Verifikasi ulang kata sandi pemilik wajib sebelum mengubah rekening transfer cabang.</span>
