@@ -96,6 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initAuditBadges();
   initDemoActionTriggers();
   initAvatarFallbacks();
+  initTachometerGauges();
+  initPillNavGroups();
+  initCurrencySandbox();
+  initMessageContactWidgets();
 });
 
 function initSegmentedArcGauges() {
@@ -208,16 +212,99 @@ function formatWithDigitCaret(input, formatFn) {
   }
 }
 
+function normalizeCurrencyPaste(raw, maxDigits) {
+  const trimmed = String(raw || '').trim();
+  const isNegative = /^-/.test(trimmed) || /^\(.*\)$/.test(trimmed);
+  let normalizedText = trimmed.replace(/,\d{1,2}$/, '');
+  if (/,/.test(trimmed)) {
+    normalizedText = normalizedText.replace(/\.\d{1,2}$/, '');
+  }
+  const rawDigits = normalizedText.replace(/[^0-9]/g, '');
+  const digits = rawDigits.slice(0, maxDigits);
+  return { digits, isNegative, wasTruncated: rawDigits.length > maxDigits };
+}
+
+function formatCurrencyDigits(digits, maxDigits) {
+  const clean = String(digits || '').replace(/[^0-9]/g, '').slice(0, maxDigits);
+  if (!clean) return '';
+  const normalized = clean.replace(/^0+(?=\d)/, '');
+  return normalized.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
 function initInputMasks() {
   document.querySelectorAll('[data-currency-input]').forEach(input => {
     const maxDigits = parseInt(input.getAttribute('data-max-digits') || '13', 10);
-    const formatCurrency = (raw) => {
-      const digits = raw.replace(/[^0-9]/g, '').slice(0, maxDigits);
-      if (!digits) return '';
-      const normalized = digits.replace(/^0+(?=\d)/, '');
-      return normalized.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const formatCurrency = (raw) => formatCurrencyDigits(raw, maxDigits);
+    const syncRawAttr = () => {
+      const clean = input.value.replace(/[^0-9]/g, '');
+      input.setAttribute('data-raw-value', clean);
     };
-    input.addEventListener('input', () => formatWithDigitCaret(input, formatCurrency));
+
+    syncRawAttr();
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === '-' || e.key === 'e' || e.key === 'E' || e.key === '+') {
+        e.preventDefault();
+        input.dispatchEvent(new CustomEvent('currency:rejected', {
+          detail: { reason: 'negative', message: 'Nominal Rupiah tidak boleh bernilai negatif.' }
+        }));
+        return;
+      }
+
+      if (e.key === 'Backspace' && input.selectionStart === input.selectionEnd) {
+        const pos = input.selectionStart ?? 0;
+        if (pos > 1 && input.value[pos - 1] === '.') {
+          e.preventDefault();
+          const before = input.value.slice(0, pos - 2);
+          const after = input.value.slice(pos);
+          const nextRaw = before + after;
+          const digitsBefore = before.replace(/[^0-9]/g, '').length;
+          const formatted = formatCurrency(nextRaw);
+          input.value = formatted;
+          let nextPos = 0;
+          let seen = 0;
+          while (nextPos < formatted.length && seen < digitsBefore) {
+            if (/[0-9]/.test(formatted[nextPos])) seen++;
+            nextPos++;
+          }
+          input.setSelectionRange(nextPos, nextPos);
+          syncRawAttr();
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
+    });
+
+    input.addEventListener('paste', (e) => {
+      const pasted = e.clipboardData?.getData('text');
+      if (typeof pasted !== 'string') return;
+      e.preventDefault();
+      const parsed = normalizeCurrencyPaste(pasted, maxDigits);
+      if (parsed.isNegative) {
+        input.dispatchEvent(new CustomEvent('currency:rejected', {
+          detail: { reason: 'negative', message: 'Tempelan nominal negatif ditolak; masukkan nilai positif.' }
+        }));
+        return;
+      }
+      if (!parsed.digits) {
+        input.dispatchEvent(new CustomEvent('currency:rejected', {
+          detail: { reason: 'non-numeric', message: 'Tempelan tidak memuat angka nominal yang valid.' }
+        }));
+        return;
+      }
+      input.value = formatCurrency(parsed.digits);
+      syncRawAttr();
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      if (parsed.wasTruncated) {
+        input.dispatchEvent(new CustomEvent('currency:rejected', {
+          detail: { reason: 'max-digits', message: `Nominal dibatasi maksimal ${maxDigits} digit.` }
+        }));
+      }
+    });
+
+    input.addEventListener('input', () => {
+      formatWithDigitCaret(input, formatCurrency);
+      syncRawAttr();
+    });
   });
 
   document.querySelectorAll('[data-phone-id]').forEach(input => {
@@ -4245,5 +4332,685 @@ function initAvatarFallbacks() {
     } else {
       img.addEventListener('error', () => applyFallback(img), { once: true });
     }
+  });
+}
+
+function renderTachometerSvg(container, rawPct, tone, mode) {
+  const svg = container.querySelector('svg');
+  if (!svg) return;
+
+  const svgNs = 'http://www.w3.org/2000/svg';
+  const pct = Math.max(0, Math.min(100, Number(rawPct) || 0));
+  const tickCount = 25;
+  const cx = 72;
+  const cy = 66;
+  const rIn = 43;
+  const rOut = 59;
+  const toRad = deg => (deg * Math.PI) / 180;
+
+  const palette = {
+    brand: { active: '#F97316', activeEnd: '#EA580C', track: '#FED7AA' },
+    dark: { active: '#000000', activeEnd: '#000000', track: '#CBD5E1' },
+    error: { active: '#B91C1C', activeEnd: '#B91C1C', track: '#FECACA' }
+  };
+  const colors = palette[tone] || palette.brand;
+
+  svg.textContent = '';
+
+  const activeTicks = pct > 0 ? Math.max(1, Math.round((pct / 100) * tickCount)) : 0;
+
+  for (let i = 0; i < tickCount; i++) {
+    const deg = 180 - (i / (tickCount - 1)) * 180;
+    const rad = toRad(deg);
+    const x1 = (cx + rIn * Math.cos(rad)).toFixed(2);
+    const y1 = (cy - rIn * Math.sin(rad)).toFixed(2);
+    const x2 = (cx + rOut * Math.cos(rad)).toFixed(2);
+    const y2 = (cy - rOut * Math.sin(rad)).toFixed(2);
+
+    const line = document.createElementNS(svgNs, 'line');
+    line.setAttribute('x1', x1);
+    line.setAttribute('y1', y1);
+    line.setAttribute('x2', x2);
+    line.setAttribute('y2', y2);
+    line.setAttribute('stroke-linecap', 'round');
+
+    if (mode === 'rays') {
+      const isActive = i < activeTicks;
+      line.setAttribute('stroke', isActive ? (i > activeTicks * 0.65 ? colors.activeEnd : colors.active) : '#E2E8F0');
+      line.setAttribute('stroke-width', isActive ? '3' : '2');
+    } else {
+      line.setAttribute('stroke', colors.track);
+      line.setAttribute('stroke-width', '1.6');
+    }
+    svg.appendChild(line);
+  }
+
+  if (mode !== 'rays' && pct > 0) {
+    const startDeg = 180;
+    const endDeg = 180 - (pct / 100) * 180;
+    const x0o = (cx + rOut * Math.cos(toRad(startDeg))).toFixed(2);
+    const y0o = (cy - rOut * Math.sin(toRad(startDeg))).toFixed(2);
+    const x0i = (cx + rIn * Math.cos(toRad(startDeg))).toFixed(2);
+    const y0i = (cy - rIn * Math.sin(toRad(startDeg))).toFixed(2);
+    const x1o = (cx + rOut * Math.cos(toRad(endDeg))).toFixed(2);
+    const y1o = (cy - rOut * Math.sin(toRad(endDeg))).toFixed(2);
+    const x1i = (cx + rIn * Math.cos(toRad(endDeg))).toFixed(2);
+    const y1i = (cy - rIn * Math.sin(toRad(endDeg))).toFixed(2);
+
+    let d;
+    if (pct >= 99.5) {
+      const topYOut = (cy - rOut).toFixed(2);
+      const topYIn = (cy - rIn).toFixed(2);
+      d = `M ${x0o} ${y0o} A ${rOut} ${rOut} 0 0 1 ${cx} ${topYOut} A ${rOut} ${rOut} 0 0 1 ${x1o} ${y1o} L ${x1i} ${y1i} A ${rIn} ${rIn} 0 0 0 ${cx} ${topYIn} A ${rIn} ${rIn} 0 0 0 ${x0i} ${y0i} Z`;
+    } else {
+      d = `M ${x0o} ${y0o} A ${rOut} ${rOut} 0 0 1 ${x1o} ${y1o} L ${x1i} ${y1i} A ${rIn} ${rIn} 0 0 0 ${x0i} ${y0i} Z`;
+    }
+
+    const arcPath = document.createElementNS(svgNs, 'path');
+    arcPath.setAttribute('d', d);
+    arcPath.setAttribute('fill', colors.active);
+    arcPath.setAttribute('stroke', colors.active);
+    arcPath.setAttribute('stroke-width', '3');
+    arcPath.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(arcPath);
+  }
+}
+
+function initTachometerGauges() {
+  document.querySelectorAll('[data-tachometer-gauge]').forEach(container => {
+    const pct = container.getAttribute('data-tachometer-gauge') || '0';
+    const tone = container.getAttribute('data-tachometer-tone') || 'brand';
+    const mode = container.getAttribute('data-tachometer-mode') || 'arc';
+    renderTachometerSvg(container, pct, tone, mode);
+  });
+
+  document.querySelectorAll('[data-tachometer-sandbox]').forEach(sandbox => {
+    const gauge = sandbox.querySelector('[data-tachometer-gauge]');
+    const rangeInput = sandbox.querySelector('[data-tachometer-range]');
+    const rangeLabel = sandbox.querySelector('[data-tachometer-range-val]');
+    const pillEl = sandbox.querySelector('[data-tachometer-pill]');
+    const pillText = sandbox.querySelector('[data-tachometer-pill-text]');
+    const readoutEl = sandbox.querySelector('[data-tachometer-readout]');
+    const modeBtns = Array.from(sandbox.querySelectorAll('[data-tachometer-mode-btn]'));
+    const toneBtns = Array.from(sandbox.querySelectorAll('[data-tachometer-tone-btn]'));
+    const presetBtns = Array.from(sandbox.querySelectorAll('[data-tachometer-preset]'));
+    if (!gauge || !rangeInput) return;
+
+    let currentPct = Number(rangeInput.value || 78);
+    let currentTone = gauge.getAttribute('data-tachometer-tone') || 'brand';
+    let currentMode = gauge.getAttribute('data-tachometer-mode') || 'arc';
+
+    const syncSandbox = () => {
+      const clamped = Math.max(0, Math.min(100, currentPct));
+      const activeRays = clamped > 0 ? Math.max(1, Math.round((clamped / 100) * 25)) : 0;
+      gauge.setAttribute('data-tachometer-gauge', String(clamped));
+      gauge.setAttribute('data-tachometer-tone', currentTone);
+      gauge.setAttribute('data-tachometer-mode', currentMode);
+      gauge.setAttribute('aria-valuenow', String(clamped));
+      renderTachometerSvg(gauge, clamped, currentTone, currentMode);
+
+      if (rangeInput) rangeInput.value = String(clamped);
+      if (rangeLabel) rangeLabel.textContent = `${clamped}%`;
+      if (pillEl) {
+        pillEl.className = `tachometer-center-pill is-${currentTone} tabular`;
+      }
+      if (pillText) {
+        pillText.textContent = `${clamped}%`;
+      }
+      if (readoutEl) {
+        readoutEl.textContent = `${activeRays} / 25 garis jarum aktif • Sudut ${Math.round((clamped / 100) * 180)}°`;
+      }
+
+      modeBtns.forEach(btn => {
+        const match = btn.getAttribute('data-tachometer-mode-btn') === currentMode;
+        btn.classList.toggle('active', match);
+        btn.setAttribute('aria-pressed', String(match));
+      });
+      toneBtns.forEach(btn => {
+        const match = btn.getAttribute('data-tachometer-tone-btn') === currentTone;
+        btn.classList.toggle('active', match);
+        btn.setAttribute('aria-pressed', String(match));
+      });
+    };
+
+    rangeInput.addEventListener('input', () => {
+      currentPct = Number(rangeInput.value || 0);
+      syncSandbox();
+    });
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.getAttribute('data-tachometer-mode-btn') || 'arc';
+        syncSandbox();
+      });
+    });
+
+    toneBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTone = btn.getAttribute('data-tachometer-tone-btn') || 'brand';
+        syncSandbox();
+      });
+    });
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPct = Number(btn.getAttribute('data-tachometer-preset') || 0);
+        syncSandbox();
+      });
+    });
+
+    syncSandbox();
+  });
+}
+
+function initPillNavGroups() {
+  const ROLE_NAV_PRESETS = {
+    owner: {
+      roleLabel: 'Pemilik Kos (Owner)',
+      userName: 'Hendra Wijaya',
+      initials: 'HW',
+      unreadCount: '4',
+      pills: ['Portofolio', 'Cabang', 'Kamar', 'Keuangan', 'Audit']
+    },
+    manager: {
+      roleLabel: 'Branch Manager',
+      userName: 'Budi Santoso',
+      initials: 'BS',
+      unreadCount: '7',
+      pills: ['Dashboard', 'Kamar', 'Penghuni', 'Tiket', 'Booking']
+    },
+    finance: {
+      roleLabel: 'Finance Cabang',
+      userName: 'Rina Amelia',
+      initials: 'RA',
+      unreadCount: '6',
+      pills: ['Dashboard', 'Tagihan', 'Verifikasi', 'Buku Kas']
+    },
+    caretaker: {
+      roleLabel: 'Caretaker Cabang',
+      userName: 'Andi Pratama',
+      initials: 'AP',
+      unreadCount: '3',
+      pills: ['Tugas Harian', 'Kamar', 'Meteran', 'Tiket']
+    },
+    tenant: {
+      roleLabel: 'Penghuni Aktif',
+      userName: 'Dewi Kartika',
+      initials: 'DK',
+      unreadCount: '2',
+      pills: ['Beranda', 'Tagihan', 'Kontrak', 'Tiket', 'Tamu']
+    },
+    admin: {
+      roleLabel: 'Super Admin Platform',
+      userName: 'Surya Darma',
+      initials: 'SD',
+      unreadCount: '1',
+      pills: ['Platform', 'Organisasi', 'Konfigurasi', 'Audit']
+    }
+  };
+
+  function bindPillGroupKeyboard(group, onSelect) {
+    const pills = () => Array.from(group.querySelectorAll('.nav-pill'));
+    group.addEventListener('click', (e) => {
+      const target = e.target.closest('.nav-pill');
+      if (!target || !group.contains(target)) return;
+      const list = pills();
+      const idx = list.indexOf(target);
+      if (idx >= 0) onSelect(idx, false);
+    });
+
+    group.addEventListener('keydown', (e) => {
+      const current = e.target.closest('.nav-pill');
+      if (!current || !group.contains(current)) return;
+      const list = pills();
+      const idx = list.indexOf(current);
+      if (idx < 0) return;
+
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % list.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + list.length) % list.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = list.length - 1;
+
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        onSelect(nextIdx, true);
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-pill-nav-demo]').forEach(demo => {
+    const group = demo.querySelector('[data-pill-nav]');
+    const roleBtns = Array.from(demo.querySelectorAll('[data-nav-role-switch]'));
+    const statusReadout = demo.querySelector('[data-nav-active-readout]');
+    const userNameEl = demo.querySelector('[data-nav-user-name]');
+    const userRoleEl = demo.querySelector('[data-nav-user-role]');
+    const userInitialsEl = demo.querySelector('[data-nav-user-initials]');
+    const bellBadgeEl = demo.querySelector('[data-nav-bell-count]');
+    const mobileDrawerList = demo.querySelector('[data-nav-mobile-list]');
+    if (!group) return;
+
+    let currentRole = 'manager';
+    let activeIdx = 0;
+
+    const syncPillsState = (nextIdx, moveFocus = false) => {
+      const list = Array.from(group.querySelectorAll('.nav-pill'));
+      if (!list.length) return;
+      activeIdx = Math.max(0, Math.min(list.length - 1, nextIdx));
+
+      list.forEach((pill, i) => {
+        const isActive = i === activeIdx;
+        pill.classList.toggle('active', isActive);
+        pill.setAttribute('aria-current', isActive ? 'page' : 'false');
+        pill.setAttribute('tabindex', isActive ? '0' : '-1');
+        if (isActive && moveFocus) pill.focus();
+      });
+
+      if (mobileDrawerList) {
+        Array.from(mobileDrawerList.querySelectorAll('.nav-mobile-drawer-item')).forEach((item, i) => {
+          item.classList.toggle('active', i === activeIdx);
+          item.setAttribute('aria-current', i === activeIdx ? 'page' : 'false');
+        });
+      }
+
+      const activePill = list[activeIdx];
+      const preset = ROLE_NAV_PRESETS[currentRole];
+      if (statusReadout && activePill && preset) {
+        statusReadout.textContent = `Menu aktif: ${activePill.textContent.trim()} (${preset.roleLabel})`;
+      }
+    };
+
+    const renderRole = (roleKey) => {
+      const preset = ROLE_NAV_PRESETS[roleKey] || ROLE_NAV_PRESETS.manager;
+      currentRole = ROLE_NAV_PRESETS[roleKey] ? roleKey : 'manager';
+      activeIdx = 0;
+
+      group.textContent = '';
+      preset.pills.forEach((label, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = idx === 0 ? 'nav-pill active' : 'nav-pill';
+        btn.setAttribute('aria-current', idx === 0 ? 'page' : 'false');
+        btn.setAttribute('tabindex', idx === 0 ? '0' : '-1');
+        btn.textContent = label;
+        group.appendChild(btn);
+      });
+
+      if (mobileDrawerList) {
+        mobileDrawerList.textContent = '';
+        preset.pills.forEach((label, idx) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = idx === 0 ? 'nav-mobile-drawer-item active' : 'nav-mobile-drawer-item';
+          item.setAttribute('aria-current', idx === 0 ? 'page' : 'false');
+          item.textContent = label;
+          item.addEventListener('click', () => syncPillsState(idx, false));
+          mobileDrawerList.appendChild(item);
+        });
+      }
+
+      if (userNameEl) userNameEl.textContent = preset.userName;
+      if (userRoleEl) userRoleEl.textContent = preset.roleLabel;
+      const profileAvatar = demo.querySelector('.user-profile-pill .avatar');
+      if (profileAvatar) {
+        profileAvatar.setAttribute('data-avatar-initials', preset.initials);
+        const profileImg = profileAvatar.querySelector('img');
+        if (profileImg) profileImg.alt = `Foto ${preset.userName}`;
+        const fallbackLabel = profileAvatar.querySelector('.avatar-fallback-label');
+        if (fallbackLabel) fallbackLabel.textContent = preset.initials;
+      }
+      if (userInitialsEl) userInitialsEl.textContent = preset.initials;
+      if (bellBadgeEl) bellBadgeEl.textContent = preset.unreadCount;
+
+      roleBtns.forEach(btn => {
+        const match = btn.getAttribute('data-nav-role-switch') === currentRole;
+        btn.classList.toggle('active', match);
+        btn.setAttribute('aria-pressed', String(match));
+      });
+
+      syncPillsState(0, false);
+    };
+
+    bindPillGroupKeyboard(group, (idx, moveFocus) => syncPillsState(idx, moveFocus));
+
+    roleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-nav-role-switch') || 'manager';
+        renderRole(key);
+      });
+    });
+
+    if (roleBtns.length) {
+      renderRole('manager');
+    } else {
+      syncPillsState(0, false);
+    }
+  });
+
+  document.querySelectorAll('[data-nav-mobile-toggle]').forEach(toggleBtn => {
+    const targetId = toggleBtn.getAttribute('aria-controls');
+    const drawer = targetId ? document.getElementById(targetId) : null;
+    if (!drawer) return;
+
+    const setOpen = (open, restoreFocus = false) => {
+      drawer.hidden = !open;
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      if (!open && restoreFocus) toggleBtn.focus();
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const nextOpen = drawer.hidden;
+      setOpen(nextOpen, false);
+    });
+
+    drawer.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.hidden) {
+        e.preventDefault();
+        setOpen(false, true);
+      }
+    });
+  });
+}
+
+function initCurrencySandbox() {
+  document.querySelectorAll('[data-currency-sandbox]').forEach(sandbox => {
+    const input = sandbox.querySelector('[data-currency-input]');
+    const wrapper = input?.closest('.input-wrapper');
+    const pillBox = input?.closest('.pill-input-box');
+    const errEl = sandbox.querySelector('[data-currency-error]');
+    const errText = sandbox.querySelector('[data-currency-error-text]');
+    const rentOut = sandbox.querySelector('[data-currency-out-rent]');
+    const depositOut = sandbox.querySelector('[data-currency-out-deposit]');
+    const totalOut = sandbox.querySelector('[data-currency-out-total]');
+    const presetBtns = Array.from(sandbox.querySelectorAll('[data-currency-preset]'));
+    if (!input) return;
+
+    const maxDigits = parseInt(input.getAttribute('data-max-digits') || '13', 10);
+    const minNominal = parseInt(input.getAttribute('data-min-nominal') || '500000', 10);
+
+    const setError = (msg) => {
+      if (wrapper) wrapper.classList.add('has-error');
+      if (pillBox) pillBox.classList.add('has-error');
+      input.setAttribute('aria-invalid', 'true');
+      if (errEl && errText) {
+        errText.textContent = msg;
+        errEl.style.display = 'flex';
+      }
+    };
+
+    const clearError = () => {
+      if (wrapper) wrapper.classList.remove('has-error');
+      if (pillBox) pillBox.classList.remove('has-error');
+      input.removeAttribute('aria-invalid');
+      if (errEl) errEl.style.display = 'none';
+    };
+
+    const formatRp = (num) => `Rp ${formatCurrencyDigits(String(Math.max(0, num)), maxDigits) || '0'}`;
+
+    const syncCalculator = (overrideMsg) => {
+      const rawDigits = input.value.replace(/[^0-9]/g, '');
+      const numVal = rawDigits ? Number(rawDigits) : 0;
+
+      if (rentOut) rentOut.textContent = formatRp(numVal);
+      if (depositOut) depositOut.textContent = formatRp(numVal);
+      if (totalOut) totalOut.textContent = formatRp(numVal * 2);
+
+      presetBtns.forEach(btn => {
+        const match = btn.getAttribute('data-currency-preset') === rawDigits;
+        btn.classList.toggle('active', match);
+        btn.setAttribute('aria-pressed', String(match));
+      });
+
+      if (overrideMsg) {
+        setError(overrideMsg);
+        return;
+      }
+
+      if (!rawDigits || numVal < minNominal) {
+        setError(`Tarif sewa bulanan minimal ${formatRp(minNominal)}.`);
+      } else {
+        clearError();
+      }
+    };
+
+    input.addEventListener('input', () => syncCalculator());
+    input.addEventListener('currency:rejected', (e) => {
+      syncCalculator(e.detail?.message || 'Nominal tidak valid.');
+    });
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-currency-preset') || '';
+        input.value = formatCurrencyDigits(val, maxDigits);
+        input.setAttribute('data-raw-value', input.value.replace(/[^0-9]/g, ''));
+        syncCalculator();
+        input.focus();
+      });
+    });
+
+    syncCalculator();
+  });
+}
+
+function initMessageContactWidgets() {
+  const MESSAGE_THREADS = {
+    'msg-1': {
+      name: 'Budi Santoso',
+      meta: '#TK-104 • Kran Wastafel Kamar 101',
+      ticketBadge: 'Dalam Proses',
+      ticketTone: 'brand',
+      phone: '6281234567890',
+      messages: [
+        { dir: 'incoming', sender: 'Budi Santoso', time: '09:12 WIB', text: 'Pagi Pak Hendra, kran wastafel Kamar 101 sedikit rembes di bagian sambungan pipa.' },
+        { dir: 'outgoing', sender: 'Pak Hendra (Caretaker)', time: '09:24 WIB', text: 'Sudah saya ganti seal karetnya Pak Budi. Foto hasil perbaikan sudah saya unggah di tiket.' },
+        { dir: 'incoming', sender: 'Budi Santoso', time: '09:30 WIB', text: 'Terima kasih, aliran air sudah lancar dan tidak rembes lagi.' }
+      ]
+    },
+    'msg-2': {
+      name: 'Sari Melati',
+      meta: '#TK-101 • Servis AC Kamar 201',
+      ticketBadge: 'Urgent SLA',
+      ticketTone: 'error',
+      phone: '6281198765432',
+      messages: [
+        { dir: 'incoming', sender: 'Sari Melati', time: '10:02 WIB', text: 'Permisi, AC kamar 201 sejak semalam menetes air di atas meja belajar dan suaranya agak berisik.' },
+        { dir: 'outgoing', sender: 'Pak Hendra (Caretaker)', time: '10:15 WIB', text: 'Siap Bu Sari, saya sudah jadwalkan teknisi AC naik pukul 13:30 WIB beserta pembersihan drainase.' },
+        { dir: 'incoming', sender: 'Sari Melati', time: '10:21 WIB', text: 'Baik terima kasih banyak, kunci cadangan bisa dipakai jika saya sedang ke kantor.' }
+      ]
+    },
+    'msg-3': {
+      name: 'Pak Hendra',
+      meta: '#TK-205 • Pipa Kamar 205',
+      ticketBadge: 'Lampiran Struk',
+      ticketTone: 'dark',
+      phone: '6281322223344',
+      messages: [
+        { dir: 'incoming', sender: 'Pak Hendra (Caretaker)', time: '08:40 WIB', text: 'Nota pembelian seal pipa Rp 45.000 sudah saya lampirkan di tiket untuk persetujuan Manajer Cabang.' }
+      ]
+    },
+    'msg-4': {
+      name: 'Dimas Pratama',
+      meta: '#TK-108 • Akses Wi-Fi Kamar 202',
+      ticketBadge: 'Selesai',
+      ticketTone: 'neutral',
+      phone: '6285611223344',
+      messages: [
+        { dir: 'incoming', sender: 'Dimas Pratama', time: 'Kemarin', text: 'Koneksi Wi-Fi Lantai 2 sempat terputus sekitar pukul 19:00 WIB.' },
+        { dir: 'outgoing', sender: 'Manajer Cabang', time: 'Kemarin', text: 'Router lantai 2 sudah di-restart oleh Pak Hendra, silakan cek kembali.' },
+        { dir: 'incoming', sender: 'Dimas Pratama', time: 'Kemarin', text: 'Wi-Fi Lantai 2 sudah kembali stabil setelah reset router.' }
+      ]
+    },
+    'msg-5': {
+      name: 'Rina Novita',
+      meta: '#TK-112 • Lampu Koridor Kamar 105',
+      ticketBadge: 'Baru Masuk',
+      ticketTone: 'brand',
+      phone: '6287844556677',
+      messages: [
+        { dir: 'incoming', sender: 'Rina Novita', time: 'Kemarin', text: 'Mohon cek lampu koridor depan Kamar 105 yang mulai berkedip sejak sore tadi.' }
+      ]
+    }
+  };
+
+  document.querySelectorAll('[data-msg-widget]').forEach(widget => {
+    const filterHidden = widget.querySelector('[data-msg-filter-input]');
+    const rows = Array.from(widget.querySelectorAll('[data-msg-contact]'));
+    const emptyEl = widget.querySelector('[data-msg-empty]');
+    const resetFilterBtn = widget.querySelector('[data-msg-reset-filter]');
+    const totalUnreadBadge = widget.querySelector('[data-msg-total-unread]');
+    const threadNameEl = widget.querySelector('[data-msg-thread-name]');
+    const threadMetaEl = widget.querySelector('[data-msg-thread-meta]');
+    const threadBadgeEl = widget.querySelector('[data-msg-thread-badge]');
+    const threadLogEl = widget.querySelector('[data-msg-thread-log]');
+    const composerForm = widget.querySelector('[data-msg-composer]');
+    const composerInput = widget.querySelector('[data-msg-composer-input]');
+    const waFallbackBtn = widget.querySelector('[data-msg-wa-fallback]');
+
+    let activeId = rows[0]?.getAttribute('data-msg-contact') || 'msg-1';
+    let activeFilter = filterHidden?.value || 'all';
+
+    const syncTotalUnread = () => {
+      let total = 0;
+      rows.forEach(r => {
+        total += Number(r.getAttribute('data-unread') || 0);
+      });
+      if (totalUnreadBadge) {
+        totalUnreadBadge.textContent = String(total);
+        totalUnreadBadge.hidden = total <= 0;
+      }
+    };
+
+    const renderThread = () => {
+      const data = MESSAGE_THREADS[activeId];
+      if (!data || !threadLogEl) return;
+      if (threadNameEl) threadNameEl.textContent = data.name;
+      if (threadMetaEl) threadMetaEl.textContent = data.meta;
+      if (threadBadgeEl) {
+        threadBadgeEl.className = `badge badge-${data.ticketTone} badge-sm`;
+        threadBadgeEl.textContent = data.ticketBadge;
+      }
+
+      threadLogEl.textContent = '';
+      data.messages.forEach(msg => {
+        const wrap = document.createElement('div');
+        wrap.className = `msg-bubble-wrap is-${msg.dir}`;
+
+        const bubble = document.createElement('div');
+        bubble.className = 'msg-bubble';
+        bubble.textContent = msg.text;
+
+        const meta = document.createElement('span');
+        meta.className = 'msg-bubble-meta tabular';
+        meta.textContent = `${msg.sender} • ${msg.time}`;
+
+        wrap.append(bubble, meta);
+        threadLogEl.appendChild(wrap);
+      });
+      threadLogEl.scrollTop = threadLogEl.scrollHeight;
+    };
+
+    const applyFilter = () => {
+      let visibleCount = 0;
+      rows.forEach(row => {
+        const unread = Number(row.getAttribute('data-unread') || 0);
+        const category = row.getAttribute('data-category') || 'general';
+        let show = true;
+        if (activeFilter === 'unread') show = unread > 0 || row.classList.contains('is-active');
+        else if (activeFilter === 'sla') show = category === 'sla';
+        row.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+      if (emptyEl) emptyEl.hidden = visibleCount > 0;
+    };
+
+    const selectContact = (row) => {
+      const id = row.getAttribute('data-msg-contact');
+      if (!id) return;
+      activeId = id;
+      row.setAttribute('data-unread', '0');
+      row.classList.remove('is-unread');
+      const countBadge = row.querySelector('[data-msg-row-unread]');
+      if (countBadge) countBadge.hidden = true;
+
+      rows.forEach(r => {
+        const isCurrent = r === row;
+        r.classList.toggle('is-active', isCurrent);
+        r.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+      });
+
+      syncTotalUnread();
+      renderThread();
+      applyFilter();
+    };
+
+    rows.forEach(row => {
+      row.addEventListener('click', () => selectContact(row));
+    });
+
+    if (filterHidden) {
+      filterHidden.addEventListener('change', () => {
+        activeFilter = filterHidden.value || 'all';
+        applyFilter();
+      });
+    }
+
+    if (resetFilterBtn && filterHidden) {
+      resetFilterBtn.addEventListener('click', () => {
+        activeFilter = 'all';
+        filterHidden.value = 'all';
+        const wrap = filterHidden.closest('.custom-select-wrapper');
+        if (wrap) {
+          const lbl = wrap.querySelector('.select-label-text');
+          if (lbl) lbl.textContent = 'Semua Tiket';
+          wrap.querySelectorAll('.select-option').forEach(opt => {
+            const isAll = opt.getAttribute('data-value') === 'all';
+            opt.classList.toggle('is-selected', isAll);
+            opt.setAttribute('aria-selected', String(isAll));
+          });
+        }
+        applyFilter();
+      });
+    }
+
+    if (composerForm && composerInput) {
+      composerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = composerInput.value.trim();
+        if (!text) return;
+        const thread = MESSAGE_THREADS[activeId];
+        if (!thread) return;
+        thread.messages.push({
+          dir: 'outgoing',
+          sender: 'Manajer Cabang',
+          time: 'Baru saja • WIB',
+          text
+        });
+        const activeRow = rows.find(r => r.getAttribute('data-msg-contact') === activeId);
+        if (activeRow) {
+          const snip = activeRow.querySelector('.msg-contact-snippet');
+          const timeEl = activeRow.querySelector('.msg-contact-time');
+          if (snip) snip.textContent = `Anda: ${text}`;
+          if (timeEl) timeEl.textContent = 'Baru saja';
+        }
+        composerInput.value = '';
+        renderThread();
+        if (window.showToast) {
+          window.showToast(`Catatan tiket tersimpan & dikirim ke ${thread.name}.`, 'brand', false);
+        }
+      });
+    }
+
+    if (waFallbackBtn) {
+      waFallbackBtn.addEventListener('click', () => {
+        const thread = MESSAGE_THREADS[activeId];
+        if (thread && window.showToast) {
+          window.showToast(`Membuka tautan fallback wa.me/${thread.phone} untuk ${thread.name} (Outbox F-15).`, 'neutral', false);
+        }
+      });
+    }
+
+    syncTotalUnread();
+    renderThread();
+    applyFilter();
   });
 }
