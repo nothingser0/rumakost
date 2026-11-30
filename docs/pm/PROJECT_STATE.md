@@ -9,7 +9,7 @@
 ## 1. Project Metadata
 
 - **Project Name**: Rumakost (Enterprise-Grade Multi-Property Boarding House & Coliving PMS)
-- **Current Active Module**: M04 · UI/UX & Prototyping (Stage 4 Screen Prototypes — Batch 1 selesai)
+- **Current Active Module**: M04 · UI/UX & Prototyping (Stage 4 Screen Prototypes — Batch 1 LOCKED, Batch 2 Ready for Review)
 - **Scale**: large
 - **Delivery**: portfolio
 - **Lifecycle Path**: Large (Solo Coding + Advisor — requires signed `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md`)
@@ -118,17 +118,17 @@
 
 ## 6. Immediate Next Action for Resuming Session
 
-- **Next-Action**: Lanjutkan M04 Stage 4 (Screen Prototypes) — **Batch 2: Branch Staff & Caretaker Portal (`SCR-014`–`SCR-031`, 18 screens)** setelah seluruh 27 komponen (`CMP-01`–`CMP-27`) dan Batch 1 (`SCR-001`–`SCR-013` + halaman legal) selesai.
-- **Open-Decisions**: Konfirmasi visual portal operasional internal (Staff/Caretaker, Finance, Owner, Super Admin) serta penyelarasan menuju M04 Gate Sign-off.
+- **Next-Action**: Review visual Batch 2 (**Branch Staff & Caretaker Portal `SCR-014`–`SCR-031`** di `04-staff-portal.html`), lalu lanjutkan ke **Batch 3: Branch Finance Portal (`SCR-032`–`SCR-036`)**.
+- **Open-Decisions**: Konfirmasi visual portal operasional internal (Staff/Caretaker `04-staff-portal.html`, Finance, Owner, Super Admin) serta penyelarasan menuju M04 Gate Sign-off.
 
 1. **Completed in M04**:
    - Stage 1–3: `docs/design/inspiration/notes.md`, `assets/logo/` SVG suite, `docs/specs/LOGO_DESIGN_BRIEF.md`, `docs/specs/SITEMAP.md` (57 screens), `docs/harness-root/DESIGN.md`, `docs/specs/COMPONENT_REQUIREMENTS.md` (`CMP-01`–`CMP-27` **LOCKED**), dan showcase Tier 1–3 (`components/`, `composites/`, `organisms/`).
    - Stage 4 Batch 1 (**LOCKED 2026-11-30**, 13/57 screens + 2 halaman legal): `01-public-landing.html` (`SCR-001` **LOCKED**), `02-auth-portal.html` (`SCR-002`–`SCR-005` **LOCKED**), `03-tenant-portal.html` (`SCR-006`–`SCR-013` **LOCKED**), `legal-privacy.html` (**LOCKED**), dan `legal-terms.html` (**LOCKED**); kanvas portal & komponen global dikunci pada **Clean Flat `#F4F5F7`** (`body[data-auth-portal]` mempertahankan backdrop gradien halus khusus Auth).
-2. **Remaining M04 Screens (44/57)**:
-   - Branch Staff & Caretaker Portal (`SCR-014`–`SCR-031`)
+   - Stage 4 Batch 2 (**Ready for Review 2026-11-30**, 18/57 screens): `04-staff-portal.html` (`SCR-014`–`SCR-031` selesai dibangun dengan switcher simulasi Manajer Cabang vs Penjaga Kos, masking NIK e-KTP, checklist handover terkunci, turnover 10-poin wajib, kuota parkir ketat, kalkulator pro-rata, guard sub-meter &lt; bulan lalu, struk material wajib pada tiket SLA, dan ekspor CSV RT/RW aman).
+2. **Remaining M04 Screens (26/57)**:
    - Branch Finance Portal (`SCR-032`–`SCR-036`)
    - Owner Executive Portal (`SCR-037`–`SCR-047`)
    - Super Admin Portal (`SCR-048`–`SCR-053`)
    - System & Error Fallbacks (`SCR-054`–`SCR-057`)
 3. **Next Step Prompt**:
-   > *"M04 Batch 1 (Public, Auth, Tenant & Legal) dan spesifikasi komponen `CMP-01`–`CMP-27` telah terkunci. Siap lanjut ke prototipe Branch Staff & Caretaker Portal (`SCR-014`–`SCR-031`)."*
+   > *"M04 Batch 1 terkunci dan Batch 2 Branch Staff & Caretaker Portal (`04-staff-portal.html`, `SCR-014`–`SCR-031`) siap ditinjau sebelum lanjut ke Branch Finance Portal (`SCR-032`–`SCR-036`)."*
