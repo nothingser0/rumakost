@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RumaKost — Hunian kos dan coliving modern di Jakarta dengan kontrak digital, bukti foto meteran listrik, dan rekening resmi pemilik yang aman.">
+  <title>RumaKost — Kos Nyaman Modern, Serba Jelas</title>
+  <link rel="icon" href="../../../assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/css/styles.css">
+</head>
+<body data-landing-page>
+
+  <!-- Clean Marketing Navigation Bar -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#beranda" class="nav-brand" aria-label="Beranda RumaKost">
+        <img src="../../../assets/logo/favicon.svg" width="38" height="38" alt="Logo RumaKost">
+        <span class="nav-brand-wordmark">Ruma<span>Kost</span></span>
+      </a>
+
+      <nav class="nav-pill-group" aria-label="Navigasi utama publik" data-pill-nav>
+        <a href="#beranda" class="nav-pill active" aria-current="page" tabindex="0">Beranda</a>
+        <a href="#katalog-kamar" class="nav-pill" aria-current="false" tabindex="-1">Kamar</a>
+        <a href="#keunggulan" class="nav-pill" aria-current="false" tabindex="-1">Transparansi</a>
+        <a href="#simulasi-sewa" class="nav-pill" aria-current="false" tabindex="-1">Simulasi</a>
+        <a href="#faq" class="nav-pill" aria-current="false" tabindex="-1">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="02-auth-portal.html" class="btn btn-ghost">Masuk Portal</a>
+        <button type="button" class="btn btn-solid-dark" data-modal-open="modal-survey-booking">Ajukan Survei</button>
+        <button type="button" class="action-circle-btn nav-mobile-toggle" data-nav-mobile-toggle aria-expanded="false" aria-controls="landing-mobile-drawer" aria-label="Buka menu navigasi">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="landing-drawer-shell">
+    <div id="landing-mobile-drawer" class="nav-mobile-drawer" hidden>
+      <nav class="nav-mobile-drawer-list" aria-label="Navigasi seluler RumaKost">
+        <a href="#beranda" class="nav-mobile-drawer-item active" aria-current="page">Beranda</a>
+        <a href="#katalog-kamar" class="nav-mobile-drawer-item">Kamar</a>
+        <a href="#keunggulan" class="nav-mobile-drawer-item">Transparansi</a>
+        <a href="#simulasi-sewa" class="nav-mobile-drawer-item">Simulasi</a>
+        <a href="#faq" class="nav-mobile-drawer-item">FAQ</a>
+      </nav>
+      <div class="nav-mobile-drawer-user">
+        <a href="02-auth-portal.html" class="btn btn-secondary btn-sm" style="flex:1">Masuk Portal</a>
+        <button type="button" class="btn btn-solid-dark btn-sm" data-modal-open="modal-survey-booking" style="flex:1">Ajukan Survei</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Band 1: Aspirational Editorial Real-Estate Hero + Integrated Search Capsule -->
+    <section class="landing-hero-band" id="beranda" aria-label="Beranda RumaKost">
+      <div class="landing-shell">
+        <div class="landing-hero-grid">
+          <div class="landing-hero-copy">
+            <span class="badge badge-brand badge-sm" data-landing-hero-branches-badge><span class="badge-dot"></span>3 Lokasi Strategis Jakarta</span>
+            <h1 class="landing-display-title">Hunian Kos Modern, <span class="landing-display-accent">Serba Jelas</span> Sejak Hari Pertama.</h1>
+            <p class="landing-display-sub">Kamar siap huni dekat akses MRT dan KRL dengan kontrak digital, bukti foto meteran listrik tiap bulan, dan rekening resmi pemilik yang aman.</p>
+
+            <div class="landing-hero-actions">
+              <a href="#katalog-kamar" class="btn btn-primary btn-lg">Jelajahi Kamar</a>
+              <button type="button" class="btn btn-secondary btn-lg" data-modal-open="modal-survey-booking">Jadwalkan Survei</button>
+            </div>
+
+            <div class="landing-hero-social">
+              <div class="avatar-group" aria-hidden="true">
+                <div class="avatar avatar-sm" data-avatar-initials="RN">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" width="32" height="32" alt="">
+                </div>
+                <div class="avatar avatar-sm" data-avatar-initials="BS">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" width="32" height="32" alt="">
+                </div>
+                <div class="avatar avatar-sm" data-avatar-initials="DK">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" width="32" height="32" alt="">
+                </div>
+              </div>
+              <p class="landing-hero-social-text" data-landing-social-proof>Dipercaya <strong>70+ penghuni aktif</strong> di Cilandak, Kemang &amp; Menteng</p>
+            </div>
+          </div>
+
+          <!-- Architectural Hero Showcase Frame -->
+          <div class="landing-hero-stage" data-landing-hero-carousel data-motion-slot="hero-parallax">
+            <svg class="landing-hero-stage-clouds" aria-hidden="true" viewBox="0 0 600 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 300 C95 250 185 280 295 235 C405 190 505 225 600 175 L600 420 L0 420 Z" fill="#FFFFFF" fill-opacity="0.34"/>
+              <path d="M90 420 C215 350 355 370 490 315 C540 295 575 302 600 285 L600 420 Z" fill="#FFFFFF" fill-opacity="0.42"/>
+            </svg>
+
+            <div class="landing-hero-stage-top">
+              <span class="landing-hero-loc-chip">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                <span data-hero-field="location">Cilandak, Jakarta Selatan</span>
+              </span>
+
+              <div class="landing-carousel-nav" aria-label="Navigasi carousel properti cabang">
+                <button type="button" class="circle-arrow-btn arrow-white" data-hero-prev aria-label="Cabang sebelumnya">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="landing-carousel-dots" role="tablist" aria-label="Pilih cabang properti Rumakost">
+                  <button type="button" class="landing-carousel-dot is-active" role="tab" aria-selected="true" tabindex="0" aria-label="Slide 1 dari 3: Rumakost Cilandak Executive" data-hero-slide="0"></button>
+                  <button type="button" class="landing-carousel-dot" role="tab" aria-selected="false" tabindex="-1" aria-label="Slide 2 dari 3: Rumakost Kemang Residence" data-hero-slide="1"></button>
+                  <button type="button" class="landing-carousel-dot" role="tab" aria-selected="false" tabindex="-1" aria-label="Slide 3 dari 3: Rumakost Menteng Pavilion" data-hero-slide="2"></button>
+                </div>
+                <button type="button" class="circle-arrow-btn arrow-white" data-hero-next aria-label="Cabang berikutnya">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="landing-hero-building-wrap">
+              <img class="landing-hero-building" data-hero-img src="../../../assets/images/hero-kost-building.png" width="578" height="432" alt="Render bangunan properti Rumakost Cilandak Executive">
+            </div>
+
+            <div class="landing-hero-caption-bar">
+              <div class="landing-hero-caption-info">
+                <div class="landing-hero-caption-title">
+                  <span data-hero-field="titleLine1">Rumakost Cilandak</span>
+                  <span data-hero-field="titleLine2">Executive</span>
+                </div>
+                <div class="landing-hero-caption-sub tabular">
+                  <span data-hero-field="occupiedStrong">8 mnt MRT Fatmawati</span>
+                  <span>• Mulai <strong data-hero-field="revenueVal" style="color:#C2410C">Rp 1,85 Jt</strong>/bln</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-solid-dark btn-sm" data-landing-hero-cta>Lihat Cabang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated Floating Search Capsule (CMP-17 Sec 3A + CMP-04) -->
+        <div class="landing-search-floating">
+          <div class="search-hero-dock" role="search" aria-label="Pencarian cepat kamar RumaKost">
+            <label for="landing-search-input" class="sr-only">Cari cabang, tipe kamar, atau fasilitas</label>
+            <div class="pill-input-box is-search is-hero-flat">
+              <svg class="search-leading-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="landing-search-input" type="search" placeholder="Cari lokasi, tipe kamar, atau fasilitas (AC, Balkon, Twin)..." autocomplete="off">
+              <button type="button" class="input-icon-btn" aria-label="Bersihkan pencarian" hidden data-search-clear="landing-search-input">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <span class="search-hero-divider" aria-hidden="true"></span>
+
+            <div class="custom-select-wrapper is-pill has-value" id="landing-branch-select">
+              <div id="landing-branch-trigger" class="pill-input-box select-trigger is-pill is-subtle has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="landing-branch-listbox" aria-label="Pilih Lokasi Cabang">
+                <span class="select-label-text">Semua Cabang</span>
+                <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <input type="hidden" name="landing_branch" class="select-value" value="all">
+              <div id="landing-branch-listbox" class="select-popover" role="listbox" aria-label="Daftar Cabang">
+                <div class="select-option is-selected" data-value="all" role="option" aria-selected="true">
+                  <span class="option-title">Semua Cabang</span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="cilandak" role="option" aria-selected="false">
+                  <span class="option-title">Cilandak Executive</span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="kemang" role="option" aria-selected="false">
+                  <span class="option-title">Kemang Residence</span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="menteng" role="option" aria-selected="false">
+                  <span class="option-title">Menteng Pavilion</span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <span class="search-hero-divider" aria-hidden="true"></span>
+
+            <div class="custom-select-wrapper is-pill has-value" id="landing-type-select">
+              <div id="landing-type-trigger" class="pill-input-box select-trigger is-pill is-subtle has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="landing-type-listbox" aria-label="Filter Tipe Kamar">
+                <span class="select-label-text">Semua Tipe</span>
+                <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <input type="hidden" name="landing_room_type" class="select-value" value="all">
+              <div id="landing-type-listbox" class="select-popover" role="listbox" aria-label="Pilih Tipe Kamar">
+                <div class="select-option is-selected" data-value="all" role="option" aria-selected="true">
+                  <span class="option-title">Semua Tipe</span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="standard" role="option" aria-selected="false">
+                  <span class="option-title">Standard</span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="deluxe" role="option" aria-selected="false">
+                  <span class="option-title">Deluxe</span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="suite" role="option" aria-selected="false">
+                  <span class="option-title">Suite</span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="landing-search-submit">Cari Kamar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Cabang & Katalog Kamar (Soft #F8FAFC Showcase Band) -->
+    <section class="landing-band-soft" id="katalog-kamar" aria-labelledby="katalog-heading">
+      <div class="landing-shell">
+        <div class="landing-section-head">
+          <div>
+            <span class="badge badge-neutral badge-sm" style="background:#FFFFFF" data-landing-catalog-badge>Katalog Lengkap 3 Cabang</span>
+            <h2 id="katalog-heading" class="landing-section-title">Kamar Siap Huni di Cabang Kami</h2>
+            <p class="landing-section-sub tabular" data-landing-catalog-count aria-live="polite">Menampilkan 1–6 dari 12 kamar (Halaman 1 dari 2)</p>
+          </div>
+
+          <div class="landing-filter-bar">
+            <div class="btn-group is-dark-pills" role="group" aria-label="Filter cabang RumaKost">
+              <button type="button" class="btn-group-item active" data-landing-branch="all" aria-pressed="true">Semua</button>
+              <button type="button" class="btn-group-item" data-landing-branch="cilandak" aria-pressed="false">Cilandak</button>
+              <button type="button" class="btn-group-item" data-landing-branch="kemang" aria-pressed="false">Kemang</button>
+              <button type="button" class="btn-group-item" data-landing-branch="menteng" aria-pressed="false">Menteng</button>
+            </div>
+
+            <label class="custom-checkbox landing-filter-check">
+              <input type="checkbox" id="landing-available-only">
+              <span class="checkbox-box"></span>
+              <span class="text-small" style="font-weight:500">Hanya Tersedia</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3 Branch Quick-Jump Highlight Cards -->
+        <div class="landing-branches-grid" aria-label="Pilih Cabang RumaKost">
+          <button type="button" class="card-base is-interactive landing-branch-card" data-landing-branch-jump="cilandak">
+            <span class="landing-branch-thumb">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=200&h=200&fit=crop" width="64" height="64" alt="Rumakost Cilandak Executive" loading="lazy">
+            </span>
+            <span class="landing-branch-meta">
+              <span class="landing-branch-name" style="display:block">Cilandak Executive</span>
+              <span class="landing-branch-loc" style="display:block">8 mnt ke MRT Fatmawati</span>
+              <span class="landing-branch-rate tabular" style="display:block">Mulai Rp 1,85 Jt/bln</span>
+            </span>
+            <span class="circle-arrow-btn on-header" aria-hidden="true">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </button>
+
+          <button type="button" class="card-base is-interactive landing-branch-card" data-landing-branch-jump="kemang">
+            <span class="landing-branch-thumb">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=200&h=200&fit=crop" width="64" height="64" alt="Rumakost Kemang Residence" loading="lazy">
+            </span>
+            <span class="landing-branch-meta">
+              <span class="landing-branch-name" style="display:block">Kemang Residence</span>
+              <span class="landing-branch-loc" style="display:block">Area kuliner &amp; balkon pribadi</span>
+              <span class="landing-branch-rate tabular" style="display:block">Mulai Rp 2,25 Jt/bln</span>
+            </span>
+            <span class="circle-arrow-btn on-header" aria-hidden="true">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </button>
+
+          <button type="button" class="card-base is-interactive landing-branch-card" data-landing-branch-jump="menteng">
+            <span class="landing-branch-thumb">
+              <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=200&h=200&fit=crop" width="64" height="64" alt="Rumakost Menteng Pavilion" loading="lazy">
+            </span>
+            <span class="landing-branch-meta">
+              <span class="landing-branch-name" style="display:block">Menteng Pavilion</span>
+              <span class="landing-branch-loc" style="display:block">5 mnt ke Stasiun Gondangdia</span>
+              <span class="landing-branch-rate tabular" style="display:block">Mulai Rp 1,45 Jt/bln</span>
+            </span>
+            <span class="circle-arrow-btn on-header" aria-hidden="true">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="property-grid-3" data-landing-catalog>
+          <!-- Room 1: Cilandak Standard -->
+          <button type="button" class="card-base is-interactive property-card is-available" data-room-id="room-102" data-branch="cilandak" data-type="standard" data-status="available" data-search-text="Kamar 102 Standard Single Cilandak Lantai 1 Jakarta Selatan AC Wi-Fi KM Dalam Meteran 1.850.000" aria-label="Lihat detail Kamar 102 Standard Single Cilandak">
+            <div class="property-media-box">
+              <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=640&h=400&fit=crop" width="640" height="400" alt="Interior Kamar 102 Standard Single Rumakost Cilandak" loading="lazy">
+              <span class="badge badge-brand badge-sm property-media-badge"><span class="badge-dot"></span>Siap Huni</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Cilandak • Lantai 1
+                </div>
+                <div class="property-title tabular">Kamar 102 — Standard Single</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  12 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  Wi-Fi + AC
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.5 3 4 3.5 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" y1="5" x2="8" y2="7"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                  KM Dalam
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 1.850.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Meteran Transparan</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Room 2: Kemang Deluxe -->
+          <button type="button" class="card-base is-interactive property-card is-available" data-room-id="room-204" data-branch="kemang" data-type="deluxe" data-status="available" data-search-text="Kamar 204 Deluxe Balkon Kemang Residence Lantai 2 Jakarta Selatan Balkon Meja Kerja AC Token PLN 2.450.000" aria-label="Lihat detail Kamar 204 Deluxe Balkon Kemang">
+            <div class="property-media-box">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=640&h=400&fit=crop" width="640" height="400" alt="Interior Kamar 204 Deluxe Balkon Rumakost Kemang" loading="lazy">
+              <span class="badge badge-brand badge-sm property-media-badge"><span class="badge-dot"></span>Siap Huni</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Kemang • Lantai 2
+                </div>
+                <div class="property-title tabular">Kamar 204 — Deluxe Balkon</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  16 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  Token PLN
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3z"/></svg>
+                  Balkon
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 2.450.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Masuk Kapan Saja</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Room 3: Cilandak Suite -->
+          <button type="button" class="card-base is-interactive property-card is-available" data-room-id="room-301" data-branch="cilandak" data-type="suite" data-status="available" data-search-text="Suite 301 Executive Balcony Cilandak Lantai 3 Jakarta Selatan Water Heater Parkir Mobil Meteran 3.500.000" aria-label="Lihat detail Suite 301 Executive Balcony Cilandak">
+            <div class="property-media-box">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=640&h=400&fit=crop" width="640" height="400" alt="Fasad Suite 301 Executive Balcony Rumakost Cilandak" loading="lazy">
+              <span class="badge badge-brand badge-sm property-media-badge"><span class="badge-dot"></span>Siap Huni</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Cilandak • Lantai 3
+                </div>
+                <div class="property-title tabular">Suite 301 — Executive Balcony</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  24 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+                  Parkir Mobil
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 3.500.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Water Heater</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Room 4: Menteng Compact Smart -->
+          <button type="button" class="card-base is-interactive property-card is-available" data-room-id="room-105" data-branch="menteng" data-type="standard" data-status="available" data-search-text="Kamar 105 Compact Smart Menteng Pavilion Lantai 1 Jakarta Pusat MRT KRL Harian Mingguan Bulanan Token PLN 1.450.000" aria-label="Lihat detail Kamar 105 Compact Smart Menteng">
+            <div class="property-media-box">
+              <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=640&h=400&fit=crop" width="640" height="400" alt="Interior Kamar 105 Compact Smart Rumakost Menteng" loading="lazy">
+              <span class="badge badge-brand badge-sm property-media-badge"><span class="badge-dot"></span>Siap Huni</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Menteng • Lantai 1
+                </div>
+                <div class="property-title tabular">Kamar 105 — Compact Smart</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  10 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  Harian / Bulanan
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 1.450.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Token PLN</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Room 5: Kemang Deluxe Queen (DP Hold Fallback Card CMP-24) -->
+          <button type="button" class="card-base is-interactive property-card" data-room-id="room-104" data-branch="kemang" data-type="deluxe" data-status="booked" data-search-text="Kamar 104 Deluxe Queen Kemang Residence Lantai 1 Jakarta Selatan Kulkas Mini Queen Dipesan 2.250.000" aria-label="Lihat detail Kamar 104 Deluxe Queen Kemang">
+            <div class="property-media-box">
+              <div class="property-media-fallback">
+                <div class="icon-box icon-box-md icon-box-brand" aria-hidden="true">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>
+                </div>
+              </div>
+              <span class="badge badge-neutral badge-sm property-media-badge"><span class="badge-dot"></span>Sedang Dipesan</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Kemang • Lantai 1
+                </div>
+                <div class="property-title tabular">Kamar 104 — Deluxe Queen</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  15 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Batas DP Besok
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 2.250.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Daftar Tunggu</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Room 6: Menteng Co-Tenant Twin -->
+          <button type="button" class="card-base is-interactive property-card is-available" data-room-id="room-208" data-branch="menteng" data-type="suite" data-status="available" data-search-text="Suite 208 Co-Tenant Twin Menteng Pavilion Lantai 2 Jakarta Pusat Sekamar Berdua Twin Bed Lemari Ganda 2.950.000" aria-label="Lihat detail Suite 208 Co-Tenant Twin Menteng">
+            <div class="property-media-box">
+              <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=640&h=400&fit=crop" width="640" height="400" alt="Interior Suite 208 Co-Tenant Twin Rumakost Menteng" loading="lazy">
+              <span class="badge badge-brand badge-sm property-media-badge"><span class="badge-dot"></span>Siap Huni</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Menteng • Lantai 2
+                </div>
+                <div class="property-title tabular">Suite 208 — Co-Tenant Twin</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  22 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  Sekamar Berdua
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 2.950.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Twin + Lemari Ganda</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Room 7: Cilandak Deluxe Mezzanine (Page 2) -->
+          <button type="button" class="card-base is-interactive property-card is-available" data-room-id="room-202" data-branch="cilandak" data-type="deluxe" data-status="available" data-search-text="Kamar 202 Deluxe Mezzanine Cilandak Executive Lantai 2 Jakarta Selatan Water Heater AC Mezzanine 2.350.000" aria-label="Lihat detail Kamar 202 Deluxe Mezzanine Cilandak" hidden>
+            <div class="property-media-box">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=640&h=400&fit=crop" width="640" height="400" alt="Interior Kamar 202 Deluxe Mezzanine Rumakost Cilandak" loading="lazy">
+              <span class="badge badge-brand badge-sm property-media-badge"><span class="badge-dot"></span>Siap Huni</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Cilandak • Lantai 2
+                </div>
+                <div class="property-title tabular">Kamar 202 — Deluxe Mezzanine</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  17 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  Wi-Fi + AC
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 2.350.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Water Heater</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Room 8: Kemang Suite Garden Loft (Page 2) -->
+          <button type="button" class="card-base is-interactive property-card is-available" data-room-id="room-305" data-branch="kemang" data-type="suite" data-status="available" data-search-text="Suite 305 Garden Loft Kemang Residence Lantai 3 Jakarta Selatan Teras Taman Parkir Mobil Sofa Pantry 3.750.000" aria-label="Lihat detail Suite 305 Garden Loft Kemang" hidden>
+            <div class="property-media-box">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=640&h=400&fit=crop" width="640" height="400" alt="Interior Suite 305 Garden Loft Rumakost Kemang" loading="lazy">
+              <span class="badge badge-brand badge-sm property-media-badge"><span class="badge-dot"></span>Siap Huni</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Kemang • Lantai 3
+                </div>
+                <div class="property-title tabular">Suite 305 — Garden Loft</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  25 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+                  Parkir Mobil
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 3.750.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Teras Pribadi</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Room 9: Menteng Deluxe Corner (Page 2) -->
+          <button type="button" class="card-base is-interactive property-card is-available" data-room-id="room-201" data-branch="menteng" data-type="deluxe" data-status="available" data-search-text="Kamar 201 Deluxe Corner Menteng Pavilion Lantai 2 Jakarta Pusat Meja Kerja Jendela Besar MRT Gondangdia 2.600.000" aria-label="Lihat detail Kamar 201 Deluxe Corner Menteng" hidden>
+            <div class="property-media-box">
+              <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=640&h=400&fit=crop" width="640" height="400" alt="Interior Kamar 201 Deluxe Corner Rumakost Menteng" loading="lazy">
+              <span class="badge badge-brand badge-sm property-media-badge"><span class="badge-dot"></span>Siap Huni</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Menteng • Lantai 2
+                </div>
+                <div class="property-title tabular">Kamar 201 — Deluxe Corner</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  16 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  Area Kerja
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 2.600.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Jendela Ganda</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Room 10: Cilandak Standard Garden (Page 2) -->
+          <button type="button" class="card-base is-interactive property-card" data-room-id="room-108" data-branch="cilandak" data-type="standard" data-status="booked" data-search-text="Kamar 108 Standard Garden Cilandak Lantai 1 Jakarta Selatan Taman Teras Antrean Dipesan 1.900.000" aria-label="Lihat detail Kamar 108 Standard Garden Cilandak" hidden>
+            <div class="property-media-box">
+              <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=640&h=400&fit=crop" width="640" height="400" alt="Interior Kamar 108 Standard Garden Rumakost Cilandak" loading="lazy">
+              <span class="badge badge-neutral badge-sm property-media-badge"><span class="badge-dot"></span>Sedang Dipesan</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Cilandak • Lantai 1
+                </div>
+                <div class="property-title tabular">Kamar 108 — Standard Garden</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  13 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Tersedia 10 Des
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 1.900.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Daftar Tunggu</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Room 11: Kemang Studio Smart (Page 2) -->
+          <button type="button" class="card-base is-interactive property-card is-available" data-room-id="room-109" data-branch="kemang" data-type="standard" data-status="available" data-search-text="Kamar 109 Studio Smart Kemang Residence Lantai 1 Jakarta Selatan Token PLN AC Wi-Fi Smart Lock 2.050.000" aria-label="Lihat detail Kamar 109 Studio Smart Kemang" hidden>
+            <div class="property-media-box">
+              <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=640&h=400&fit=crop" width="640" height="400" alt="Interior Kamar 109 Studio Smart Rumakost Kemang" loading="lazy">
+              <span class="badge badge-brand badge-sm property-media-badge"><span class="badge-dot"></span>Siap Huni</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Kemang • Lantai 1
+                </div>
+                <div class="property-title tabular">Kamar 109 — Studio Smart</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  13 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  Token PLN
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 2.050.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Smart Door Lock</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Room 12: Menteng Penthouse Suite (Page 2 Fallback Card) -->
+          <button type="button" class="card-base is-interactive property-card" data-room-id="room-303" data-branch="menteng" data-type="suite" data-status="maintenance" data-search-text="Suite 303 Penthouse View Menteng Pavilion Lantai 3 Jakarta Pusat Pemeliharaan Balkon Luas Parkir Mobil 3.850.000" aria-label="Lihat detail Suite 303 Penthouse View Menteng" hidden>
+            <div class="property-media-box">
+              <div class="property-media-fallback">
+                <div class="icon-box icon-box-md icon-box-brand" aria-hidden="true">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+              </div>
+              <span class="badge badge-neutral badge-sm property-media-badge"><span class="badge-dot"></span>Perawatan AC</span>
+              <span class="circle-arrow-btn on-photo property-media-arrow" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+            <div class="property-body">
+              <div>
+                <div class="property-loc">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cabang Menteng • Lantai 3
+                </div>
+                <div class="property-title tabular">Suite 303 — Penthouse View</div>
+              </div>
+              <div class="property-specs tabular">
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                  26 m²
+                </span>
+                <span class="property-spec-item">
+                  <svg class="icon-xs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+                  Parkir Mobil
+                </span>
+              </div>
+              <div class="property-footer">
+                <div>
+                  <span class="property-price tabular">Rp 3.850.000</span>
+                  <span class="property-price-unit">/ bln</span>
+                </div>
+                <span class="property-meta-right">Siap 5 Des</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Empty State (Locked CMP-16) -->
+        <div class="empty-state" data-landing-empty hidden style="margin-top:1.5rem">
+          <div class="empty-visual is-brand" aria-hidden="true">
+            <svg aria-hidden="true" width="88" height="60" viewBox="0 0 88 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="9" width="68" height="42" rx="8" fill="#FFFFFF"/>
+              <circle cx="21" cy="21" r="4" fill="#CBD5E1"/>
+              <rect x="29" y="19" width="24" height="4" rx="2" fill="#E2E8F0"/>
+              <circle cx="21" cy="34" r="4" fill="#E2E8F0"/>
+              <rect x="29" y="32" width="18" height="4" rx="2" fill="#F1F5F9"/>
+              <circle cx="62" cy="38" r="10" fill="#F97316"/>
+              <circle cx="61" cy="37" r="3.75" stroke="#FFFFFF" stroke-width="1.6"/>
+              <line x1="63.8" y1="39.8" x2="66" y2="42" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="empty-state-eyebrow is-brand">Hasil Filter • 0 Unit</span>
+          <h3 class="empty-state-title">Belum Ada Kamar yang Cocok</h3>
+          <p class="empty-state-desc">Ubah kata kunci pencarian, cabang, atau nonaktifkan filter Hanya Tersedia untuk melihat seluruh kamar aktif.</p>
+          <div class="empty-state-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="landing-reset-filters">Tampilkan Semua Kamar</button>
+          </div>
+        </div>
+
+        <!-- Catalog Pagination Footer (Locked CMP-12 + Jump to Page) -->
+        <div class="landing-catalog-footer" data-landing-catalog-footer>
+          <span class="text-small text-muted tabular" data-landing-page-summary>Menampilkan 1–6 dari 12 kamar • Halaman 1 dari 2</span>
+          <div class="landing-pagination-controls">
+            <nav class="table-pagination" aria-label="Navigasi halaman katalog kamar" data-landing-pagination>
+              <button type="button" class="page-btn" data-landing-page-prev aria-label="Halaman kamar sebelumnya" disabled>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <div class="table-page-numbers" data-landing-page-numbers>
+                <button type="button" class="page-btn is-active" data-landing-page="1" aria-current="page">1</button>
+                <button type="button" class="page-btn" data-landing-page="2">2</button>
+              </div>
+              <button type="button" class="page-btn" data-landing-page-next aria-label="Halaman kamar berikutnya">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </nav>
+            <form class="pagination-jump" data-landing-jump-form novalidate>
+              <label for="landing-page-jump-input" class="pagination-jump-label">Ke hal</label>
+              <input id="landing-page-jump-input" class="pagination-jump-input tabular" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Lompat ke nomor halaman" data-landing-jump-input placeholder="1">
+              <button type="submit" class="page-btn pagination-jump-btn">Pergi</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Editorial Story Split + 3 Open Value Pillars -->
+    <section class="landing-band-white" id="keunggulan" aria-labelledby="keunggulan-heading">
+      <div class="landing-shell">
+        <div class="landing-story-grid">
+          <div class="landing-story-media">
+            <img src="../../../assets/images/proof-kwh-meter.jpg" width="1376" height="768" alt="Contoh bukti foto pembacaan angka meteran listrik kamar RumaKost" loading="lazy">
+            <span class="landing-story-float tabular">Contoh Foto Sub-Meter • 01250.4 kWh</span>
+          </div>
+
+          <div class="landing-story-copy">
+            <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Transparansi Tagihan</span>
+            <h2 id="keunggulan-heading" class="landing-section-title" style="margin-top:0">Tagihan Listrik &amp; Sewa Selalu Ada Buktinya</h2>
+            <p class="landing-section-sub" style="margin-top:0">Tidak ada lagi tebak-tebakan angka listrik atau rekening perantara. Setiap tagihan bulanan dilengkapi bukti foto meteran asli dan langsung menuju rekening pemilik cabang.</p>
+
+            <div class="landing-story-points">
+              <div class="landing-story-point">
+                <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="landing-story-point-title">Listrik Token &amp; Sub-Meter Berfoto Asli</div>
+                  <p class="landing-story-point-desc">Tersedia kamar <strong>Token PLN Prabayar</strong> (isi saldo sendiri) maupun <strong>Sub-Meter Pascabayar</strong> dengan bukti foto angka kWh/air langsung di invoice.</p>
+                </div>
+              </div>
+
+              <div class="landing-story-point">
+                <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div>
+                  <div class="landing-story-point-title">Rekening Resmi Pemilik Terkunci</div>
+                  <p class="landing-story-point-desc">Pembayaran resmi langsung ke rekening cabang terverifikasi lengkap dengan kwitansi digital QR.</p>
+                </div>
+              </div>
+
+              <div class="landing-story-point">
+                <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <div class="landing-story-point-title">Rincian Sewa, IPL &amp; Biaya Tambahan Jelas</div>
+                  <p class="landing-story-point-desc">Komponen IPL/kebersihan, air, parkir, add-on laundry, serta riwayat bayar dirinci per baris tanpa biaya tersembunyi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="landing-pillars-grid">
+          <div class="landing-pillar-card is-warm">
+            <div class="icon-box icon-box-md icon-box-brand is-circle" aria-hidden="true">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h3 class="landing-pillar-title">Handover Check-In Berfoto</h3>
+            <p class="landing-pillar-desc">Kondisi kamar dan nomor kunci dicatat bersama di hari pertama sehingga deposit garansi kembali utuh saat check-out normal.</p>
+          </div>
+
+          <div class="landing-pillar-card">
+            <div class="icon-box icon-box-md icon-box-dark is-circle" aria-hidden="true">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3 class="landing-pillar-title">Pro-Rata Masuk Tengah Bulan</h3>
+            <p class="landing-pillar-desc">Mulai tinggal pertengahan bulan tanpa membayar sebulan penuh—biaya hari pertama otomatis dihitung sesuai sisa hari.</p>
+          </div>
+
+          <div class="landing-pillar-card">
+            <div class="icon-box icon-box-md icon-box-dark is-circle" aria-hidden="true">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3 class="landing-pillar-title">Respon Perawatan &lt; 2 Jam</h3>
+            <p class="landing-pillar-desc">Kendala AC, air, atau Wi-Fi dilaporkan langsung lewat portal dan ditangani penjaga cabang disertai foto hasil perbaikan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Kalkulator Biaya Masuk Interaktif -->
+    <section class="landing-band-canvas" id="simulasi-sewa" aria-labelledby="simulasi-heading">
+      <svg class="landing-band-contours" aria-hidden="true" viewBox="0 0 1440 360" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 250 C280 185 560 295 890 210 C1140 145 1305 180 1440 140 L1440 360 L0 360 Z" fill="#FFFFFF" fill-opacity="0.58"/>
+        <path d="M0 110 C320 60 660 155 1020 90 C1210 55 1345 72 1440 52" fill="none" stroke="#EA580C" stroke-opacity="0.065" stroke-width="1.5"/>
+      </svg>
+      <div class="landing-shell">
+        <div class="landing-calc-showcase" data-landing-calc>
+          <div class="landing-calc-panel">
+            <span class="badge badge-neutral badge-sm" style="background:#FFFFFF">Estimasi Hari Pertama</span>
+            <h2 id="simulasi-heading" class="landing-section-title">Hitung Perkiraan Biaya Masuk</h2>
+            <p class="landing-section-sub" style="margin-bottom:1.5rem">Masukkan tarif kamar atau pilih simulasi pro-rata jika Anda berencana masuk di pertengahan bulan.</p>
+
+            <div class="input-wrapper" style="margin-bottom:0">
+              <label for="landing-calc-input">Tarif Sewa Bulanan <span class="required" aria-hidden="true">*</span></label>
+              <div class="pill-input-box">
+                <span class="pill-prefix-badge">Rp</span>
+                <input id="landing-calc-input" class="tabular" type="text" inputmode="numeric" value="1.850.000" placeholder="0" data-currency-input data-max-digits="13" data-min-nominal="500000" aria-describedby="landing-calc-err landing-calc-hint">
+                <span class="pill-suffix-unit">/ bln</span>
+              </div>
+              <span id="landing-calc-err" class="error-message" style="display:none" role="alert" data-currency-error>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span class="error-message-text" data-currency-error-text></span>
+              </span>
+              <span id="landing-calc-hint" class="input-hint">Minimal Rp 500.000 per bulan. Deposit garansi sebesar 1× tarif bulanan.</span>
+            </div>
+
+            <div class="btn-group is-compact is-dark-pills" role="group" aria-label="Pilih tipe kamar cepat" style="margin-top:0.875rem;margin-bottom:1.125rem">
+              <button type="button" class="btn-group-item tabular" data-calc-preset="1450000" aria-pressed="false">Rp 1,45 Jt</button>
+              <button type="button" class="btn-group-item active tabular" data-calc-preset="1850000" aria-pressed="true">Rp 1,85 Jt</button>
+              <button type="button" class="btn-group-item tabular" data-calc-preset="2450000" aria-pressed="false">Rp 2,45 Jt</button>
+              <button type="button" class="btn-group-item tabular" data-calc-preset="3500000" aria-pressed="false">Rp 3,5 Jt</button>
+            </div>
+
+            <div>
+              <span id="lbl-calc-prorata" class="input-label" style="display:block;margin-bottom:0.5rem">Perkiraan Tanggal Check-In</span>
+              <div class="landing-prorata-grid" role="radiogroup" aria-labelledby="lbl-calc-prorata">
+                <label class="choice-card landing-prorata-card">
+                  <input type="radio" name="calc_prorata" value="1" checked>
+                  <span class="landing-prorata-copy">
+                    <span class="choice-title">Awal Bulan</span>
+                    <span class="landing-prorata-meta">Bayar penuh 100%</span>
+                  </span>
+                  <span class="radio-circle" aria-hidden="true"></span>
+                </label>
+
+                <label class="choice-card landing-prorata-card">
+                  <input type="radio" name="calc_prorata" value="0.5">
+                  <span class="landing-prorata-copy">
+                    <span class="choice-title">Masuk Tgl 15</span>
+                    <span class="landing-prorata-meta">Hemat pro-rata 50%</span>
+                  </span>
+                  <span class="radio-circle" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="landing-calc-summary" aria-live="polite">
+            <div>
+              <div class="landing-summary-eyebrow">Total Pembayaran Awal</div>
+              <div class="landing-summary-total tabular" data-calc-out-total>Rp 3.700.000</div>
+            </div>
+
+            <div class="landing-summary-rows tabular">
+              <div class="landing-summary-row">
+                <span data-calc-rent-label>Sewa Bulan Pertama (Penuh)</span>
+                <strong data-calc-out-rent>Rp 1.850.000</strong>
+              </div>
+              <div class="landing-summary-row">
+                <span>Deposit Garansi (1× Bulanan)</span>
+                <strong data-calc-out-deposit>Rp 1.850.000</strong>
+              </div>
+              <div class="landing-summary-row">
+                <span>Wi-Fi, Kebersihan &amp; IPL Bersama</span>
+                <strong>Termasuk</strong>
+              </div>
+              <div class="landing-summary-row">
+                <span>Listrik &amp; Air Kamar</span>
+                <strong>Token PLN / Sub-Meter Berfoto</strong>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-primary btn-lg w-full" data-modal-open="modal-survey-booking">Ajukan Survei Sekarang</button>
+              <p class="text-caption text-muted" style="margin-top:0.625rem;text-align:center">Gratis kunjungan cabang • Hold DP berlaku 48 jam</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Minimal Unboxed FAQ Split -->
+    <section class="landing-band-white" id="faq" aria-labelledby="faq-heading">
+      <div class="landing-shell">
+        <div class="landing-faq-split">
+          <div class="landing-faq-intro">
+            <span class="badge badge-neutral badge-sm">Tanya Jawab</span>
+            <h2 id="faq-heading" class="landing-section-title">Pertanyaan Calon Penghuni</h2>
+            <p class="landing-section-sub">Semua yang perlu Anda ketahui tentang sewa pro-rata, keamanan deposit garansi, listrik kamar, dan kunjungan lokasi.</p>
+            <div style="margin-top:1.5rem">
+              <button type="button" class="btn btn-secondary" data-modal-open="modal-survey-booking">Jadwalkan Kunjungan Cabang</button>
+            </div>
+          </div>
+
+          <div class="landing-faq-list">
+            <div class="landing-faq-item">
+              <button type="button" class="landing-faq-trigger" aria-expanded="true" aria-controls="faq-ans-1" data-faq-trigger>
+                <span class="landing-faq-num tabular" aria-hidden="true">01</span>
+                <span class="landing-faq-q">Bagaimana perhitungan biaya jika masuk pertengahan bulan?</span>
+                <span class="landing-faq-toggle" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <line class="landing-faq-plus-v" x1="12" y1="5" x2="12" y2="19"/>
+                  </svg>
+                </span>
+              </button>
+              <div id="faq-ans-1" class="landing-faq-panel">
+                Tagihan bulan pertama dihitung otomatis <strong>pro-rata sesuai sisa hari</strong> di bulan masuk, lalu siklus bulanan berikutnya berjalan normal setiap awal bulan.
+              </div>
+            </div>
+
+            <div class="landing-faq-item">
+              <button type="button" class="landing-faq-trigger" aria-expanded="false" aria-controls="faq-ans-2" data-faq-trigger>
+                <span class="landing-faq-num tabular" aria-hidden="true">02</span>
+                <span class="landing-faq-q">Apakah deposit garansi dikembalikan utuh saat selesai kontrak?</span>
+                <span class="landing-faq-toggle" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <line class="landing-faq-plus-v" x1="12" y1="5" x2="12" y2="19"/>
+                  </svg>
+                </span>
+              </button>
+              <div id="faq-ans-2" class="landing-faq-panel" hidden>
+                Ya. Kondisi aset dan kunci dicatat bersama beserta foto saat check-in (<em>handover</em>). Jika check-out normal tanpa kerusakan atau tunggakan, deposit dikembalikan penuh dengan rincian tertulis.
+              </div>
+            </div>
+
+            <div class="landing-faq-item">
+              <button type="button" class="landing-faq-trigger" aria-expanded="false" aria-controls="faq-ans-3" data-faq-trigger>
+                <span class="landing-faq-num tabular" aria-hidden="true">03</span>
+                <span class="landing-faq-q">Bagaimana sistem token listrik, sub-meter, dan IPL kamar?</span>
+                <span class="landing-faq-toggle" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <line class="landing-faq-plus-v" x1="12" y1="5" x2="12" y2="19"/>
+                  </svg>
+                </span>
+              </button>
+              <div id="faq-ans-3" class="landing-faq-panel" hidden>
+                Kamar <strong>Prabayar Token PLN</strong> membebaskan penghuni mengisi saldo sendiri sesuai pemakaian, sementara kamar <strong>Sub-Meter Pascabayar</strong> melampirkan foto asli angka kWh/air setiap bulan di invoice. Biaya kebersihan/IPL area bersama sudah termasuk atau dirinci transparan per baris sesuai kebijakan cabang.
+              </div>
+            </div>
+
+            <div class="landing-faq-item">
+              <button type="button" class="landing-faq-trigger" aria-expanded="false" aria-controls="faq-ans-4" data-faq-trigger>
+                <span class="landing-faq-num tabular" aria-hidden="true">04</span>
+                <span class="landing-faq-q">Berapa lama batas waktu booking DP setelah survei disetujui?</span>
+                <span class="landing-faq-toggle" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <line class="landing-faq-plus-v" x1="12" y1="5" x2="12" y2="19"/>
+                  </svg>
+                </span>
+              </button>
+              <div id="faq-ans-4" class="landing-faq-panel" hidden>
+                Setelah kunjungan dan persetujuan pengelola cabang, kamar dapat ditahan dengan booking DP maksimal selama <strong>48 jam</strong> sebelum aktivasi kontrak digital.
+              </div>
+            </div>
+
+            <div class="landing-faq-item">
+              <button type="button" class="landing-faq-trigger" aria-expanded="false" aria-controls="faq-ans-5" data-faq-trigger>
+                <span class="landing-faq-num tabular" aria-hidden="true">05</span>
+                <span class="landing-faq-q">Bolehkah membawa tamu menginap atau sekamar berdua?</span>
+                <span class="landing-faq-toggle" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <line class="landing-faq-plus-v" x1="12" y1="5" x2="12" y2="19"/>
+                  </svg>
+                </span>
+              </button>
+              <div id="faq-ans-5" class="landing-faq-panel" hidden>
+                Tamu menginap dapat didaftarkan lewat Portal Penghuni memakai kuota gratis bulanan cabang. Hunian tetap berdua (<em>co-tenant</em>) tersedia di tipe Twin &amp; Suite.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Warm Sunset Pre-Footer CTA Banner -->
+    <section class="landing-cta-section" aria-label="Jadwalkan survei cabang RumaKost">
+      <div class="landing-shell">
+        <div class="landing-cta-banner">
+          <svg class="hero-orange-clouds" aria-hidden="true" viewBox="0 0 900 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 230 C160 175 300 215 470 160 C640 105 780 145 900 105 L900 320 L0 320 Z" fill="#FFF7ED" fill-opacity="0.12"/>
+            <path d="M220 320 C360 250 510 270 670 220 C780 185 845 205 900 175 L900 320 Z" fill="#FFFFFF" fill-opacity="0.10"/>
+          </svg>
+
+          <div class="landing-cta-copy">
+            <span class="badge badge-white badge-sm"><span class="badge-dot"></span>Kunjungan Cabang Gratis</span>
+            <h2 class="landing-cta-title">Ingin Cek Kondisi Kamar Aslinya Secara Langsung?</h2>
+            <p class="landing-cta-desc">Pilih cabang di Cilandak, Kemang, atau Menteng dan jadwalkan survei gratis bersama penjaga lokasi kami.</p>
+          </div>
+
+          <div class="landing-cta-actions">
+            <button type="button" class="btn btn-solid-dark btn-lg" data-modal-open="modal-survey-booking">Jadwalkan Survei Gratis</button>
+            <a href="02-auth-portal.html" class="btn btn-secondary btn-lg">Masuk Portal Penghuni</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean Pure-White Editorial Footer -->
+  <footer class="landing-footer">
+    <div class="landing-shell">
+      <div class="landing-footer-top">
+        <div class="landing-footer-brand">
+          <a href="#beranda" class="nav-brand" aria-label="Kembali ke atas RumaKost">
+            <img src="../../../assets/logo/favicon.svg" width="32" height="32" alt="Logo RumaKost" style="height:32px">
+            <span class="nav-brand-wordmark" style="font-size:1.25rem">Ruma<span>Kost</span></span>
+          </a>
+          <p class="landing-footer-desc">Hunian kos dan coliving modern terkelola di Jakarta dengan kontrak digital, bukti foto meteran, dan rekening resmi pemilik.</p>
+        </div>
+
+        <div class="landing-footer-cols">
+          <div>
+            <div class="landing-footer-heading">Jelajahi</div>
+            <div class="landing-footer-links">
+              <a href="#katalog-kamar" class="landing-footer-link">Katalog Kamar</a>
+              <a href="#keunggulan" class="landing-footer-link">Transparansi Biaya</a>
+              <a href="#simulasi-sewa" class="landing-footer-link">Simulasi Pro-Rata</a>
+              <a href="#faq" class="landing-footer-link">Pertanyaan Umum</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="landing-footer-heading">Akses &amp; Legal</div>
+            <div class="landing-footer-links">
+              <a href="02-auth-portal.html" class="landing-footer-link">Masuk Portal</a>
+              <button type="button" class="landing-footer-link" data-modal-open="modal-survey-booking">Jadwalkan Survei</button>
+              <a href="legal-privacy.html" class="landing-footer-link">Kebijakan Privasi</a>
+              <a href="legal-terms.html" class="landing-footer-link">Syarat &amp; Ketentuan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="landing-footer-bottom">
+        <span>RumaKost Coliving • Cilandak, Kemang &amp; Menteng</span>
+        <span>Hunian terkelola resmi dengan transparansi tagihan dan keamanan data penghuni.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Room Detail Preview (CMP-13) -->
+  <div class="modal-backdrop" id="modal-room-preview" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="landing-preview-title" aria-describedby="landing-preview-branch">
+    <div class="modal-content is-lg">
+      <div class="modal-header">
+        <div class="modal-header-lead">
+          <div class="icon-box icon-box-md icon-box-brand is-circle" aria-hidden="true">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 21h18M3 7v14M21 7v14M9 21V3h6v18"/></svg>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+              <h3 id="landing-preview-title" class="modal-title">Kamar 102 — Standard Single</h3>
+              <span id="landing-preview-badge" class="badge badge-brand badge-sm">Siap Huni</span>
+            </div>
+            <p id="landing-preview-branch" class="modal-subtitle">Cabang Cilandak Executive • Lantai 1</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup pratinjau kamar">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="landing-preview-cover" class="landing-room-cover"></div>
+
+        <div class="card-bento-3">
+          <div class="card-bento-tile is-warm">
+            <div class="card-bento-label">Tarif Sewa Bulanan</div>
+            <div id="landing-preview-price" class="card-bento-val is-compact tabular">Rp 1.850.000 / bln</div>
+          </div>
+          <div class="card-bento-tile">
+            <div class="card-bento-label">Deposit Garansi</div>
+            <div id="landing-preview-deposit" class="card-bento-val is-compact tabular" style="font-size:0.875rem">Rp 1.850.000</div>
+          </div>
+          <div class="card-bento-tile">
+            <div class="card-bento-label">Skema Tersedia</div>
+            <div id="landing-preview-schemes" class="text-small" style="color:#000000;font-weight:600;margin-top:0.25rem;line-height:1.4">Bulanan / Tahunan</div>
+          </div>
+        </div>
+
+        <div class="card-bento-tile">
+          <div class="card-bento-label">Fasilitas &amp; Spesifikasi</div>
+          <p id="landing-preview-specs" class="text-small" style="color:#000000;margin-top:0.25rem;line-height:1.5"></p>
+        </div>
+
+        <div class="card-bento-tile">
+          <div class="card-bento-label">Utilitas Listrik &amp; Air</div>
+          <p id="landing-preview-utility" class="text-small" style="color:#475569;margin-top:0.25rem;line-height:1.5"></p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Tutup</button>
+        <button type="button" class="btn btn-primary" id="landing-preview-survey-btn">Ajukan Survei Kamar Ini</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Survey & Initial Screening Request (CMP-13 + CMP-10 + F-19) -->
+  <div class="modal-backdrop" id="modal-survey-booking" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="survey-modal-title" aria-describedby="survey-modal-subtitle">
+    <div class="modal-content is-lg is-survey-modal">
+      <div class="modal-header">
+        <div class="modal-header-lead">
+          <div class="icon-box icon-box-md icon-box-brand is-circle" aria-hidden="true">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <h3 id="survey-modal-title" class="modal-title">Ajukan Jadwal Survei &amp; Booking Awal</h3>
+            <p id="survey-modal-subtitle" class="modal-subtitle">Tim cabang akan mengonfirmasi jadwal kunjungan dan ketersediaan hold DP 48 jam via WhatsApp.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup formulir survei">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form data-validate novalidate data-success-toast="Permintaan survei dikirim! Pengelola cabang segera menghubungi via WhatsApp." data-success-tone="brand">
+        <div class="modal-body">
+          <div class="form-error-summary" role="alert" data-form-error-summary>
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span data-form-error-summary-text>Periksa kolom yang ditandai merah.</span>
+          </div>
+
+          <div class="mid-subgrid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="input-wrapper">
+              <label for="survey-name">Nama Lengkap <span class="required" aria-hidden="true">*</span></label>
+              <input id="survey-name" class="input-pill" type="text" required aria-required="true" placeholder="Nama sesuai identitas" data-error-msg="Nama lengkap calon penghuni wajib diisi.">
+            </div>
+
+            <div class="input-wrapper">
+              <label for="survey-phone">Nomor WhatsApp Aktif <span class="required" aria-hidden="true">*</span></label>
+              <div class="pill-input-box">
+                <span class="pill-prefix-badge">+62</span>
+                <input id="survey-phone" class="tabular" type="tel" inputmode="numeric" required aria-required="true" placeholder="812-3456-7890" data-phone-id data-error-msg="Nomor WhatsApp aktif wajib diisi untuk konfirmasi jadwal.">
+              </div>
+            </div>
+          </div>
+
+          <div class="mid-subgrid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="input-wrapper">
+              <label id="lbl-survey-room" for="survey-room-trigger">Cabang &amp; Tipe Kamar <span class="required" aria-hidden="true">*</span></label>
+              <div class="custom-select-wrapper" id="survey-room-select">
+                <div id="survey-room-trigger" class="pill-input-box select-trigger" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="survey-room-listbox" aria-labelledby="lbl-survey-room">
+                  <input id="survey-room-display" class="select-display" type="text" placeholder="Pilih unit atau cabang..." readonly tabindex="-1" aria-hidden="true" style="cursor:pointer">
+                  <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <input type="hidden" name="survey_room" class="select-value" value="" required aria-required="true" data-error-msg="Pilih cabang atau tipe kamar yang ingin disurvei.">
+                <div id="survey-room-listbox" class="select-popover" role="listbox" aria-labelledby="lbl-survey-room">
+                  <div class="select-option" data-value="cilandak-102" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Cilandak • Kamar 102 Standard</span>
+                      <span class="text-caption text-muted tabular">Rp 1.850.000/bln • Siap Huni</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="select-option" data-value="kemang-204" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Kemang • Kamar 204 Deluxe Balkon</span>
+                      <span class="text-caption text-muted tabular">Rp 2.450.000/bln • Token PLN</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="select-option" data-value="cilandak-301" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Cilandak • Suite 301 Executive</span>
+                      <span class="text-caption text-muted tabular">Rp 3.500.000/bln • Parkir Mobil</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="select-option" data-value="menteng-105" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Menteng • Kamar 105 Compact</span>
+                      <span class="text-caption text-muted tabular">Rp 1.450.000/bln • Harian/Bulanan</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="select-option" data-value="kemang-104" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Kemang • Kamar 104 Deluxe (Antrean)</span>
+                      <span class="text-caption text-muted tabular">Rp 2.250.000/bln • Hold DP 48 Jam</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="select-option" data-value="menteng-208" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Menteng • Suite 208 Co-Tenant</span>
+                      <span class="text-caption text-muted tabular">Rp 2.950.000/bln • Sekamar Berdua</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="select-option" data-value="cilandak-202" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Cilandak • Kamar 202 Mezzanine</span>
+                      <span class="text-caption text-muted tabular">Rp 2.350.000/bln • Siap Huni</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="select-option" data-value="kemang-305" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Kemang • Suite 305 Garden Loft</span>
+                      <span class="text-caption text-muted tabular">Rp 3.750.000/bln • Siap Huni</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="select-option" data-value="menteng-201" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Menteng • Kamar 201 Deluxe Corner</span>
+                      <span class="text-caption text-muted tabular">Rp 2.600.000/bln • Siap Huni</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="select-option" data-value="cilandak-108" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Cilandak • Kamar 108 Standard Garden (Antrean)</span>
+                      <span class="text-caption text-muted tabular">Rp 1.900.000/bln • Tersedia 10 Des</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="select-option" data-value="kemang-109" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Kemang • Kamar 109 Studio Smart</span>
+                      <span class="text-caption text-muted tabular">Rp 2.050.000/bln • Siap Huni</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="select-option" data-value="menteng-303" role="option" aria-selected="false">
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                      <span class="option-title">Menteng • Suite 303 Penthouse (Antrean)</span>
+                      <span class="text-caption text-muted tabular">Rp 3.850.000/bln • Perawatan s/d 5 Des</span>
+                    </div>
+                    <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-wrapper">
+              <label id="lbl-survey-date" for="survey-date-trigger">Tanggal Rencana Survei <span class="required" aria-hidden="true">*</span></label>
+              <div class="datepicker-container" id="survey-date-picker">
+                <div id="survey-date-trigger" class="pill-input-box datepicker-trigger" tabindex="0" role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-controls="survey-date-popover" aria-labelledby="lbl-survey-date survey-date-sr">
+                  <span id="survey-date-sr" class="sr-only datepicker-sr-value"></span>
+                  <input id="survey-date-display" class="datepicker-display tabular is-interactive-cursor" type="text" placeholder="Pilih tanggal kunjungan..." value="" readonly tabindex="-1" aria-hidden="true">
+                  <input id="survey-date-value" class="datepicker-value" type="hidden" value="" required aria-required="true" data-error-msg="Tanggal rencana survei wajib dipilih.">
+                  <span class="datepicker-trigger-icon" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </span>
+                </div>
+
+                <div id="survey-date-popover" class="datepicker-popover" role="dialog" aria-modal="false" aria-label="Kalender Jadwal Survei">
+                  <div class="datepicker-header">
+                    <span class="datepicker-title tabular">November 2026</span>
+                    <div class="datepicker-nav-buttons">
+                      <button type="button" class="datepicker-nav-btn prev-month" aria-label="Bulan sebelumnya">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                      </button>
+                      <button type="button" class="datepicker-nav-btn next-month" aria-label="Bulan berikutnya">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="datepicker-weekdays">
+                    <span>Min</span>
+                    <span>Sen</span>
+                    <span>Sel</span>
+                    <span>Rab</span>
+                    <span>Kam</span>
+                    <span>Jum</span>
+                    <span>Sab</span>
+                  </div>
+                  <div class="datepicker-days"></div>
+                  <div class="datepicker-footer">
+                    <button type="button" class="datepicker-today-btn">Hari Ini</button>
+                    <button type="button" class="datepicker-clear-btn">Reset</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-wrapper">
+            <span id="lbl-survey-scheme" class="input-label">Rencana Skema Sewa <span class="required" aria-hidden="true">*</span></span>
+            <div class="btn-group is-radio-pills" role="radiogroup" aria-labelledby="lbl-survey-scheme">
+              <label class="btn-group-item">
+                <input type="radio" name="survey_scheme" value="monthly" checked>
+                <span>Bulanan (Pro-Rata)</span>
+              </label>
+              <label class="btn-group-item">
+                <input type="radio" name="survey_scheme" value="yearly">
+                <span>Tahunan</span>
+              </label>
+              <label class="btn-group-item">
+                <input type="radio" name="survey_scheme" value="weekly">
+                <span>Mingguan</span>
+              </label>
+              <label class="btn-group-item">
+                <input type="radio" name="survey_scheme" value="daily">
+                <span>Harian</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="input-wrapper">
+            <div class="input-header-row">
+              <label for="survey-notes" class="input-label">Catatan Kebutuhan (Opsional)</label>
+              <span id="survey-notes-counter" class="text-caption text-muted tabular">0 / 200 karakter</span>
+            </div>
+            <textarea id="survey-notes" class="textarea-rounded" rows="2" maxlength="200" aria-describedby="survey-notes-counter" data-char-counter="survey-notes-counter" placeholder="Misal: butuh parkir motor/mobil, rencana sekamar berdua (co-tenant), atau kunjungan jam 16.00 WIB..."></textarea>
+          </div>
+
+          <div class="input-wrapper">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="survey-privacy-check" required aria-required="true" data-error-msg="Centang persetujuan pengolahan data survei sebelum mengirim.">
+              <span class="checkbox-box"></span>
+              <span class="text-small">Saya menyetujui pengolahan data kontak untuk jadwal survei sesuai <a href="legal-privacy.html" class="legal-inline-anchor" target="_blank" rel="noopener noreferrer">Kebijakan Privasi</a> dan <a href="legal-terms.html" class="legal-inline-anchor" target="_blank" rel="noopener noreferrer">Syarat &amp; Ketentuan</a> RumaKost.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
+          <button type="submit" class="btn btn-primary" data-loading-text="Mengirim Jadwal...">Kirim Jadwal Survei</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/js/app.js"></script>
+</body>
+</html>
