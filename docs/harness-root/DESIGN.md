@@ -36,7 +36,7 @@ sources:
 | Pure Black Dark / Counter Label | `#FFFFFF` | `#000000` (Solid Bg) | 21.0:1 | Occupied, Counter & High Priority (>= 7.0:1) |
 | Solid Urgent / Error Counter | `#FFFFFF` | `#B91C1C` (Solid Pill) | 6.47:1 | Urgent Numeric Counter Badge (>= 4.5:1) |
 | Error Status & Input Label | `#B91C1C` | `#FEF2F2` (Tint Bg) | 5.91:1 | Overdue Badge & Input Error Message (>= 4.5:1) |
-| Control Border (Checkbox/Radio) | `#CBD5E1` | `#FFFFFF` (Surface) | 3.2:1 | UI Control Border & Divider (>= 3.0:1; input formulir borderless sesuai §7.3) |
+| Control Indicator (Checkbox/Radio) | `#64748B` | `#FFFFFF` (Surface) | 4.76:1 | UI Control Indicator & Switch Track (>= 3.0:1; seluruh komponen 100% borderless sesuai §7.3–§7.4B) |
 
 ---
 
@@ -136,7 +136,7 @@ Skala kelipatan 4px baku untuk menjaga konsistensi vertikal dan horizontal:
 ## 6. Anti-Slop Design Defenses
 
 1. **Zero Emoticons**: Dilarang menggunakan karakter unicode emoji (`🏠`, `💰`, `⚠️`, `✅`) pada antarmuka produksi. Seluruh icon menggunakan semantic Lucide SVG (`stroke-width: 1.75` untuk `20–32px`, `2.0` untuk `12–16px`).
-2. **Zero Glassmorphism & 100% Borderless**: Dilarang menggunakan efek kartu/popover/komponen tembus pandang (`backdrop-blur`) maupun garis border CSS pada komponen UI (pengecualian tunggal: backdrop overlay layar `.modal-backdrop` di `§7.7`). Seluruh kartu standar memakai solid opaque white `#FFFFFF` (`border: none`) datar langsung di atas kanvas `#F4F5F7` (`--color-canvas`), tanpa pola latar titik-titik berulang.
+2. **Zero Glassmorphism & 100% Borderless**: Dilarang menggunakan efek kartu/popover/komponen tembus pandang (`backdrop-blur`) maupun garis border CSS pada komponen UI (pengecualian tunggal: backdrop overlay layar `.modal-backdrop` di `§7.7`). Seluruh kartu standar memakai solid opaque white `#FFFFFF` (`border: none`) datar langsung di atas kanvas **Clean Flat `#F4F5F7`** (`--color-canvas`, `background-image: none`, selaras benchmark `01-dashboard-flat.png` tanpa pola latar titik-titik berulang maupun bias gradien global pada portal/dashboard; gradien latar halaman tipis hanya diizinkan pada shell Auth terpusat `body[data-auth-portal]` untuk `SCR-002`–`SCR-005`).
 3. **Restrained Shadows & Zero Hover Shadow**: Seluruh komponen dan kartu standar (`CMP-01` s/d `CMP-27`) menggunakan permukaan datar **tanpa drop shadow kartu dan tanpa penambahan `box-shadow` pada `:hover`** (*Zero Hover Shadow*). Bayangan dibatasi ketat hanya untuk:
    - Pemisahan elemen putih datar di atas permukaan putih/berwarna (`.btn-secondary`, `.input-pill`, `.action-circle-btn`, `.kivo-copy-btn`, `.badge-on-photo`, `.hero-orange-white-sheet`, `.room-tile-thumb`): `0 1px 3px rgba(0, 0, 0, 0.06)`–`0 2px 6px rgba(0, 0, 0, 0.06)` (tetap `border: none` tanpa garis inset).
    - Lapisan mengambang / *floating overlays* (`.select-popover`, `.popover-menu`, modal, toast): `0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.03)` (`--shadow-dropdown`).
@@ -153,10 +153,10 @@ Skala kelipatan 4px baku untuk menjaga konsistensi vertikal dan horizontal:
 Setiap komponen yang diimplementasikan pada `docs/design/components/index.html` dan screen prototype wajib mematuhi standar struktur dan class berikut:
 
 ### 7.1 Layout Shell & Top-Navigation Bar (`.top-nav`)
-- **Struktur**: Header sticky `height: 80px`, `background: var(--color-canvas)`, padding `0 2rem`, kontainer konten terpusat `max-w-[1440px]`.
-- **Brand**: Logo RumaKost di kiri (`height: 38px`).
-- **Nav Pills (`.nav-pill`)**: Pil navigasi melayang berbentuk kapsul bulat (`border-radius: 9999px`, padding `0.625rem 1.25rem`). State aktif berwujud pil hitam solid Pure Black (`#000000`) dengan teks putih; state inaktif teks abu-abu bersih (`#64748B`).
-- **Cluster Aksi & Profil**: Tombol lingkaran 44px (Search, Message, Bell dengan dot merah "7") + user profile pill (avatar foto, nama Budi Santoso, role Branch Manager).
+- **Struktur**: Shell sticky ber-gutter (`padding: 1rem 2rem 0` desktop, `0.75rem 1rem 0` mobile) membingkai **Floating White Pill Navbar** (`.top-nav-inner` `height: 68px` desktop / `60px` mobile, `max-width: 1440px`, `background: var(--color-surface)` `#FFFFFF`, `border-radius: 9999px`, `box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04)`, 100% `border: none`). *(Landing Page `SCR-001` menjaga bar `#FFFBF7` penuh.)*
+- **Brand**: Logo RumaKost di kiri (`height: 38px` desktop / `32px` mobile).
+- **Nav Pills (`.nav-pill`)**: Pil navigasi di dalam trek kapsul `#F4F5F7` (`border-radius: 9999px`, padding `0.25rem`). State aktif berwujud pil hitam solid Pure Black (`#000000`) dengan teks putih; state inaktif teks `#475569` dengan hover `#E2E8F0`.
+- **Cluster Aksi & Profil**: Tombol lingkaran 44px (`.action-circle-btn`, latar `#F4F5F7` di dalam pill putih) dengan badge notifikasi `--color-error` & cincin `#FFFFFF`, serta `.user-profile-pill` (`#F4F5F7`, avatar foto + nama + role).
 
 ### 7.2 Button & Action System (`.btn`) — [LOCKED 2026-11-26]
 - **Bentuk & Gaya (Terkunci)**: Seluruh varian wajib **borderless & flat solid** ber-radius penuh (`9999px`), target sentuh minimum `44px` (`btn-sm` visual `36px` dengan pseudo hit-area `44px`), dan transisi `active:scale-[0.98] duration-150`.
@@ -225,7 +225,7 @@ Setiap komponen yang diimplementasikan pada `docs/design/components/index.html` 
 ### 7.9 Signature Domain Organisms Estify (`docs/design/organisms/index.html`) — [LOCKED 2026-11-29]
 - **Hero Orange Property Card (`.hero-pop-card` / `.hero-orange-kivo`, `CMP-21` [LOCKED 2026-11-28])**: Kartu sorotan cabang & simulasi billing gradien oranye (`#FF8A24`–`#EA580C`) dengan awan, cutout `hero-kost-building.png`, avatar stack `CMP-09`, dan carousel cabang.
 - **Radial Tachometer Ray Gauge (`.tachometer-visual`, `CMP-22` [LOCKED 2026-11-29])**: Gauge setengah lingkaran `144×76px` (`.is-lg` `196×102px`) berbasis tepat **25 garis jarum memancar** (*radial ray ticks*, mode utama *Arc + 25 Rays* dan mode alternatif *25 Discrete Ray Ticks*) dalam palet Pure 4-Color (`brand` `#F97316`/`#C2410C`, `dark` `#000000`, `error` `#B91C1C`) dengan kapsul tren persentase di tengah, `role="meter"`, serta reflow carousel horizontal `<640px`.
-- **PillNavGroup & Mobile Topbar Collapse (`.top-nav`, `.nav-pill-group`, `CMP-23` [LOCKED 2026-11-29])**: Topbar `100% borderless` (`height: 80px`, `.is-showcase-frame` `76px`) berisi logo, kapsul putih melayang dengan pil aktif Pure Black (`#000000`), klaster aksi `44px`, profil pengguna `CMP-04`, switcher 6 peran RBAC, navigasi keyboard `ArrowLeft`/`ArrowRight`/`Home`/`End`, dan drawer kolaps seluler (`.nav-mobile-frame` `#F4F5F7`, `<=960px` / `03-mobile-view.png`).
+- **PillNavGroup & Mobile Topbar Collapse (`.top-nav`, `.nav-pill-group`, `CMP-23` [LOCKED 2026-11-30])**: Kapsul topbar putih mengambang penuh **Floating White Pill** (`height: 68px` desktop / `60px` mobile, `border-radius: 9999px`, `#FFFFFF`, `box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04)`, **100% borderless**) di atas kanvas Clean Flat `#F4F5F7`, berisi logo, kapsul trek `#F4F5F7` dengan pil aktif Pure Black (`#000000`), klaster aksi `44px` `#F4F5F7`, profil pengguna `CMP-04`, switcher 6 peran RBAC, navigasi keyboard `ArrowLeft`/`ArrowRight`/`Home`/`End`, dan drawer kolaps seluler (`.nav-mobile-frame` `#F4F5F7`, `<=960px` / `03-mobile-view.png`).
 - **Media Property Card (`.property-card`, `CMP-24` [LOCKED 2026-11-28])**: Kartu kamar Tier 1 `#FFFFFF` foto `16:10`, fallback `#FFFBF7→#F1F5F9`, 2 overlay sudut atas, & tarif `tabular-nums`.
 - **Hatched Bar Chart & Building Condition Meters (`CMP-25` [LOCKED 2026-11-28])**: Kapsul vertikal berarsir diagonal pada segmen atas dengan target garis putus-putus & floating tooltip, berpasangan dengan 3 progress bar kondisi fasilitas Pure 4-Color dan tombol `.btn-black`.
 - **CurrencyInput (`.pill-input-box [data-currency-input]`, `CMP-26` [LOCKED 2026-11-29])**: Input nominal Rupiah `100% borderless` berbasis `inputmode="numeric"` dengan pemisah ribuan titik otomatis, kursor stabil saat hapus melewati `.`, normalisasi tempelan `,00`, penolakan nilai negatif, dan batas maks. 13 digit (dilengkapi kalkulator sewa & deposit `.card-bento-3` dan preset `.btn-group.is-compact.is-dark-pills`).

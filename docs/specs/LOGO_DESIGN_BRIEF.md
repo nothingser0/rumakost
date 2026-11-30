@@ -2,7 +2,7 @@
 
 **Produk:** RumaKost  
 **Fase:** M04 · UI/UX & Prototyping  
-**Sumber identitas:** `rumakost-icon.svg`, `rumakost-logo.svg`, dan referensi visual yang tersimpan di `docs/design/inspiration/`.
+**Sumber identitas:** `assets/logo/logo.svg`, `assets/logo/favicon.svg`, `assets/logo/logo-dark.svg`, `assets/logo/logo-horizontal.svg`, dan referensi visual yang tersimpan di `docs/design/inspiration/`.
 
 ## Tujuan
 
@@ -10,11 +10,11 @@ RumaKost membantu pemilik dan staf mengelola kamar, penghuni, tagihan, pembayara
 
 ## Arah visual yang sudah digunakan
 
-- **Arketipe:** kombinasi simbol dan wordmark pada `rumakost-logo.svg`; ikon mandiri tersedia pada `rumakost-icon.svg`.
-- **Simbol:** bentuk rumah yang menyatu dengan kepala dan batang kunci. Aset yang ada menggunakan bidang oranye dan bentuk putih.
-- **Wordmark:** tulisan “RumaKost” dengan “Ruma” gelap dan “Kost” oranye, sesuai aset yang ada.
-- **Warna:** oranye brand `#F97316` sesuai fill SVG yang ada. Token UI utama di `DESIGN.md` memakai `#FF7A00`; penyamaan kedua nilai perlu diputuskan bila logo akan direvisi.
-- **Pemakaian:** gunakan ikon mandiri pada ukuran kecil; gunakan lockup horizontal saat tersedia ruang untuk nama produk.
+- **Arketipe:** kombinasi simbol dan wordmark pada `assets/logo/logo-horizontal.svg`; ikon mandiri tersedia pada `assets/logo/logo.svg`, `assets/logo/favicon.svg`, dan `assets/logo/logo-dark.svg`.
+- **Simbol:** bentuk rumah yang menyatu dengan kepala dan batang kunci (*Kunci Rumah*). Varian terang menggunakan bidang oranye `#F97316` dan bentuk putih `#FFFFFF`; varian gelap (`logo-dark.svg`) menggunakan bidang `#000000` dan bentuk `#F97316`.
+- **Wordmark:** tulisan “RumaKost” ber-font Poppins (`700`) dengan “Ruma” `#000000` dan “Kost” `#F97316`, sesuai `logo-horizontal.svg`.
+- **Warna:** oranye brand `#F97316` (hover `#EA580C`, gradien hero `#FF8A24`–`#EA580C`) dan Pure Black `#000000`, selaras penuh dengan token `docs/harness-root/DESIGN.md`.
+- **Pemakaian:** gunakan ikon mandiri pada ukuran kecil (`favicon.svg` / `logo.svg`); gunakan lockup horizontal (`logo-horizontal.svg` atau komposisi ikon + `.nav-brand-wordmark`) saat tersedia ruang untuk nama produk.
 
 ## Batas dan provenance
 
@@ -22,6 +22,7 @@ Brief ini mendokumentasikan aset yang telah ada, bukan mengklaim eksplorasi kons
 
 ## Berkas
 
-- `rumakost-icon.svg`: ikon rumah-kunci yang digunakan sebagai mark.
-- `rumakost-logo.svg`: lockup horizontal yang sudah ada.
-- `logo.svg`: salinan ikon tanpa teks untuk memenuhi penggunaan mark utama pada aplikasi.
+- `assets/logo/favicon.svg`: ikon *Kunci Rumah* (52×52, `#F97316` + putih) untuk favicon & navigasi ringkas.
+- `assets/logo/logo.svg`: salinan mark utama aplikasi tanpa teks.
+- `assets/logo/logo-dark.svg`: varian gelap mark aplikasi (`#000000` + `#F97316`).
+- `assets/logo/logo-horizontal.svg`: lockup horizontal ikon dan wordmark “RumaKost” (236×52).

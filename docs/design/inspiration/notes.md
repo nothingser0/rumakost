@@ -110,15 +110,15 @@
 
 ### 3. Layout Shell Architecture Contract (MANDATORY)
 - **Shell Archetype**: **Top-Navigation Bar** (`--layout-shell: top-nav`)
-- **Header Specifications**: Height `80px`, Max Container Width `1440px`, Background Tone `#F4F5F7`, Sticky `top: 0`
-- **Canvas / Viewport Background**: `#F4F5F7` (Soft Estify Grey)
+- **Header Specifications**: Floating White Pill (`68px` desktop / `60px` mobile, `border-radius: 9999px`), Max Container Width `1440px`, Background Tone `#FFFFFF` (`box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04)`, borderless; trek pil & kontrol aksi `#F4F5F7` agar terpisah tegas — disetujui 2026-11-30), Sticky `top: 0` ber-gutter
+- **Canvas / Viewport Background**: `#F4F5F7` (Clean Flat Estify Grey)
 - **Hallucination Prevention Rule**: Karena benchmark utama menggunakan **Top-Navigation Bar**, pembuatan sidebar kiri kaku dilarang keras sebagai visual hallucination. Seluruh screen prototype wajib setia pada layout shell top-nav ini.
 
 ### 4. Benchmark Signature Components (MANDATORY PORTING CONTRACT)
 
 | # | Signature Organism Name | Anatomy & Visual Traits Observed | Target Role / Screen |
 |:-:|:------------------------|:---------------------------------|:---------------------|
-| 1 | `RadialTachometerGauge` | Semi-circular radial ray ticks (25 lines) with percentage center badge (`+12%`, `+15%`, `+40%`) | Tenant & Staff KPI Cards (`SCR-006`, `SCR-014`) |
+| 1 | `RadialTachometerGauge` | Semi-circular radial ray ticks (25 lines) with percentage center badge (`+12%`, `+15%`, `+40%`) | Staff, Finance & Owner KPI Cards (`SCR-014`, `SCR-032`, `SCR-037`) |
 | 2 | `HeroOrangePropertyCard` | Banner card gradien oranye hangat (`#FF8A24`–`#F97316`) dengan foto gedung arsitektur asli, metrik okupansi, dan circle arrow button `↗` | Staff & Owner Dashboard (`SCR-014`, `SCR-037`) |
 | 3 | `PillNavGroup` | Bilah navigasi melayang berbentuk pil bulat penuh dengan state aktif hitam solid Pure Black (`#000000`) | Topbar Header (Seluruh Screen) |
 | 4 | `HatchedBarChart` | Grafik batang vertikal berpola kapsul bulat dengan arsiran diagonal (*hatched stripes*) pada segmen atas dan floating tooltip | Branch Occupancy & Finance (`SCR-015`, `SCR-032`) |
@@ -137,10 +137,10 @@
 **Neutral Scale**:
 ```
 Canvas Background: #F4F5F7 (Soft Estify grey, bukan harsh pure white)
-Card Surface: #FFFFFF (Pure white cards)
-Card Border: #ECEEF2 (Subtle 1px contour)
-Interactive Control Border (Checkbox/Radio): #CBD5E1 (Slate 300; input formulir borderless sesuai DESIGN.md §7.3)
-Muted text: #64748B (Slate 500, kontras 4.6:1 pada putih)
+Card Surface: #FFFFFF (Pure white cards, 100% borderless)
+Card Border: none (pemisahan antar elemen internal via `box-shadow: inset 0 1px 0 #F1F5F9` tanpa CSS `border`)
+Interactive Control Indicator (Checkbox/Radio): #64748B pada #FFFFFF (4.76:1 WCAG AA; seluruh input, kartu, dan tombol wajib borderless sesuai `DESIGN.md` §7.3 & `AGENTS.md` §3A #1)
+Muted text: #475569 (Slate 600, kontras 7.58:1 pada putih / 6.95:1 pada #F4F5F7) / #64748B (placeholder, 4.76:1 pada putih)
 Primary text: #000000 (Pure Black, kontras 21.0:1 pada putih)
 ```
 
@@ -196,8 +196,8 @@ Tabular: Seluruh angka uang, meteran, dan tanggal wajib 'tabular-nums'
 
 ### Borders, Corners & Shadows
 
-**Border Width**: `1px` solid (untuk kartu `#ECEEF2` dan kontrol boolean/divider `#CBD5E1`; input formulir RumaKost mengadopsi permukaan *borderless* sesuai `DESIGN.md` §7.3)  
-**Border Color**: `#ECEEF2` untuk kartu, `#CBD5E1` untuk kontrol boolean/divider  
+**Border Width**: `border: none` (100% borderless pada seluruh kartu, input, kontrol boolean, dan tombol sesuai keputusan terkunci `DESIGN.md` §6.2 & `AGENTS.md` §3A #1; pemisah baris internal memakai `box-shadow: inset 0 1px 0 #F1F5F9` / `#E2E8F0`)  
+**Card Surface Elevation**: `box-shadow: none` pada kartu Tier 1 standar di atas kanvas `#F4F5F7` (`Zero Hover Shadow`); elevasi halus `0 1px 3px rgba(0, 0, 0, 0.06)` hanya pada input/tombol putih di atas permukaan putih/berwarna.
 
 **Corner Radius**:
 ```
@@ -209,8 +209,11 @@ Input Fields: 12px (--radius-md)
 
 **Shadow Values**:
 ```css
-/* Card Ambient Shadow */
-box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.02), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+/* Standard Tier 1 Card (Zero Card Drop Shadow) */
+box-shadow: none;
+
+/* White Input / Secondary Button Subtle Separation */
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 
 /* Dropdown & Popover Floating Shadow */
 box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
@@ -224,7 +227,7 @@ box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 
 **Easing**: `cubic-bezier(0.16, 1, 0.3, 1)`  
 
 **Micro-Interactions**:
-- Button Hover: Brightness naik halus `duration-150`
+- Button Hover: Pergeseran warna flat solid `duration-150`
 - Button Active: Menyusut taktil `scale-[0.98]`
-- Card Hover: **Zero Hover Translate** — dilarang menggunakan `translateY` atau pergeseran posisi saat hover kartu; gunakan transisi `border-color` dan `box-shadow` halus `150ms` agar posisi elemen tetap stabil.
-- Focus State: Cincin fokus oranye terlihat `focus-visible:ring-2 ring-primary ring-offset-2`
+- Card Hover: **Zero Hover Translate & Zero Hover Shadow** — dilarang menggunakan `translateY`, perubahan `border-color`, atau penambahan `box-shadow` saat hover kartu; gunakan pergeseran tint permukaan (*flat surface tint shift*) dan indikator panah internal.
+- Focus State: Cincin fokus kontras `:focus-visible` (`outline: 2px solid #EA580C`, `outline-offset: 2px`; `#B91C1C` untuk `Destructive / Error`)

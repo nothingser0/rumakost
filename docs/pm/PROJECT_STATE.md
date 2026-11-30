@@ -9,13 +9,13 @@
 ## 1. Project Metadata
 
 - **Project Name**: Rumakost (Enterprise-Grade Multi-Property Boarding House & Coliving PMS)
-- **Current Active Module**: M04 · UI/UX & Prototyping (M03 WAIVED — portfolio)
+- **Current Active Module**: M04 · UI/UX & Prototyping (Stage 4 Screen Prototypes — Batch 1 selesai)
 - **Scale**: large
 - **Delivery**: portfolio
 - **Lifecycle Path**: Large (Solo Coding + Advisor — requires signed `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md`)
 - **Primary Tech Stack**: TBD (dikunci di M05 · Architecture & Technical Specifications)
 - **Project Language**: Indonesian (prose) / English (code, identifiers, schema)
-- **Last Active Session Date**: 2026-11-24
+- **Last Active Session Date**: 2026-11-30
 - **Session Operator**: Solo Dev + AI Agent
 - **Momentum**:
   - **Started**: 2026-11-23
@@ -73,7 +73,7 @@
 | **M01** | Idea Feasibility | `docs/pm/IDEA_BRIEF.md` | 4 dimensions scored 1.0–5.0, each ≥ 3.0; scale classifier clean (exit 5 with signed risk acceptance) | `CONDITIONAL_GO` | 2026-11-23 |
 | **M02** | Scope Definition & Freeze | `docs/pm/SCOPE_STATEMENT.md` | MoSCoW locked, RBAC defined, 0 ambiguous P0s | `PASS` | 2026-11-23 |
 | **M03** | Legal, SOW & Client Data Protection | `docs/pm/SOW_CONTRACT.md` | WAIVED (portfolio project) | `WAIVED` | 2026-11-23 |
-| **M04** | UI/UX & Prototyping | `docs/specs/SITEMAP.md`, `DESIGN.md` | SITEMAP multi-role coverage, contrast ≥ 4.5:1 | `NOT_STARTED` | - |
+| **M04** | UI/UX & Prototyping | `docs/specs/SITEMAP.md`, `DESIGN.md` | SITEMAP multi-role coverage, contrast ≥ 4.5:1 | `IN_PROGRESS` | - |
 | **M05** | Architecture & Technical Specifications | `docs/specs/PRD.md`, `docs/specs/FSD.md`, `docs/governance/ADR.md` | `Stack Decision LOCKED:` + 8 answers, DDL present, ≥10 endpoint headings, `idempotency_keys`, RLS | `NOT_STARTED` | - |
 | **M06** | Development Execution | Root harness files deployed, `TODO.md` | 100% TODO completed, unit tests pass | `NOT_STARTED` | - |
 | **M07** | Quality Assurance & System Integration Testing (SIT) | `docs/qa/SIT_WORKBOOK.md` | P0/P1 bugs = 0, security audit clean | `NOT_STARTED` | - |
@@ -90,8 +90,8 @@
 
 | Upstream Source Document | Downstream Target Document | Consistency Audit Check | Audit Status | Last Verified Date |
 |:-------------------------|:---------------------------|:------------------------|:------------:|:-------------------|
-| `SCOPE_STATEMENT.md` (P0/P1 features) | `SITEMAP.md` (Screens) | Every in-scope feature maps to at least 1 screen; 0 orphan screens | `NOT_STARTED` | - |
-| `SCOPE_STATEMENT.md` (RBAC Matrix) | `SITEMAP.md` & `COMPONENT_REQUIREMENTS.md` | All declared roles have corresponding route guards & component visibility states | `NOT_STARTED` | - |
+| `SCOPE_STATEMENT.md` (P0/P1 features) | `SITEMAP.md` (Screens) | Every in-scope feature maps to at least 1 screen; 0 orphan screens | `PASS` | 2026-11-30 |
+| `SCOPE_STATEMENT.md` (RBAC Matrix) | `SITEMAP.md` & `COMPONENT_REQUIREMENTS.md` | All declared roles have corresponding route guards & component visibility states | `PASS` | 2026-11-30 |
 | `SCOPE_STATEMENT.md` (Features) | `PRD.md` & `FSD.md` | Exact parity in feature numbering (F-01..F-NN) and acceptance criteria | `NOT_STARTED` | - |
 | `FSD.md` (Data Models) | Database Schema / Migrations | Table names, relations, enum variants, and indexes match FSD exactly | `NOT_STARTED` | - |
 | `PRD.md` & `FSD.md` | `docs/harness-root/TODO.md` | 100% of P0/P1 features are mapped into sprint tasks in TODO.md | `NOT_STARTED` | - |
@@ -118,10 +118,17 @@
 
 ## 6. Immediate Next Action for Resuming Session
 
-- **Next-Action**: M04 di-reset total dari awal (anti-slop). Memulai Stage 1 (Inspiration Analysis, Vector Logo Suite, SITEMAP, COMPONENT_REQUIREMENTS, DESIGN.md).
-- **Open-Decisions**: Alignment per-stage dan konfirmasi arahan visual.
+- **Next-Action**: Lanjutkan M04 Stage 4 (Screen Prototypes) — **Batch 2: Branch Staff & Caretaker Portal (`SCR-014`–`SCR-031`, 18 screens)** setelah seluruh 27 komponen (`CMP-01`–`CMP-27`) dan Batch 1 (`SCR-001`–`SCR-013` + halaman legal) selesai.
+- **Open-Decisions**: Konfirmasi visual portal operasional internal (Staff/Caretaker, Finance, Owner, Super Admin) serta penyelarasan menuju M04 Gate Sign-off.
 
-1. **Current Step**: M04 Stage 1 — Inspiration Intake & Brand Foundation.
-2. **Target Deliverable**: `docs/design/inspiration/notes.md`, `assets/logo/` SVG suite, `docs/specs/LOGO_DESIGN_BRIEF.md`, `docs/specs/SITEMAP.md`, `docs/specs/COMPONENT_REQUIREMENTS.md`, `docs/harness-root/DESIGN.md`.
-3. **Turn-Stopping Confirmation Prompt**:
-   > *"Seluruh artefak M04 telah dibersihkan. Memulai eksekusi Stage 1 dari awal secara terstruktur dan bespoke."*
+1. **Completed in M04**:
+   - Stage 1–3: `docs/design/inspiration/notes.md`, `assets/logo/` SVG suite, `docs/specs/LOGO_DESIGN_BRIEF.md`, `docs/specs/SITEMAP.md` (57 screens), `docs/harness-root/DESIGN.md`, `docs/specs/COMPONENT_REQUIREMENTS.md` (`CMP-01`–`CMP-27` **LOCKED**), dan showcase Tier 1–3 (`components/`, `composites/`, `organisms/`).
+   - Stage 4 Batch 1 (**LOCKED 2026-11-30**, 13/57 screens + 2 halaman legal): `01-public-landing.html` (`SCR-001` **LOCKED**), `02-auth-portal.html` (`SCR-002`–`SCR-005` **LOCKED**), `03-tenant-portal.html` (`SCR-006`–`SCR-013` **LOCKED**), `legal-privacy.html` (**LOCKED**), dan `legal-terms.html` (**LOCKED**); kanvas portal & komponen global dikunci pada **Clean Flat `#F4F5F7`** (`body[data-auth-portal]` mempertahankan backdrop gradien halus khusus Auth).
+2. **Remaining M04 Screens (44/57)**:
+   - Branch Staff & Caretaker Portal (`SCR-014`–`SCR-031`)
+   - Branch Finance Portal (`SCR-032`–`SCR-036`)
+   - Owner Executive Portal (`SCR-037`–`SCR-047`)
+   - Super Admin Portal (`SCR-048`–`SCR-053`)
+   - System & Error Fallbacks (`SCR-054`–`SCR-057`)
+3. **Next Step Prompt**:
+   > *"M04 Batch 1 (Public, Auth, Tenant & Legal) dan spesifikasi komponen `CMP-01`–`CMP-27` telah terkunci. Siap lanjut ke prototipe Branch Staff & Caretaker Portal (`SCR-014`–`SCR-031`)."*

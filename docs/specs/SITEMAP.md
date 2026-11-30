@@ -23,7 +23,7 @@
 
 | Screen ID | Route / URL | Screen Title | Purpose & Primary Capability | Layout Shell | Priority | RBAC Guard |
 |:---|:---|:---|:---|:---|:---:|:---|
-| **SCR-006** | `/tenant/dashboard` | Dashboard Penghuni | Ringkasan sewa aktif, radial gauge jatuh tempo tagihan, pengumuman, nomor darurat, Wi-Fi | Top-Nav Tenant | P0 | Tenant |
+| **SCR-006** | `/tenant/dashboard` | Dashboard Penghuni | Ringkasan sewa aktif, metrik jatuh tempo tagihan & kuota tamu, pengumuman, nomor darurat, Wi-Fi | Top-Nav Tenant | P0 | Tenant |
 | **SCR-007** | `/tenant/invoices` | Riwayat Tagihan Saya | Daftar invoice bulanan (sewa, listrik, add-ons), status lunas/pending, download PDF kwitansi | Top-Nav Tenant | P0 | Tenant |
 | **SCR-008** | `/tenant/invoices/:id` | Detail Tagihan & Bayar | Rincian itemized biaya, instruksi transfer rekening resmi cabang, upload bukti bayar | Top-Nav Tenant | P0 | Tenant |
 | **SCR-009** | `/tenant/contract` | Kontrak Sewa Digital | Dokumen perjanjian sewa digital, terms deposit garansi, tanggal mulai/akhir, opsi perpanjangan | Top-Nav Tenant | P0 | Tenant |
