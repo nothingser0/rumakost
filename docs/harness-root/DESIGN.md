@@ -48,8 +48,14 @@ sources:
   --layout-shell: top-nav;
   --topbar-height: 80px;
   --max-content-width: 1440px;
+  --shell-padding-block-desktop: 1.25rem;  /* 20px — atas & bawah .portal-main & .top-nav wajib sama */
+  --shell-padding-inline-desktop: 2rem;    /* 32px — kiri & kanan .portal-main & .top-nav wajib sama */
+  --shell-padding-block-mobile: 1rem;      /* 16px — atas & bawah <= 640px wajib sama */
+  --shell-padding-inline-mobile: 1rem;     /* 16px — kiri & kanan <= 640px wajib sama */
 }
 ```
+
+> **Kontrak Padding Simetris Portal (LOCKED 2026-12-01):** Padding kontainer utama (`.portal-main`) wajib **simetris atas = bawah** dan **simetris kiri = kanan**, serta selaras dengan gutter `.top-nav` (Desktop: `.portal-main` `padding: 1.25rem 2rem` & `.top-nav` `padding: 1.25rem 2rem 0`; Mobile `<= 640px`: `.portal-main` `padding: 1rem` & `.top-nav` `padding: 1rem 1rem 0`).
 
 ---
 
@@ -80,6 +86,13 @@ sources:
   --font-weight-bold: 700;
 }
 ```
+
+> **Kontrak Hierarki Tipografi Portal 4-Tingkat (LOCKED 2026-12-01):**
+> 1. **Hero Nominal (`.invoice-hero-amount`)**: `32px` (`--font-size-h1`) • `700` (Bold).
+> 2. **Judul Kartu & Angka Metrik (`.card-title` `16px`, `.kpi-gauge-title` `14px`, `.kpi-gauge-val`, `.card-bento-val`, `.table-amount-cell`, `.table-inline-metric strong`, `.billing-account-number`, `.card-kv-row.is-total`)**: `600` (SemiBold, kecuali baris total `700`).
+> 3. **Isi Baris Utama (`.card-kv-row:not(.is-total) .card-kv-val`, `.table-primary-cell`, `.notice-card-title`, `.ticket-assignee-name`, `.proof-summary-label`)**: `500` (Medium).
+> 4. **Subjudul, Label Kiri & Catatan (`.card-subtitle`, `.card-kv-label`, `.table-sub-cell`)**: `400` (Regular).
+> - **Kontrol Search & Toolbar Tabel (`CMP-12`)**: Di desktop (`>= 769px`), input pencarian `.table-search-wrap .pill-input-box.is-search` seragam `40px` sejajar pil filter `.btn-group` (`40px`), dan padding `.table-toolbar.is-stacked` seragam simetris atas-bawah `1rem 1.5rem` (`gap: 0.75rem`, kiri-kanan `24px` selaras `.card-header`).
 
 ---
 
@@ -153,7 +166,7 @@ Skala kelipatan 4px baku untuk menjaga konsistensi vertikal dan horizontal:
 Setiap komponen yang diimplementasikan pada `docs/design/components/index.html` dan screen prototype wajib mematuhi standar struktur dan class berikut:
 
 ### 7.1 Layout Shell & Top-Navigation Bar (`.top-nav`)
-- **Struktur**: Shell sticky ber-gutter (`padding: 1rem 2rem 0` desktop, `0.75rem 1rem 0` mobile) membingkai **Floating White Pill Navbar** (`.top-nav-inner` `height: 68px` desktop / `60px` mobile, `max-width: 1440px`, `background: var(--color-surface)` `#FFFFFF`, `border-radius: 9999px`, `box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04)`, 100% `border: none`). *(Landing Page `SCR-001` menjaga bar `#FFFBF7` penuh.)*
+- **Struktur & Padding Simetris**: Shell sticky ber-gutter simetris (`padding: 1.25rem 2rem 0` desktop, `1rem 1rem 0` mobile; berpasangan dengan `.portal-main` `padding: 1.25rem 2rem` desktop dan `padding: 1rem` mobile sehingga **padding atas = bawah** dan **kiri = kanan**) membingkai **Floating White Pill Navbar** (`.top-nav-inner` `height: 68px` desktop / `60px` mobile, `max-width: 1440px`, `background: var(--color-surface)` `#FFFFFF`, `border-radius: 9999px`, `box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04)`, 100% `border: none`). *(Landing Page `SCR-001` menjaga bar `#FFFBF7` penuh.)*
 - **Brand**: Logo RumaKost di kiri (`height: 38px` desktop / `32px` mobile).
 - **Nav Pills (`.nav-pill`)**: Pil navigasi di dalam trek kapsul `#F4F5F7` (`border-radius: 9999px`, padding `0.25rem`). State aktif berwujud pil hitam solid Pure Black (`#000000`) dengan teks putih; state inaktif teks `#475569` dengan hover `#E2E8F0`.
 - **Cluster Aksi & Profil**: Tombol lingkaran 44px (`.action-circle-btn`, latar `#F4F5F7` di dalam pill putih) dengan badge notifikasi `--color-error` & cincin `#FFFFFF`, serta `.user-profile-pill` (`#F4F5F7`, avatar foto + nama + role).

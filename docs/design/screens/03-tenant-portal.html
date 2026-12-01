@@ -227,34 +227,37 @@
            SCR-006: Dashboard Penghuni
            ================================================================== -->
       <section class="portal-stack" data-tenant-view="dashboard" aria-label="Beranda Penghuni">
-        <!-- Row 1: 3 Hybrid KPI Summary Cards (Pure 4-Color, Semantic Fit for Tenant Portal) -->
+        <!-- Row 1: 3 Clean Hybrid KPI Cards -->
         <div class="kpi-grid-3">
           <article class="card-base kpi-card is-compact">
             <div class="kpi-gauge-head">
               <div class="kpi-gauge-title-wrap">
                 <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                 </div>
-                <span class="kpi-gauge-title">Tagihan Des 2026</span>
+                <span class="kpi-gauge-title" id="kpi-elec-title">Pemakaian Listrik Des</span>
               </div>
-              <button type="button" class="circle-arrow-btn on-header" data-tenant-open-invoice="INV-2026-1201" aria-label="Buka rincian tagihan Desember 2026">
+              <button type="button" class="circle-arrow-btn on-header" id="kpi-elec-arrow-btn" data-tenant-open-invoice="INV-2026-1201" aria-label="Buka rincian foto meteran listrik pada tagihan Desember 2026">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
               </button>
             </div>
             <div class="kpi-stat-split">
               <div class="kpi-gauge-metric">
-                <span class="kpi-gauge-sub tabular" id="kpi-bill-sub">Tempo 05 Des 2026</span>
+                <span class="kpi-gauge-sub tabular" id="kpi-elec-sub">1.100 &rarr; 1.250 kWh (Rp 255 Rb)</span>
                 <div class="kpi-gauge-val-row">
-                  <span class="kpi-gauge-val tabular" id="kpi-bill-val">Rp 2,26</span>
-                  <span class="kpi-gauge-unit">Jt</span>
+                  <span class="kpi-gauge-val tabular" id="kpi-elec-val">150</span>
+                  <span class="kpi-gauge-unit" id="kpi-elec-unit">kWh</span>
                 </div>
               </div>
-              <span class="badge badge-brand badge-sm tabular" id="kpi-bill-badge"><span class="badge-dot"></span>Jatuh Tempo H-5</span>
+              <span class="badge badge-neutral badge-sm tabular" id="kpi-elec-badge"><span class="badge-dot"></span>+12 kWh vs Nov</span>
             </div>
             <div class="kpi-stat-foot">
-              <div class="kpi-chip-row tabular">
-                <span class="kpi-meta-chip">Sewa Rp 1,85 Jt</span>
-                <span class="kpi-meta-chip">Listrik 150 kWh &amp; Parkir</span>
+              <div class="kpi-clean-note tabular" id="kpi-elec-note-wrap">
+                <span class="kpi-clean-note-lead">
+                  <span class="kpi-clean-note-dot" aria-hidden="true"></span>
+                  <span id="kpi-elec-foot">Dicatat Pak Joko &bull; 25 Nov 2026</span>
+                </span>
+                <button type="button" class="kivo-copy-btn is-on-warm" id="kpi-elec-copy-btn" data-copy-text="4412098812" data-copy-toast="ID Meter PLN 4412-0988-12 berhasil disalin." hidden>Salin ID</button>
               </div>
             </div>
           </article>
@@ -273,28 +276,34 @@
             </div>
             <div class="kpi-stat-split">
               <div class="kpi-gauge-metric">
-                <span class="kpi-gauge-sub tabular">Selesai 31 Jan 2027</span>
+                <span class="kpi-gauge-sub tabular" id="kpi-contract-sub">Selesai 31 Jan 2027</span>
                 <div class="kpi-gauge-val-row">
-                  <span class="kpi-gauge-val tabular">10</span>
+                  <span class="kpi-gauge-val tabular" id="kpi-contract-val">10</span>
                   <span class="kpi-gauge-unit">/ 12 bln</span>
                 </div>
               </div>
-              <span class="badge badge-neutral badge-sm tabular"><span class="badge-dot"></span>Sisa 2 Bln</span>
+              <span class="badge badge-neutral badge-sm tabular" id="kpi-contract-badge"><span class="badge-dot"></span>Sisa 2 Bln</span>
             </div>
             <div class="kpi-stat-foot">
-              <div class="kpi-seg-bars is-cols-12 is-slim" role="img" aria-label="Masa kontrak berjalan 10 dari 12 bulan">
-                <span class="kpi-seg-pill is-filled is-dark"></span>
-                <span class="kpi-seg-pill is-filled is-dark"></span>
-                <span class="kpi-seg-pill is-filled is-dark"></span>
-                <span class="kpi-seg-pill is-filled is-dark"></span>
-                <span class="kpi-seg-pill is-filled is-dark"></span>
-                <span class="kpi-seg-pill is-filled is-dark"></span>
-                <span class="kpi-seg-pill is-filled is-dark"></span>
-                <span class="kpi-seg-pill is-filled is-dark"></span>
-                <span class="kpi-seg-pill is-filled is-dark"></span>
-                <span class="kpi-seg-pill is-filled is-dark"></span>
-                <span class="kpi-seg-pill"></span>
-                <span class="kpi-seg-pill"></span>
+              <div class="kpi-timeline-wrap">
+                <div class="kpi-seg-bars is-cols-12 is-slim" id="kpi-contract-bars" role="img" aria-label="Masa kontrak berjalan 10 dari 12 bulan">
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill"></span>
+                  <span class="kpi-seg-pill"></span>
+                </div>
+                <div class="kpi-timeline-ends tabular" aria-hidden="true">
+                  <span>Feb 26</span>
+                  <span id="kpi-contract-end-label">Jan 27</span>
+                </div>
               </div>
             </div>
           </article>
@@ -313,18 +322,24 @@
             </div>
             <div class="kpi-stat-split">
               <div class="kpi-gauge-metric">
-                <span class="kpi-gauge-sub tabular">Nov 2026 • Ekstra Rp 50 Rb</span>
+                <span class="kpi-gauge-sub tabular">Des 2026 • Ekstra Rp 50 Rb</span>
                 <div class="kpi-gauge-val-row">
-                  <span class="kpi-gauge-val tabular" id="kpi-guest-free-left">1</span>
+                  <span class="kpi-gauge-val tabular" id="kpi-guest-used">1</span>
                   <span class="kpi-gauge-unit">/ 2 mlm</span>
                 </div>
               </div>
-              <span class="badge badge-brand badge-sm tabular" id="dash-guest-quota-badge"><span class="badge-dot"></span>Sisa 1 Malam</span>
+              <span class="badge badge-neutral badge-sm tabular" id="dash-guest-quota-badge"><span class="badge-dot"></span>Sisa 1 Malam</span>
             </div>
             <div class="kpi-stat-foot">
-              <div class="kpi-seg-bars is-cols-2 is-slim" id="dash-guest-quota-slots" role="img" aria-label="Sisa kuota tamu gratis 1 dari 2 malam">
-                <span class="kpi-seg-pill is-filled"></span>
-                <span class="kpi-seg-pill"></span>
+              <div class="kpi-pass-row tabular" id="dash-guest-quota-slots" role="img" aria-label="Pemakaian kuota tamu gratis 1 dari 2 malam">
+                <span class="kpi-pass-chip is-used" data-guest-slot>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Malam 1 • Terpakai</span>
+                </span>
+                <span class="kpi-pass-chip is-available" data-guest-slot>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+                  <span>Malam 2 • Tersedia</span>
+                </span>
               </div>
             </div>
           </article>
@@ -342,33 +357,33 @@
                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                   </div>
                   <div class="min-w-0">
-                    <h2 class="card-title">Tagihan Bulan Berjalan (#INV-2026-1201)</h2>
-                    <p class="card-subtitle tabular">Terbit otomatis H-7 • Periode 01–31 Des 2026</p>
+                    <h2 class="card-title">Tagihan Bulan Berjalan</h2>
+                    <p class="card-subtitle tabular">#INV-2026-1201 • Periode 01–31 Des 2026</p>
                   </div>
                 </div>
-                <span class="badge badge-neutral badge-sm" id="dash-inv-status-badge"><span class="badge-dot"></span>Menunggu Bayar</span>
+                <span class="badge badge-brand badge-sm" id="dash-inv-status-badge"><span class="badge-dot"></span>Menunggu Bayar</span>
               </header>
 
               <div class="card-content">
-                <div class="invoice-hero-panel">
+                <div class="invoice-hero-panel" id="dash-inv-hero-panel">
                   <div>
-                    <div class="invoice-hero-label">Total Tagihan • Desember 2026</div>
-                    <div class="invoice-hero-amount tabular">Rp 2.255.000</div>
+                    <div class="invoice-hero-label">Total Tagihan &bull; Desember 2026</div>
+                    <div class="invoice-hero-amount tabular" id="dash-inv-total-val">Rp 2.255.000</div>
                   </div>
-                  <span class="badge badge-white badge-sm tabular">Tempo 05 Des • H-5</span>
+                  <span class="badge badge-dark badge-sm tabular" id="dash-inv-hero-badge"><span class="badge-dot"></span>Tempo 05 Des &bull; H-5</span>
                 </div>
 
                 <div class="card-kv-rows">
                   <div class="card-kv-row">
-                    <span class="card-kv-label">Sewa Kamar 102 (Standard Single)</span>
+                    <span class="card-kv-label">Sewa Kamar 102 &bull; Standard Single</span>
                     <span class="card-kv-val tabular">Rp 1.850.000</span>
                   </div>
-                  <div class="card-kv-row">
-                    <span class="card-kv-label">Sub-Meter Listrik (1.100 &rarr; 1.250 = 150 kWh)</span>
+                  <div class="card-kv-row" id="dash-inv-elec-row">
+                    <span class="card-kv-label">Sub-Meter Listrik (1.100 &rarr; 1.250 kWh)</span>
                     <span class="card-kv-val tabular">Rp 255.000</span>
                   </div>
                   <div class="card-kv-row">
-                    <span class="card-kv-label">Slot Parkir Motor (M-04 • B 4821 SYZ)</span>
+                    <span class="card-kv-label">Parkir Motor &bull; Slot M-04</span>
                     <span class="card-kv-val tabular">Rp 50.000</span>
                   </div>
                   <div class="card-kv-row">
@@ -381,14 +396,14 @@
                   <div class="billing-transfer-head">
                     <div class="billing-transfer-bank">
                       <div class="icon-box icon-box-sm billing-transfer-icon" aria-hidden="true">
-                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M12 2 3 7h18Z"/></svg>
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                       </div>
                       <div class="min-w-0">
-                        <div class="billing-transfer-title">Rekening Resmi Cabang Cilandak (Terkunci Pemilik)</div>
-                        <div class="billing-transfer-holder">BCA • a.n. Hendra Wijaya (Pemilik Resmi)</div>
+                        <div class="billing-transfer-title">Rekening Resmi Pemilik</div>
+                        <div class="billing-transfer-holder">BCA &bull; a.n. Hendra Wijaya</div>
                       </div>
                     </div>
-                    <span class="badge badge-brand badge-sm">Terverifikasi</span>
+                    <span class="badge badge-white badge-sm">Terkunci</span>
                   </div>
                   <div class="billing-transfer-account">
                     <span class="billing-account-number tabular">5210-8842-19</span>
@@ -399,7 +414,7 @@
 
               <footer class="card-footer">
                 <button type="button" class="btn btn-ghost btn-sm" data-tenant-nav="invoices">Lihat Semua Tagihan</button>
-                <button type="button" class="btn btn-primary btn-sm" data-tenant-open-invoice="INV-2026-1201">Foto Meteran &amp; Upload Bayar</button>
+                <button type="button" class="btn btn-primary btn-sm" id="dash-inv-pay-btn" data-tenant-open-invoice="INV-2026-1201">Foto Meteran &amp; Upload Bayar</button>
               </footer>
             </article>
 
@@ -415,7 +430,7 @@
                     <p class="card-subtitle">Informasi operasional terbaru dari Manajer Cabang</p>
                   </div>
                 </div>
-                <span class="badge badge-white badge-sm">Cilandak</span>
+                <span class="badge badge-neutral badge-sm">Cilandak</span>
               </header>
 
               <div class="card-content">
@@ -431,7 +446,7 @@
                         <div class="notice-card-meta tabular">Budi Santoso (Manajer Cabang) • 28 Nov 2026</div>
                       </div>
                     </div>
-                    <span class="badge badge-white badge-sm notice-card-action"><span class="badge-dot"></span>Info Cabang</span>
+                    <span class="badge badge-white badge-sm notice-card-action">Info Cabang</span>
                   </div>
 
                   <div class="notice-card is-neutral">
@@ -444,7 +459,7 @@
                         <div class="notice-card-desc">Pembersihan rutin area parkir dan taman dilaksanakan Rabu, 02 Des 2026 pukul 13.00 WIB.</div>
                       </div>
                     </div>
-                    <span class="badge badge-neutral badge-sm notice-card-action">Rutin</span>
+                    <span class="badge badge-white badge-sm notice-card-action">Rutin</span>
                   </div>
                 </div>
               </div>
@@ -469,6 +484,14 @@
               </header>
 
               <div class="card-content">
+                <div class="property-media-box is-room-banner">
+                  <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=640&h=400&fit=crop" width="640" height="400" alt="Interior Kamar 102 Standard Single Rumakost Cilandak" loading="lazy">
+                  <span class="badge badge-overlay badge-sm badge-on-photo property-media-badge tabular">Standard Single &bull; 12 m&sup2;</span>
+                  <button type="button" class="circle-arrow-btn on-photo property-media-arrow" data-tenant-nav="contract" aria-label="Lihat detail Kamar 102 dan kontrak sewa">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </button>
+                </div>
+
                 <div class="access-strip" data-lease-active-only>
                   <div class="access-strip-lead">
                     <span class="card-insight-icon" aria-hidden="true">
@@ -494,20 +517,20 @@
 
                 <div class="card-bento-3">
                   <div class="card-bento-tile">
-                    <div class="card-bento-label">Penjaga Kos</div>
+                    <div class="card-bento-label">Parkir Motor</div>
                     <div>
-                      <div class="card-bento-val is-compact tabular">0812-3456</div>
-                      <div class="card-bento-sub">Pak Joko</div>
+                      <div class="card-bento-val is-compact tabular">Slot M-04</div>
+                      <div class="card-bento-sub tabular">B 4821 SYZ</div>
                     </div>
                   </div>
-                  <div class="card-bento-tile is-warm">
+                  <div class="card-bento-tile" id="dash-bento-addon-tile">
                     <div class="card-bento-head">
-                      <span class="card-bento-label">Kontrak</span>
-                      <span class="card-bento-pill is-brand tabular">62 Hr</span>
+                      <span class="card-bento-label">Laundry</span>
+                      <span class="badge badge-white badge-sm" id="dash-bento-addon-pill">Aktif</span>
                     </div>
                     <div>
-                      <div class="card-bento-val is-compact tabular">31 Jan 27</div>
-                      <div class="card-bento-sub">Berakhir</div>
+                      <div class="card-bento-val is-compact">Reguler</div>
+                      <div class="card-bento-sub" id="dash-bento-addon-sub">Bulanan</div>
                     </div>
                   </div>
                   <div class="card-bento-tile">
@@ -522,7 +545,7 @@
 
               <footer class="card-footer">
                 <span class="text-caption text-muted tabular">Kartu Akses #RFID-884120</span>
-                <button type="button" class="btn btn-black btn-sm" data-tenant-nav="contract">Kontrak &amp; Handover</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-tenant-nav="contract">Kontrak &amp; Handover</button>
               </footer>
             </article>
 
@@ -535,10 +558,10 @@
                   </div>
                   <div class="min-w-0">
                     <h2 class="card-title">Tiket Perbaikan &amp; Darurat</h2>
-                    <p class="card-subtitle">Komunikasi langsung dengan Caretaker cabang</p>
+                    <p class="card-subtitle">Komunikasi langsung dengan Penjaga Kos cabang</p>
                   </div>
                 </div>
-                <span class="badge badge-brand badge-sm tabular" data-tenant-ticket-active-badge>1 Aktif</span>
+                <span class="badge badge-neutral badge-sm tabular" data-tenant-ticket-active-badge>1 Aktif</span>
               </header>
 
               <div class="card-content">
@@ -546,11 +569,11 @@
                   <div class="ticket-assignee-lead">
                     <div class="avatar avatar-sm avatar-initials-brand" aria-hidden="true" id="dash-ticket-avatar">JP</div>
                     <div class="min-w-0">
-                      <div class="ticket-assignee-name" id="dash-ticket-name">#TK-204 • AC Kurang Dingin</div>
+                      <div class="ticket-assignee-name" id="dash-ticket-name">#TK-204 • AC Kamar Kurang Dingin</div>
                       <div class="ticket-assignee-task" id="dash-ticket-task">Ditangani Pak Joko • Teknisi terjadwal 14:00 WIB</div>
                     </div>
                   </div>
-                  <span class="badge badge-brand badge-sm tabular" id="dash-ticket-sla">SLA 2j 15m</span>
+                  <span class="badge badge-white badge-sm tabular" id="dash-ticket-sla">SLA 2j 15m</span>
                 </div>
 
                 <div class="card-kv-rows">
@@ -572,8 +595,8 @@
               </div>
 
               <footer class="card-footer">
-                <button type="button" class="btn btn-secondary btn-sm" data-tenant-nav="tickets">Buka Chat Tiket</button>
-                <button type="button" class="btn btn-primary btn-sm" data-modal-open="modal-tenant-new-ticket" data-lease-requires-active>Ajukan Komplain</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-tenant-nav="tickets">Buka Chat Tiket</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-modal-open="modal-tenant-new-ticket" data-lease-requires-active>Ajukan Komplain</button>
               </footer>
             </article>
           </div>
@@ -584,39 +607,161 @@
            SCR-007: Riwayat Tagihan Saya
            ================================================================== -->
       <section class="portal-stack" data-tenant-view="invoices" aria-label="Riwayat Tagihan Saya" hidden>
-        <article class="card-base" data-tenant-invoices-table>
-          <div class="table-toolbar is-stacked">
-            <div class="table-toolbar-main">
-              <div>
-                <h2 class="card-title">Riwayat Tagihan Bulanan &amp; Kwitansi</h2>
-                <p class="table-inline-metrics tabular">
-                  <strong id="tenant-inv-count">4 tagihan</strong> ditemukan •
-                  Total riwayat: <strong id="tenant-inv-sum">Rp 8.681.600</strong>
-                </p>
+        <!-- Row 1: 3 Compact Billing KPI & Trend Cards -->
+        <div class="kpi-grid-3">
+          <article class="card-base kpi-card is-compact">
+            <div class="kpi-gauge-head">
+              <div class="kpi-gauge-title-wrap">
+                <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </div>
+                <span class="kpi-gauge-title">Tagihan Bulan Ini</span>
               </div>
+              <button type="button" class="circle-arrow-btn on-header" data-tenant-open-invoice="INV-2026-1201" aria-label="Buka detail tagihan Desember 2026">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </button>
+            </div>
+            <div class="kpi-stat-split">
+              <div class="kpi-gauge-metric">
+                <span class="kpi-gauge-sub tabular" id="inv-kpi-period">Des 2026 &bull; Tempo 05 Des</span>
+                <div class="kpi-gauge-val-row">
+                  <span class="kpi-gauge-val is-currency tabular" id="inv-kpi-active-val">Rp 2.255.000</span>
+                </div>
+              </div>
+              <span class="badge badge-brand badge-sm tabular" id="inv-kpi-active-badge"><span class="badge-dot"></span>H-5 Tempo</span>
+            </div>
+            <div class="kpi-stat-foot">
+              <div class="kpi-clean-note tabular">
+                <span class="kpi-clean-note-lead">
+                  <span class="kpi-clean-note-dot" aria-hidden="true"></span>
+                  <span id="inv-kpi-active-foot">#INV-2026-1201 &bull; Sub-Meter 150 kWh</span>
+                </span>
+                <button type="button" class="kivo-copy-btn is-on-warm" id="inv-kpi-pay-shortcut" data-tenant-open-invoice="INV-2026-1201">Bayar</button>
+              </div>
+            </div>
+          </article>
 
-              <div class="table-toolbar-controls">
-                <div class="table-search-wrap">
-                  <div class="pill-input-box is-search">
-                    <span class="search-leading-icon" aria-hidden="true">
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    </span>
-                    <label for="tenant-inv-search" class="sr-only">Cari nomor tagihan atau periode bulan</label>
-                    <input id="tenant-inv-search" type="search" placeholder="Cari nomor invoice atau bulan..." data-tenant-inv-search>
-                    <button type="button" class="input-icon-btn" aria-label="Bersihkan pencarian tagihan" hidden data-search-clear="tenant-inv-search">
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    </button>
-                  </div>
+          <article class="card-base kpi-card is-compact">
+            <div class="kpi-gauge-head">
+              <div class="kpi-gauge-title-wrap">
+                <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <span class="kpi-gauge-title">Tren Biaya 4 Bulan</span>
+              </div>
+              <span class="badge badge-neutral badge-sm tabular" id="inv-kpi-trend-badge">+7,4% vs Sep</span>
+            </div>
+            <div class="kpi-stat-split is-chart-split">
+              <div class="kpi-gauge-metric">
+                <span class="kpi-gauge-sub tabular">Rata-rata Sep &ndash; Des 2026</span>
+                <div class="kpi-gauge-val-row">
+                  <span class="kpi-gauge-val is-currency tabular" id="inv-kpi-avg-val">Rp 2.170.400</span>
+                  <span class="kpi-gauge-unit">/bln</span>
+                </div>
+              </div>
+              <div class="osler-chart is-cols-4" role="img" aria-label="Grafik tren tagihan September hingga Desember 2026">
+                <div class="osler-col">
+                  <div class="osler-vtrack"><div class="osler-vfill is-h-sep"></div></div>
+                  <span class="osler-day">Sep</span>
+                </div>
+                <div class="osler-col">
+                  <div class="osler-vtrack"><div class="osler-vfill is-h-okt"></div></div>
+                  <span class="osler-day">Okt</span>
+                </div>
+                <div class="osler-col">
+                  <div class="osler-vtrack"><div class="osler-vfill is-h-nov"></div></div>
+                  <span class="osler-day">Nov</span>
+                </div>
+                <div class="osler-col">
+                  <div class="osler-vtrack"><div class="osler-vfill is-brand is-h-des" id="inv-kpi-des-bar"></div></div>
+                  <span class="osler-day">Des</span>
                 </div>
               </div>
             </div>
+            <div class="kpi-stat-foot">
+              <div class="kpi-clean-note tabular">
+                <span class="kpi-clean-note-lead">
+                  <span class="kpi-clean-note-dot" aria-hidden="true"></span>
+                  <span id="inv-kpi-trend-foot">Sewa pokok tetap • Variasi di listrik</span>
+                </span>
+              </div>
+            </div>
+          </article>
 
-            <div class="table-filter-group">
-              <div class="btn-group" role="tablist" aria-label="Filter status tagihan penghuni">
-                <button type="button" class="btn-group-item active" role="tab" aria-selected="true" data-tenant-inv-filter="all">Semua</button>
-                <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-tenant-inv-filter="pending">Menunggu Bayar</button>
-                <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-tenant-inv-filter="verifying">Verifikasi</button>
-                <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-tenant-inv-filter="paid">Lunas</button>
+          <article class="card-base kpi-card is-compact">
+            <div class="kpi-gauge-head">
+              <div class="kpi-gauge-title-wrap">
+                <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <span class="kpi-gauge-title">Rekam Bayar &amp; Rekening</span>
+              </div>
+              <button type="button" class="circle-arrow-btn on-header" data-tenant-open-receipt="INV-2026-1101" aria-label="Buka kwitansi lunas terbaru November 2026">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </button>
+            </div>
+            <div class="kpi-stat-split">
+              <div class="kpi-gauge-metric">
+                <span class="kpi-gauge-sub tabular">Riwayat lunas sebelum tgl 5</span>
+                <div class="kpi-gauge-val-row">
+                  <span class="kpi-gauge-val tabular">9</span>
+                  <span class="kpi-gauge-unit">/ 9 tepat waktu</span>
+                </div>
+              </div>
+              <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>100% On-Time</span>
+            </div>
+            <div class="kpi-stat-foot">
+              <div class="kpi-clean-note tabular">
+                <span class="kpi-clean-note-lead">
+                  <span class="kpi-clean-note-dot" aria-hidden="true"></span>
+                  <span>BCA Terkunci &bull; 5210-8842-19</span>
+                </span>
+                <button type="button" class="kivo-copy-btn is-on-warm" data-copy-text="5210884219" data-copy-toast="Nomor rekening resmi BCA 5210-8842-19 berhasil disalin.">Salin Rek</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="table-card" data-tenant-invoices-table>
+          <div class="table-toolbar is-stacked">
+            <div class="table-head-summary">
+              <div class="card-header-left">
+                <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <h2 class="card-title">Daftar Tagihan &amp; Kwitansi</h2>
+                  <p class="card-subtitle tabular">Kamar 102 &bull; Kontrak 01 Feb 2026 &ndash; 31 Jan 2027</p>
+                </div>
+              </div>
+
+              <div class="table-inline-metrics tabular" aria-label="Ringkasan riwayat tagihan terfilter">
+                <span class="table-inline-metric">Tagihan <strong id="tenant-inv-count">10 tagihan</strong></span>
+                <span class="table-inline-metric is-brand">Total Riwayat <strong id="tenant-inv-sum">Rp 21.275.000</strong></span>
+              </div>
+            </div>
+
+            <div class="table-toolbar-controls">
+              <div class="table-search-wrap">
+                <div class="pill-input-box is-search">
+                  <span class="search-leading-icon" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  </span>
+                  <label for="tenant-inv-search" class="sr-only">Cari nomor invoice atau periode bulan</label>
+                  <input id="tenant-inv-search" type="search" placeholder="Cari invoice atau bulan..." data-tenant-inv-search>
+                  <button type="button" class="input-icon-btn" aria-label="Bersihkan pencarian tagihan" hidden data-search-clear="tenant-inv-search">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-filter-group">
+                <div class="btn-group" role="tablist" aria-label="Filter status tagihan penghuni">
+                  <button type="button" class="btn-group-item active" role="tab" aria-selected="true" data-tenant-inv-filter="all">Semua</button>
+                  <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-tenant-inv-filter="pending">Menunggu Bayar</button>
+                  <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-tenant-inv-filter="verifying">Verifikasi</button>
+                  <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-tenant-inv-filter="paid">Lunas</button>
+                </div>
               </div>
             </div>
           </div>
@@ -634,17 +779,17 @@
                 </tr>
               </thead>
               <tbody data-tenant-inv-tbody>
-                <tr data-inv-id="INV-2026-1201" data-status="pending" data-amount="2255000" data-search="inv-2026-1201 desember 2026 sewa listrik parkir laundry menunggu">
+                <tr data-inv-id="INV-2026-1201" data-status="pending" data-amount="2255000" data-search="inv-2026-1201 desember 2026 sewa listrik sub-meter parkir laundry menunggu">
                   <td data-label="Nomor & Periode">
                     <div class="table-primary-cell tabular">#INV-2026-1201</div>
                     <div class="table-sub-cell">Desember 2026</div>
                   </td>
                   <td data-label="Rincian Item">
-                    <div class="table-primary-cell is-regular">Sewa + Sub-Meter 150 kWh + Parkir + Laundry</div>
-                    <div class="table-sub-cell">Foto angka meteran 1.250 kWh dilampirkan</div>
+                    <div class="table-primary-cell is-regular" id="inv-row-1201-items">Sewa + Sub-Meter 150 kWh + Parkir + Laundry</div>
+                    <div class="table-sub-cell" id="inv-row-1201-sub">Foto angka meteran 1.250 kWh dilampirkan</div>
                   </td>
                   <td data-label="Jatuh Tempo" class="tabular">05 Des 2026</td>
-                  <td data-label="Total Tagihan" class="align-right tabular table-amount-cell">Rp 2.255.000</td>
+                  <td data-label="Total Tagihan" class="align-right tabular table-amount-cell" id="inv-row-1201-total">Rp 2.255.000</td>
                   <td data-label="Status">
                     <span class="badge badge-neutral badge-sm" data-inv-row-badge><span class="badge-dot"></span>Menunggu Bayar</span>
                   </td>
@@ -668,8 +813,8 @@
                     <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Lunas</span>
                   </td>
                   <td data-label="Aksi" class="align-right">
-                    <div class="flex justify-end gap-2 flex-wrap">
-                      <button type="button" class="table-verb-link" data-tenant-open-invoice="INV-2026-1101">Rincian</button>
+                    <div class="flex justify-end items-center gap-2 flex-wrap">
+                      <button type="button" class="btn btn-ghost btn-sm" data-tenant-open-invoice="INV-2026-1101">Rincian</button>
                       <button type="button" class="btn btn-secondary btn-sm" data-tenant-open-receipt="INV-2026-1101">Kwitansi PDF</button>
                     </div>
                   </td>
@@ -690,8 +835,8 @@
                     <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Lunas</span>
                   </td>
                   <td data-label="Aksi" class="align-right">
-                    <div class="flex justify-end gap-2 flex-wrap">
-                      <button type="button" class="table-verb-link" data-tenant-open-invoice="INV-2026-1001">Rincian</button>
+                    <div class="flex justify-end items-center gap-2 flex-wrap">
+                      <button type="button" class="btn btn-ghost btn-sm" data-tenant-open-invoice="INV-2026-1001">Rincian</button>
                       <button type="button" class="btn btn-secondary btn-sm" data-tenant-open-receipt="INV-2026-1001">Kwitansi PDF</button>
                     </div>
                   </td>
@@ -712,20 +857,163 @@
                     <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Lunas</span>
                   </td>
                   <td data-label="Aksi" class="align-right">
-                    <div class="flex justify-end gap-2 flex-wrap">
-                      <button type="button" class="table-verb-link" data-tenant-open-invoice="INV-2026-0901">Rincian</button>
+                    <div class="flex justify-end items-center gap-2 flex-wrap">
+                      <button type="button" class="btn btn-ghost btn-sm" data-tenant-open-invoice="INV-2026-0901">Rincian</button>
                       <button type="button" class="btn btn-secondary btn-sm" data-tenant-open-receipt="INV-2026-0901">Kwitansi PDF</button>
                     </div>
                   </td>
                 </tr>
 
-                <tr data-tenant-inv-empty hidden>
+                <tr data-inv-id="INV-2026-0801" data-status="paid" data-amount="2110800" data-search="inv-2026-0801 agustus 2026 sewa listrik parkir lunas kwitansi" hidden>
+                  <td data-label="Nomor & Periode">
+                    <div class="table-primary-cell tabular">#INV-2026-0801</div>
+                    <div class="table-sub-cell">Agustus 2026</div>
+                  </td>
+                  <td data-label="Rincian Item">
+                    <div class="table-primary-cell is-regular">Sewa + Sub-Meter 124 kWh + Parkir</div>
+                    <div class="table-sub-cell">Terverifikasi BCA • 03 Agu 2026</div>
+                  </td>
+                  <td data-label="Jatuh Tempo" class="tabular">05 Agu 2026</td>
+                  <td data-label="Total Tagihan" class="align-right tabular table-amount-cell">Rp 2.110.800</td>
+                  <td data-label="Status">
+                    <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Lunas</span>
+                  </td>
+                  <td data-label="Aksi" class="align-right">
+                    <div class="flex justify-end items-center gap-2 flex-wrap">
+                      <button type="button" class="btn btn-ghost btn-sm" data-tenant-open-invoice="INV-2026-0801">Rincian</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-tenant-open-receipt="INV-2026-0801">Kwitansi PDF</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-inv-id="INV-2026-0701" data-status="paid" data-amount="2121000" data-search="inv-2026-0701 juli 2026 sewa listrik parkir lunas kwitansi" hidden>
+                  <td data-label="Nomor & Periode">
+                    <div class="table-primary-cell tabular">#INV-2026-0701</div>
+                    <div class="table-sub-cell">Juli 2026</div>
+                  </td>
+                  <td data-label="Rincian Item">
+                    <div class="table-primary-cell is-regular">Sewa + Sub-Meter 130 kWh + Parkir</div>
+                    <div class="table-sub-cell">Terverifikasi BCA • 04 Jul 2026</div>
+                  </td>
+                  <td data-label="Jatuh Tempo" class="tabular">05 Jul 2026</td>
+                  <td data-label="Total Tagihan" class="align-right tabular table-amount-cell">Rp 2.121.000</td>
+                  <td data-label="Status">
+                    <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Lunas</span>
+                  </td>
+                  <td data-label="Aksi" class="align-right">
+                    <div class="flex justify-end items-center gap-2 flex-wrap">
+                      <button type="button" class="btn btn-ghost btn-sm" data-tenant-open-invoice="INV-2026-0701">Rincian</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-tenant-open-receipt="INV-2026-0701">Kwitansi PDF</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-inv-id="INV-2026-0601" data-status="paid" data-amount="2104000" data-search="inv-2026-0601 juni 2026 sewa listrik parkir lunas kwitansi" hidden>
+                  <td data-label="Nomor & Periode">
+                    <div class="table-primary-cell tabular">#INV-2026-0601</div>
+                    <div class="table-sub-cell">Juni 2026</div>
+                  </td>
+                  <td data-label="Rincian Item">
+                    <div class="table-primary-cell is-regular">Sewa + Sub-Meter 120 kWh + Parkir</div>
+                    <div class="table-sub-cell">Terverifikasi BCA • 04 Jun 2026</div>
+                  </td>
+                  <td data-label="Jatuh Tempo" class="tabular">05 Jun 2026</td>
+                  <td data-label="Total Tagihan" class="align-right tabular table-amount-cell">Rp 2.104.000</td>
+                  <td data-label="Status">
+                    <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Lunas</span>
+                  </td>
+                  <td data-label="Aksi" class="align-right">
+                    <div class="flex justify-end items-center gap-2 flex-wrap">
+                      <button type="button" class="btn btn-ghost btn-sm" data-tenant-open-invoice="INV-2026-0601">Rincian</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-tenant-open-receipt="INV-2026-0601">Kwitansi PDF</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-inv-id="INV-2026-0501" data-status="paid" data-amount="2097200" data-search="inv-2026-0501 mei 2026 sewa listrik parkir lunas kwitansi" hidden>
+                  <td data-label="Nomor & Periode">
+                    <div class="table-primary-cell tabular">#INV-2026-0501</div>
+                    <div class="table-sub-cell">Mei 2026</div>
+                  </td>
+                  <td data-label="Rincian Item">
+                    <div class="table-primary-cell is-regular">Sewa + Sub-Meter 116 kWh + Parkir</div>
+                    <div class="table-sub-cell">Terverifikasi BCA • 03 Mei 2026</div>
+                  </td>
+                  <td data-label="Jatuh Tempo" class="tabular">05 Mei 2026</td>
+                  <td data-label="Total Tagihan" class="align-right tabular table-amount-cell">Rp 2.097.200</td>
+                  <td data-label="Status">
+                    <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Lunas</span>
+                  </td>
+                  <td data-label="Aksi" class="align-right">
+                    <div class="flex justify-end items-center gap-2 flex-wrap">
+                      <button type="button" class="btn btn-ghost btn-sm" data-tenant-open-invoice="INV-2026-0501">Rincian</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-tenant-open-receipt="INV-2026-0501">Kwitansi PDF</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-inv-id="INV-2026-0401" data-status="paid" data-amount="2104000" data-search="inv-2026-0401 april 2026 sewa listrik parkir lunas kwitansi" hidden>
+                  <td data-label="Nomor & Periode">
+                    <div class="table-primary-cell tabular">#INV-2026-0401</div>
+                    <div class="table-sub-cell">April 2026</div>
+                  </td>
+                  <td data-label="Rincian Item">
+                    <div class="table-primary-cell is-regular">Sewa + Sub-Meter 120 kWh + Parkir</div>
+                    <div class="table-sub-cell">Terverifikasi BCA • 04 Apr 2026</div>
+                  </td>
+                  <td data-label="Jatuh Tempo" class="tabular">05 Apr 2026</td>
+                  <td data-label="Total Tagihan" class="align-right tabular table-amount-cell">Rp 2.104.000</td>
+                  <td data-label="Status">
+                    <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Lunas</span>
+                  </td>
+                  <td data-label="Aksi" class="align-right">
+                    <div class="flex justify-end items-center gap-2 flex-wrap">
+                      <button type="button" class="btn btn-ghost btn-sm" data-tenant-open-invoice="INV-2026-0401">Rincian</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-tenant-open-receipt="INV-2026-0401">Kwitansi PDF</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-inv-id="INV-2026-0301" data-status="paid" data-amount="2056400" data-search="inv-2026-0301 maret 2026 sewa listrik parkir lunas kwitansi" hidden>
+                  <td data-label="Nomor & Periode">
+                    <div class="table-primary-cell tabular">#INV-2026-0301</div>
+                    <div class="table-sub-cell">Maret 2026</div>
+                  </td>
+                  <td data-label="Rincian Item">
+                    <div class="table-primary-cell is-regular">Sewa + Sub-Meter 92 kWh + Parkir</div>
+                    <div class="table-sub-cell">Terverifikasi BCA • 04 Mar 2026</div>
+                  </td>
+                  <td data-label="Jatuh Tempo" class="tabular">05 Mar 2026</td>
+                  <td data-label="Total Tagihan" class="align-right tabular table-amount-cell">Rp 2.056.400</td>
+                  <td data-label="Status">
+                    <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Lunas</span>
+                  </td>
+                  <td data-label="Aksi" class="align-right">
+                    <div class="flex justify-end items-center gap-2 flex-wrap">
+                      <button type="button" class="btn btn-ghost btn-sm" data-tenant-open-invoice="INV-2026-0301">Rincian</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-tenant-open-receipt="INV-2026-0301">Kwitansi PDF</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="table-empty-row" data-tenant-inv-empty hidden>
                   <td colspan="6">
-                    <div class="empty-state is-compact is-subtle">
-                      <div class="empty-state-content">
-                        <span class="empty-state-title">Tagihan tidak ditemukan</span>
-                        <span class="empty-state-desc">Tidak ada tagihan yang sesuai kata kunci atau filter status saat ini.</span>
+                    <div class="empty-state">
+                      <div class="empty-visual" aria-hidden="true">
+                        <svg aria-hidden="true" width="88" height="60" viewBox="0 0 88 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="10" y="9" width="68" height="42" rx="8" fill="#FFFFFF"/>
+                          <circle cx="21" cy="21" r="4" fill="#CBD5E1"/>
+                          <rect x="29" y="19" width="24" height="4" rx="2" fill="#E2E8F0"/>
+                          <circle cx="21" cy="34" r="4" fill="#E2E8F0"/>
+                          <rect x="29" y="32" width="18" height="4" rx="2" fill="#F1F5F9"/>
+                          <circle cx="62" cy="38" r="10" fill="#000000"/>
+                          <circle cx="61" cy="37" r="3.75" stroke="#FFFFFF" stroke-width="1.6"/>
+                          <line x1="63.8" y1="39.8" x2="66" y2="42" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
                       </div>
+                      <span class="empty-state-eyebrow">Hasil Filter &bull; 0 Tagihan</span>
+                      <h3 class="empty-state-title">Tagihan Tidak Ditemukan</h3>
+                      <p class="empty-state-desc">Tidak ada tagihan yang sesuai kata kunci atau filter saat ini.</p>
                       <div class="empty-state-actions">
                         <button type="button" class="btn btn-secondary btn-sm" data-tenant-inv-reset>Atur Ulang Filter</button>
                       </div>
@@ -734,6 +1022,32 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="table-footer-meta">
+              <span class="table-footer-count tabular" id="tenant-inv-page-count">Menampilkan 1–4 dari 10 tagihan</span>
+            </div>
+            <div class="landing-pagination-controls">
+              <nav class="table-pagination" aria-label="Navigasi halaman tabel tagihan">
+                <button type="button" class="page-btn" id="tenant-inv-prev" aria-label="Halaman tagihan sebelumnya" disabled>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <span class="table-page-numbers" id="tenant-inv-page-nums">
+                  <button type="button" class="page-btn is-active tabular" data-tenant-inv-page="1" aria-label="Halaman 1" aria-current="page">1</button>
+                  <button type="button" class="page-btn tabular" data-tenant-inv-page="2" aria-label="Halaman 2">2</button>
+                  <button type="button" class="page-btn tabular" data-tenant-inv-page="3" aria-label="Halaman 3">3</button>
+                </span>
+                <button type="button" class="page-btn" id="tenant-inv-next" aria-label="Halaman tagihan berikutnya">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </nav>
+              <form class="pagination-jump" id="tenant-inv-jump-form" novalidate>
+                <label for="tenant-inv-jump-input" class="pagination-jump-label">Ke hal</label>
+                <input id="tenant-inv-jump-input" class="pagination-jump-input tabular" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Lompat ke nomor halaman tagihan" placeholder="1">
+                <button type="submit" class="page-btn pagination-jump-btn" id="tenant-inv-jump-btn">Pergi</button>
+              </form>
+            </div>
           </div>
         </article>
       </section>
@@ -748,143 +1062,382 @@
             Kembali ke Riwayat Tagihan
           </button>
 
-          <div class="btn-group is-compact" role="group" aria-label="Pilih periode tagihan yang ditampilkan">
-            <button type="button" class="btn-group-item active" data-tenant-open-invoice="INV-2026-1201">Des 2026</button>
-            <button type="button" class="btn-group-item" data-tenant-open-invoice="INV-2026-1101">Nov 2026</button>
-            <button type="button" class="btn-group-item" data-tenant-open-invoice="INV-2026-1001">Okt 2026</button>
-            <button type="button" class="btn-group-item" data-tenant-open-invoice="INV-2026-0901">Sep 2026</button>
+          <div class="portal-period-switcher" role="group" aria-label="Navigasi periode tagihan">
+            <button type="button" class="page-btn portal-period-step" id="inv-period-prev" aria-label="Tagihan bulan sebelumnya" title="Bulan sebelumnya (November 2026)">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="custom-select-wrapper is-pill is-align-right has-value" id="inv-period-select-wrap">
+              <div id="inv-period-select-trigger" class="pill-input-box select-trigger is-pill has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="inv-period-select-listbox" aria-label="Pilih periode tagihan">
+                <svg class="select-prefix-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span class="select-label-text tabular" id="inv-period-select-label">Desember 2026</span>
+                <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <input type="hidden" name="inv_period" id="inv-period-select-value" class="select-value" value="INV-2026-1201">
+              <div id="inv-period-select-listbox" class="select-popover portal-period-popover" role="listbox" aria-label="Pilih periode tagihan">
+                <div class="select-option is-selected" data-value="INV-2026-1201" role="option" aria-selected="true">
+                  <span class="portal-period-opt-text">
+                    <span class="option-title">Desember 2026</span>
+                    <span class="portal-period-opt-meta is-pending tabular" data-period-status="INV-2026-1201">#INV-2026-1201 &bull; Menunggu Bayar</span>
+                  </span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="INV-2026-1101" role="option" aria-selected="false">
+                  <span class="portal-period-opt-text">
+                    <span class="option-title">November 2026</span>
+                    <span class="portal-period-opt-meta tabular" data-period-status="INV-2026-1101">#INV-2026-1101 &bull; Lunas</span>
+                  </span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="INV-2026-1001" role="option" aria-selected="false">
+                  <span class="portal-period-opt-text">
+                    <span class="option-title">Oktober 2026</span>
+                    <span class="portal-period-opt-meta tabular" data-period-status="INV-2026-1001">#INV-2026-1001 &bull; Lunas</span>
+                  </span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="INV-2026-0901" role="option" aria-selected="false">
+                  <span class="portal-period-opt-text">
+                    <span class="option-title">September 2026</span>
+                    <span class="portal-period-opt-meta tabular" data-period-status="INV-2026-0901">#INV-2026-0901 &bull; Lunas</span>
+                  </span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="INV-2026-0801" role="option" aria-selected="false">
+                  <span class="portal-period-opt-text">
+                    <span class="option-title">Agustus 2026</span>
+                    <span class="portal-period-opt-meta tabular" data-period-status="INV-2026-0801">#INV-2026-0801 &bull; Lunas</span>
+                  </span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="INV-2026-0701" role="option" aria-selected="false">
+                  <span class="portal-period-opt-text">
+                    <span class="option-title">Juli 2026</span>
+                    <span class="portal-period-opt-meta tabular" data-period-status="INV-2026-0701">#INV-2026-0701 &bull; Lunas</span>
+                  </span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="INV-2026-0601" role="option" aria-selected="false">
+                  <span class="portal-period-opt-text">
+                    <span class="option-title">Juni 2026</span>
+                    <span class="portal-period-opt-meta tabular" data-period-status="INV-2026-0601">#INV-2026-0601 &bull; Lunas</span>
+                  </span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="INV-2026-0501" role="option" aria-selected="false">
+                  <span class="portal-period-opt-text">
+                    <span class="option-title">Mei 2026</span>
+                    <span class="portal-period-opt-meta tabular" data-period-status="INV-2026-0501">#INV-2026-0501 &bull; Lunas</span>
+                  </span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="INV-2026-0401" role="option" aria-selected="false">
+                  <span class="portal-period-opt-text">
+                    <span class="option-title">April 2026</span>
+                    <span class="portal-period-opt-meta tabular" data-period-status="INV-2026-0401">#INV-2026-0401 &bull; Lunas</span>
+                  </span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="select-option" data-value="INV-2026-0301" role="option" aria-selected="false">
+                  <span class="portal-period-opt-text">
+                    <span class="option-title">Maret 2026</span>
+                    <span class="portal-period-opt-meta tabular" data-period-status="INV-2026-0301">#INV-2026-0301 &bull; Lunas</span>
+                  </span>
+                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="page-btn portal-period-step" id="inv-period-next" aria-label="Tagihan bulan berikutnya" title="Sudah di periode terbaru" disabled>
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
         </div>
 
-        <div class="portal-split-grid is-wide-left">
-          <!-- Left: Itemized Charges & Sub-Meter Photo Proof -->
-          <div class="portal-stack">
-            <article class="card-base">
+        <div class="portal-split-grid is-wide-left portal-detail-grid">
+          <!-- Row 1 Left: Itemized Charges -->
+          <article class="card-base" id="inv-detail-summary-card">
               <header class="card-header">
                 <div class="card-header-left">
                   <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
                   </div>
                   <div class="min-w-0">
                     <h2 class="card-title tabular" id="inv-detail-code">Rincian #INV-2026-1201</h2>
-                    <p class="card-subtitle tabular" id="inv-detail-period">Periode Desember 2026 • Kamar 102</p>
+                    <p class="card-subtitle tabular" id="inv-detail-period">Periode Desember 2026 &bull; Kamar 102 (Standard Single)</p>
                   </div>
                 </div>
-                <span class="badge badge-neutral badge-sm" id="inv-detail-badge"><span class="badge-dot"></span>Menunggu Bayar</span>
+                <span class="badge badge-brand badge-sm" id="inv-detail-badge"><span class="badge-dot"></span>Menunggu Bayar</span>
               </header>
 
               <div class="card-content">
-                <div class="invoice-hero-panel">
+                <div class="invoice-hero-panel" id="inv-detail-hero-panel">
                   <div>
-                    <div class="invoice-hero-label" id="inv-detail-hero-label">Total Tagihan • Jatuh Tempo 05 Des 2026</div>
+                    <div class="invoice-hero-label" id="inv-detail-hero-label">Total Tagihan &bull; Terbit 28 Nov 2026</div>
                     <div class="invoice-hero-amount tabular" id="inv-detail-amount">Rp 2.255.000</div>
                   </div>
-                  <span class="badge badge-white badge-sm tabular" id="inv-detail-due-chip">Tempo 05 Des</span>
+                  <span class="badge badge-dark badge-sm tabular" id="inv-detail-due-chip">Tempo 05 Des &bull; H-5</span>
                 </div>
 
                 <div class="card-kv-rows" id="inv-detail-items">
                   <div class="card-kv-row">
-                    <span class="card-kv-label">Sewa Kamar 102 (Standard Single)</span>
+                    <span class="card-kv-label">Sewa Kamar 102 &bull; Standard Single</span>
                     <span class="card-kv-val tabular">Rp 1.850.000</span>
                   </div>
                   <div class="card-kv-row">
-                    <span class="card-kv-label">Sub-Meter Listrik (150 kWh &times; Rp 1.700)</span>
+                    <span class="card-kv-label">Sub-Meter Listrik &bull; 150 kWh &times; Rp 1.700</span>
                     <span class="card-kv-val tabular">Rp 255.000</span>
                   </div>
                   <div class="card-kv-row">
-                    <span class="card-kv-label">Slot Parkir Motor (M-04)</span>
+                    <span class="card-kv-label">Parkir Motor &bull; Slot M-04</span>
                     <span class="card-kv-val tabular">Rp 50.000</span>
                   </div>
                   <div class="card-kv-row">
                     <span class="card-kv-label">Paket Laundry Reguler</span>
                     <span class="card-kv-val tabular">Rp 100.000</span>
                   </div>
+                  <div class="card-kv-row is-total">
+                    <span class="card-kv-label">Total yang Harus Dibayar</span>
+                    <span class="card-kv-val tabular">Rp 2.255.000</span>
+                  </div>
                 </div>
+
+                <p class="invoice-policy-note tabular" id="inv-detail-policy-note">Masa tenggang 3 hari s/d 08 Des 2026 &bull; Denda keterlambatan Rp 25.000/hari setelahnya.</p>
               </div>
             </article>
 
-            <!-- Photo Proof of Sub-Meter Electricity -->
-            <article class="card-base">
+            <!-- Electricity Meter Proof (Sub-Meter Postpaid) or Token PLN Mandiri (Prepaid) -->
+            <article class="card-base" id="inv-detail-meter-card">
               <header class="card-header">
                 <div class="card-header-left">
                   <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                   </div>
                   <div class="min-w-0">
-                    <h2 class="card-title">Bukti Foto Angka Meteran Listrik</h2>
-                    <p class="card-subtitle tabular" id="inv-meter-recorder">Dicatat oleh Pak Joko (Penjaga Kos) • 25 Nov 2026</p>
+                    <h2 class="card-title" id="inv-meter-card-title">Bukti Foto Angka Meteran Listrik</h2>
+                    <p class="card-subtitle tabular" id="inv-meter-recorder">Dicatat oleh Pak Joko (Penjaga Kos) &bull; 25 Nov 2026</p>
                   </div>
                 </div>
-                <span class="badge badge-brand badge-sm">Sub-Meter</span>
+                <span class="badge badge-brand badge-sm" id="inv-meter-mode-badge">Sub-Meter</span>
               </header>
 
               <div class="card-content">
-                <div class="proof-media-box">
-                  <img src="../../../assets/images/proof-kwh-meter.jpg" width="1376" height="768" alt="Foto angka sub-meter listrik digital Kamar 102 menunjukkan pemakaian 1250.4 kWh" loading="lazy">
-                  <span class="badge badge-overlay badge-sm tabular" id="inv-meter-photo-tag">01250.4 kWh • Kamar 102</span>
-                  <button type="button" class="circle-arrow-btn on-photo proof-zoom-btn" data-modal-open="modal-tenant-meter-zoom" aria-label="Perbesar foto meteran listrik Kamar 102" title="Perbesar Foto">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-                  </button>
+                <div id="inv-meter-postpaid-body" class="portal-meter-body">
+                  <div class="proof-media-box">
+                    <img src="../../../assets/images/proof-kwh-meter.jpg" width="1376" height="768" alt="Foto angka sub-meter listrik digital Kamar 102 menunjukkan pemakaian 1250.4 kWh" loading="lazy">
+                    <span class="badge badge-overlay badge-sm tabular" id="inv-meter-photo-tag">01250.4 kWh &bull; Kamar 102</span>
+                    <button type="button" class="circle-arrow-btn on-photo proof-zoom-btn" data-modal-open="modal-tenant-meter-zoom" aria-label="Perbesar foto meteran listrik Kamar 102" title="Perbesar Foto">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="card-kv-rows mt-3">
+                    <div class="card-kv-row">
+                      <span class="card-kv-label">Angka Awal &rarr; Angka Akhir</span>
+                      <span class="card-kv-val tabular" id="inv-meter-delta">1.100 &rarr; 1.250 kWh (+150 kWh)</span>
+                    </div>
+                    <div class="card-kv-row">
+                      <span class="card-kv-label">Tarif Pascabayar Cabang</span>
+                      <span class="card-kv-val tabular">Rp 1.700 / kWh</span>
+                    </div>
+                    <div class="card-kv-row is-total">
+                      <span class="card-kv-label">Subtotal Pemakaian Listrik</span>
+                      <span class="card-kv-val tabular" id="inv-meter-cost">Rp 255.000</span>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="card-kv-rows mt-3">
-                  <div class="card-kv-row">
-                    <span class="card-kv-label">Angka Awal &rarr; Angka Akhir</span>
-                    <span class="card-kv-val tabular" id="inv-meter-delta">1.100 &rarr; 1.250 kWh (+150 kWh)</span>
+                <div id="inv-meter-prepaid-body" class="portal-meter-prepaid-body" hidden>
+                  <div class="billing-transfer-card mt-0">
+                    <div class="billing-transfer-head">
+                      <div class="billing-transfer-bank">
+                        <div class="icon-box icon-box-sm billing-transfer-icon" aria-hidden="true">
+                          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                          <div class="billing-transfer-title">Meteran PLN Prabayar Kamar 102</div>
+                          <div class="billing-transfer-holder tabular">Daya 1.300 VA &bull; Tarif R1M</div>
+                        </div>
+                      </div>
+                      <span class="badge badge-dark badge-sm">Isi Mandiri</span>
+                    </div>
+                    <div class="billing-transfer-account">
+                      <div class="min-w-0">
+                        <span class="billing-account-label">Nomor / ID Meter PLN</span>
+                        <span class="billing-account-number tabular">4412-0988-12</span>
+                      </div>
+                      <button type="button" class="kivo-copy-btn" data-copy-text="4412098812" data-copy-toast="ID Meter PLN 4412-0988-12 berhasil disalin.">Salin ID Meter</button>
+                    </div>
+                    <div class="billing-transfer-memo">Gunakan ID Meter di atas saat membeli token listrik via m-banking atau e-wallet.</div>
                   </div>
-                  <div class="card-kv-row">
-                    <span class="card-kv-label">Tarif Pascabayar Cabang</span>
-                    <span class="card-kv-val tabular">Rp 1.700 / kWh</span>
+
+                  <div class="card-kv-rows">
+                    <div class="card-kv-row">
+                      <span class="card-kv-label">Skema Listrik Kamar</span>
+                      <span class="card-kv-val">Prabayar (Token PLN Mandiri)</span>
+                    </div>
+                    <div class="card-kv-row">
+                      <span class="card-kv-label">Saldo Awal Check-In (Handover)</span>
+                      <span class="card-kv-val tabular">50,0 kWh &bull; 01 Feb 2026</span>
+                    </div>
+                    <div class="card-kv-row is-total">
+                      <span class="card-kv-label">Tagihan Listrik di Invoice Ini</span>
+                      <span class="card-kv-val tabular">Rp 0 (Isi Mandiri)</span>
+                    </div>
                   </div>
-                  <div class="card-kv-row is-total">
-                    <span class="card-kv-label">Subtotal Pemakaian Listrik</span>
-                    <span class="card-kv-val tabular" id="inv-meter-cost">Rp 255.000</span>
+
+                  <div class="billing-token-guide">
+                    <div class="billing-token-guide-title">Panduan Pengisian Token Mandiri</div>
+                    <ol class="billing-token-guide-list">
+                      <li>Beli token PLN Prabayar memakai ID Meter <strong class="tabular">4412-0988-12</strong> via m-banking atau e-wallet.</li>
+                      <li>Masukkan 20 digit token ke meteran Kamar 102 sebelum sisa daya &lt; 10 kWh.</li>
+                    </ol>
+                  </div>
+
+                  <div class="billing-paid-note">
+                    Pemakaian listrik tidak ditagihkan di invoice kos. Saat check-out, saldo kWh minimal disamakan dengan saldo awal serah terima (50,0 kWh).
                   </div>
                 </div>
               </div>
             </article>
-          </div>
 
-          <!-- Right: Locked Official Bank Transfer & Upload Proof Form -->
-          <div class="portal-stack">
-            <article class="card-base">
+          <!-- Row 1 Right: Locked Official Payment Channels (Transfer / QRIS / Cash Counter) -->
+          <article class="card-base" id="tenant-official-channel-card">
               <header class="card-header">
                 <div class="card-header-left">
-                  <div class="icon-box icon-box-sm icon-box-dark is-circle" aria-hidden="true">
+                  <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                   </div>
                   <div class="min-w-0">
-                    <h2 class="card-title">Rekening Resmi Cabang</h2>
-                    <p class="card-subtitle">Terkunci oleh Pemilik Properti</p>
+                    <h2 class="card-title">Rekening &amp; QRIS Resmi Cabang</h2>
+                    <p class="card-subtitle">Cabang Cilandak Executive</p>
                   </div>
                 </div>
-                <span class="badge badge-brand badge-sm">Sah</span>
+                <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Terkunci</span>
               </header>
 
               <div class="card-content">
-                <div class="billing-transfer-card mt-0">
-                  <div class="billing-transfer-head">
-                    <div class="billing-transfer-bank">
-                      <div class="icon-box icon-box-sm billing-transfer-icon" aria-hidden="true">
-                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M12 2 3 7h18Z"/></svg>
+                <div class="btn-group is-compact billing-channel-tabs" role="tablist" aria-label="Pilih kanal pembayaran resmi cabang">
+                  <button type="button" class="btn-group-item active" id="tab-pay-transfer" role="tab" aria-selected="true" aria-controls="panel-pay-transfer" data-pay-channel-tab="transfer">Transfer Bank</button>
+                  <button type="button" class="btn-group-item" id="tab-pay-qris" role="tab" aria-selected="false" aria-controls="panel-pay-qris" data-pay-channel-tab="qris">QRIS Cabang</button>
+                  <button type="button" class="btn-group-item" id="tab-pay-cash" role="tab" aria-selected="false" aria-controls="panel-pay-cash" data-pay-channel-tab="cash">Loket Tunai</button>
+                </div>
+
+                <div id="panel-pay-transfer" class="billing-channel-panel" role="tabpanel" aria-labelledby="tab-pay-transfer" data-pay-channel-panel="transfer">
+                  <div class="billing-transfer-card mt-0">
+                    <div class="billing-transfer-head">
+                      <div class="billing-transfer-bank">
+                        <div class="icon-box icon-box-sm billing-transfer-icon" aria-hidden="true">
+                          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M12 2 3 7h18Z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                          <div class="billing-transfer-title">Bank Central Asia (BCA)</div>
+                          <div class="billing-transfer-holder">a.n. Hendra Wijaya (Pemilik)</div>
+                        </div>
                       </div>
+                      <span class="badge badge-dark badge-sm">Rekening Utama</span>
+                    </div>
+                    <div class="billing-transfer-account">
                       <div class="min-w-0">
-                        <div class="billing-transfer-title">Bank Central Asia (BCA)</div>
-                        <div class="billing-transfer-holder">a.n. Hendra Wijaya (Pemilik Resmi)</div>
+                        <span class="billing-account-label">Nomor Rekening</span>
+                        <span class="billing-account-number tabular">5210-8842-19</span>
+                      </div>
+                      <button type="button" class="kivo-copy-btn" data-copy-text="5210884219" data-copy-toast="Nomor rekening resmi BCA 5210-8842-19 berhasil disalin.">Salin Rekening</button>
+                    </div>
+                    <div class="billing-transfer-memo tabular">Berita transfer: <strong id="inv-transfer-memo">Kamar 102 &bull; #INV-2026-1201</strong><span class="billing-transfer-sub">Jalur didukung: Sesama BCA, BI-FAST, dan Setor Tunai ATM/Teller</span></div>
+                  </div>
+                </div>
+
+                <div id="panel-pay-qris" class="billing-channel-panel" role="tabpanel" aria-labelledby="tab-pay-qris" data-pay-channel-panel="qris" hidden>
+                  <div class="billing-transfer-card billing-qris-card mt-0">
+                    <div class="billing-transfer-head">
+                      <div class="billing-transfer-bank">
+                        <div class="icon-box icon-box-sm billing-transfer-icon" aria-hidden="true">
+                          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                          <div class="billing-transfer-title">QRIS Statis Cabang Cilandak</div>
+                          <div class="billing-transfer-holder tabular">NMID: ID1020048829104</div>
+                        </div>
+                      </div>
+                      <span class="badge badge-dark badge-sm">QRIS Resmi</span>
+                    </div>
+
+                    <div class="billing-qris-body">
+                      <div class="billing-qris-frame">
+                        <svg id="tenant-qris-svg" xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="Kode QRIS resmi Cabang Cilandak Executive atas nama Hendra Wijaya">
+                          <rect width="21" height="21" fill="#FFFFFF"/>
+                          <!-- Finder patterns -->
+                          <path fill="#0F172A" d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zM14 0h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3z"/>
+                          <!-- Timing & data modules -->
+                          <path fill="#0F172A" d="M8 0h1v1H8zm2 0h2v1h-2zm-2 2h1v1H8zm3 0h2v1h-2zm-2 2h2v1H9zm3 1h1v2h-1zm-4 1h2v1H8zm3 0h1v1h-1zM0 8h1v2H0zm2 0h1v1H2zm2 0h2v1H4zm-2 2h2v1H2zm3 0h2v2H5zm-4 1h1v2H1zm2 1h2v1H3zm11-4h1v2h-1zm2 0h2v1h-2zm3 0h2v1h-2zm-4 2h3v1h-3zm4 0h2v2h-2zm-5 2h2v1h-2zm3 0h2v2h-2zm3 1h1v2h-1zm-8 1h2v1h-2zm2 1h1v2h-1zm2 0h2v1h-2zm3 0h1v2h-1zm-9 1h1v2H8zm4 1h2v1h-2zm3 0h2v2h-2zm-6 1h2v1H9zm4 1h2v1h-2zm3 0h3v1h-3zm-8 1h1v2H8zm2 1h2v1h-2zm3 0h2v2h-2zm3 0h2v1h-2zm3 0h2v2h-2zm-9 1h1v1H8zm4 0h1v1h-1zm3 0h2v1h-2z"/>
+                          <!-- Center brand badge -->
+                          <rect x="8" y="8" width="5" height="5" rx="1" fill="#FFFFFF"/>
+                          <rect x="9" y="9" width="3" height="3" rx="0.6" fill="#EA580C"/>
+                        </svg>
+                      </div>
+
+                      <div class="billing-qris-meta">
+                        <div class="billing-qris-merchant">RUMAKOST CILANDAK EXEC</div>
+                        <div class="billing-qris-holder">a.n. Hendra Wijaya</div>
+                        <div class="billing-qris-due">
+                          <span>Nominal:</span>
+                          <strong class="billing-qris-amount tabular" id="inv-qris-amount">Rp 2.255.000</strong>
+                        </div>
+                        <div class="billing-qris-actions">
+                          <button type="button" class="kivo-copy-btn" id="tenant-qris-download-btn">Unduh QR</button>
+                          <button type="button" class="kivo-copy-btn" data-copy-text="ID1020048829104" data-copy-toast="NMID QRIS Cabang (ID1020048829104) berhasil disalin.">Salin NMID</button>
+                        </div>
                       </div>
                     </div>
-                    <span class="badge badge-dark badge-sm">BCA</span>
+
+                    <div class="billing-transfer-memo">Scan via E-Wallet / M-Banking, lalu unggah resi di bawah.</div>
                   </div>
-                  <div class="billing-transfer-account">
-                    <span class="billing-account-number tabular">5210-8842-19</span>
-                    <button type="button" class="kivo-copy-btn" data-copy-text="5210884219" data-copy-toast="Nomor rekening 5210-8842-19 berhasil disalin.">Salin Rek</button>
+                </div>
+
+                <div id="panel-pay-cash" class="billing-channel-panel" role="tabpanel" aria-labelledby="tab-pay-cash" data-pay-channel-panel="cash" hidden>
+                  <div class="billing-transfer-card billing-cash-card mt-0">
+                    <div class="billing-transfer-head">
+                      <div class="billing-transfer-bank">
+                        <div class="icon-box icon-box-sm billing-transfer-icon" aria-hidden="true">
+                          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                          <div class="billing-transfer-title">Loket Keuangan Cabang</div>
+                          <div class="billing-transfer-holder">Kantor Pengelola Lt. 1 &bull; Cilandak</div>
+                        </div>
+                      </div>
+                      <span class="badge badge-neutral badge-sm">Hanya di Loket</span>
+                    </div>
+
+                    <div class="card-kv-rows billing-cash-kv">
+                      <div class="card-kv-row">
+                        <span class="card-kv-label">Jam Layanan Loket</span>
+                        <span class="card-kv-val tabular">Senin&ndash;Sabtu, 09.00&ndash;17.00 WIB</span>
+                      </div>
+                      <div class="card-kv-row">
+                        <span class="card-kv-label">Petugas Penerima Sah</span>
+                        <span class="card-kv-val">Nadia Kusuma (Keuangan) / Owner</span>
+                      </div>
+                      <div class="card-kv-row">
+                        <span class="card-kv-label">Bukti Pembayaran</span>
+                        <span class="card-kv-val">Kwitansi Resmi Bernomor Sistem</span>
+                      </div>
+                    </div>
+
+                    <div class="billing-transfer-memo">Tunai dicatat langsung oleh Keuangan di loket &mdash; <strong>tidak perlu unggah bukti mandiri</strong>.</div>
                   </div>
                 </div>
 
                 <div class="empty-state is-compact is-subtle mt-3">
-                  <div class="empty-state-content">
-                    <span class="empty-state-title">Keamanan Pembayaran Penghuni</span>
-                    <span class="empty-state-desc">Pembayaran hanya sah melalui rekening resmi cabang di atas. Penjaga kos tidak diperbolehkan menerima pembayaran tunai maupun transfer rekening pribadi.</span>
+                  <div class="empty-state-compact-lead">
+                    <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <div class="empty-state-compact-body">
+                      <span class="empty-state-title">Keamanan Pembayaran Penghuni</span>
+                      <p class="empty-state-desc">Pembayaran hanya sah melalui kanal resmi cabang di atas. Penjaga kos tidak diperbolehkan menerima pembayaran tunai maupun transfer rekening pribadi.</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -894,41 +1447,63 @@
             <article class="card-base" id="tenant-pay-form-card">
               <header class="card-header">
                 <div class="card-header-left">
-                  <h2 class="card-title">Unggah Bukti Pembayaran</h2>
+                  <div class="icon-box icon-box-sm icon-box-brand is-circle" id="tenant-pay-card-icon" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="card-title" id="tenant-pay-card-title">Unggah Bukti Pembayaran</h2>
+                    <p class="card-subtitle" id="tenant-pay-form-subtitle">Kirim struk transfer atau resi QRIS ke Keuangan Cabang</p>
+                  </div>
                 </div>
                 <span class="badge badge-neutral badge-sm" id="tenant-pay-mode-pill">Manual / Cicilan</span>
               </header>
 
               <div class="card-content">
                 <form id="tenant-payment-form" class="card-auth-form" data-tenant-validate novalidate>
+                  <div class="billing-credit-box" id="tenant-credit-box">
+                    <label class="custom-checkbox billing-credit-check" for="tenant-use-credit-checkbox">
+                      <input type="checkbox" id="tenant-use-credit-checkbox">
+                      <span class="checkbox-box" aria-hidden="true"></span>
+                      <span class="billing-credit-copy">
+                        <span class="billing-credit-title">Gunakan Saldo Kelebihan Bayar</span>
+                        <span class="billing-credit-sub tabular" id="tenant-credit-avail-sub">Credit Balance tersedia: Rp 150.000</span>
+                      </span>
+                      <span class="badge badge-brand badge-sm tabular" id="tenant-credit-badge">-Rp 150.000</span>
+                    </label>
+                  </div>
+
                   <div class="input-wrapper">
-                    <label for="tenant-pay-amount">Nominal yang Ditransfer <span class="required" aria-hidden="true">*</span></label>
+                    <label for="tenant-pay-amount" id="tenant-pay-amount-label">Nominal yang Dibayar <span class="required" aria-hidden="true">*</span></label>
                     <div class="pill-input-box">
                       <span class="pill-prefix-badge">Rp</span>
                       <input id="tenant-pay-amount" class="tabular" type="text" inputmode="numeric" value="2.255.000" placeholder="0" required data-currency-input data-max-digits="13" data-error-msg="Nominal pembayaran wajib diisi." aria-describedby="hint-tenant-pay-amount">
                     </div>
-                    <span id="hint-tenant-pay-amount" class="input-hint">Bayar penuh atau masukkan nominal cicilan (partial payment).</span>
+                    <span id="hint-tenant-pay-amount" class="input-hint">Bayar penuh, cicilan (partial payment), atau potong Credit Balance.</span>
                   </div>
 
                   <div class="input-wrapper">
-                    <label for="tenant-pay-method-trigger">Kanal Transfer <span class="required" aria-hidden="true">*</span></label>
+                    <label for="tenant-pay-method-trigger">Kanal Pembayaran <span class="required" aria-hidden="true">*</span></label>
                     <div class="custom-select-wrapper has-value" id="tenant-pay-method-wrap">
                       <div id="tenant-pay-method-trigger" class="pill-input-box select-trigger has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="tenant-pay-method-listbox" aria-required="true">
                         <input id="tenant-pay-method-display" class="select-display" type="text" readonly tabindex="-1" aria-hidden="true" value="Transfer Bank BCA (Sesama Rekening)">
                         <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                       </div>
-                      <input type="hidden" name="pay_method" class="select-value" value="bca" required data-error-msg="Pilih kanal transfer yang digunakan.">
-                      <div id="tenant-pay-method-listbox" class="select-popover" role="listbox" aria-label="Pilih kanal transfer">
+                      <input type="hidden" name="pay_method" id="tenant-pay-method-value" class="select-value" value="bca" required data-error-msg="Pilih kanal pembayaran yang digunakan.">
+                      <div id="tenant-pay-method-listbox" class="select-popover" role="listbox" aria-label="Pilih kanal pembayaran">
                         <div class="select-option is-selected" data-value="bca" role="option" aria-selected="true">
                           <span class="option-title">Transfer Bank BCA (Sesama Rekening)</span>
                           <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                         </div>
                         <div class="select-option" data-value="bi-fast" role="option" aria-selected="false">
-                          <span class="option-title">BI-FAST / Transfer Antar Bank</span>
+                          <span class="option-title">BI-FAST / Transfer Antar Bank ke BCA</span>
+                          <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="select-option" data-value="atm-setor" role="option" aria-selected="false">
+                          <span class="option-title">ATM / Setor Tunai ke Rekening BCA</span>
                           <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                         </div>
                         <div class="select-option" data-value="qris" role="option" aria-selected="false">
-                          <span class="option-title">QRIS Resmi Cabang Cilandak</span>
+                          <span class="option-title">QRIS Statis Cabang (E-Wallet / M-Banking)</span>
                           <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                         </div>
                       </div>
@@ -936,39 +1511,64 @@
                   </div>
 
                   <div class="input-wrapper">
-                    <label for="tenant-pay-proof-input">Foto / Tangkapan Layar Bukti Transfer <span class="required" aria-hidden="true">*</span></label>
-                    <div class="dropzone-card" role="button" tabindex="0" aria-label="Unggah foto bukti transfer bank maksimal 5 MB" data-dropzone="tenant-pay-proof-input" data-max-mb="5">
+                    <label for="tenant-pay-proof-input" id="tenant-pay-proof-label">Foto / Tangkapan Layar Bukti Bayar <span class="required" aria-hidden="true">*</span></label>
+                    <div class="dropzone-card" role="button" tabindex="0" aria-label="Unggah foto bukti pembayaran maksimal 5 MB" data-dropzone="tenant-pay-proof-input" data-max-mb="5">
                       <input id="tenant-pay-proof-input" class="sr-only" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" tabindex="-1">
                       <div class="dropzone-icon-circle">
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                       </div>
                       <div class="dropzone-title">
-                        Tarik bukti transfer ke sini atau <span class="dropzone-link">pilih berkas</span>
+                        Tarik bukti bayar ke sini atau <span class="dropzone-link">pilih berkas</span>
                       </div>
                       <p class="text-caption text-muted dropzone-hint" data-dropzone-status>Format JPG / PNG maks. 5 MB (dicek sidik berkas anti duplikat)</p>
                     </div>
                   </div>
 
-                  <button type="submit" class="btn btn-primary btn-lg w-full" id="tenant-pay-submit" data-loading-text="Mengirim bukti transfer...">
+                  <button type="submit" class="btn btn-primary btn-lg w-full" id="tenant-pay-submit" data-loading-text="Mengirim bukti bayar...">
                     Kirim Bukti Pembayaran
                   </button>
                 </form>
 
                 <!-- Shown after upload / or on already paid invoices -->
-                <div id="tenant-pay-paid-state" class="proof-summary-band" hidden>
-                  <div class="proof-summary-hero">
-                    <span class="proof-summary-label" id="tenant-paid-label">Pembayaran Lunas Terverifikasi</span>
-                    <div class="proof-summary-val tabular" id="tenant-paid-val">Rp 2.134.600</div>
+                <div id="tenant-pay-paid-state" class="portal-paid-state" hidden>
+                  <div class="proof-summary-band mb-0">
+                    <div class="proof-summary-hero">
+                      <span class="proof-summary-label" id="tenant-paid-label">Pembayaran Lunas Terverifikasi</span>
+                      <div class="proof-summary-val tabular" id="tenant-paid-val">Rp 2.134.600</div>
+                    </div>
+                    <div class="proof-summary-audit">
+                      <span class="badge badge-brand badge-sm" id="tenant-paid-badge">Terverifikasi Finance</span>
+                      <span class="proof-summary-sub tabular" id="tenant-paid-sub">Kwitansi resmi siap diunduh</span>
+                    </div>
                   </div>
-                  <div class="proof-summary-audit">
-                    <span class="badge badge-brand badge-sm" id="tenant-paid-badge">Terverifikasi Finance</span>
-                    <span class="proof-summary-sub tabular" id="tenant-paid-sub">Kwitansi resmi siap diunduh</span>
+
+                  <div class="card-kv-rows portal-paid-kv" id="tenant-paid-details">
+                    <div class="card-kv-row">
+                      <span class="card-kv-label">Nomor Kwitansi</span>
+                      <span class="card-kv-val tabular" id="tenant-paid-receipt-no">#KWT-2026-1101</span>
+                    </div>
+                    <div class="card-kv-row">
+                      <span class="card-kv-label">Kanal Pembayaran</span>
+                      <span class="card-kv-val" id="tenant-paid-method">Transfer Bank BCA (Sesama Rekening)</span>
+                    </div>
+                    <div class="card-kv-row">
+                      <span class="card-kv-label">Diverifikasi Oleh</span>
+                      <span class="card-kv-val tabular" id="tenant-paid-verifier">Nadia Kusuma (Keuangan) &bull; 03 Nov 2026</span>
+                    </div>
+                    <div class="card-kv-row">
+                      <span class="card-kv-label">Kode Validasi</span>
+                      <span class="card-kv-val tabular" id="tenant-paid-verify-code">RK-VRF-20261101-884A</span>
+                    </div>
                   </div>
-                  <button type="button" class="btn btn-solid-dark w-full mt-2" id="tenant-paid-receipt-btn" data-tenant-open-receipt="INV-2026-1101">Lihat &amp; Cetak Kwitansi Resmi</button>
+
+                  <div class="billing-paid-note" id="tenant-paid-note">
+                    Bukti pembayaran tervalidasi anti-duplikat dan tercatat pada buku kas cabang.
+                  </div>
+
+                  <button type="button" class="btn btn-solid-dark w-full" id="tenant-paid-receipt-btn" data-tenant-open-receipt="INV-2026-1101">Lihat &amp; Cetak Kwitansi Resmi</button>
                 </div>
               </div>
             </article>
-          </div>
         </div>
       </section>
 
@@ -1594,11 +2194,21 @@
           <span class="text-caption text-muted">Mode Pratinjau Prototipe • Uji pembatasan akses Wi-Fi &amp; pengajuan saat kontrak berakhir</span>
         </div>
 
-        <div class="portal-mode-bar" role="group" aria-label="Simulasi status masa sewa penghuni">
-          <span class="portal-mode-label">Status Sewa:</span>
-          <div class="btn-group is-compact">
-            <button type="button" class="btn-group-item active" data-tenant-lease-mode="active" aria-pressed="true">Aktif</button>
-            <button type="button" class="btn-group-item" data-tenant-lease-mode="terminated" aria-pressed="false">Selesai Sewa</button>
+        <div class="portal-sim-controls">
+          <div class="portal-mode-bar" role="group" aria-label="Simulasi skema meteran listrik kamar">
+            <span class="portal-mode-label">Skema Listrik:</span>
+            <div class="btn-group is-compact">
+              <button type="button" class="btn-group-item active" data-tenant-meter-mode="postpaid" aria-pressed="true">Sub-Meter</button>
+              <button type="button" class="btn-group-item" data-tenant-meter-mode="prepaid" aria-pressed="false">Token PLN</button>
+            </div>
+          </div>
+
+          <div class="portal-mode-bar" role="group" aria-label="Simulasi status masa sewa penghuni">
+            <span class="portal-mode-label">Status Sewa:</span>
+            <div class="btn-group is-compact">
+              <button type="button" class="btn-group-item active" data-tenant-lease-mode="active" aria-pressed="true">Aktif</button>
+              <button type="button" class="btn-group-item" data-tenant-lease-mode="terminated" aria-pressed="false">Selesai Sewa</button>
+            </div>
           </div>
         </div>
       </aside>
@@ -1612,58 +2222,136 @@
 
   <!-- Modal 1: Kwitansi Resmi Digital PDF Preview -->
   <div id="modal-tenant-receipt" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-receipt-title" aria-hidden="true">
-    <div class="modal-content">
+    <div class="modal-content is-lg">
       <div class="modal-header">
         <div>
           <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Kwitansi Resmi Digital</span>
           <h2 id="modal-receipt-title" class="modal-title portal-modal-title">Kwitansi #KWT-2026-1101</h2>
+          <p class="modal-subtitle" id="receipt-modal-subtitle">Dokumen bukti pembayaran resmi &bull; RumaKost Cilandak Executive</p>
         </div>
         <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup pratinjau kwitansi">
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="modal-body">
-        <div class="portal-receipt-sheet">
-          <div class="flex justify-between items-center gap-2 flex-wrap">
-            <div>
-              <div class="portal-receipt-brand">RumaKost Cilandak Executive</div>
-              <div class="text-caption text-muted">Diterima dari: Rina Novita (Kamar 102)</div>
+        <div class="portal-receipt-sheet is-formal">
+          <div class="portal-receipt-head">
+            <div class="portal-receipt-brand-lockup">
+              <img class="portal-receipt-logo" src="../../../assets/logo/favicon.svg" width="40" height="40" alt="Logo RumaKost">
+              <div class="min-w-0">
+                <div class="portal-receipt-brand">
+                  <span class="portal-receipt-wordmark">Ruma<span>Kost</span></span>
+                  <span class="portal-receipt-branch">Cilandak Executive</span>
+                </div>
+                <div class="portal-receipt-address">Jl. Cilandak KKO No. 24, Jakarta Selatan &bull; Pengelola: Hendra Wijaya</div>
+                <div class="portal-receipt-contact tabular">WA: +62 812-3456-7890 &bull; cilandak@rumakost.id</div>
+              </div>
             </div>
-            <span class="badge badge-brand badge-sm">LUNAS</span>
+            <div class="portal-receipt-head-right">
+              <span class="portal-receipt-doc-kicker">Kwitansi Pembayaran</span>
+              <div class="portal-receipt-doc-meta">
+                <span class="portal-receipt-doc-no tabular" id="receipt-doc-no">#KWT-2026-1101</span>
+                <span class="badge badge-brand badge-sm" id="receipt-status-badge">LUNAS</span>
+              </div>
+            </div>
           </div>
 
-          <div class="card-kv-rows">
-            <div class="card-kv-row">
-              <span class="card-kv-label">Referensi Invoice</span>
-              <span class="card-kv-val tabular" id="receipt-inv-ref">#INV-2026-1101</span>
+          <div class="portal-receipt-meta-grid">
+            <div class="portal-receipt-meta-card">
+              <span class="portal-receipt-section-label">Diterima Dari</span>
+              <div class="portal-receipt-party-name" id="receipt-tenant-name">Rina Novita</div>
+              <div class="portal-receipt-party-sub" id="receipt-tenant-room">Kamar 102 &bull; Standard Single</div>
+              <div class="portal-receipt-party-sub tabular" id="receipt-contract-ref">Kontrak #KTR-CIL-2026-102</div>
             </div>
-            <div class="card-kv-row">
-              <span class="card-kv-label">Periode Tagihan</span>
-              <span class="card-kv-val" id="receipt-period">November 2026</span>
+            <div class="portal-receipt-meta-card">
+              <span class="portal-receipt-section-label">Detail Transaksi</span>
+              <div class="portal-receipt-kv-mini">
+                <span class="card-kv-label">Referensi Invoice</span>
+                <span class="card-kv-val tabular" id="receipt-inv-ref">#INV-2026-1101</span>
+              </div>
+              <div class="portal-receipt-kv-mini">
+                <span class="card-kv-label">Periode Sewa</span>
+                <span class="card-kv-val tabular" id="receipt-period">01&ndash;30 Nov 2026</span>
+              </div>
+              <div class="portal-receipt-kv-mini">
+                <span class="card-kv-label">Tgl. Bayar</span>
+                <span class="card-kv-val tabular" id="receipt-paid-date">03 Nov 2026</span>
+              </div>
+              <div class="portal-receipt-kv-mini">
+                <span class="card-kv-label">Kanal</span>
+                <span class="card-kv-val tabular" id="receipt-channel">Transfer BCA &bull;&bull;&bull;&bull; 4219</span>
+              </div>
+              <div class="portal-receipt-kv-mini">
+                <span class="card-kv-label">Ref. Bukti</span>
+                <span class="card-kv-val tabular" id="receipt-transfer-ref">TRF-2026-1101-884A</span>
+              </div>
             </div>
-            <div class="card-kv-row">
-              <span class="card-kv-label">Tanggal Verifikasi</span>
-              <span class="card-kv-val tabular" id="receipt-paid-date">03 Nov 2026 • Nadia Kusuma (Keuangan)</span>
+          </div>
+
+          <div class="portal-receipt-items-card">
+            <div class="portal-receipt-section-label">Rincian Komponen Tagihan</div>
+            <div class="card-kv-rows" id="receipt-line-items">
+              <div class="card-kv-row">
+                <span class="card-kv-label">Sewa Kamar 102 &bull; Standard Single</span>
+                <span class="card-kv-val tabular">Rp 1.850.000</span>
+              </div>
+              <div class="card-kv-row">
+                <span class="card-kv-label">Sub-Meter Listrik (962 &rarr; 1.100 kWh &bull; 138 kWh &times; Rp 1.700)</span>
+                <span class="card-kv-val tabular">Rp 234.600</span>
+              </div>
+              <div class="card-kv-row">
+                <span class="card-kv-label">Parkir Motor &bull; Slot M-04</span>
+                <span class="card-kv-val tabular">Rp 50.000</span>
+              </div>
             </div>
-            <div class="card-kv-row is-total">
-              <span class="card-kv-label">Total Dibayarkan (Lunas)</span>
-              <span class="card-kv-val tabular" id="receipt-amount">Rp 2.134.600</span>
+          </div>
+
+          <div class="portal-receipt-summary-card">
+            <div class="card-kv-rows">
+              <div class="card-kv-row">
+                <span class="card-kv-label">Total Tagihan</span>
+                <span class="card-kv-val tabular" id="receipt-invoice-total">Rp 2.134.600</span>
+              </div>
+              <div class="card-kv-row is-total">
+                <span class="card-kv-label" id="receipt-amount-label">Jumlah Dibayarkan (Lunas)</span>
+                <span class="card-kv-val tabular" id="receipt-amount">Rp 2.134.600</span>
+              </div>
+              <div class="card-kv-row" id="receipt-remaining-row">
+                <span class="card-kv-label">Sisa Tagihan</span>
+                <span class="card-kv-val tabular" id="receipt-remaining">Rp 0 (Lunas)</span>
+              </div>
             </div>
+            <div class="portal-receipt-terbilang">
+              <span class="portal-receipt-terbilang-label">Terbilang</span>
+              <span class="portal-receipt-terbilang-val" id="receipt-terbilang">Dua juta seratus tiga puluh empat ribu enam ratus rupiah</span>
+            </div>
+            <p class="portal-receipt-stamp-note" id="receipt-stamp-note">Bebas Bea Meterai (nominal &le; Rp 5.000.000 sesuai UU No. 10/2020).</p>
           </div>
 
           <div class="portal-receipt-qr-row">
-            <div>
+            <div class="min-w-0">
               <div class="portal-receipt-verify-title">Verifikasi Keaslian Kwitansi</div>
-              <p class="text-caption text-muted mt-1" id="receipt-verify-code">Kode Validasi: RK-VRF-20261101-884A</p>
+              <p class="text-caption text-muted mt-1 tabular" id="receipt-issued-place">Diterbitkan di Jakarta &bull; 03 Nov 2026</p>
+              <p class="text-caption text-muted" id="receipt-verifier">Diverifikasi oleh Nadia Kusuma (Keuangan Cabang)</p>
+              <p class="text-caption text-muted tabular" id="receipt-verify-code">Kode Validasi: RK-VRF-20261101-884A</p>
+              <p class="portal-receipt-verify-url tabular" id="receipt-verify-url">Verifikasi: rumakost.id/verify/RK-VRF-20261101-884A</p>
+              <p class="portal-receipt-legal-note">Kwitansi ini diterbitkan secara elektronik oleh sistem RumaKost dan sah tanpa tanda tangan basah.</p>
             </div>
-            <div class="portal-qr-box" aria-hidden="true">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.75"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <div class="portal-qr-box is-receipt-qr">
+              <svg id="receipt-qr-svg" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="Kode QR verifikasi keaslian kwitansi">
+                <rect width="21" height="21" fill="#FFFFFF"/>
+                <path fill="#0F172A" d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zM14 0h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3z"/>
+                <path fill="#0F172A" d="M8 1h1v2H8zm2 0h2v1h-2zm1 2h2v1h-2zM8 4h2v2H8zm3 1h2v1h-2zM1 8h2v1H1zm3 0h2v2H4zm-3 2h2v1H1zm4 1h2v1H5zm9-3h2v1h-2zm3 0h3v1h-3zm-2 2h2v2h-2zm3 1h2v1h-2zm-4 2h2v1h-2zm-5 1h2v2H8zm3 0h2v1h-2zm-2 3h1v2H9zm2 0h2v2h-2zm3-1h2v1h-2zm3 1h2v2h-2zm-2 2h2v1h-2z"/>
+                <rect x="8" y="8" width="5" height="5" rx="1" fill="#FFFFFF"/>
+                <rect x="9" y="9" width="3" height="3" rx="0.6" fill="#EA580C"/>
+              </svg>
             </div>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-modal-close>Tutup</button>
+        <button type="button" class="btn btn-ghost portal-receipt-close-btn" data-modal-close>Tutup</button>
+        <button type="button" class="btn btn-secondary" id="tenant-receipt-copy-btn" data-copy-text="RK-VRF-20261101-884A" data-copy-toast="Kode validasi RK-VRF-20261101-884A berhasil disalin." data-copied-label="Kode Tersalin">Salin Kode</button>
         <button type="button" class="btn btn-primary" id="tenant-receipt-print-btn">Cetak / Simpan PDF</button>
       </div>
     </div>

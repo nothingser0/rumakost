@@ -7176,16 +7176,17 @@ function initTenantPortalPage() {
     'INV-2026-1201': {
       id: 'INV-2026-1201',
       period: 'Desember 2026',
-      dueLabel: 'Tempo 05 Des',
-      heroLabel: 'Total Tagihan • Jatuh Tempo 05 Des 2026',
+      dueLabel: 'Tempo 05 Des • H-5',
+      heroLabel: 'Total Tagihan • Terbit 28 Nov 2026',
+      policyNote: 'Masa tenggang 3 hari s/d 08 Des 2026 • Denda keterlambatan Rp 25.000/hari setelahnya.',
       amount: 2255000,
       paidAmount: 0,
       status: 'pending',
       statusText: 'Menunggu Bayar',
-      statusClass: 'badge-neutral',
+      statusClass: 'badge-brand',
       meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Nov 2026',
       meterTag: '01250.4 kWh • Kamar 102',
-      meterDelta: '1.100 -> 1.250 kWh (+150 kWh)',
+      meterDelta: '1.100 → 1.250 kWh (+150 kWh)',
       meterCost: 'Rp 255.000',
       meterPrev: '1.100 kWh',
       meterCurrent: '1.250 kWh',
@@ -7195,9 +7196,9 @@ function initTenantPortalPage() {
       receiptRef: '#KWT-2026-1201',
       verifyCode: 'RK-VRF-20261201-552B',
       items: [
-        { label: 'Sewa Kamar 102 (Standard Single)', val: 'Rp 1.850.000' },
-        { label: 'Sub-Meter Listrik (150 kWh × Rp 1.700)', val: 'Rp 255.000' },
-        { label: 'Slot Parkir Motor (M-04)', val: 'Rp 50.000' },
+        { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+        { label: 'Sub-Meter Listrik • 150 kWh × Rp 1.700', val: 'Rp 255.000' },
+        { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' },
         { label: 'Paket Laundry Reguler', val: 'Rp 100.000' }
       ]
     },
@@ -7205,7 +7206,7 @@ function initTenantPortalPage() {
       id: 'INV-2026-1101',
       period: 'November 2026',
       dueLabel: 'Lunas 03 Nov',
-      heroLabel: 'Total Tagihan • Lunas 03 Nov 2026',
+      heroLabel: 'Total Tagihan • Terbit 28 Okt 2026',
       amount: 2134600,
       paidAmount: 2134600,
       status: 'paid',
@@ -7213,7 +7214,7 @@ function initTenantPortalPage() {
       statusClass: 'badge-brand',
       meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Okt 2026',
       meterTag: '01100.0 kWh • Kamar 102',
-      meterDelta: '962 -> 1.100 kWh (+138 kWh)',
+      meterDelta: '962 → 1.100 kWh (+138 kWh)',
       meterCost: 'Rp 234.600',
       meterPrev: '962 kWh',
       meterCurrent: '1.100 kWh',
@@ -7223,16 +7224,16 @@ function initTenantPortalPage() {
       receiptRef: '#KWT-2026-1101',
       verifyCode: 'RK-VRF-20261101-884A',
       items: [
-        { label: 'Sewa Kamar 102 (Standard Single)', val: 'Rp 1.850.000' },
-        { label: 'Sub-Meter Listrik (138 kWh × Rp 1.700)', val: 'Rp 234.600' },
-        { label: 'Slot Parkir Motor (M-04)', val: 'Rp 50.000' }
+        { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+        { label: 'Sub-Meter Listrik • 138 kWh × Rp 1.700', val: 'Rp 234.600' },
+        { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' }
       ]
     },
     'INV-2026-1001': {
       id: 'INV-2026-1001',
       period: 'Oktober 2026',
       dueLabel: 'Lunas 04 Okt',
-      heroLabel: 'Total Tagihan • Lunas 04 Okt 2026',
+      heroLabel: 'Total Tagihan • Terbit 28 Sep 2026',
       amount: 2191400,
       paidAmount: 2191400,
       status: 'paid',
@@ -7240,7 +7241,7 @@ function initTenantPortalPage() {
       statusClass: 'badge-brand',
       meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Sep 2026',
       meterTag: '00962.0 kWh • Kamar 102',
-      meterDelta: '820 -> 962 kWh (+142 kWh)',
+      meterDelta: '820 → 962 kWh (+142 kWh)',
       meterCost: 'Rp 241.400',
       meterPrev: '820 kWh',
       meterCurrent: '962 kWh',
@@ -7250,17 +7251,17 @@ function initTenantPortalPage() {
       receiptRef: '#KWT-2026-1001',
       verifyCode: 'RK-VRF-20261001-419C',
       items: [
-        { label: 'Sewa Kamar 102 (Standard Single)', val: 'Rp 1.850.000' },
-        { label: 'Sub-Meter Listrik (142 kWh × Rp 1.700)', val: 'Rp 241.400' },
-        { label: 'Slot Parkir Motor (M-04)', val: 'Rp 50.000' },
-        { label: 'Tamu Menginap Ekstra (1 Malam)', val: 'Rp 50.000' }
+        { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+        { label: 'Sub-Meter Listrik • 142 kWh × Rp 1.700', val: 'Rp 241.400' },
+        { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' },
+        { label: 'Tamu Menginap Ekstra • 1 Malam', val: 'Rp 50.000' }
       ]
     },
     'INV-2026-0901': {
       id: 'INV-2026-0901',
       period: 'September 2026',
       dueLabel: 'Lunas 04 Sep',
-      heroLabel: 'Total Tagihan • Lunas 04 Sep 2026',
+      heroLabel: 'Total Tagihan • Terbit 28 Agu 2026',
       amount: 2100600,
       paidAmount: 2100600,
       status: 'paid',
@@ -7268,7 +7269,7 @@ function initTenantPortalPage() {
       statusClass: 'badge-brand',
       meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Agu 2026',
       meterTag: '00820.0 kWh • Kamar 102',
-      meterDelta: '702 -> 820 kWh (+118 kWh)',
+      meterDelta: '702 → 820 kWh (+118 kWh)',
       meterCost: 'Rp 200.600',
       meterPrev: '702 kWh',
       meterCurrent: '820 kWh',
@@ -7278,9 +7279,171 @@ function initTenantPortalPage() {
       receiptRef: '#KWT-2026-0901',
       verifyCode: 'RK-VRF-20260901-102D',
       items: [
-        { label: 'Sewa Kamar 102 (Standard Single)', val: 'Rp 1.850.000' },
-        { label: 'Sub-Meter Listrik (118 kWh × Rp 1.700)', val: 'Rp 200.600' },
-        { label: 'Slot Parkir Motor (M-04)', val: 'Rp 50.000' }
+        { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+        { label: 'Sub-Meter Listrik • 118 kWh × Rp 1.700', val: 'Rp 200.600' },
+        { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' }
+      ]
+    },
+    'INV-2026-0801': {
+      id: 'INV-2026-0801',
+      period: 'Agustus 2026',
+      dueLabel: 'Lunas 03 Agu',
+      heroLabel: 'Total Tagihan • Terbit 28 Jul 2026',
+      amount: 2110800,
+      paidAmount: 2110800,
+      status: 'paid',
+      statusText: 'Lunas',
+      statusClass: 'badge-brand',
+      meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Jul 2026',
+      meterTag: '00702.0 kWh • Kamar 102',
+      meterDelta: '578 → 702 kWh (+124 kWh)',
+      meterCost: 'Rp 210.800',
+      meterPrev: '578 kWh',
+      meterCurrent: '702 kWh',
+      meterDiff: '124 kWh',
+      meterZoomBadge: 'Dicatat Pak Joko • 25 Jul 2026',
+      paidInfo: '03 Agu 2026 • Nadia Kusuma (Keuangan)',
+      receiptRef: '#KWT-2026-0801',
+      verifyCode: 'RK-VRF-20260801-331E',
+      items: [
+        { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+        { label: 'Sub-Meter Listrik • 124 kWh × Rp 1.700', val: 'Rp 210.800' },
+        { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' }
+      ]
+    },
+    'INV-2026-0701': {
+      id: 'INV-2026-0701',
+      period: 'Juli 2026',
+      dueLabel: 'Lunas 04 Jul',
+      heroLabel: 'Total Tagihan • Terbit 28 Jun 2026',
+      amount: 2121000,
+      paidAmount: 2121000,
+      status: 'paid',
+      statusText: 'Lunas',
+      statusClass: 'badge-brand',
+      meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Jun 2026',
+      meterTag: '00578.0 kWh • Kamar 102',
+      meterDelta: '448 → 578 kWh (+130 kWh)',
+      meterCost: 'Rp 221.000',
+      meterPrev: '448 kWh',
+      meterCurrent: '578 kWh',
+      meterDiff: '130 kWh',
+      meterZoomBadge: 'Dicatat Pak Joko • 25 Jun 2026',
+      paidInfo: '04 Jul 2026 • Nadia Kusuma (Keuangan)',
+      receiptRef: '#KWT-2026-0701',
+      verifyCode: 'RK-VRF-20260701-907F',
+      items: [
+        { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+        { label: 'Sub-Meter Listrik • 130 kWh × Rp 1.700', val: 'Rp 221.000' },
+        { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' }
+      ]
+    },
+    'INV-2026-0601': {
+      id: 'INV-2026-0601',
+      period: 'Juni 2026',
+      dueLabel: 'Lunas 04 Jun',
+      heroLabel: 'Total Tagihan • Terbit 28 Mei 2026',
+      amount: 2104000,
+      paidAmount: 2104000,
+      status: 'paid',
+      statusText: 'Lunas',
+      statusClass: 'badge-brand',
+      meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Mei 2026',
+      meterTag: '00448.0 kWh • Kamar 102',
+      meterDelta: '328 → 448 kWh (+120 kWh)',
+      meterCost: 'Rp 204.000',
+      meterPrev: '328 kWh',
+      meterCurrent: '448 kWh',
+      meterDiff: '120 kWh',
+      meterZoomBadge: 'Dicatat Pak Joko • 25 Mei 2026',
+      paidInfo: '04 Jun 2026 • Nadia Kusuma (Keuangan)',
+      receiptRef: '#KWT-2026-0601',
+      verifyCode: 'RK-VRF-20260601-214G',
+      items: [
+        { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+        { label: 'Sub-Meter Listrik • 120 kWh × Rp 1.700', val: 'Rp 204.000' },
+        { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' }
+      ]
+    },
+    'INV-2026-0501': {
+      id: 'INV-2026-0501',
+      period: 'Mei 2026',
+      dueLabel: 'Lunas 03 Mei',
+      heroLabel: 'Total Tagihan • Terbit 28 Apr 2026',
+      amount: 2097200,
+      paidAmount: 2097200,
+      status: 'paid',
+      statusText: 'Lunas',
+      statusClass: 'badge-brand',
+      meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Apr 2026',
+      meterTag: '00328.0 kWh • Kamar 102',
+      meterDelta: '212 → 328 kWh (+116 kWh)',
+      meterCost: 'Rp 197.200',
+      meterPrev: '212 kWh',
+      meterCurrent: '328 kWh',
+      meterDiff: '116 kWh',
+      meterZoomBadge: 'Dicatat Pak Joko • 25 Apr 2026',
+      paidInfo: '03 Mei 2026 • Nadia Kusuma (Keuangan)',
+      receiptRef: '#KWT-2026-0501',
+      verifyCode: 'RK-VRF-20260501-740H',
+      items: [
+        { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+        { label: 'Sub-Meter Listrik • 116 kWh × Rp 1.700', val: 'Rp 197.200' },
+        { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' }
+      ]
+    },
+    'INV-2026-0401': {
+      id: 'INV-2026-0401',
+      period: 'April 2026',
+      dueLabel: 'Lunas 04 Apr',
+      heroLabel: 'Total Tagihan • Terbit 28 Mar 2026',
+      amount: 2104000,
+      paidAmount: 2104000,
+      status: 'paid',
+      statusText: 'Lunas',
+      statusClass: 'badge-brand',
+      meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Mar 2026',
+      meterTag: '00212.0 kWh • Kamar 102',
+      meterDelta: '92 → 212 kWh (+120 kWh)',
+      meterCost: 'Rp 204.000',
+      meterPrev: '92 kWh',
+      meterCurrent: '212 kWh',
+      meterDiff: '120 kWh',
+      meterZoomBadge: 'Dicatat Pak Joko • 25 Mar 2026',
+      paidInfo: '04 Apr 2026 • Nadia Kusuma (Keuangan)',
+      receiptRef: '#KWT-2026-0401',
+      verifyCode: 'RK-VRF-20260401-618J',
+      items: [
+        { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+        { label: 'Sub-Meter Listrik • 120 kWh × Rp 1.700', val: 'Rp 204.000' },
+        { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' }
+      ]
+    },
+    'INV-2026-0301': {
+      id: 'INV-2026-0301',
+      period: 'Maret 2026',
+      dueLabel: 'Lunas 04 Mar',
+      heroLabel: 'Total Tagihan • Terbit 28 Feb 2026',
+      amount: 2056400,
+      paidAmount: 2056400,
+      status: 'paid',
+      statusText: 'Lunas',
+      statusClass: 'badge-brand',
+      meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Feb 2026',
+      meterTag: '00092.0 kWh • Kamar 102',
+      meterDelta: '0 → 92 kWh (+92 kWh)',
+      meterCost: 'Rp 156.400',
+      meterPrev: '0 kWh',
+      meterCurrent: '92 kWh',
+      meterDiff: '92 kWh',
+      meterZoomBadge: 'Dicatat Pak Joko • 25 Feb 2026',
+      paidInfo: '04 Mar 2026 • Nadia Kusuma (Keuangan)',
+      receiptRef: '#KWT-2026-0301',
+      verifyCode: 'RK-VRF-20260301-109K',
+      items: [
+        { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+        { label: 'Sub-Meter Listrik • 92 kWh × Rp 1.700', val: 'Rp 156.400' },
+        { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' }
       ]
     }
   };
@@ -7367,6 +7530,7 @@ function initTenantPortalPage() {
   const headingEl = document.getElementById('tenant-page-heading');
   const headerBarEl = document.getElementById('tenant-header-bar');
   const leaseModeBtns = Array.from(root.querySelectorAll('[data-tenant-lease-mode]'));
+  const meterModeBtns = Array.from(root.querySelectorAll('[data-tenant-meter-mode]'));
   const terminatedBanner = document.getElementById('tenant-terminated-banner');
   const contractStatusBadge = document.getElementById('tenant-contract-status-badge');
   const simContractBadge = document.getElementById('tenant-sim-contract-badge');
@@ -7376,10 +7540,116 @@ function initTenantPortalPage() {
   let activeInvoiceId = 'INV-2026-1201';
   let activeTicketId = 'TK-204';
   let isLeaseTerminated = false;
+  let meterMode = 'postpaid';
   let guestFreeRemaining = 1;
   let guestUsedNights = 1;
+  let availableCreditBalance = 150000;
+  let activePayChannelTab = 'transfer';
 
   const formatIdr = (num) => `Rp ${Number(num || 0).toLocaleString('id-ID')}`;
+
+  const toIndonesianWords = (amount) => {
+    const n = Math.floor(Math.abs(Number(amount) || 0));
+    if (n === 0) return 'Nol rupiah';
+    const units = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+    const convert = (val) => {
+      if (val < 12) return units[val];
+      if (val < 20) return `${units[val - 10]} belas`;
+      if (val < 100) return `${units[Math.floor(val / 10)]} puluh${val % 10 ? ` ${convert(val % 10)}` : ''}`;
+      if (val < 200) return `seratus${val % 100 ? ` ${convert(val % 100)}` : ''}`;
+      if (val < 1000) return `${units[Math.floor(val / 100)]} ratus${val % 100 ? ` ${convert(val % 100)}` : ''}`;
+      if (val < 2000) return `seribu${val % 1000 ? ` ${convert(val % 1000)}` : ''}`;
+      if (val < 1000000) return `${convert(Math.floor(val / 1000))} ribu${val % 1000 ? ` ${convert(val % 1000)}` : ''}`;
+      if (val < 1000000000) return `${convert(Math.floor(val / 1000000))} juta${val % 1000000 ? ` ${convert(val % 1000000)}` : ''}`;
+      return `${convert(Math.floor(val / 1000000000))} miliar${val % 1000000000 ? ` ${convert(val % 1000000000)}` : ''}`;
+    };
+    const words = convert(n).replace(/\s+/g, ' ').trim();
+    return `${words.charAt(0).toUpperCase()}${words.slice(1)} rupiah`;
+  };
+
+  const getPeriodRangeLabel = (periodStr) => {
+    const monthMap = {
+      januari: { idx: 0, abbr: 'Jan' },
+      februari: { idx: 1, abbr: 'Feb' },
+      maret: { idx: 2, abbr: 'Mar' },
+      april: { idx: 3, abbr: 'Apr' },
+      mei: { idx: 4, abbr: 'Mei' },
+      juni: { idx: 5, abbr: 'Jun' },
+      juli: { idx: 6, abbr: 'Jul' },
+      agustus: { idx: 7, abbr: 'Agu' },
+      september: { idx: 8, abbr: 'Sep' },
+      oktober: { idx: 9, abbr: 'Okt' },
+      november: { idx: 10, abbr: 'Nov' },
+      desember: { idx: 11, abbr: 'Des' }
+    };
+    const parts = String(periodStr || '').trim().split(/\s+/);
+    const info = monthMap[(parts[0] || '').toLowerCase()];
+    const yr = Number(parts[1]);
+    if (!info || !Number.isFinite(yr)) return periodStr;
+    const lastDay = new Date(yr, info.idx + 1, 0).getDate();
+    return `01–${String(lastDay).padStart(2, '0')} ${info.abbr} ${yr}`;
+  };
+
+  const renderReceiptQrPattern = (svgEl, seedStr) => {
+    if (!svgEl) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    svgEl.textContent = '';
+
+    const bg = document.createElementNS(ns, 'rect');
+    bg.setAttribute('width', '21');
+    bg.setAttribute('height', '21');
+    bg.setAttribute('fill', '#FFFFFF');
+
+    const finder = document.createElementNS(ns, 'path');
+    finder.setAttribute('fill', '#0F172A');
+    finder.setAttribute('d', 'M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zM14 0h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3z');
+
+    let hash = 2166136261;
+    const seed = String(seedStr || 'RK-VRF');
+    for (let i = 0; i < seed.length; i++) {
+      hash ^= seed.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+
+    let pathD = '';
+    for (let y = 0; y < 21; y++) {
+      for (let x = 0; x < 21; x++) {
+        const inTopLeft = x < 8 && y < 8;
+        const inTopRight = x >= 13 && y < 8;
+        const inBottomLeft = x < 8 && y >= 13;
+        const inCenter = x >= 8 && x <= 12 && y >= 8 && y <= 12;
+        if (inTopLeft || inTopRight || inBottomLeft || inCenter) continue;
+
+        hash ^= (x * 31 + y * 17);
+        hash = Math.imul(hash, 16777619);
+        if ((hash >>> 0) % 11 < 5) {
+          pathD += `M${x} ${y}h1v1h-1z`;
+        }
+      }
+    }
+
+    const modules = document.createElementNS(ns, 'path');
+    modules.setAttribute('fill', '#0F172A');
+    modules.setAttribute('d', pathD);
+
+    const centerBg = document.createElementNS(ns, 'rect');
+    centerBg.setAttribute('x', '8');
+    centerBg.setAttribute('y', '8');
+    centerBg.setAttribute('width', '5');
+    centerBg.setAttribute('height', '5');
+    centerBg.setAttribute('rx', '1');
+    centerBg.setAttribute('fill', '#FFFFFF');
+
+    const centerDot = document.createElementNS(ns, 'rect');
+    centerDot.setAttribute('x', '9');
+    centerDot.setAttribute('y', '9');
+    centerDot.setAttribute('width', '3');
+    centerDot.setAttribute('height', '3');
+    centerDot.setAttribute('rx', '0.6');
+    centerDot.setAttribute('fill', '#EA580C');
+
+    svgEl.append(bg, finder, modules, centerBg, centerDot);
+  };
 
   const setBadge = (el, text, cls) => {
     if (!el) return;
@@ -7438,13 +7708,13 @@ function initTenantPortalPage() {
       item.setAttribute('aria-current', match ? 'page' : 'false');
     });
 
-    const isDashboard = viewName === 'dashboard';
+    const isCleanView = viewName === 'dashboard' || viewName === 'invoices' || viewName === 'invoice-detail';
     document.title = meta.title;
-    if (headerBarEl) headerBarEl.classList.toggle('is-dashboard-clean', isDashboard);
+    if (headerBarEl) headerBarEl.classList.toggle('is-dashboard-clean', isCleanView);
     if (headingEl) headingEl.textContent = meta.heading;
     closeOverlaysForNav();
 
-    if (focusHeading && headingEl && !isDashboard) {
+    if (focusHeading && headingEl && !isCleanView) {
       headingEl.focus({ preventScroll: true });
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -7483,6 +7753,34 @@ function initTenantPortalPage() {
       isLeaseTerminated ? 'Nonaktif' : 'Aktif',
       isLeaseTerminated ? 'badge-error' : 'badge-brand'
     );
+
+    const kpiContractSub = document.getElementById('kpi-contract-sub');
+    const kpiContractVal = document.getElementById('kpi-contract-val');
+    const kpiContractBadge = document.getElementById('kpi-contract-badge');
+    const kpiContractBars = document.getElementById('kpi-contract-bars');
+    if (kpiContractSub) kpiContractSub.textContent = isLeaseTerminated ? 'Masa sewa telah berakhir' : 'Selesai 31 Jan 2027';
+    if (kpiContractVal) kpiContractVal.textContent = isLeaseTerminated ? '12' : '10';
+    if (kpiContractBadge) {
+      setBadge(kpiContractBadge, isLeaseTerminated ? 'Berakhir' : 'Sisa 2 Bln', isLeaseTerminated ? 'badge-error' : 'badge-neutral');
+      kpiContractBadge.classList.add('tabular');
+    }
+    if (kpiContractBars) {
+      const activeMonths = isLeaseTerminated ? 12 : 10;
+      kpiContractBars.setAttribute('aria-label', `Masa kontrak berjalan ${activeMonths} dari 12 bulan`);
+      kpiContractBars.querySelectorAll('.kpi-seg-pill').forEach((pill, idx) => {
+        const filled = idx < activeMonths;
+        pill.classList.toggle('is-filled', filled);
+        pill.classList.toggle('is-dark', filled);
+      });
+    }
+
+    const addonPill = document.getElementById('dash-bento-addon-pill');
+    const addonSub = document.getElementById('dash-bento-addon-sub');
+    if (addonPill) {
+      addonPill.textContent = isLeaseTerminated ? 'Nonaktif' : 'Aktif';
+      addonPill.className = `badge ${isLeaseTerminated ? 'badge-error' : 'badge-white'} badge-sm`;
+    }
+    if (addonSub) addonSub.textContent = isLeaseTerminated ? 'Dihentikan' : 'Bulanan';
 
     root.querySelectorAll('[data-lease-active-only]').forEach(el => {
       el.hidden = isLeaseTerminated;
@@ -7531,7 +7829,135 @@ function initTenantPortalPage() {
     });
   });
 
-  // 2. Invoices Filter & Search (SCR-007)
+  let refreshInvoiceTable = () => {};
+
+  const syncMeterMode = () => {
+    const isPrepaid = meterMode === 'prepaid';
+    const elecTitle = document.getElementById('kpi-elec-title');
+    const elecArrow = document.getElementById('kpi-elec-arrow-btn');
+    const elecSub = document.getElementById('kpi-elec-sub');
+    const elecVal = document.getElementById('kpi-elec-val');
+    const elecUnit = document.getElementById('kpi-elec-unit');
+    const elecBadge = document.getElementById('kpi-elec-badge');
+    const elecFoot = document.getElementById('kpi-elec-foot');
+    const elecCopy = document.getElementById('kpi-elec-copy-btn');
+    const dashInvElecRow = document.getElementById('dash-inv-elec-row');
+    const dashInvTotal = document.getElementById('dash-inv-total-val');
+
+    if (elecTitle) elecTitle.textContent = isPrepaid ? 'Listrik Mandiri (Token)' : 'Pemakaian Listrik Des';
+    if (elecSub) elecSub.textContent = isPrepaid ? 'Saldo check-in: 50 kWh • Beli mandiri' : '1.100 → 1.250 kWh (Rp 255 Rb)';
+    if (elecVal) elecVal.textContent = isPrepaid ? 'Prabayar' : '150';
+    if (elecUnit) elecUnit.textContent = isPrepaid ? 'PLN' : 'kWh';
+    if (elecBadge) {
+      setBadge(elecBadge, isPrepaid ? 'Isi Mandiri' : '+12 kWh vs Nov', 'badge-neutral');
+      elecBadge.classList.add('tabular');
+    }
+    if (elecFoot) elecFoot.textContent = isPrepaid ? 'ID Meter: 4412-0988-12' : 'Dicatat Pak Joko • 25 Nov 2026';
+    if (elecCopy) elecCopy.hidden = !isPrepaid;
+    if (elecArrow) {
+      if (isPrepaid) {
+        elecArrow.removeAttribute('data-tenant-open-invoice');
+        elecArrow.setAttribute('aria-label', 'Buka info serah terima token PLN di halaman Kontrak');
+      } else {
+        elecArrow.setAttribute('data-tenant-open-invoice', 'INV-2026-1201');
+        elecArrow.setAttribute('aria-label', 'Buka rincian foto meteran listrik pada tagihan Desember 2026');
+      }
+    }
+
+    if (dashInvElecRow) dashInvElecRow.hidden = isPrepaid;
+    if (dashInvTotal) dashInvTotal.textContent = isPrepaid ? 'Rp 2.000.000' : 'Rp 2.255.000';
+    const dashInvPayBtn = document.getElementById('dash-inv-pay-btn');
+    if (dashInvPayBtn) {
+      dashInvPayBtn.textContent = isPrepaid ? 'Upload Bukti Bayar' : 'Foto Meteran & Upload Bayar';
+    }
+
+    const row1201 = root.querySelector('tr[data-inv-id="INV-2026-1201"]');
+    if (row1201) {
+      row1201.setAttribute('data-amount', isPrepaid ? '2000000' : '2255000');
+      row1201.setAttribute(
+        'data-search',
+        isPrepaid
+          ? 'inv-2026-1201 desember 2026 sewa token pln mandiri parkir laundry menunggu'
+          : 'inv-2026-1201 desember 2026 sewa listrik sub-meter parkir laundry menunggu'
+      );
+      const row1201Items = document.getElementById('inv-row-1201-items');
+      const row1201Sub = document.getElementById('inv-row-1201-sub');
+      const row1201Total = document.getElementById('inv-row-1201-total');
+      if (row1201Items) row1201Items.textContent = isPrepaid ? 'Sewa Kamar + Parkir + Laundry' : 'Sewa + Sub-Meter 150 kWh + Parkir + Laundry';
+      if (row1201Sub) row1201Sub.textContent = isPrepaid ? 'Listrik Token PLN mandiri (tanpa tagihan kWh)' : 'Foto angka meteran 1.250 kWh dilampirkan';
+      if (row1201Total) row1201Total.textContent = isPrepaid ? 'Rp 2.000.000' : 'Rp 2.255.000';
+    }
+    refreshInvoiceTable();
+
+    const decInv = INVOICES['INV-2026-1201'];
+    const invKpiActiveVal = document.getElementById('inv-kpi-active-val');
+    const invKpiActiveFoot = document.getElementById('inv-kpi-active-foot');
+    const invKpiAvgVal = document.getElementById('inv-kpi-avg-val');
+    const invKpiTrendBadge = document.getElementById('inv-kpi-trend-badge');
+    const invKpiDesBar = document.getElementById('inv-kpi-des-bar');
+    if (invKpiActiveVal) invKpiActiveVal.textContent = isPrepaid ? 'Rp 2.000.000' : 'Rp 2.255.000';
+    if (invKpiActiveFoot && (!decInv || decInv.status === 'pending')) {
+      invKpiActiveFoot.textContent = isPrepaid
+        ? '#INV-2026-1201 • Tanpa tagihan listrik'
+        : '#INV-2026-1201 • Sub-Meter 150 kWh';
+    }
+    if (invKpiAvgVal) invKpiAvgVal.textContent = isPrepaid ? 'Rp 2.106.650' : 'Rp 2.170.400';
+    if (invKpiTrendBadge) {
+      invKpiTrendBadge.textContent = isPrepaid ? '-4,8% vs Sep' : '+7,4% vs Sep';
+    }
+    if (invKpiDesBar) invKpiDesBar.classList.toggle('is-prepaid', isPrepaid);
+
+    if (decInv) {
+      decInv.amount = isPrepaid ? 2000000 : 2255000;
+      decInv.items = isPrepaid
+        ? [
+            { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+            { label: 'Listrik Kamar • Token PLN Mandiri', val: 'Isi Mandiri (Rp 0)' },
+            { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' },
+            { label: 'Paket Laundry Reguler', val: 'Rp 100.000' }
+          ]
+        : [
+            { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
+            { label: 'Sub-Meter Listrik • 150 kWh × Rp 1.700', val: 'Rp 255.000' },
+            { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' },
+            { label: 'Paket Laundry Reguler', val: 'Rp 100.000' }
+          ];
+      if (activeInvoiceId === 'INV-2026-1201') {
+        renderInvoiceDetail('INV-2026-1201');
+      }
+    }
+
+    meterModeBtns.forEach(btn => {
+      const match = btn.getAttribute('data-tenant-meter-mode') === meterMode;
+      btn.classList.toggle('active', match);
+      btn.setAttribute('aria-pressed', String(match));
+    });
+  };
+
+  const elecArrowBtn = document.getElementById('kpi-elec-arrow-btn');
+  if (elecArrowBtn) {
+    elecArrowBtn.addEventListener('click', () => {
+      if (meterMode === 'prepaid') switchTenantView('contract', true);
+    });
+  }
+
+  meterModeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      meterMode = btn.getAttribute('data-tenant-meter-mode') === 'prepaid' ? 'prepaid' : 'postpaid';
+      syncMeterMode();
+      if (window.showToast) {
+        window.showToast(
+          meterMode === 'prepaid'
+            ? 'Skema Token PLN Prabayar aktif: penghuni membeli token dengan ID Meter #4412-0988-12 tanpa tagihan kWh.'
+            : 'Skema Sub-Meter Pascabayar aktif: pemakaian 150 kWh masuk rincian tagihan Desember.',
+          'neutral',
+          false
+        );
+      }
+    });
+  });
+
+  // 2. Invoices Filter, Search & Pagination (SCR-007)
   const invTableWrap = root.querySelector('[data-tenant-invoices-table]');
   if (invTableWrap) {
     const invSearch = invTableWrap.querySelector('[data-tenant-inv-search]');
@@ -7541,30 +7967,140 @@ function initTenantPortalPage() {
     const invResetBtn = invTableWrap.querySelector('[data-tenant-inv-reset]');
     const invCountEl = document.getElementById('tenant-inv-count');
     const invSumEl = document.getElementById('tenant-inv-sum');
+    const invPageCountEl = document.getElementById('tenant-inv-page-count');
+    const invPrevBtn = document.getElementById('tenant-inv-prev');
+    const invNextBtn = document.getElementById('tenant-inv-next');
+    const invPageNumsEl = document.getElementById('tenant-inv-page-nums');
+    const invJumpForm = document.getElementById('tenant-inv-jump-form');
+    const invJumpInput = document.getElementById('tenant-inv-jump-input');
+    const invJumpBtn = document.getElementById('tenant-inv-jump-btn');
+    const pageSize = 4;
     let invFilter = 'all';
+    let invPage = 1;
+    let invTotalPages = 1;
+
+    const clearInvJumpError = () => {
+      if (!invJumpInput) return;
+      invJumpInput.classList.remove('has-error');
+      invJumpInput.removeAttribute('aria-invalid');
+    };
 
     const applyInvoiceFilters = () => {
       const q = (invSearch ? invSearch.value : '').trim().toLowerCase();
-      let visibleCount = 0;
+      const matchedRows = [];
       let totalSum = 0;
+
       invRows.forEach(row => {
         const status = row.getAttribute('data-status') || '';
         const text = (row.getAttribute('data-search') || row.textContent || '').toLowerCase();
         const match = (invFilter === 'all' || status === invFilter) && (!q || text.includes(q));
-        row.hidden = !match;
         if (match) {
-          visibleCount += 1;
+          matchedRows.push(row);
           totalSum += Number(row.getAttribute('data-amount') || 0);
         }
       });
-      if (invEmpty) invEmpty.hidden = visibleCount > 0;
-      if (invCountEl) invCountEl.textContent = `${visibleCount} tagihan`;
+
+      const totalPages = Math.max(1, Math.ceil(matchedRows.length / pageSize));
+      invTotalPages = totalPages;
+      invPage = Math.max(1, Math.min(totalPages, invPage));
+      const startIdx = (invPage - 1) * pageSize;
+      const endIdx = startIdx + pageSize;
+      const visibleSet = new Set(matchedRows.slice(startIdx, endIdx));
+
+      invRows.forEach(row => {
+        row.hidden = !visibleSet.has(row);
+      });
+
+      if (invEmpty) invEmpty.hidden = matchedRows.length > 0;
+      if (invCountEl) invCountEl.textContent = `${matchedRows.length} tagihan`;
       if (invSumEl) invSumEl.textContent = formatIdr(totalSum);
+      if (invPageCountEl) {
+        if (matchedRows.length === 0) {
+          invPageCountEl.textContent = `0 dari ${invRows.length} tagihan`;
+        } else {
+          const from = startIdx + 1;
+          const to = Math.min(endIdx, matchedRows.length);
+          invPageCountEl.textContent = `Menampilkan ${from}–${to} dari ${matchedRows.length} tagihan`;
+        }
+      }
+
+      if (invPrevBtn) invPrevBtn.disabled = invPage <= 1 || matchedRows.length === 0;
+      if (invNextBtn) invNextBtn.disabled = invPage >= totalPages || matchedRows.length === 0;
+      if (invJumpInput) {
+        invJumpInput.disabled = totalPages <= 1 || matchedRows.length === 0;
+        invJumpInput.placeholder = String(invPage);
+        clearInvJumpError();
+      }
+      if (invJumpBtn) {
+        invJumpBtn.disabled = totalPages <= 1 || matchedRows.length === 0;
+      }
+
+      if (invPageNumsEl) {
+        invPageNumsEl.replaceChildren();
+        for (let p = 1; p <= totalPages; p += 1) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = p === invPage ? 'page-btn is-active tabular' : 'page-btn tabular';
+          btn.textContent = String(p);
+          btn.setAttribute('aria-label', `Halaman ${p}`);
+          btn.setAttribute('aria-current', p === invPage ? 'page' : 'false');
+          btn.addEventListener('click', () => {
+            invPage = p;
+            applyInvoiceFilters();
+          });
+          invPageNumsEl.appendChild(btn);
+        }
+      }
     };
+    refreshInvoiceTable = applyInvoiceFilters;
+
+    if (invPrevBtn) {
+      invPrevBtn.addEventListener('click', () => {
+        if (invPage > 1) {
+          invPage -= 1;
+          applyInvoiceFilters();
+        }
+      });
+    }
+    if (invNextBtn) {
+      invNextBtn.addEventListener('click', () => {
+        invPage += 1;
+        applyInvoiceFilters();
+      });
+    }
+    if (invJumpInput) {
+      invJumpInput.addEventListener('input', () => {
+        const cleaned = invJumpInput.value.replace(/[^0-9]/g, '');
+        if (invJumpInput.value !== cleaned) invJumpInput.value = cleaned;
+        clearInvJumpError();
+      });
+    }
+    if (invJumpForm && invJumpInput) {
+      invJumpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (invTotalPages <= 1) return;
+        const raw = invJumpInput.value.trim();
+        const target = raw ? parseInt(raw, 10) : NaN;
+        if (!raw || Number.isNaN(target) || target < 1 || target > invTotalPages) {
+          invJumpInput.classList.add('has-error');
+          invJumpInput.setAttribute('aria-invalid', 'true');
+          invJumpInput.focus();
+          if (window.showToast) {
+            window.showToast(`Masukkan nomor halaman antara 1 sampai ${invTotalPages}.`, 'error', false);
+          }
+          return;
+        }
+        clearInvJumpError();
+        invJumpInput.value = '';
+        invPage = target;
+        applyInvoiceFilters();
+      });
+    }
 
     invFilterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         invFilter = btn.getAttribute('data-tenant-inv-filter') || 'all';
+        invPage = 1;
         invFilterBtns.forEach(b => {
           const isMatch = b === btn;
           b.classList.toggle('active', isMatch);
@@ -7574,11 +8110,17 @@ function initTenantPortalPage() {
       });
     });
 
-    if (invSearch) invSearch.addEventListener('input', applyInvoiceFilters);
+    if (invSearch) {
+      invSearch.addEventListener('input', () => {
+        invPage = 1;
+        applyInvoiceFilters();
+      });
+    }
     if (invResetBtn) {
       invResetBtn.addEventListener('click', () => {
         if (invSearch) invSearch.value = '';
         invFilter = 'all';
+        invPage = 1;
         invFilterBtns.forEach(b => {
           const isAll = b.getAttribute('data-tenant-inv-filter') === 'all';
           b.classList.toggle('active', isAll);
@@ -7587,6 +8129,8 @@ function initTenantPortalPage() {
         applyInvoiceFilters();
       });
     }
+
+    applyInvoiceFilters();
   }
 
   ['tenant-pay-amount', 'guest-nik-input', 'prof-pass-new', 'prof-pass-confirm'].forEach(id => {
@@ -7598,9 +8142,167 @@ function initTenantPortalPage() {
     bindLiveFieldValidation(form);
   });
 
-  // 3. Invoice Detail & Upload Proof (SCR-008)
+  // 3. Invoice Detail, Official Payment Channels & Upload Proof (SCR-008)
+  const payChannelTabBtns = Array.from(root.querySelectorAll('[data-pay-channel-tab]'));
+  const payChannelPanels = Array.from(root.querySelectorAll('[data-pay-channel-panel]'));
+  const useCreditCheckbox = document.getElementById('tenant-use-credit-checkbox');
+  const creditBoxEl = document.getElementById('tenant-credit-box');
+  const creditAvailSubEl = document.getElementById('tenant-credit-avail-sub');
+  const creditBadgeEl = document.getElementById('tenant-credit-badge');
+  const payMethodWrap = document.getElementById('tenant-pay-method-wrap');
+  const payMethodHidden = document.getElementById('tenant-pay-method-value');
+
+  const getActiveCreditApplied = (inv) => {
+    if (!inv) return 0;
+    if (inv.status !== 'pending') return inv.creditApplied || 0;
+    if (!useCreditCheckbox || !useCreditCheckbox.checked || availableCreditBalance <= 0) return 0;
+    return Math.min(availableCreditBalance, inv.amount);
+  };
+
+  const syncPayMethodHints = (methodVal) => {
+    const proofInput = document.getElementById('tenant-pay-proof-input');
+    const proofZone = document.querySelector('[data-dropzone="tenant-pay-proof-input"]');
+    const dropStatus = proofZone?.querySelector('[data-dropzone-status]');
+    const isQris = methodVal === 'qris';
+    if (dropStatus && (!proofInput || !proofInput.files || proofInput.files.length === 0)) {
+      dropStatus.textContent = isQris
+        ? 'Format JPG / PNG maks. 5 MB (resi QRIS dari e-wallet / m-banking)'
+        : 'Format JPG / PNG maks. 5 MB (dicek sidik berkas anti duplikat)';
+    }
+  };
+
+  const setPayMethodOption = (val) => {
+    if (!payMethodWrap) return;
+    const targetOpt = payMethodWrap.querySelector(`.select-option[data-value="${val}"]`) ||
+      payMethodWrap.querySelector('.select-option[data-value="bca"]');
+    if (!targetOpt) return;
+    const resolvedVal = targetOpt.getAttribute('data-value') || 'bca';
+    const titleText = targetOpt.querySelector('.option-title')?.textContent?.trim() || '';
+    const methodDisplay = document.getElementById('tenant-pay-method-display');
+    const methodTrigger = document.getElementById('tenant-pay-method-trigger');
+    if (payMethodHidden) payMethodHidden.value = resolvedVal;
+    if (methodDisplay && titleText) methodDisplay.value = titleText;
+    payMethodWrap.classList.add('has-value');
+    if (methodTrigger) methodTrigger.classList.add('has-value');
+    payMethodWrap.querySelectorAll('.select-option').forEach(opt => {
+      const isMatch = opt === targetOpt;
+      opt.classList.toggle('is-selected', isMatch);
+      opt.setAttribute('aria-selected', String(isMatch));
+    });
+    syncPayMethodHints(resolvedVal);
+  };
+
+  const switchPayChannelTab = (channel, syncSelect = false) => {
+    activePayChannelTab = channel;
+    payChannelTabBtns.forEach(btn => {
+      const isMatch = btn.getAttribute('data-pay-channel-tab') === channel;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+    payChannelPanels.forEach(panel => {
+      panel.hidden = panel.getAttribute('data-pay-channel-panel') !== channel;
+    });
+    if (syncSelect && payMethodHidden) {
+      if (channel === 'qris' && payMethodHidden.value !== 'qris') {
+        setPayMethodOption('qris');
+      } else if (channel === 'transfer' && payMethodHidden.value === 'qris') {
+        setPayMethodOption('bca');
+      }
+    }
+  };
+
+  payChannelTabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-pay-channel-tab') || 'transfer';
+      switchPayChannelTab(tab, true);
+    });
+  });
+
+  if (payMethodHidden) {
+    payMethodHidden.addEventListener('change', () => {
+      const val = payMethodHidden.value;
+      syncPayMethodHints(val);
+      if (val === 'qris') {
+        switchPayChannelTab('qris', false);
+      } else if (val === 'bca' || val === 'bi-fast' || val === 'atm-setor') {
+        switchPayChannelTab('transfer', false);
+      }
+    });
+  }
+
+  const renderInvoiceItems = (inv, creditApplied) => {
+    const itemsWrap = document.getElementById('inv-detail-items');
+    if (!itemsWrap || !inv) return;
+    itemsWrap.textContent = '';
+    inv.items.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'card-kv-row';
+      const lbl = document.createElement('span');
+      lbl.className = 'card-kv-label';
+      lbl.textContent = item.label;
+      const val = document.createElement('span');
+      val.className = 'card-kv-val tabular';
+      val.textContent = item.val;
+      row.append(lbl, val);
+      itemsWrap.appendChild(row);
+    });
+
+    if (creditApplied > 0) {
+      const creditRow = document.createElement('div');
+      creditRow.className = 'card-kv-row is-credit';
+      const cLbl = document.createElement('span');
+      cLbl.className = 'card-kv-label';
+      cLbl.textContent = inv.status === 'pending'
+        ? 'Potongan Credit Balance (Dipakai)'
+        : 'Potongan Credit Balance';
+      const cVal = document.createElement('span');
+      cVal.className = 'card-kv-val tabular';
+      cVal.textContent = `-${formatIdr(creditApplied)}`;
+      creditRow.append(cLbl, cVal);
+      itemsWrap.appendChild(creditRow);
+    }
+
+    const totalCovered = (inv.paidAmount || 0) + creditApplied;
+    const isPartialPending = inv.status === 'verifying' && totalCovered > 0 && totalCovered < inv.amount;
+    if (isPartialPending && inv.paidAmount > 0) {
+      const partialRow = document.createElement('div');
+      partialRow.className = 'card-kv-row is-partial';
+      const pLbl = document.createElement('span');
+      pLbl.className = 'card-kv-label';
+      pLbl.textContent = 'Cicilan Diajukan (Menunggu Verifikasi)';
+      const pVal = document.createElement('span');
+      pVal.className = 'card-kv-val tabular';
+      pVal.textContent = `-${formatIdr(inv.paidAmount)}`;
+      partialRow.append(pLbl, pVal);
+      itemsWrap.appendChild(partialRow);
+    }
+
+    const totalRow = document.createElement('div');
+    totalRow.className = 'card-kv-row is-total';
+    const tLbl = document.createElement('span');
+    tLbl.className = 'card-kv-label';
+    const remainingVal = inv.status === 'pending'
+      ? Math.max(0, inv.amount - creditApplied)
+      : (isPartialPending ? Math.max(0, inv.amount - totalCovered) : inv.amount);
+    if (isPartialPending) {
+      tLbl.textContent = 'Sisa Tagihan';
+    } else if (inv.status === 'pending' && creditApplied > 0) {
+      tLbl.textContent = 'Sisa yang Harus Dibayar';
+    } else if (inv.status === 'paid') {
+      tLbl.textContent = 'Total Dibayarkan (Lunas)';
+    } else {
+      tLbl.textContent = 'Total yang Harus Dibayar';
+    }
+    const tVal = document.createElement('span');
+    tVal.className = 'card-kv-val tabular';
+    tVal.textContent = formatIdr(remainingVal);
+    totalRow.append(tLbl, tVal);
+    itemsWrap.appendChild(totalRow);
+  };
+
   const renderInvoiceDetail = (invId) => {
     const inv = INVOICES[invId] || INVOICES['INV-2026-1201'];
+    const isSameInvoice = activeInvoiceId === inv.id;
     activeInvoiceId = inv.id;
 
     const codeEl = document.getElementById('inv-detail-code');
@@ -7609,7 +8311,10 @@ function initTenantPortalPage() {
     const heroLabelEl = document.getElementById('inv-detail-hero-label');
     const amountEl = document.getElementById('inv-detail-amount');
     const dueChipEl = document.getElementById('inv-detail-due-chip');
-    const itemsWrap = document.getElementById('inv-detail-items');
+    const meterCardTitleEl = document.getElementById('inv-meter-card-title');
+    const meterModeBadgeEl = document.getElementById('inv-meter-mode-badge');
+    const meterPostpaidBody = document.getElementById('inv-meter-postpaid-body');
+    const meterPrepaidBody = document.getElementById('inv-meter-prepaid-body');
     const recorderEl = document.getElementById('inv-meter-recorder');
     const tagEl = document.getElementById('inv-meter-photo-tag');
     const deltaEl = document.getElementById('inv-meter-delta');
@@ -7620,21 +8325,109 @@ function initTenantPortalPage() {
     const zoomImgEl = document.getElementById('modal-meter-zoom-img');
     const payForm = document.getElementById('tenant-payment-form');
     const paidBox = document.getElementById('tenant-pay-paid-state');
+    const payCardTitle = document.getElementById('tenant-pay-card-title');
+    const payCardSubtitle = document.getElementById('tenant-pay-form-subtitle');
+    const payCardIcon = document.getElementById('tenant-pay-card-icon');
     const modePill = document.getElementById('tenant-pay-mode-pill');
     const paidLabel = document.getElementById('tenant-paid-label');
     const paidVal = document.getElementById('tenant-paid-val');
     const paidBadge = document.getElementById('tenant-paid-badge');
     const paidSub = document.getElementById('tenant-paid-sub');
+    const paidReceiptNo = document.getElementById('tenant-paid-receipt-no');
+    const paidMethodEl = document.getElementById('tenant-paid-method');
+    const paidVerifierEl = document.getElementById('tenant-paid-verifier');
+    const paidVerifyCodeEl = document.getElementById('tenant-paid-verify-code');
+    const paidNoteEl = document.getElementById('tenant-paid-note');
     const paidReceiptBtn = document.getElementById('tenant-paid-receipt-btn');
     const payAmtInput = document.getElementById('tenant-pay-amount');
+    const qrisAmountEl = document.getElementById('inv-qris-amount');
+
+    const isPrepaidInvoice = inv.id === 'INV-2026-1201' && meterMode === 'prepaid';
+    const meterCard = document.getElementById('inv-detail-meter-card');
+    if (meterCard) {
+      meterCard.hidden = false;
+      meterCard.classList.toggle('is-prepaid', isPrepaidInvoice);
+    }
+    if (meterPostpaidBody) meterPostpaidBody.hidden = isPrepaidInvoice;
+    if (meterPrepaidBody) meterPrepaidBody.hidden = !isPrepaidInvoice;
+    if (meterCardTitleEl) {
+      meterCardTitleEl.textContent = isPrepaidInvoice
+        ? 'Listrik Kamar • Token PLN Prabayar'
+        : 'Bukti Foto Angka Meteran Listrik';
+    }
+    if (meterModeBadgeEl) {
+      meterModeBadgeEl.textContent = isPrepaidInvoice ? 'Token PLN' : 'Sub-Meter';
+      meterModeBadgeEl.className = `badge ${isPrepaidInvoice ? 'badge-neutral' : 'badge-brand'} badge-sm`;
+    }
+
+    const heroPanelEl = document.getElementById('inv-detail-hero-panel');
+    if (heroPanelEl) {
+      heroPanelEl.classList.toggle('is-verifying', inv.status === 'verifying');
+    }
+
+    if (payForm) {
+      const amtWrap = payAmtInput?.closest('.input-wrapper');
+      const amtTarget = payAmtInput?.closest('.pill-input-box') || payAmtInput;
+      if (amtWrap && amtTarget) clearFieldError(amtWrap, amtTarget);
+      if (payAmtInput) delete payAmtInput.dataset.payTouched;
+
+      if (!isSameInvoice) {
+        setPayMethodOption('bca');
+        switchPayChannelTab('transfer', false);
+        const proofInput = document.getElementById('tenant-pay-proof-input');
+        const proofZone = payForm.querySelector('[data-dropzone="tenant-pay-proof-input"]');
+        const proofWrap = proofZone?.closest('.input-wrapper');
+        if (proofWrap && proofZone) clearFieldError(proofWrap, proofZone);
+        if (proofInput) proofInput.value = '';
+        syncPayMethodHints('bca');
+      }
+    }
+
+    const isPending = inv.status === 'pending';
+    if (creditBoxEl) {
+      creditBoxEl.hidden = !isPending || availableCreditBalance <= 0;
+      if (!isPending && useCreditCheckbox) useCreditCheckbox.checked = false;
+      const applicableCredit = Math.min(availableCreditBalance, inv.amount);
+      if (creditAvailSubEl) {
+        creditAvailSubEl.textContent = `Credit Balance tersedia: ${formatIdr(availableCreditBalance)}`;
+      }
+      if (creditBadgeEl) {
+        creditBadgeEl.textContent = `-${formatIdr(applicableCredit)}`;
+      }
+      creditBoxEl.classList.toggle('is-applied', Boolean(useCreditCheckbox?.checked && isPending));
+    }
+
+    const creditApplied = getActiveCreditApplied(inv);
+    const remainingDue = isPending ? Math.max(0, inv.amount - creditApplied) : inv.amount;
+
+    const policyNoteEl = document.getElementById('inv-detail-policy-note');
+    const transferMemoEl = document.getElementById('inv-transfer-memo');
 
     if (codeEl) codeEl.textContent = `Rincian #${inv.id}`;
-    if (periodEl) periodEl.textContent = `Periode ${inv.period} • Kamar 102`;
+    if (periodEl) periodEl.textContent = `Periode ${inv.period} • Kamar 102 (Standard Single)`;
     setBadge(badgeEl, inv.statusText, inv.statusClass);
     if (heroLabelEl) heroLabelEl.textContent = inv.heroLabel;
     if (amountEl) amountEl.textContent = formatIdr(inv.amount);
-    if (dueChipEl) dueChipEl.textContent = inv.dueLabel;
-    if (recorderEl) recorderEl.textContent = inv.meterRecorder;
+    if (qrisAmountEl) qrisAmountEl.textContent = formatIdr(remainingDue);
+    if (transferMemoEl) transferMemoEl.textContent = `Kamar 102 • #${inv.id}`;
+    if (dueChipEl) {
+      dueChipEl.textContent = inv.dueLabel;
+      dueChipEl.className = `badge ${inv.status === 'paid' ? 'badge-brand' : 'badge-dark'} badge-sm tabular`;
+    }
+    if (policyNoteEl) {
+      if (inv.status === 'paid') {
+        policyNoteEl.textContent = `Terverifikasi lunas pada ${inv.paidInfo} • Kwitansi ${inv.receiptRef}.`;
+      } else if (inv.status === 'verifying') {
+        policyNoteEl.textContent = 'Bukti pembayaran sedang diverifikasi Keuangan Cabang; hitungan denda dijeda sejak pengiriman.';
+      } else {
+        policyNoteEl.textContent = inv.policyNote || 'Masa tenggang 3 hari setelah jatuh tempo • Denda keterlambatan Rp 25.000/hari setelahnya.';
+      }
+    }
+    if (recorderEl) {
+      recorderEl.textContent = isPrepaidInvoice
+        ? 'ID Meter PLN Kamar 102 • Pembelian token mandiri'
+        : inv.meterRecorder;
+    }
     if (tagEl) tagEl.textContent = inv.meterTag;
     if (deltaEl) deltaEl.textContent = inv.meterDelta;
     if (costEl) costEl.textContent = inv.meterCost;
@@ -7665,49 +8458,78 @@ function initTenantPortalPage() {
       );
     }
 
-    if (itemsWrap) {
-      itemsWrap.textContent = '';
-      inv.items.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'card-kv-row';
-        const lbl = document.createElement('span');
-        lbl.className = 'card-kv-label';
-        lbl.textContent = item.label;
-        const val = document.createElement('span');
-        val.className = 'card-kv-val tabular';
-        val.textContent = item.val;
-        row.append(lbl, val);
-        itemsWrap.appendChild(row);
-      });
-      const totalRow = document.createElement('div');
-      totalRow.className = 'card-kv-row is-total';
-      const tLbl = document.createElement('span');
-      tLbl.className = 'card-kv-label';
-      tLbl.textContent = 'Total Tagihan';
-      const tVal = document.createElement('span');
-      tVal.className = 'card-kv-val tabular';
-      tVal.textContent = formatIdr(inv.amount);
-      totalRow.append(tLbl, tVal);
-      itemsWrap.appendChild(totalRow);
-    }
+    renderInvoiceItems(inv, creditApplied);
 
     if (payForm && paidBox) {
-      const isPending = inv.status === 'pending';
       payForm.hidden = !isPending;
       paidBox.hidden = isPending;
+      if (payCardTitle) {
+        payCardTitle.textContent = isPending
+          ? 'Unggah Bukti Pembayaran'
+          : (inv.status === 'verifying' ? 'Status Verifikasi Pembayaran' : 'Status Pelunasan & Kwitansi');
+      }
+      if (payCardSubtitle) {
+        payCardSubtitle.textContent = isPending
+          ? 'Kirim struk transfer atau resi QRIS ke Keuangan Cabang'
+          : (inv.status === 'verifying'
+            ? 'Bukti bayar sedang dicek oleh Keuangan Cabang'
+            : 'Pembayaran telah diverifikasi Keuangan Cabang');
+      }
+      if (payCardIcon) {
+        payCardIcon.className = `icon-box icon-box-sm ${inv.status === 'verifying' ? 'icon-box-neutral' : 'icon-box-brand'} is-circle`;
+        const iconSvg = document.createElementNS(svgNs, 'svg');
+        iconSvg.setAttribute('aria-hidden', 'true');
+        iconSvg.setAttribute('width', '16');
+        iconSvg.setAttribute('height', '16');
+        iconSvg.setAttribute('viewBox', '0 0 24 24');
+        iconSvg.setAttribute('fill', 'none');
+        iconSvg.setAttribute('stroke', 'currentColor');
+        iconSvg.setAttribute('stroke-width', '2');
+        if (isPending) {
+          const p = document.createElementNS(svgNs, 'path');
+          p.setAttribute('d', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4');
+          const poly = document.createElementNS(svgNs, 'polyline');
+          poly.setAttribute('points', '17 8 12 3 7 8');
+          const line = document.createElementNS(svgNs, 'line');
+          line.setAttribute('x1', '12');
+          line.setAttribute('y1', '3');
+          line.setAttribute('x2', '12');
+          line.setAttribute('y2', '15');
+          iconSvg.append(p, poly, line);
+        } else if (inv.status === 'verifying') {
+          const c = document.createElementNS(svgNs, 'circle');
+          c.setAttribute('cx', '12');
+          c.setAttribute('cy', '12');
+          c.setAttribute('r', '10');
+          const poly = document.createElementNS(svgNs, 'polyline');
+          poly.setAttribute('points', '12 6 12 12 16 14');
+          iconSvg.append(c, poly);
+        } else {
+          const p = document.createElementNS(svgNs, 'path');
+          p.setAttribute('d', 'M22 11.08V12a10 10 0 1 1-5.93-9.14');
+          const poly = document.createElementNS(svgNs, 'polyline');
+          poly.setAttribute('points', '22 4 12 14.01 9 11.01');
+          iconSvg.append(p, poly);
+        }
+        payCardIcon.replaceChildren(iconSvg);
+      }
       if (modePill) {
         modePill.textContent = isPending ? 'Manual / Cicilan' : inv.statusText;
         modePill.className = `badge ${inv.statusClass} badge-sm`;
       }
       if (!isPending) {
-        const paidAmt = inv.paidAmount > 0 ? inv.paidAmount : inv.amount;
-        const isPartial = inv.status === 'verifying' && paidAmt < inv.amount;
+        const totalCovered = (inv.paidAmount || 0) + (inv.creditApplied || 0);
+        const settledAmt = totalCovered > 0 ? totalCovered : inv.amount;
+        const isPartial = inv.status === 'verifying' && settledAmt < inv.amount;
+        const methodText = inv.payMethodLabel || 'Transfer Bank BCA (Sesama Rekening)';
+        const creditNote = inv.creditApplied > 0 ? ` + Credit Balance ${formatIdr(inv.creditApplied)}` : '';
+
         if (paidLabel) {
           paidLabel.textContent = inv.status === 'verifying'
             ? (isPartial ? 'Cicilan Menunggu Verifikasi Cabang' : 'Menunggu Verifikasi Keuangan Cabang')
             : 'Pembayaran Lunas Terverifikasi';
         }
-        if (paidVal) paidVal.textContent = formatIdr(paidAmt);
+        if (paidVal) paidVal.textContent = formatIdr(settledAmt);
         if (paidBadge) {
           paidBadge.textContent = inv.status === 'verifying' ? 'Dalam Antrean Verifikasi' : 'Terverifikasi Finance';
           paidBadge.className = `badge ${inv.status === 'verifying' ? 'badge-dark' : 'badge-brand'} badge-sm`;
@@ -7715,23 +8537,180 @@ function initTenantPortalPage() {
         if (paidSub) {
           paidSub.textContent = inv.status === 'verifying'
             ? (isPartial
-              ? `Dibayar via ${inv.payMethodLabel || 'Transfer'} • Sisa ${formatIdr(inv.amount - paidAmt)} dari ${formatIdr(inv.amount)}.`
-              : `Bukti via ${inv.payMethodLabel || 'Transfer'} sedang ditinjau staf Keuangan Cabang.`)
+              ? `Sisa tagihan ${formatIdr(inv.amount - settledAmt)} dari ${formatIdr(inv.amount)}`
+              : 'Sedang ditinjau staf Keuangan Cabang')
             : (inv.paidInfo || 'Kwitansi resmi siap diunduh');
+        }
+        if (paidReceiptNo) {
+          paidReceiptNo.textContent = inv.status === 'verifying' ? 'Menunggu terbit pasca verifikasi' : (inv.receiptRef || '-');
+        }
+        if (paidMethodEl) {
+          paidMethodEl.textContent = `${methodText}${creditNote}`;
+        }
+        if (paidVerifierEl) {
+          paidVerifierEl.textContent = inv.status === 'verifying'
+            ? 'Antrean Keuangan Cabang'
+            : (inv.paidInfo || 'Nadia Kusuma (Keuangan)');
+        }
+        if (paidVerifyCodeEl) {
+          paidVerifyCodeEl.textContent = inv.status === 'verifying' ? 'Menunggu validasi' : (inv.verifyCode || '-');
+        }
+        if (paidNoteEl) {
+          paidNoteEl.textContent = inv.status === 'verifying'
+            ? 'Sidik berkas bukti pembayaran sudah tercatat. Hitungan denda keterlambatan otomatis dijeda selama proses verifikasi.'
+            : 'Bukti pembayaran tervalidasi anti-duplikat, tercatat pada buku kas cabang, dan kwitansi resmi sah sebagai bukti pelunasan.';
         }
         if (paidReceiptBtn) {
           paidReceiptBtn.hidden = inv.status !== 'paid';
           paidReceiptBtn.setAttribute('data-tenant-open-receipt', inv.id);
         }
       } else if (payAmtInput) {
-        payAmtInput.value = Number(inv.amount).toLocaleString('id-ID');
+        payAmtInput.value = Number(remainingDue).toLocaleString('id-ID');
       }
     }
 
-    root.querySelectorAll('[data-tenant-view="invoice-detail"] [data-tenant-open-invoice]').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-tenant-open-invoice') === inv.id);
-    });
+    const periodSelectWrap = document.getElementById('inv-period-select-wrap');
+    const periodSelectLabel = document.getElementById('inv-period-select-label');
+    const periodSelectHidden = document.getElementById('inv-period-select-value');
+    const periodPrevBtn = document.getElementById('inv-period-prev');
+    const periodNextBtn = document.getElementById('inv-period-next');
+    const orderedIds = Object.keys(INVOICES);
+    const currentIdx = orderedIds.indexOf(inv.id);
+
+    if (periodSelectWrap) {
+      if (periodSelectLabel) periodSelectLabel.textContent = inv.period;
+      if (periodSelectHidden) periodSelectHidden.value = inv.id;
+      periodSelectWrap.querySelectorAll('.select-option').forEach(opt => {
+        const isMatch = opt.getAttribute('data-value') === inv.id;
+        opt.classList.toggle('is-selected', isMatch);
+        opt.setAttribute('aria-selected', String(isMatch));
+      });
+      const statusMeta = periodSelectWrap.querySelector(`[data-period-status="${inv.id}"]`);
+      if (statusMeta) {
+        statusMeta.textContent = `#${inv.id} • ${inv.statusText}`;
+        statusMeta.classList.toggle('is-pending', inv.status === 'pending');
+      }
+    }
+
+    if (periodPrevBtn) {
+      const olderId = currentIdx >= 0 && currentIdx < orderedIds.length - 1 ? orderedIds[currentIdx + 1] : null;
+      periodPrevBtn.disabled = !olderId;
+      periodPrevBtn.title = olderId ? `Bulan sebelumnya (${INVOICES[olderId].period})` : 'Sudah di periode paling awal';
+    }
+    if (periodNextBtn) {
+      const newerId = currentIdx > 0 ? orderedIds[currentIdx - 1] : null;
+      periodNextBtn.disabled = !newerId;
+      periodNextBtn.title = newerId ? `Bulan berikutnya (${INVOICES[newerId].period})` : 'Sudah di periode terbaru';
+    }
   };
+
+  const periodSelectHidden = document.getElementById('inv-period-select-value');
+  const periodPrevBtn = document.getElementById('inv-period-prev');
+  const periodNextBtn = document.getElementById('inv-period-next');
+  if (periodSelectHidden) {
+    periodSelectHidden.addEventListener('change', () => {
+      const nextId = periodSelectHidden.value;
+      if (nextId && INVOICES[nextId] && nextId !== activeInvoiceId) {
+        renderInvoiceDetail(nextId);
+      }
+    });
+  }
+  if (periodPrevBtn) {
+    periodPrevBtn.addEventListener('click', () => {
+      const orderedIds = Object.keys(INVOICES);
+      const idx = orderedIds.indexOf(activeInvoiceId);
+      if (idx >= 0 && idx < orderedIds.length - 1) {
+        renderInvoiceDetail(orderedIds[idx + 1]);
+      }
+    });
+  }
+  if (periodNextBtn) {
+    periodNextBtn.addEventListener('click', () => {
+      const orderedIds = Object.keys(INVOICES);
+      const idx = orderedIds.indexOf(activeInvoiceId);
+      if (idx > 0) {
+        renderInvoiceDetail(orderedIds[idx - 1]);
+      }
+    });
+  }
+
+  if (useCreditCheckbox) {
+    useCreditCheckbox.addEventListener('change', () => {
+      const currentInv = INVOICES[activeInvoiceId];
+      if (!currentInv || currentInv.status !== 'pending') return;
+      const creditApplied = getActiveCreditApplied(currentInv);
+      const remainingDue = Math.max(0, currentInv.amount - creditApplied);
+      if (creditBoxEl) creditBoxEl.classList.toggle('is-applied', useCreditCheckbox.checked);
+      renderInvoiceItems(currentInv, creditApplied);
+      const qrisAmountEl = document.getElementById('inv-qris-amount');
+      if (qrisAmountEl) qrisAmountEl.textContent = formatIdr(remainingDue);
+      const payAmtInput = document.getElementById('tenant-pay-amount');
+      if (payAmtInput) {
+        payAmtInput.value = Number(remainingDue).toLocaleString('id-ID');
+        delete payAmtInput.dataset.payTouched;
+        const amtWrap = payAmtInput.closest('.input-wrapper');
+        const amtTarget = payAmtInput.closest('.pill-input-box') || payAmtInput;
+        if (amtWrap && amtTarget) clearFieldError(amtWrap, amtTarget);
+      }
+      if (window.showToast) {
+        window.showToast(
+          useCreditCheckbox.checked
+            ? `Potongan Credit Balance ${formatIdr(creditApplied)} diterapkan pada tagihan ini.`
+            : 'Potongan Credit Balance dibatalkan.',
+          useCreditCheckbox.checked ? 'brand' : 'neutral',
+          false
+        );
+      }
+    });
+  }
+
+  const qrisDownloadBtn = document.getElementById('tenant-qris-download-btn');
+  if (qrisDownloadBtn) {
+    qrisDownloadBtn.addEventListener('click', () => {
+      const svgEl = document.getElementById('tenant-qris-svg');
+      if (!svgEl) return;
+      const svgText = new XMLSerializer().serializeToString(svgEl);
+      const svgBlob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 360;
+        canvas.height = 420;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '700 18px Poppins, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('QRIS RUMAKOST CILANDAK EXEC', canvas.width / 2, 36);
+          ctx.fillStyle = '#475569';
+          ctx.font = '500 13px Poppins, sans-serif';
+          ctx.fillText('NMID: ID1020048829104 • a.n. Hendra Wijaya', canvas.width / 2, 58);
+          ctx.drawImage(img, 40, 80, 280, 280);
+          ctx.fillStyle = '#EA580C';
+          ctx.font = '600 12px Poppins, sans-serif';
+          ctx.fillText('Pastikan nama merchant sesuai sebelum bayar', canvas.width / 2, 392);
+          const link = document.createElement('a');
+          link.download = 'QRIS-Rumakost-Cilandak.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        }
+        URL.revokeObjectURL(blobUrl);
+        if (window.showToast) {
+          window.showToast('Kode QRIS resmi Cabang Cilandak berhasil diunduh.', 'brand', false);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(blobUrl);
+        if (window.showToast) {
+          window.showToast('Gagal menyiapkan gambar QRIS untuk diunduh.', 'error', true);
+        }
+      };
+      img.src = blobUrl;
+    });
+  }
 
   root.addEventListener('click', (e) => {
     const openInvBtn = e.target.closest('[data-tenant-open-invoice]');
@@ -7748,18 +8727,113 @@ function initTenantPortalPage() {
     if (openReceiptBtn) {
       const invId = openReceiptBtn.getAttribute('data-tenant-open-receipt');
       const inv = INVOICES[invId] || INVOICES['INV-2026-1101'];
+      const paidInfoParts = String(inv.paidInfo || 'Terverifikasi Cabang • Nadia Kusuma (Keuangan)').split('•').map(s => s.trim());
+      const paidDateText = paidInfoParts[0] || 'Terverifikasi Cabang';
+      const verifierText = paidInfoParts[1] || 'Nadia Kusuma (Keuangan Cabang)';
+      const paidTotal = Math.max(0, Number(inv.paidAmount || 0) + Number(inv.creditApplied || 0)) || Number(inv.amount || 0);
+      const remaining = Math.max(0, Number(inv.amount || 0) - paidTotal);
+      const isPartial = remaining > 0;
+
       const rTitle = document.getElementById('modal-receipt-title');
+      const rDocNo = document.getElementById('receipt-doc-no');
+      const rStatusBadge = document.getElementById('receipt-status-badge');
+      const rTenantName = document.getElementById('receipt-tenant-name');
+      const rTenantRoom = document.getElementById('receipt-tenant-room');
+      const rContractRef = document.getElementById('receipt-contract-ref');
       const rRef = document.getElementById('receipt-inv-ref');
       const rPeriod = document.getElementById('receipt-period');
       const rPaidDate = document.getElementById('receipt-paid-date');
+      const rChannel = document.getElementById('receipt-channel');
+      const rTransferRef = document.getElementById('receipt-transfer-ref');
+      const rItemsWrap = document.getElementById('receipt-line-items');
+      const rInvoiceTotal = document.getElementById('receipt-invoice-total');
+      const rAmountLabel = document.getElementById('receipt-amount-label');
       const rAmount = document.getElementById('receipt-amount');
+      const rRemaining = document.getElementById('receipt-remaining');
+      const rTerbilang = document.getElementById('receipt-terbilang');
+      const rStampNote = document.getElementById('receipt-stamp-note');
+      const rIssuedPlace = document.getElementById('receipt-issued-place');
+      const rVerifier = document.getElementById('receipt-verifier');
       const rCode = document.getElementById('receipt-verify-code');
+      const rVerifyUrl = document.getElementById('receipt-verify-url');
+      const rCopyBtn = document.getElementById('tenant-receipt-copy-btn');
+      const rQrSvg = document.getElementById('receipt-qr-svg');
+
+      const transferRef = inv.transferRef || `TRF-${String(inv.id || '').replace('INV-', '')}-${String(inv.verifyCode || '').slice(-4)}`;
+      const needsStampDuty = paidTotal > 5000000;
+
       if (rTitle) rTitle.textContent = `Kwitansi ${inv.receiptRef}`;
+      if (rDocNo) rDocNo.textContent = inv.receiptRef;
+      if (rStatusBadge) {
+        rStatusBadge.textContent = isPartial ? 'CICILAN' : 'LUNAS';
+        rStatusBadge.className = `badge ${isPartial ? 'badge-neutral' : 'badge-brand'} badge-sm`;
+      }
+      if (rTenantName) rTenantName.textContent = inv.tenantName || 'Rina Novita';
+      if (rTenantRoom) rTenantRoom.textContent = inv.roomLabel || 'Kamar 102 • Standard Single';
+      if (rContractRef) rContractRef.textContent = inv.contractRef || 'Kontrak #KTR-CIL-2026-102';
       if (rRef) rRef.textContent = `#${inv.id}`;
-      if (rPeriod) rPeriod.textContent = inv.period;
-      if (rPaidDate) rPaidDate.textContent = inv.paidInfo || 'Terverifikasi Keuangan Cabang';
-      if (rAmount) rAmount.textContent = formatIdr(inv.amount);
+      if (rPeriod) rPeriod.textContent = getPeriodRangeLabel(inv.period);
+      if (rPaidDate) rPaidDate.textContent = paidDateText;
+      if (rChannel) rChannel.textContent = inv.payMethodLabel || 'Transfer BCA •••• 4219';
+      if (rTransferRef) rTransferRef.textContent = transferRef;
+
+      if (rItemsWrap) {
+        rItemsWrap.textContent = '';
+        (inv.items || []).forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'card-kv-row';
+          const lbl = document.createElement('span');
+          lbl.className = 'card-kv-label';
+          let itemLabel = item.label;
+          if (itemLabel.startsWith('Sub-Meter Listrik') && inv.meterPrev && inv.meterCurrent) {
+            const prevNum = String(inv.meterPrev).replace(/\s*kWh$/i, '');
+            const rateDetail = itemLabel.split('•')[1]?.trim();
+            itemLabel = rateDetail
+              ? `Sub-Meter Listrik (${prevNum} → ${inv.meterCurrent} • ${rateDetail})`
+              : `Sub-Meter Listrik (${prevNum} → ${inv.meterCurrent})`;
+          }
+          lbl.textContent = itemLabel;
+          const val = document.createElement('span');
+          val.className = 'card-kv-val tabular';
+          val.textContent = item.val;
+          row.append(lbl, val);
+          rItemsWrap.appendChild(row);
+        });
+        if (inv.creditApplied > 0) {
+          const creditRow = document.createElement('div');
+          creditRow.className = 'card-kv-row is-credit';
+          const cLbl = document.createElement('span');
+          cLbl.className = 'card-kv-label';
+          cLbl.textContent = 'Potongan Credit Balance';
+          const cVal = document.createElement('span');
+          cVal.className = 'card-kv-val tabular';
+          cVal.textContent = `-${formatIdr(inv.creditApplied)}`;
+          creditRow.append(cLbl, cVal);
+          rItemsWrap.appendChild(creditRow);
+        }
+      }
+
+      if (rInvoiceTotal) rInvoiceTotal.textContent = formatIdr(inv.amount);
+      if (rAmountLabel) rAmountLabel.textContent = isPartial ? 'Jumlah Dibayarkan (Cicilan)' : 'Jumlah Dibayarkan (Lunas)';
+      if (rAmount) rAmount.textContent = formatIdr(paidTotal);
+      if (rRemaining) rRemaining.textContent = isPartial ? formatIdr(remaining) : 'Rp 0 (Lunas)';
+      if (rTerbilang) rTerbilang.textContent = toIndonesianWords(paidTotal);
+      if (rStampNote) {
+        rStampNote.classList.toggle('is-required', needsStampDuty);
+        rStampNote.textContent = needsStampDuty
+          ? 'Objek Bea Meterai Rp 10.000 (nominal > Rp 5.000.000 sesuai UU No. 10/2020).'
+          : 'Bebas Bea Meterai (nominal ≤ Rp 5.000.000 sesuai UU No. 10/2020).';
+      }
+      if (rIssuedPlace) rIssuedPlace.textContent = `Diterbitkan di Jakarta • ${paidDateText}`;
+      if (rVerifier) rVerifier.textContent = `Diverifikasi oleh ${verifierText}`;
       if (rCode) rCode.textContent = `Kode Validasi: ${inv.verifyCode}`;
+      if (rVerifyUrl) rVerifyUrl.textContent = `Verifikasi: rumakost.id/verify/${inv.verifyCode}`;
+      if (rCopyBtn) {
+        rCopyBtn.setAttribute('data-copy-text', inv.verifyCode);
+        rCopyBtn.setAttribute('data-copy-toast', `Kode validasi ${inv.verifyCode} berhasil disalin.`);
+      }
+      renderReceiptQrPattern(rQrSvg, inv.verifyCode);
+
       if (typeof window.openModalById === 'function') {
         window.openModalById('modal-tenant-receipt', openReceiptBtn);
       }
@@ -7771,16 +8845,17 @@ function initTenantPortalPage() {
     const payAmtInput = document.getElementById('tenant-pay-amount');
     const validatePayAmount = () => {
       const currentInv = INVOICES[activeInvoiceId];
-      const maxAmt = currentInv ? currentInv.amount : Number.MAX_SAFE_INTEGER;
+      const creditApplied = getActiveCreditApplied(currentInv);
+      const maxAmt = currentInv ? Math.max(0, currentInv.amount - creditApplied) : Number.MAX_SAFE_INTEGER;
       const amtDigits = Number((payAmtInput?.value || '').replace(/\D/g, ''));
       const amtWrap = payAmtInput?.closest('.input-wrapper');
       const amtTarget = payAmtInput?.closest('.pill-input-box') || payAmtInput;
-      if (!amtDigits || amtDigits < 10000) {
-        if (amtWrap && amtTarget) renderFieldError(amtWrap, amtTarget, 'Nominal transfer minimal Rp 10.000.');
+      if (maxAmt > 0 && (!amtDigits || amtDigits < 10000)) {
+        if (amtWrap && amtTarget) renderFieldError(amtWrap, amtTarget, 'Nominal pembayaran minimal Rp 10.000.');
         return { valid: false, amtDigits };
       }
       if (amtDigits > maxAmt) {
-        if (amtWrap && amtTarget) renderFieldError(amtWrap, amtTarget, `Nominal tidak boleh melebihi total tagihan (${formatIdr(maxAmt)}).`);
+        if (amtWrap && amtTarget) renderFieldError(amtWrap, amtTarget, `Nominal tidak boleh melebihi sisa tagihan (${formatIdr(maxAmt)}).`);
         return { valid: false, amtDigits };
       }
       if (amtWrap && amtTarget) clearFieldError(amtWrap, amtTarget);
@@ -7789,12 +8864,15 @@ function initTenantPortalPage() {
 
     if (payAmtInput) {
       payAmtInput.addEventListener('input', () => {
+        payAmtInput.dataset.payTouched = 'true';
         if (payAmtInput.closest('.input-wrapper')?.classList.contains('has-error')) {
           validatePayAmount();
         }
       });
       payAmtInput.addEventListener('blur', () => {
-        if (payAmtInput.value.trim()) validatePayAmount();
+        if (payAmtInput.dataset.payTouched === 'true' || payAmtInput.value.trim()) {
+          validatePayAmount();
+        }
       });
     }
 
@@ -7806,19 +8884,26 @@ function initTenantPortalPage() {
       const amtCheck = validatePayAmount();
       if (!amtCheck.valid) {
         if (payAmtInput) payAmtInput.focus();
-        if (window.showToast) window.showToast('Periksa nominal transfer sebelum mengirim bukti.', 'error', true);
+        if (window.showToast) window.showToast('Periksa nominal pembayaran sebelum mengirim bukti.', 'error', true);
         return;
       }
 
       const proofInput = document.getElementById('tenant-pay-proof-input');
       const proofZone = payForm.querySelector('[data-dropzone="tenant-pay-proof-input"]');
       const proofWrap = proofZone?.closest('.input-wrapper');
-      if (proofInput && (!proofInput.files || proofInput.files.length === 0)) {
+      const isQrisMethod = payMethodHidden?.value === 'qris';
+      if (amtCheck.amtDigits > 0 && proofInput && (!proofInput.files || proofInput.files.length === 0)) {
         if (proofWrap && proofZone) {
-          renderFieldError(proofWrap, proofZone, 'Unggah foto bukti transfer terlebih dahulu.');
+          renderFieldError(proofWrap, proofZone, isQrisMethod
+            ? 'Unggah tangkapan layar resi QRIS terlebih dahulu.'
+            : 'Unggah foto bukti pembayaran terlebih dahulu.');
           proofZone.focus();
         }
-        if (window.showToast) window.showToast('Pilih foto atau tangkapan layar bukti transfer.', 'error', true);
+        if (window.showToast) {
+          window.showToast(isQrisMethod
+            ? 'Pilih tangkapan layar resi transaksi QRIS.'
+            : 'Pilih foto atau tangkapan layar bukti pembayaran.', 'error', true);
+        }
         return;
       }
       if (proofWrap && proofZone) clearFieldError(proofWrap, proofZone);
@@ -7840,6 +8925,11 @@ function initTenantPortalPage() {
         }
         const currentInv = INVOICES[activeInvoiceId];
         if (currentInv) {
+          const appliedCredit = getActiveCreditApplied(currentInv);
+          if (appliedCredit > 0) {
+            availableCreditBalance = Math.max(0, availableCreditBalance - appliedCredit);
+          }
+          currentInv.creditApplied = appliedCredit;
           currentInv.paidAmount = amtCheck.amtDigits;
           currentInv.payMethodLabel = selectedMethod;
           currentInv.status = 'verifying';
@@ -7855,16 +8945,27 @@ function initTenantPortalPage() {
           }
           if (currentInv.id === 'INV-2026-1201') {
             setBadge(document.getElementById('dash-inv-status-badge'), 'Verifikasi', 'badge-dark');
-            const kpiBillBadge = document.getElementById('kpi-bill-badge');
-            setBadge(kpiBillBadge, 'Verifikasi', 'badge-dark');
-            if (kpiBillBadge) kpiBillBadge.classList.add('tabular');
+            const dashHeroPanel = document.getElementById('dash-inv-hero-panel');
+            if (dashHeroPanel) {
+              dashHeroPanel.classList.add('is-verifying');
+            }
+            const dashHeroBadge = document.getElementById('dash-inv-hero-badge');
+            setBadge(dashHeroBadge, 'Sedang Diverifikasi', 'badge-neutral');
+            if (dashHeroBadge) dashHeroBadge.classList.add('tabular');
+
+            const invKpiBadge = document.getElementById('inv-kpi-active-badge');
+            setBadge(invKpiBadge, 'Verifikasi', 'badge-dark');
+            if (invKpiBadge) invKpiBadge.classList.add('tabular');
+            const invKpiFoot = document.getElementById('inv-kpi-active-foot');
+            if (invKpiFoot) invKpiFoot.textContent = '#INV-2026-1201 • Bukti sedang dicek';
+            const invKpiPayBtn = document.getElementById('inv-kpi-pay-shortcut');
+            if (invKpiPayBtn) invKpiPayBtn.textContent = 'Rincian';
           }
         }
         if (proofInput) proofInput.value = '';
-        const dropStatus = proofZone?.querySelector('[data-dropzone-status]');
-        if (dropStatus) dropStatus.textContent = 'Format JPG / PNG maks. 5 MB (dicek sidik berkas anti duplikat)';
+        syncPayMethodHints('bca');
         if (window.showToast) {
-          window.showToast('Bukti transfer diterima & dikirim ke antrean verifikasi Keuangan Cabang.', 'brand', false);
+          window.showToast('Bukti pembayaran diterima & dikirim ke antrean verifikasi Keuangan Cabang.', 'brand', false);
         }
       }, 900);
     });
@@ -8210,6 +9311,7 @@ function initTenantPortalPage() {
     }
 
     renderActiveTicket(false);
+    syncDashboardTicketSummary(TICKETS[activeTicketId]);
     syncUnreadCounter();
   }
 
@@ -8227,7 +9329,7 @@ function initTenantPortalPage() {
     const quotaBadge = document.getElementById('guest-quota-badge');
     const quotaUsedVal = document.getElementById('guest-used-val');
     const quotaSlots = document.getElementById('guest-quota-slots');
-    const kpiGuestFree = document.getElementById('kpi-guest-free-left');
+    const kpiGuestUsed = document.getElementById('kpi-guest-used');
     const dashQuotaBadge = document.getElementById('dash-guest-quota-badge');
     const dashQuotaSlots = document.getElementById('dash-guest-quota-slots');
     const gNikInput = document.getElementById('guest-nik-input');
@@ -8387,19 +9489,44 @@ function initTenantPortalPage() {
         );
         quotaBadge.classList.add('tabular');
       }
-      if (kpiGuestFree) kpiGuestFree.textContent = String(guestFreeRemaining);
+      if (kpiGuestUsed) kpiGuestUsed.textContent = String(guestUsedNights);
       if (dashQuotaBadge) {
         setBadge(
           dashQuotaBadge,
           guestFreeRemaining > 0 ? `Sisa ${guestFreeRemaining} Malam` : 'Kuota Habis',
-          guestFreeRemaining > 0 ? 'badge-brand' : 'badge-neutral'
+          guestFreeRemaining > 0 ? 'badge-neutral' : 'badge-dark'
         );
         dashQuotaBadge.classList.add('tabular');
       }
       if (dashQuotaSlots) {
-        dashQuotaSlots.setAttribute('aria-label', `Sisa kuota tamu gratis ${guestFreeRemaining} dari 2 malam`);
-        dashQuotaSlots.querySelectorAll('.kpi-seg-pill').forEach((slot, idx) => {
-          slot.classList.toggle('is-filled', idx < guestFreeRemaining);
+        dashQuotaSlots.setAttribute('aria-label', `Pemakaian kuota tamu gratis ${guestUsedNights} dari 2 malam`);
+        dashQuotaSlots.querySelectorAll('[data-guest-slot]').forEach((slot, idx) => {
+          const isUsed = idx < guestUsedNights;
+          slot.classList.toggle('is-used', isUsed);
+          slot.classList.toggle('is-available', !isUsed);
+          slot.textContent = '';
+          const icon = document.createElementNS(svgNs, 'svg');
+          icon.setAttribute('aria-hidden', 'true');
+          icon.setAttribute('width', '12');
+          icon.setAttribute('height', '12');
+          icon.setAttribute('viewBox', '0 0 24 24');
+          icon.setAttribute('fill', 'none');
+          icon.setAttribute('stroke', 'currentColor');
+          icon.setAttribute('stroke-width', isUsed ? '2.25' : '2');
+          if (isUsed) {
+            const poly = document.createElementNS(svgNs, 'polyline');
+            poly.setAttribute('points', '20 6 9 17 4 12');
+            icon.appendChild(poly);
+          } else {
+            const circ = document.createElementNS(svgNs, 'circle');
+            circ.setAttribute('cx', '12');
+            circ.setAttribute('cy', '12');
+            circ.setAttribute('r', '9');
+            icon.appendChild(circ);
+          }
+          const lbl = document.createElement('span');
+          lbl.textContent = `Malam ${idx + 1} • ${isUsed ? 'Terpakai' : 'Tersedia'}`;
+          slot.append(icon, lbl);
         });
       }
 
@@ -8582,6 +9709,7 @@ function initTenantPortalPage() {
 
   renderInvoiceDetail('INV-2026-1201');
   syncLeaseState();
+  syncMeterMode();
   switchTenantView('dashboard', false);
 }
 
