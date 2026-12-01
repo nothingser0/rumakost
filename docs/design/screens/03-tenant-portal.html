@@ -24,7 +24,7 @@
         <button type="button" class="nav-pill" data-tenant-nav="contract" aria-current="false" tabindex="-1">Kontrak</button>
         <button type="button" class="nav-pill" data-tenant-nav="tickets" aria-current="false" tabindex="-1">
           <span>Tiket</span>
-          <span class="badge-counter badge-error badge-sm tabular" data-tenant-ticket-count aria-label="1 tiket aktif">1</span>
+          <span class="badge-counter badge-brand badge-sm tabular" data-tenant-ticket-count aria-label="1 tiket dalam proses">1</span>
         </button>
         <button type="button" class="nav-pill" data-tenant-nav="guests" aria-current="false" tabindex="-1">Tamu</button>
       </nav>
@@ -567,7 +567,9 @@
               <div class="card-content">
                 <div class="ticket-assignee-band">
                   <div class="ticket-assignee-lead">
-                    <div class="avatar avatar-sm avatar-initials-brand" aria-hidden="true" id="dash-ticket-avatar">JP</div>
+                    <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true" id="dash-ticket-avatar">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    </div>
                     <div class="min-w-0">
                       <div class="ticket-assignee-name" id="dash-ticket-name">#TK-204 • AC Kamar Kurang Dingin</div>
                       <div class="ticket-assignee-task" id="dash-ticket-task">Ditangani Pak Joko • Teknisi terjadwal 14:00 WIB</div>
@@ -1578,7 +1580,7 @@
       <section class="portal-stack" data-tenant-view="contract" aria-label="Kontrak Sewa Digital dan Handover" hidden>
         <div class="portal-split-grid">
           <!-- Left: Digital Lease Contract -->
-          <article class="card-base">
+          <article class="card-base" id="contract-lease-card">
             <header class="card-header">
               <div class="card-header-left">
                 <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
@@ -1586,7 +1588,7 @@
                 </div>
                 <div class="min-w-0">
                   <h2 class="card-title">Perjanjian Sewa Digital</h2>
-                  <p class="card-subtitle tabular">#KTR-CIL-2026-102 • Cabang Cilandak Executive</p>
+                  <p class="card-subtitle tabular">#KTR-CIL-2026-102 &bull; Cabang Cilandak Executive</p>
                 </div>
               </div>
               <span class="badge badge-brand badge-sm" id="contract-status-pill"><span class="badge-dot"></span>Aktif</span>
@@ -1601,30 +1603,91 @@
                 <span class="badge badge-white badge-sm tabular">12 Bulan</span>
               </div>
 
+              <div class="card-bento-3 contract-bento-row">
+                <div class="card-bento-tile">
+                  <div class="card-bento-label">Sewa Pokok</div>
+                  <div>
+                    <div class="card-bento-val is-compact tabular">Rp 1,85 Jt</div>
+                    <div class="card-bento-sub">Terkunci / bulan</div>
+                  </div>
+                </div>
+                <div class="card-bento-tile">
+                  <div class="card-bento-label">Masa Berjalan</div>
+                  <div>
+                    <div class="card-bento-val is-compact tabular" id="contract-bento-progress-val">10 / 12 Bln</div>
+                    <div class="card-bento-sub tabular" id="contract-bento-progress-sub">Sisa 2 bulan</div>
+                  </div>
+                </div>
+                <div class="card-bento-tile">
+                  <div class="card-bento-label">Layanan Rutin</div>
+                  <div>
+                    <div class="card-bento-val is-compact tabular">Rp 150 Rb</div>
+                    <div class="card-bento-sub">Parkir + Laundry</div>
+                  </div>
+                </div>
+              </div>
+
               <div class="card-kv-rows">
                 <div class="card-kv-row">
-                  <span class="card-kv-label">Unit &amp; Tipe Kamar</span>
-                  <span class="card-kv-val">Kamar 102 • Standard Single (12 m&sup2;)</span>
+                  <span class="card-kv-label">Unit &amp; Hunian Kamar</span>
+                  <span class="card-kv-val">Kamar 102 &bull; Standard Single (12 m&sup2;, Tunggal)</span>
                 </div>
                 <div class="card-kv-row">
-                  <span class="card-kv-label">Masa Berlaku Sewa</span>
+                  <span class="card-kv-label">Masa Berlaku Kontrak</span>
                   <span class="card-kv-val tabular">01 Feb 2026 &ndash; 31 Jan 2027</span>
                 </div>
                 <div class="card-kv-row">
-                  <span class="card-kv-label">Tarif Sewa Bulanan Terkunci</span>
-                  <span class="card-kv-val tabular">Rp 1.850.000 / bulan</span>
+                  <span class="card-kv-label">Skema Listrik Kamar</span>
+                  <span class="card-kv-val tabular" id="contract-meter-scheme">Sub-Meter Pascabayar (Rp 1.700 / kWh)</span>
                 </div>
                 <div class="card-kv-row">
-                  <span class="card-kv-label">Status Hunian Sekamar</span>
-                  <span class="card-kv-val">Tunggal (0 Co-Tenant)</span>
+                  <span class="card-kv-label">Parkir &amp; Layanan Tambahan</span>
+                  <span class="card-kv-val tabular">Slot M-04 (B 4821 SYZ) &bull; Laundry Reguler</span>
                 </div>
                 <div class="card-kv-row">
-                  <span class="card-kv-label">Kebijakan Keterlambatan Cabang</span>
-                  <span class="card-kv-val tabular">Toleransi 3 hari • Denda Rp 25.000/hari</span>
+                  <span class="card-kv-label">Denda &amp; Tamu Menginap</span>
+                  <span class="card-kv-val tabular">Telat &gt;3 hr Rp 25 Rb/hr &bull; Tamu gratis 2 mlm/bln</span>
                 </div>
                 <div class="card-kv-row">
-                  <span class="card-kv-label">Aturan Tamu Menginap</span>
-                  <span class="card-kv-val tabular">Gratis 2 malam/bln • Tambahan Rp 50.000/mlm</span>
+                  <span class="card-kv-label">Pemilik &amp; Rekening Resmi</span>
+                  <span class="card-kv-val tabular">Hendra Wijaya &bull; BCA 5210-8842-19</span>
+                </div>
+              </div>
+
+              <div class="contract-timeline-band">
+                <div class="contract-timeline-head">
+                  <span class="contract-timeline-title">Linimasa Kontrak Berjalan</span>
+                  <span class="badge badge-neutral badge-sm tabular" id="contract-timeline-badge">10 Bulan Terjalan &bull; Sisa 2 Bln</span>
+                </div>
+                <div class="kpi-seg-bars is-cols-12 is-slim" id="contract-progress-bars" role="img" aria-label="Masa kontrak berjalan 10 dari 12 bulan">
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill is-filled is-dark"></span>
+                  <span class="kpi-seg-pill"></span>
+                  <span class="kpi-seg-pill"></span>
+                </div>
+                <div class="kpi-timeline-ends tabular" aria-hidden="true">
+                  <span>Check-In: 01 Feb 2026</span>
+                  <span>Berakhir: 31 Jan 2027</span>
+                </div>
+              </div>
+
+              <div class="empty-state is-compact is-subtle" id="contract-legal-note">
+                <div class="empty-state-compact-lead">
+                  <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                  </div>
+                  <div class="empty-state-compact-body">
+                    <span class="empty-state-title">Tarif &amp; Klausul Kontrak Terkunci</span>
+                    <p class="empty-state-desc">Ditandatangani basah &amp; bermeterai Rp 10.000 pada 01 Feb 2026 bersama Hendra Wijaya (salinan hasil scan tersimpan). Tarif sewa dan deposit tidak dapat diubah sepihak.</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1636,15 +1699,15 @@
           </article>
 
           <!-- Right: Immutable Before/After Handover Checklist -->
-          <article class="card-base">
+          <article class="card-base" id="contract-handover-card">
             <header class="card-header">
               <div class="card-header-left">
-                <div class="icon-box icon-box-sm icon-box-dark is-circle" aria-hidden="true">
+                <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                 </div>
                 <div class="min-w-0">
                   <h2 class="card-title">Berita Acara Serah Terima Awal</h2>
-                  <p class="card-subtitle tabular">Disetujui bersama saat check-in • 01 Feb 2026</p>
+                  <p class="card-subtitle tabular">Disetujui bersama saat check-in &bull; 01 Feb 2026</p>
                 </div>
               </div>
               <span class="badge badge-dark badge-sm">Terkunci</span>
@@ -1658,20 +1721,44 @@
                   </span>
                   <div class="min-w-0">
                     <span class="access-strip-label">Serial Kunci &amp; Kartu Akses Terdaftar</span>
-                    <span class="access-strip-code tabular">Kunci #K-102A • RFID #884120 • 120 kWh Awal</span>
+                    <span class="access-strip-code tabular" id="contract-handover-access-code">Kunci #K-102A &bull; RFID #884120 &bull; Meter Awal 120 kWh</span>
                   </div>
                 </div>
                 <span class="badge badge-white badge-sm">Lengkap</span>
               </div>
 
-              <div class="portal-asset-grid mt-3">
+              <div class="contract-photo-grid" aria-label="Dokumentasi foto kondisi awal check-in">
+                <div class="proof-media-box contract-photo-card">
+                  <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=640&h=400&fit=crop" width="640" height="400" alt="Foto kondisi awal interior dan kasur Kamar 102 saat check-in 01 Feb 2026" loading="lazy">
+                  <span class="badge badge-overlay badge-sm tabular">Interior &amp; Kasur</span>
+                  <button type="button" class="circle-arrow-btn on-photo proof-zoom-btn" data-modal-open="modal-tenant-handover-photos" data-handover-open-index="0" aria-label="Buka galeri foto kondisi awal mulai dari foto interior">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  </button>
+                </div>
+
+                <div class="proof-media-box contract-photo-card">
+                  <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=640&h=400&fit=crop" width="640" height="400" alt="Foto kondisi awal meja kerja, AC, dan pencahayaan Kamar 102 saat check-in 01 Feb 2026" loading="lazy">
+                  <span class="badge badge-overlay badge-sm tabular">Area Kerja &amp; AC</span>
+                  <button type="button" class="circle-arrow-btn on-photo proof-zoom-btn" data-modal-open="modal-tenant-handover-photos" data-handover-open-index="1" aria-label="Buka galeri foto kondisi awal mulai dari foto area kerja dan AC">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  </button>
+                </div>
+
+                <div class="proof-media-box contract-photo-card">
+                  <img src="../../../assets/images/proof-kwh-meter.jpg" width="1376" height="768" alt="Foto angka awal meteran listrik Kamar 102 saat check-in 01 Feb 2026" loading="lazy">
+                  <span class="badge badge-overlay badge-sm tabular" id="contract-photo-meter-badge">Meter Awal 120 kWh</span>
+                  <button type="button" class="badge badge-dark badge-sm contract-photo-more-pill tabular" data-modal-open="modal-tenant-handover-photos" data-handover-open-index="2" aria-label="Lihat semua 6 foto kondisi awal serah terima">+3 Foto Lainnya</button>
+                </div>
+              </div>
+
+              <div class="portal-asset-grid">
                 <div class="portal-asset-item">
                   <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                   </div>
                   <div>
                     <div class="portal-asset-title">AC Daikin Split 1 PK</div>
-                    <div class="text-caption text-muted">Baik • Remot tersedia</div>
+                    <div class="text-caption text-muted">Baik &bull; Remot tersedia</div>
                   </div>
                 </div>
 
@@ -1681,7 +1768,7 @@
                   </div>
                   <div>
                     <div class="portal-asset-title">Kasur Queen &amp; Dipan</div>
-                    <div class="text-caption text-muted">Baik • Pelindung kasur bersih</div>
+                    <div class="text-caption text-muted">Baik &bull; Pelindung kasur bersih</div>
                   </div>
                 </div>
 
@@ -1691,7 +1778,7 @@
                   </div>
                   <div>
                     <div class="portal-asset-title">Meja Kerja &amp; Kursi</div>
-                    <div class="text-caption text-muted">Baik • 0 goresan besar</div>
+                    <div class="text-caption text-muted">Baik &bull; 0 goresan besar</div>
                   </div>
                 </div>
 
@@ -1701,18 +1788,59 @@
                   </div>
                   <div>
                     <div class="portal-asset-title">Lemari 2 Pintu + Cermin</div>
-                    <div class="text-caption text-muted">Baik • Engsel &amp; kunci normal</div>
+                    <div class="text-caption text-muted">Baik &bull; Engsel &amp; kunci normal</div>
+                  </div>
+                </div>
+
+                <div class="portal-asset-item">
+                  <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div>
+                    <div class="portal-asset-title">Kamar Mandi &amp; Water Heater</div>
+                    <div class="text-caption text-muted">Baik &bull; Keran &amp; shower normal</div>
+                  </div>
+                </div>
+
+                <div class="portal-asset-item">
+                  <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div>
+                    <div class="portal-asset-title">Jendela, Gorden &amp; Stopkontak</div>
+                    <div class="text-caption text-muted">Baik &bull; Teruji saat check-in</div>
                   </div>
                 </div>
               </div>
 
-              <div class="empty-state is-compact is-subtle mt-3">
-                <div class="empty-state-content">
-                  <span class="empty-state-title">Perlindungan Potongan Deposit Transparan</span>
-                  <span class="empty-state-desc">Data serah terima check-in tidak dapat diubah sepihak setelah dikunci. Pengembalian deposit check-out wajib membandingkan foto kondisi awal vs akhir.</span>
+              <div class="card-kv-rows contract-handover-kv">
+                <div class="card-kv-row">
+                  <span class="card-kv-label">Persetujuan Bersama</span>
+                  <span class="card-kv-val tabular">Rina Novita &amp; Pak Joko &bull; 01 Feb 2026, 10:14 WIB</span>
+                </div>
+                <div class="card-kv-row">
+                  <span class="card-kv-label">Banding Check-Out (After)</span>
+                  <span class="card-kv-val tabular" id="contract-checkout-compare-status">Menunggu Jadwal Check-Out &bull; 6 Foto Awal Siap</span>
+                </div>
+              </div>
+
+              <div class="empty-state is-compact is-subtle" id="contract-handover-note">
+                <div class="empty-state-compact-lead">
+                  <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  </div>
+                  <div class="empty-state-compact-body">
+                    <span class="empty-state-title">Perlindungan Potongan Deposit Transparan</span>
+                    <p class="empty-state-desc">Data serah terima check-in tidak dapat diubah sepihak setelah dikunci. Pengembalian deposit check-out wajib membandingkan foto kondisi awal vs akhir.</p>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <footer class="card-footer">
+              <span class="text-caption text-muted tabular">Dicatat Pak Joko &bull; 6 Foto Awal Tersimpan</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-modal-open="modal-tenant-handover-photos" data-handover-open-index="0">Lihat Semua Foto (6)</button>
+            </footer>
           </article>
         </div>
       </section>
@@ -1721,126 +1849,232 @@
            SCR-010 & SCR-011: Tiket Perbaikan & Chat Caretaker (CMP-27)
            ================================================================== -->
       <section class="portal-stack" data-tenant-view="tickets" aria-label="Tiket Perbaikan dan Chat Caretaker" hidden>
-        <div class="portal-breadcrumb-row">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="badge badge-white badge-sm tabular">Target SLA Urgent: &le; 4 Jam</span>
-            <span class="badge badge-neutral badge-sm tabular">Target SLA Normal: &le; 24 Jam</span>
-          </div>
-          <button type="button" class="btn btn-primary" id="tenant-new-ticket-btn" data-modal-open="modal-tenant-new-ticket" data-lease-requires-active>
-            Ajukan Tiket Perbaikan
-          </button>
-        </div>
-
         <div class="msg-widget-grid" data-tenant-tickets-widget>
-          <!-- Left: Ticket List & Filter -->
-          <article class="card-base">
-            <header class="card-header">
-              <div class="card-header-left">
-                <h2 class="card-title">Daftar Tiket Kamar 102</h2>
-              </div>
-              <div class="card-header-actions">
-                <div class="custom-select-wrapper is-pill has-value" id="tenant-ticket-filter-wrap">
-                  <div id="tenant-ticket-filter-trigger" class="pill-input-box select-trigger is-pill is-subtle has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="tenant-ticket-filter-listbox" aria-label="Filter status tiket perbaikan">
-                    <span class="select-label-text">Semua Tiket</span>
-                    <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          <!-- Left Stack: Ticket List + Branch SLA & Emergency Contacts -->
+          <div class="portal-stack">
+            <article class="card-base portal-ticket-list-card">
+              <header class="card-header">
+                <div class="card-header-left">
+                  <div>
+                    <h2 class="card-title">Daftar Tiket Kamar 102</h2>
+                    <p class="card-subtitle tabular" data-tenant-ticket-list-sub>3 tiket tercatat &bull; 1 dalam proses</p>
                   </div>
-                  <input type="hidden" name="tenant_ticket_filter" class="select-value" data-tenant-ticket-filter-input value="all">
-                  <div id="tenant-ticket-filter-listbox" class="select-popover" role="listbox" aria-label="Filter status tiket">
-                    <div class="select-option is-selected" data-value="all" role="option" aria-selected="true">
-                      <span class="option-title">Semua Tiket</span>
-                      <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="card-header-actions">
+                  <div class="custom-select-wrapper is-pill has-value" id="tenant-ticket-filter-wrap">
+                    <div id="tenant-ticket-filter-trigger" class="pill-input-box select-trigger is-pill is-subtle has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="tenant-ticket-filter-listbox" aria-label="Filter status tiket perbaikan">
+                      <span class="select-label-text">Semua Tiket</span>
+                      <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                     </div>
-                    <div class="select-option" data-value="progress" role="option" aria-selected="false">
-                      <span class="option-title">Dalam Proses</span>
-                      <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                    </div>
-                    <div class="select-option" data-value="done" role="option" aria-selected="false">
-                      <span class="option-title">Selesai</span>
-                      <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    <input type="hidden" name="tenant_ticket_filter" class="select-value" data-tenant-ticket-filter-input value="all">
+                    <div id="tenant-ticket-filter-listbox" class="select-popover" role="listbox" aria-label="Filter status tiket">
+                      <div class="select-option is-selected" data-value="all" role="option" aria-selected="true">
+                        <span class="option-title">Semua Tiket</span>
+                        <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="select-option" data-value="progress" role="option" aria-selected="false">
+                        <span class="option-title">Dalam Proses</span>
+                        <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="select-option" data-value="done" role="option" aria-selected="false">
+                        <span class="option-title">Selesai</span>
+                        <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
                     </div>
                   </div>
                 </div>
+              </header>
+
+              <div class="card-content">
+                <div class="msg-contact-list" data-tenant-ticket-list role="list" aria-label="Daftar tiket perbaikan kamar">
+                  <button type="button" class="msg-contact-row is-active is-unread" data-tenant-ticket-id="TK-204" data-status="progress" data-unread="1" aria-current="true">
+                    <span class="msg-contact-avatar">
+                      <span class="icon-box icon-box-md icon-box-brand is-circle" aria-hidden="true">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                      </span>
+                    </span>
+                    <span class="msg-contact-main">
+                      <span class="msg-contact-name">#TK-204 &bull; AC Kurang Dingin</span>
+                      <span class="msg-contact-snippet tabular">Urgent &bull; Teknisi terjadwal 14:00 WIB</span>
+                    </span>
+                    <span class="msg-contact-meta">
+                      <span class="msg-contact-time tabular">10 mnt</span>
+                      <span class="badge-counter badge-error badge-sm tabular" data-ticket-row-unread title="Pesan baru belum dibaca">1</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="msg-contact-row" data-tenant-ticket-id="TK-198" data-status="done" data-unread="0" aria-current="false">
+                    <span class="msg-contact-avatar">
+                      <span class="icon-box icon-box-md icon-box-neutral is-circle" aria-hidden="true">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                      </span>
+                    </span>
+                    <span class="msg-contact-main">
+                      <span class="msg-contact-name">#TK-198 &bull; Keran Wastafel Rembes</span>
+                      <span class="msg-contact-snippet tabular">Selesai &bull; Seal karet diganti &amp; foto terlampir</span>
+                    </span>
+                    <span class="msg-contact-meta">
+                      <span class="msg-contact-time tabular">18 Nov</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="msg-contact-row" data-tenant-ticket-id="TK-175" data-status="done" data-unread="0" aria-current="false">
+                    <span class="msg-contact-avatar">
+                      <span class="icon-box icon-box-md icon-box-dark is-circle" aria-hidden="true">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                      </span>
+                    </span>
+                    <span class="msg-contact-main">
+                      <span class="msg-contact-name">#TK-175 &bull; Sinyal Wi-Fi Lantai 1</span>
+                      <span class="msg-contact-snippet tabular">Selesai &bull; Repeater koridor dioptimalkan</span>
+                    </span>
+                    <span class="msg-contact-meta">
+                      <span class="msg-contact-time tabular">04 Nov</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="empty-state is-compact is-subtle mt-2" data-tenant-ticket-empty hidden>
+                  <div class="empty-state-compact-lead">
+                    <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="empty-state-compact-body">
+                      <span class="empty-state-title">Tidak ada tiket pada filter ini</span>
+                      <p class="empty-state-desc">Ubah filter status untuk melihat seluruh riwayat keluhan Kamar 102.</p>
+                    </div>
+                  </div>
+                  <div class="empty-state-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" data-tenant-ticket-reset-filter>Tampilkan Semua</button>
+                  </div>
+                </div>
               </div>
-            </header>
 
-            <div class="card-content">
-              <div class="msg-contact-list" data-tenant-ticket-list role="list" aria-label="Daftar tiket perbaikan kamar">
-                <button type="button" class="msg-contact-row is-active is-unread" data-tenant-ticket-id="TK-204" data-status="progress" data-unread="1" aria-current="true">
-                  <span class="msg-contact-avatar">
-                    <span class="avatar avatar-md avatar-initials-brand" aria-hidden="true">JP</span>
-                  </span>
-                  <span class="msg-contact-main">
-                    <span class="msg-contact-name">#TK-204 • AC Kurang Dingin</span>
-                    <span class="msg-contact-snippet tabular">Teknisi terjadwal 14:00 WIB untuk cuci evaporator.</span>
-                  </span>
-                  <span class="msg-contact-meta">
-                    <span class="msg-contact-time tabular">10 mnt</span>
-                    <span class="badge-counter badge-error badge-sm tabular" data-ticket-row-unread>1</span>
-                  </span>
+              <footer class="card-footer">
+                <span class="text-caption text-muted tabular">SLA: Urgent &le; 4 Jam &bull; Normal &le; 24 Jam</span>
+                <button type="button" class="btn btn-primary btn-sm" id="tenant-new-ticket-btn" data-modal-open="modal-tenant-new-ticket" data-lease-requires-active>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Ajukan Tiket
                 </button>
+              </footer>
+            </article>
 
-                <button type="button" class="msg-contact-row" data-tenant-ticket-id="TK-198" data-status="done" data-unread="0" aria-current="false">
-                  <span class="msg-contact-avatar">
-                    <span class="avatar avatar-md avatar-initials-neutral" aria-hidden="true">JP</span>
-                  </span>
-                  <span class="msg-contact-main">
-                    <span class="msg-contact-name">#TK-198 • Keran Wastafel Rembes</span>
-                    <span class="msg-contact-snippet tabular">Seal karet diganti; foto sesudah terlampir.</span>
-                  </span>
-                  <span class="msg-contact-meta">
-                    <span class="msg-contact-time tabular">18 Nov</span>
-                  </span>
-                </button>
+            <!-- Compact Branch Contacts & SLA Guide Card -->
+            <article class="card-base">
+              <header class="card-header">
+                <div class="card-header-left">
+                  <div class="icon-box icon-box-sm icon-box-dark is-circle" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="card-title">Kontak &amp; Standar SLA Cabang</h2>
+                    <p class="card-subtitle">Cilandak Executive &bull; Layanan siaga 24 jam</p>
+                  </div>
+                </div>
+                <span class="badge badge-neutral badge-sm">Siaga 24j</span>
+              </header>
 
-                <button type="button" class="msg-contact-row" data-tenant-ticket-id="TK-175" data-status="done" data-unread="0" aria-current="false">
-                  <span class="msg-contact-avatar">
-                    <span class="avatar avatar-md avatar-initials-dark" aria-hidden="true">BS</span>
-                  </span>
-                  <span class="msg-contact-main">
-                    <span class="msg-contact-name">#TK-175 • Sinyal Wi-Fi Lantai 1</span>
-                    <span class="msg-contact-snippet tabular">Repeater koridor sudah dioptimalkan ulang.</span>
-                  </span>
-                  <span class="msg-contact-meta">
-                    <span class="msg-contact-time tabular">04 Nov</span>
-                  </span>
-                </button>
+              <div class="card-content">
+                <div class="card-kv-rows">
+                  <div class="card-kv-row">
+                    <span class="card-kv-label">Penjaga Kos 24 Jam</span>
+                    <a href="https://wa.me/6281234567890?text=Halo%20Pak%20Joko,%20saya%20Rina%20Kamar%20102%20Cabang%20Cilandak" target="_blank" rel="noopener noreferrer" class="auth-inline-link portal-wa-link tabular" data-lease-active-only>
+                      Pak Joko (0812-3456-7890)
+                    </a>
+                  </div>
+                  <div class="card-kv-row">
+                    <span class="card-kv-label">Manajer Cabang (Eskalasi)</span>
+                    <span class="card-kv-val tabular">Budi Santoso (0811-2233-4455)</span>
+                  </div>
+                  <div class="card-kv-row">
+                    <span class="card-kv-label">Urgent (&le; 4 Jam)</span>
+                    <span class="card-kv-val">Air mati, listrik padam, AC/kunci rusak</span>
+                  </div>
+                  <div class="card-kv-row">
+                    <span class="card-kv-label">Normal (&le; 24 Jam)</span>
+                    <span class="card-kv-val">Lampu redup, perabot, optimasi Wi-Fi</span>
+                  </div>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </div>
 
-          <!-- Right: Ticket SLA Timeline & Real-Time Chat -->
+          <!-- Right: Horizontal SLA Stepper, Equal-Height Before/After Photos & Calm Chat Surface -->
           <article class="card-base msg-thread-card">
             <header class="card-header">
               <div class="card-header-left">
-                <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                <div class="icon-box icon-box-sm icon-box-brand is-circle" data-tenant-ticket-icon aria-hidden="true">
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                 </div>
                 <div class="min-w-0">
-                  <h2 class="card-title" data-tenant-ticket-title>#TK-204 • AC Kamar Kurang Dingin</h2>
-                  <p class="card-subtitle tabular" data-tenant-ticket-meta>Ditangani Pak Joko (Penjaga Kos) • Target SLA 2j 15m</p>
+                  <h2 class="card-title" data-tenant-ticket-title>#TK-204 &bull; AC Kamar Kurang Dingin</h2>
+                  <p class="card-subtitle tabular" data-tenant-ticket-meta>Ditangani Pak Joko (Penjaga Kos) &bull; Target SLA 2j 15m</p>
                 </div>
               </div>
               <div class="card-header-actions">
+                <span class="badge badge-error badge-sm" data-tenant-ticket-priority>AC &bull; Urgent</span>
                 <span class="badge badge-brand badge-sm" data-tenant-ticket-badge><span class="badge-dot"></span>Dalam Proses</span>
-                <a href="https://wa.me/6281234567890?text=Halo%20Pak%20Joko,%20tindak%20lanjut%20tiket%20%23TK-204%20Kamar%20102" target="_blank" rel="noopener noreferrer" class="msg-wa-icon-btn" data-tenant-ticket-wa aria-label="Hubungi Pak Joko via WhatsApp">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <a href="https://wa.me/6281234567890?text=Halo%20Pak%20Joko,%20tindak%20lanjut%20tiket%20%23TK-204%20Kamar%20102" target="_blank" rel="noopener noreferrer" class="msg-wa-pill-btn" data-tenant-ticket-wa data-lease-active-only aria-label="Hubungi Pak Joko via WhatsApp">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span>WhatsApp</span>
                 </a>
               </div>
             </header>
 
             <div class="card-content flex flex-col gap-4">
-              <ol class="timeline-list" data-tenant-ticket-timeline aria-label="Tahapan progres penanganan tiket"></ol>
+              <div>
+                <div class="portal-ticket-section-head">
+                  <span class="portal-ticket-section-title">Progres Penanganan &amp; SLA</span>
+                </div>
+                <ol class="ticket-stepper" data-tenant-ticket-timeline aria-label="Tahapan progres penanganan tiket"></ol>
+                <div class="ticket-stepper-detail" data-tenant-ticket-step-detail></div>
+              </div>
 
-              <div class="msg-thread-log" data-tenant-ticket-log aria-live="polite"></div>
+              <div>
+                <div class="portal-ticket-section-head">
+                  <span class="portal-ticket-section-title">Dokumentasi Foto Sebelum &amp; Sesudah</span>
+                  <span class="text-caption text-muted tabular" data-tenant-ticket-cost-note></span>
+                </div>
+                <div class="portal-ticket-photo-grid" data-tenant-ticket-photos></div>
+              </div>
 
-              <form class="msg-composer-pill" data-tenant-ticket-composer>
-                <label for="tenant-ticket-reply" class="sr-only">Tulis balasan ke Caretaker</label>
-                <input id="tenant-ticket-reply" type="text" placeholder="Tulis pesan atau jadwal teknisi ke Pak Joko..." data-tenant-ticket-input>
-                <button type="submit" class="btn btn-solid-dark btn-sm shrink-0" id="tenant-ticket-send-btn">
-                  Kirim
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <div>
+                <div class="portal-ticket-section-head">
+                  <span class="portal-ticket-section-title">Percakapan Penanganan</span>
+                </div>
+                <div class="portal-ticket-chat-surface">
+                  <div class="msg-thread-log" data-tenant-ticket-log aria-live="polite"></div>
+
+                  <form class="msg-composer-pill" data-tenant-ticket-composer>
+                    <label for="tenant-ticket-reply" class="sr-only">Tulis balasan ke Caretaker</label>
+                    <input id="tenant-ticket-reply" type="text" placeholder="Tulis pesan atau jadwal teknisi ke Pak Joko..." data-tenant-ticket-input>
+                    <button type="submit" class="btn btn-solid-dark btn-sm shrink-0" id="tenant-ticket-send-btn">
+                      Kirim
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                  </form>
+
+                  <div class="portal-ticket-closed-bar" data-tenant-ticket-closed-bar hidden>
+                    <div class="min-w-0">
+                      <div class="portal-ticket-closed-title" data-tenant-ticket-closed-title>Tiket telah selesai &amp; ditutup</div>
+                      <div class="text-caption text-muted" data-tenant-ticket-closed-desc>Riwayat percakapan dan dokumentasi perbaikan tersimpan sebagai arsip.</div>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm shrink-0" data-tenant-ticket-reopen-btn data-lease-requires-active>
+                      Buka Ulang Tiket
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="portal-ticket-confirm-bar" data-tenant-ticket-confirm-bar hidden>
+                <div class="min-w-0">
+                  <div class="portal-ticket-confirm-title">Sudah dicek &amp; fasilitas kembali normal?</div>
+                  <div class="text-caption text-muted">Konfirmasi Anda akan menutup tiket dan menghentikan timer SLA.</div>
+                </div>
+                <button type="button" class="btn btn-solid-dark btn-sm shrink-0" id="tenant-ticket-confirm-btn" data-tenant-ticket-confirm-btn data-lease-requires-active>
+                  Konfirmasi Selesai
                 </button>
-              </form>
+              </div>
             </div>
           </article>
         </div>
@@ -2382,94 +2616,661 @@
     </div>
   </div>
 
-  <!-- Modal 3: Dokumen Ringkasan Kontrak Digital -->
+  <!-- Modal 3: Salinan Surat Perjanjian Sewa & Arsip Hasil Scan Bermeterai (Tenant View) -->
   <div id="modal-tenant-contract-doc" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-contract-doc-title" aria-hidden="true">
     <div class="modal-content is-lg">
       <div class="modal-header">
         <div>
-          <span class="badge badge-brand badge-sm">Dokumen Kontrak Digital</span>
-          <h2 id="modal-contract-doc-title" class="modal-title portal-modal-title">Perjanjian Sewa #KTR-CIL-2026-102</h2>
+          <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Berkas Scan Kontrak Bermeterai (PDF)</span>
+          <h2 id="modal-contract-doc-title" class="modal-title portal-modal-title">Kontrak #KTR-CIL-2026-102</h2>
+          <p class="modal-subtitle">Hasil pindai kontrak bertanda tangan basah &bull; Diunggah Pengelola 01 Feb 2026</p>
         </div>
         <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dokumen kontrak">
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="modal-body">
-        <div class="portal-receipt-sheet">
-          <p class="text-small portal-contract-summary">
-            Perjanjian sewa menyewa hunian kos antara <strong>Hendra Wijaya (Pemilik Cabang RumaKost Cilandak Executive)</strong> dan <strong>Rina Novita (Penghuni Kamar 102)</strong> berlaku 01 Feb 2026 hingga 31 Jan 2027 dengan tarif tetap Rp 1.850.000/bulan dan deposit garansi Rp 1.850.000.
+        <div class="contract-doc-tabs-bar">
+          <div class="btn-group is-compact" role="tablist" aria-label="Pilih mode tampilan kontrak">
+            <button type="button" class="btn-group-item active" id="tab-contract-scan" role="tab" aria-selected="true" aria-controls="panel-contract-scan" data-contract-doc-tab="scan">Pratinjau Scan PDF</button>
+            <button type="button" class="btn-group-item" id="tab-contract-summary" role="tab" aria-selected="false" aria-controls="panel-contract-summary" data-contract-doc-tab="summary">Ringkasan Pasal</button>
+          </div>
+          <span class="badge badge-brand badge-sm" id="modal-contract-status-badge">AKTIF</span>
+        </div>
+
+        <!-- Panel 1: Uploaded Scanned PDF Preview -->
+        <div id="panel-contract-scan" class="contract-doc-panel" role="tabpanel" aria-labelledby="tab-contract-scan" data-contract-doc-panel="scan">
+          <div class="contract-pdf-toolbar">
+            <div class="contract-pdf-file-meta">
+              <div class="icon-box icon-box-sm icon-box-brand" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="contract-pdf-filename tabular">KTR-CIL-2026-102_signed_scan.pdf</div>
+                <div class="contract-pdf-fileinfo tabular">PDF 1,4 MB &bull; Diunggah Budi Santoso (01 Feb 2026)</div>
+              </div>
+            </div>
+            <div class="btn-group is-compact" role="group" aria-label="Pilih halaman dokumen scan PDF">
+              <button type="button" class="btn-group-item active" data-contract-pdf-page="1" aria-pressed="true">Hal. 1</button>
+              <button type="button" class="btn-group-item" data-contract-pdf-page="2" aria-pressed="false">Hal. 2 (TTD &amp; Meterai)</button>
+            </div>
+          </div>
+
+          <div class="contract-pdf-stage">
+            <!-- Page 1: Parties & Core Clauses -->
+            <div class="contract-pdf-page" data-contract-pdf-sheet="1">
+              <div class="contract-pdf-doc-head">
+                <div>
+                  <div class="contract-pdf-doc-title">SURAT PERJANJIAN SEWA KAMAR KOST</div>
+                  <div class="contract-pdf-doc-no tabular">Nomor: 001/SP-SK/CIL/II/2026 &bull; Ref. #KTR-CIL-2026-102</div>
+                </div>
+                <span class="contract-pdf-stamp-badge">ARSIP SCAN SAH</span>
+              </div>
+
+              <p class="contract-pdf-para">
+                Pada hari ini, Minggu tanggal 01 Februari 2026 bertempat di Jakarta Selatan, kami yang bertanda tangan di bawah ini:
+              </p>
+              <div class="contract-pdf-party-list">
+                <div><strong>1. Hendra Wijaya</strong> (Pemilik RumaKost Cilandak Executive, Jl. Cilandak KKO No. 24, Jakarta Selatan) &mdash; selanjutnya disebut <strong>PIHAK PERTAMA</strong>.</div>
+                <div><strong>2. Rina Novita</strong> (NIK 3273 **** **** 0004, Kontak Darurat: Sri Wahyuni +62 812-8840-2190) &mdash; selanjutnya disebut <strong>PIHAK KEDUA</strong>.</div>
+              </div>
+
+              <div class="contract-pdf-clause-list">
+                <p><strong>Pasal 1 (Objek Sewa):</strong> Pihak Pertama menyewakan Kamar 102 (Standard Single, 12 m&sup2;) beserta AC Daikin 1 PK, kasur Queen, meja kerja, lemari 2 pintu, kamar mandi dalam + water heater, parkir M-04 (B 4821 SYZ), kunci #K-102A &amp; kartu RFID #884120.</p>
+                <p><strong>Pasal 2 (Jangka Waktu):</strong> Berlaku 12 bulan mulai 01 Feb 2026 s.d. 31 Jan 2027. Perpanjangan, pindah kamar, atau check-out diajukan paling lambat 14 hari sebelum masa sewa berakhir.</p>
+                <p><strong>Pasal 3 (Tarif &amp; Pembayaran):</strong> Sewa pokok Rp 1.850.000/bln + layanan rutin Rp 150.000/bln (Parkir M-04 &amp; Laundry). Listrik: <span id="pdf-contract-elec-clause">Sub-meter pascabayar berfoto Rp 1.700/kWh</span>. Jatuh tempo tanggal 5 (toleransi 3 hari, denda Rp 25.000/hari) ke BCA 5210-8842-19 a.n. Hendra Wijaya.</p>
+                <p><strong>Pasal 4 (Uang Jaminan / Deposit):</strong> Deposit Rp 1.850.000 dikembalikan maksimal H+7 hari kerja setelah check-out selesai sesuai perbandingan foto Before vs After Berita Acara Serah Terima.</p>
+              </div>
+              <div class="contract-pdf-page-foot tabular">
+                <span>RumaKost Cilandak Executive &bull; Salinan Scan Resmi</span>
+                <span>Halaman 1 dari 2</span>
+              </div>
+            </div>
+
+            <!-- Page 2: Remaining Clauses + Scanned Signatures & Meterai -->
+            <div class="contract-pdf-page" data-contract-pdf-sheet="2" hidden>
+              <div class="contract-pdf-doc-head">
+                <div>
+                  <div class="contract-pdf-doc-title">LANJUTAN PERJANJIAN &amp; PENGESAHAN BERMETERAI</div>
+                  <div class="contract-pdf-doc-no tabular">Nomor: 001/SP-SK/CIL/II/2026 &bull; Ref. #KTR-CIL-2026-102</div>
+                </div>
+                <span class="contract-pdf-stamp-badge">METERAI Rp 10.000</span>
+              </div>
+
+              <div class="contract-pdf-clause-list">
+                <p><strong>Pasal 5 (Hak &amp; Kewajiban):</strong> Pihak Pertama menjamin kamar layak huni, Wi-Fi aktif selama kontrak, &amp; penanganan komplain sesuai SLA. Pihak Kedua menjaga kebersihan, keutuhan aset, &amp; mengembalikan kunci/RFID saat check-out.</p>
+                <p><strong>Pasal 6 (Tata Tertib &amp; Tamu):</strong> Jam tenang 22.00&ndash;06.00 WIB. Tamu menginap wajib didaftarkan (kuota gratis 2 mlm/bln, ekstra Rp 50.000/mlm; &gt;3 mlm berturut-turut wajib izin Manajer Cabang). Dilarang membawa miras, narkotika, kompor gas pribadi, atau sublease.</p>
+                <p><strong>Pasal 7 (Skip-Out &amp; Perselisihan):</strong> Pengakhiran sepihak/kabur menghanguskan sewa berjalan dan tunggakan diperhitungkan dari deposit. Perselisihan diselesaikan secara musyawarah atau melalui Pengadilan Negeri Jakarta Selatan.</p>
+              </div>
+
+              <p class="contract-pdf-para tabular">
+                Jakarta Selatan, 01 Februari 2026 &mdash; Ditandatangani rangkap dua asli bermeterai cukup oleh kedua belah pihak:
+              </p>
+
+              <div class="portal-contract-sign-grid">
+                <div class="portal-receipt-meta-card portal-contract-sign-card">
+                  <span class="portal-receipt-section-label">Pihak Pertama (Pemilik Kost)</span>
+                  <div class="portal-contract-signed-preview" aria-hidden="true">
+                    <svg class="portal-contract-sig-svg" viewBox="0 0 180 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 31C22 14 29 8 31 28C32 36 42 12 49 16C54 19 46 31 55 29C66 26 76 17 88 21C94 23 91 30 98 28C110 25 129 19 164 23" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="portal-receipt-party-name">Hendra Wijaya</div>
+                  <div class="portal-receipt-party-sub">Pemilik RumaKost Cilandak Executive</div>
+                </div>
+                <div class="portal-receipt-meta-card portal-contract-sign-card">
+                  <span class="portal-receipt-section-label">Pihak Kedua (Penyewa Kost)</span>
+                  <div class="portal-contract-signed-preview" aria-hidden="true">
+                    <span class="portal-contract-meterai-applied">Meterai<br>Rp 10.000</span>
+                    <svg class="portal-contract-sig-svg" viewBox="0 0 180 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M14 29C19 16 28 9 34 21C38 29 31 35 28 31C25 27 44 17 58 21C67 23 64 31 73 28C85 24 98 18 112 24C122 28 139 20 165 22" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="portal-receipt-party-name">Rina Novita</div>
+                  <div class="portal-receipt-party-sub tabular">Kamar 102 &bull; NIK 3273 **** **** 0004</div>
+                </div>
+              </div>
+
+              <div class="contract-pdf-page-foot tabular">
+                <span>Arsip Scan Terverifikasi &bull; RK-KTR-20260201-102C</span>
+                <span>Halaman 2 dari 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Mobile-Friendly Structured Summary -->
+        <div id="panel-contract-summary" class="contract-doc-panel" role="tabpanel" aria-labelledby="tab-contract-summary" data-contract-doc-panel="summary" hidden>
+          <div class="portal-receipt-sheet is-formal">
+            <div class="portal-receipt-head">
+              <div class="portal-receipt-brand-lockup">
+                <img class="portal-receipt-logo" src="../../../assets/logo/favicon.svg" width="40" height="40" alt="Logo RumaKost">
+                <div class="min-w-0">
+                  <div class="portal-receipt-brand">
+                    <span class="portal-receipt-wordmark">Ruma<span>Kost</span></span>
+                    <span class="portal-receipt-branch">Cilandak Executive</span>
+                  </div>
+                  <div class="portal-receipt-address">Jl. Cilandak KKO No. 24, Jakarta Selatan &bull; Pemilik: Hendra Wijaya</div>
+                  <div class="portal-receipt-contact tabular">WA: +62 812-3456-7890 &bull; cilandak@rumakost.id</div>
+                </div>
+              </div>
+              <div class="portal-receipt-head-right">
+                <span class="portal-receipt-doc-kicker">Ringkasan Kontrak</span>
+                <div class="portal-receipt-doc-meta">
+                  <span class="portal-receipt-doc-no tabular">#KTR-CIL-2026-102</span>
+                </div>
+              </div>
+            </div>
+
+          <p class="portal-contract-preamble">
+            Pada hari ini, <strong>Minggu, 01 Februari 2026</strong> di Jakarta Selatan, para pihak di bawah ini sepakat mengikatkan diri dalam <strong>Surat Perjanjian Sewa Kamar Kost</strong>:
           </p>
-          <div class="card-kv-rows">
-            <div class="card-kv-row">
-              <span class="card-kv-label">Pasal Pembayaran &amp; Listrik</span>
-              <span class="card-kv-val">Sub-meter pascabayar berfoto Rp 1.700/kWh</span>
+
+          <div class="portal-receipt-meta-grid">
+            <div class="portal-receipt-meta-card">
+              <span class="portal-receipt-section-label">Pihak Pertama (Pemilik / Pengelola)</span>
+              <div class="portal-receipt-party-name">Hendra Wijaya</div>
+              <div class="portal-receipt-party-sub">Pemilik RumaKost Cilandak Executive</div>
+              <div class="portal-receipt-party-sub">Jl. Cilandak KKO No. 24, Jakarta Selatan</div>
+              <div class="portal-receipt-party-sub tabular">Telp/WA: +62 811-9001-2424</div>
             </div>
-            <div class="card-kv-row">
-              <span class="card-kv-label">Pasal Deposit &amp; Handover</span>
-              <span class="card-kv-val">Berdasarkan berita acara check-in terkunci #K-102A</span>
+            <div class="portal-receipt-meta-card">
+              <span class="portal-receipt-section-label">Pihak Kedua (Penyewa / Penghuni)</span>
+              <div class="portal-receipt-party-name">Rina Novita</div>
+              <div class="portal-receipt-party-sub tabular">NIK e-KTP: 3273 **** **** 0004</div>
+              <div class="portal-receipt-party-sub tabular">Unit: Kamar 102 &bull; Standard Single (Tunggal)</div>
+              <div class="portal-receipt-party-sub tabular">Kontak Darurat: Sri Wahyuni (+62 812-8840-2190)</div>
             </div>
-            <div class="card-kv-row">
-              <span class="card-kv-label">Status Penandatanganan</span>
-              <span class="card-kv-val"><span class="badge badge-brand badge-sm">Disetujui Digital • 01 Feb 2026</span></span>
+          </div>
+
+          <div class="portal-receipt-items-card">
+            <div class="portal-receipt-section-label">Ringkasan Nilai &amp; Jangka Waktu Sewa</div>
+            <div class="card-kv-rows">
+              <div class="card-kv-row">
+                <span class="card-kv-label">Jangka Waktu Sewa (12 Bulan)</span>
+                <span class="card-kv-val tabular">01 Feb 2026 &ndash; 31 Jan 2027</span>
+              </div>
+              <div class="card-kv-row">
+                <span class="card-kv-label">Sewa Pokok Kamar 102 (12 m&sup2;)</span>
+                <span class="card-kv-val tabular">Rp 1.850.000 / bulan</span>
+              </div>
+              <div class="card-kv-row">
+                <span class="card-kv-label">Layanan Rutin (Parkir M-04 + Laundry)</span>
+                <span class="card-kv-val tabular">Rp 150.000 / bulan</span>
+              </div>
+              <div class="card-kv-row">
+                <span class="card-kv-label">Uang Jaminan (Deposit 1&times; Sewa)</span>
+                <span class="card-kv-val tabular">Rp 1.850.000 (Tersimpan)</span>
+              </div>
+            </div>
+            <div class="portal-receipt-terbilang">
+              <span class="portal-receipt-terbilang-label">Terbilang Tarif Sewa &amp; Deposit</span>
+              <span class="portal-receipt-terbilang-val">Satu juta delapan ratus lima puluh ribu rupiah per bulan</span>
+            </div>
+          </div>
+
+          <div class="portal-receipt-items-card">
+            <div class="portal-receipt-section-label">Pasal-Pasal Perjanjian Sewa Kamar Kost</div>
+            <ol class="portal-contract-clauses">
+              <li>
+                <strong>Pasal 1 &mdash; Objek Sewa &amp; Inventaris:</strong> Pihak Pertama menyewakan 1 (satu) unit <strong>Kamar 102 (Standard Single, 12 m&sup2;)</strong> beserta AC Daikin 1 PK, kasur Queen, meja kerja &amp; kursi, lemari 2 pintu, kamar mandi dalam + water heater, akses <strong>Slot Parkir M-04 (B 4821 SYZ)</strong>, serta kunci <strong>#K-102A</strong> &amp; kartu <strong>RFID #884120</strong> sesuai Berita Acara Serah Terima Awal.
+              </li>
+              <li>
+                <strong>Pasal 2 &mdash; Jangka Waktu &amp; Perpanjangan:</strong> Sewa berlaku 12 bulan (01 Feb 2026&ndash;31 Jan 2027). Pengajuan perpanjangan, pindah kamar, atau jadwal check-out disampaikan paling lambat <strong>14 hari</strong> sebelum masa sewa berakhir.
+              </li>
+              <li>
+                <strong>Pasal 3 &mdash; Pembayaran, Listrik &amp; Denda:</strong> Tagihan jatuh tempo setiap tanggal <strong>5</strong> (toleransi <strong>3 hari</strong>, denda <strong>Rp 25.000/hari</strong> setelahnya). Skema listrik kamar: <strong id="modal-contract-elec-clause">Sub-meter pascabayar berfoto Rp 1.700/kWh</strong>. Pembayaran hanya sah ke rekening resmi <strong>BCA 5210-8842-19 a.n. Hendra Wijaya</strong>, QRIS resmi cabang, atau loket keuangan resmi.
+              </li>
+              <li>
+                <strong>Pasal 4 &mdash; Uang Jaminan (Deposit):</strong> Deposit Rp 1.850.000 tidak dapat menggantikan sewa bulanan dan dikembalikan maksimal <strong>H+7 hari kerja</strong> pasca check-out tanpa bunga setelah dipotong tunggakan atau biaya kerusakan yang terbukti melalui perbandingan foto <em>Before vs After</em> Berita Acara Serah Terima.
+              </li>
+              <li>
+                <strong>Pasal 5 &mdash; Hak &amp; Kewajiban:</strong> Pihak Pertama menjamin kamar layak huni, keamanan umum, akses Wi-Fi aktif selama masa kontrak, dan penanganan keluhan sesuai SLA. Pihak Kedua wajib membayar tepat waktu, menjaga kebersihan &amp; keutuhan aset, serta mengembalikan kunci/kartu akses saat berakhirnya sewa.
+              </li>
+              <li>
+                <strong>Pasal 6 &mdash; Tata Tertib &amp; Tamu Menginap:</strong> Jam tenang pukul <strong>22.00&ndash;06.00 WIB</strong>. Tamu menginap wajib didaftarkan (kuota gratis <strong>2 malam/bulan</strong>, selebihnya <strong>Rp 50.000/malam</strong>; menginap &gt;3 malam berturut-turut wajib persetujuan Manajer Cabang). Dilarang membawa narkotika, miras, senjata tajam, hewan peliharaan tanpa izin, kompor gas pribadi, atau mengalihkan hak sewa ke pihak lain.
+              </li>
+              <li>
+                <strong>Pasal 7 &mdash; Pengakhiran Lebih Awal &amp; Perselisihan:</strong> Pengakhiran sepihak oleh penyewa atau meninggalkan kamar tanpa konfirmasi (<em>skip-out</em>) menyebabkan sewa berjalan hangus dan tunggakan diperhitungkan dari deposit. Perselisihan diselesaikan secara musyawarah untuk mufakat atau melalui Pengadilan Negeri Jakarta Selatan.
+              </li>
+            </ol>
+          </div>
+
+          <div class="portal-contract-sign-grid">
+            <div class="portal-receipt-meta-card portal-contract-sign-card">
+              <span class="portal-receipt-section-label">Pihak Pertama (Pemilik Kost)</span>
+              <div class="portal-contract-sign-stamp">Ditandatangani Basah &bull; 01 Feb 2026</div>
+              <div class="portal-contract-signed-preview" aria-hidden="true">
+                <svg class="portal-contract-sig-svg" viewBox="0 0 180 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 31C22 14 29 8 31 28C32 36 42 12 49 16C54 19 46 31 55 29C66 26 76 17 88 21C94 23 91 30 98 28C110 25 129 19 164 23" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="portal-receipt-party-name">Hendra Wijaya</div>
+              <div class="portal-receipt-party-sub">Pemilik RumaKost Cilandak Executive</div>
+            </div>
+            <div class="portal-receipt-meta-card portal-contract-sign-card">
+              <span class="portal-receipt-section-label">Pihak Kedua (Penyewa Kost)</span>
+              <div class="portal-contract-sign-stamp">Ditandatangani + Meterai Rp 10.000</div>
+              <div class="portal-contract-signed-preview" aria-hidden="true">
+                <span class="portal-contract-meterai-applied">Meterai<br>Rp 10.000</span>
+                <svg class="portal-contract-sig-svg" viewBox="0 0 180 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14 29C19 16 28 9 34 21C38 29 31 35 28 31C25 27 44 17 58 21C67 23 64 31 73 28C85 24 98 18 112 24C122 28 139 20 165 22" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="portal-receipt-party-name">Rina Novita</div>
+              <div class="portal-receipt-party-sub tabular">Kamar 102 &bull; NIK 3273 **** **** 0004</div>
+            </div>
+          </div>
+
+          <div class="portal-receipt-qr-row">
+            <div class="min-w-0">
+              <div class="portal-receipt-verify-title">Verifikasi Keaslian Salinan Kontrak</div>
+              <p class="text-caption text-muted mt-1 tabular">Diarsipkan oleh Budi Santoso (Manajer Cabang) &bull; 01 Feb 2026</p>
+              <p class="text-caption text-muted tabular">Kode Validasi Kontrak: RK-KTR-20260201-102C</p>
+              <p class="portal-receipt-verify-url tabular">Verifikasi: rumakost.id/verify/RK-KTR-20260201-102C</p>
+              <p class="portal-receipt-legal-note">Salinan digital ini berasal dari dokumen fisik Surat Perjanjian Sewa bertanda tangan basah dan bermeterai Rp 10.000 yang tersimpan di arsip resmi cabang (UU No. 10/2020).</p>
+            </div>
+              <div class="portal-qr-box is-receipt-qr">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="Kode QR verifikasi keaslian kontrak sewa">
+                  <rect width="21" height="21" fill="#FFFFFF"/>
+                  <path fill="#0F172A" d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zM14 0h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3z"/>
+                  <path fill="#0F172A" d="M8 1h1v2H8zm2 0h2v1h-2zm1 2h2v1h-2zM8 4h2v2H8zm3 1h2v1h-2zM1 8h2v1H1zm3 0h2v2H4zm-3 2h2v1H1zm4 1h2v1H5zm9-3h2v1h-2zm3 0h3v1h-3zm-2 2h2v2h-2zm3 1h2v1h-2zm-4 2h2v1h-2zm-5 1h2v2H8zm3 0h2v1h-2zm-2 3h1v2H9zm2 0h2v2h-2zm3-1h2v1h-2zm3 1h2v2h-2zm-2 2h2v1h-2z"/>
+                  <rect x="8" y="8" width="5" height="5" rx="1" fill="#FFFFFF"/>
+                  <rect x="9" y="9" width="3" height="3" rx="0.6" fill="#EA580C"/>
+                </svg>
+              </div>
             </div>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-modal-close>Tutup</button>
-        <button type="button" class="btn btn-primary" id="tenant-contract-print-btn">Cetak Dokumen Kontrak</button>
+        <button type="button" class="btn btn-ghost portal-receipt-close-btn" data-modal-close>Tutup</button>
+        <button type="button" class="btn btn-secondary" data-copy-text="RK-KTR-20260201-102C" data-copy-toast="Kode validasi kontrak RK-KTR-20260201-102C berhasil disalin." data-copied-label="Kode Tersalin">Salin Kode</button>
+        <button type="button" class="btn btn-primary" id="tenant-contract-print-btn">Cetak / Simpan Salinan PDF</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal 4: Ajukan Perpanjangan / Check-Out -->
+  <!-- Modal 4: Ajukan Perpanjangan, Pindah Kamar, atau Jadwal Check-Out -->
   <div id="modal-tenant-renewal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-renewal-title" aria-hidden="true">
-    <div class="modal-content">
+    <div class="modal-content is-lg">
       <div class="modal-header">
         <div>
           <h2 id="modal-renewal-title" class="modal-title">Perpanjangan atau Jadwal Check-Out</h2>
-          <p class="modal-subtitle">Permintaan diteruskan ke Manajer Cabang Cilandak</p>
+          <p class="modal-subtitle tabular">Kontrak #KTR-CIL-2026-102 &bull; Kamar 102 Standard AC (Rp 1.850.000/bln) &bull; Berakhir 31 Jan 2027</p>
         </div>
         <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog perpanjangan sewa">
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <form id="tenant-renewal-form" data-validate data-success-toast="Pengajuan rencana sewa dikirim ke Manajer Cabang Cilandak." data-success-tone="brand" novalidate>
+      <form id="tenant-renewal-form" data-validate data-success-toast="Pengajuan perpanjangan 12 bulan dikirim ke Manajer Cabang Cilandak." data-success-tone="brand" novalidate>
         <div class="modal-body">
+          <input type="hidden" name="renewal_action" id="renewal-action-value" value="extend-12">
+
           <div class="input-wrapper">
-            <label for="renewal-action-trigger">Pilihan Rencana Sewa <span class="required" aria-hidden="true">*</span></label>
-            <div class="custom-select-wrapper has-value" id="renewal-action-wrap">
-              <div id="renewal-action-trigger" class="pill-input-box select-trigger has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="renewal-action-listbox" aria-required="true">
-                <input id="renewal-action-display" class="select-display" type="text" readonly tabindex="-1" aria-hidden="true" value="Perpanjang 12 Bulan (Tarif Tetap)">
-                <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-              </div>
-              <input type="hidden" name="renewal_action" class="select-value" value="extend-12" required>
-              <div id="renewal-action-listbox" class="select-popover" role="listbox" aria-label="Pilih rencana sewa">
-                <div class="select-option is-selected" data-value="extend-12" role="option" aria-selected="true">
-                  <span class="option-title">Perpanjang 12 Bulan (Tarif Tetap)</span>
-                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                </div>
-                <div class="select-option" data-value="extend-6" role="option" aria-selected="false">
-                  <span class="option-title">Perpanjang 6 Bulan</span>
-                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                </div>
-                <div class="select-option" data-value="checkout" role="option" aria-selected="false">
-                  <span class="option-title">Jadwalkan Check-Out &amp; Pengembalian Deposit</span>
-                  <svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                </div>
-              </div>
+            <span class="renewal-section-label">Pilihan Rencana Sewa <span class="required" aria-hidden="true">*</span></span>
+            <div class="renewal-mode-tabs" role="radiogroup" aria-label="Pilihan rencana sewa">
+              <button type="button" class="renewal-mode-btn is-active" data-renewal-mode="extend" role="radio" aria-checked="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><path d="m9 14 2 2 4-4"/></svg>
+                <span>Perpanjang Sewa</span>
+              </button>
+              <button type="button" class="renewal-mode-btn" data-renewal-mode="transfer" role="radio" aria-checked="false">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+                <span>Pindah Kamar</span>
+              </button>
+              <button type="button" class="renewal-mode-btn" data-renewal-mode="checkout" role="radio" aria-checked="false">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Jadwal Check-Out</span>
+              </button>
             </div>
           </div>
 
-          <div class="input-wrapper mb-0">
+          <!-- Conditional Panel A: Perpanjang Sewa (12 / 6 Bulan) -->
+          <div class="renewal-panel" data-renewal-panel="extend">
+            <div class="input-wrapper">
+              <span class="renewal-section-label">Durasi Perpanjangan <span class="required" aria-hidden="true">*</span></span>
+              <div class="renewal-choice-grid" role="radiogroup" aria-label="Durasi perpanjangan sewa">
+                <button type="button" class="renewal-choice-card is-selected" data-extend-term="extend-12" role="radio" aria-checked="true">
+                  <div class="renewal-choice-top">
+                    <span class="renewal-choice-title">12 Bulan</span>
+                    <span class="badge badge-brand badge-sm">Tarif Tetap</span>
+                  </div>
+                  <div class="renewal-choice-sub tabular">01 Feb 2027 &ndash; 31 Jan 2028</div>
+                  <div class="renewal-choice-price tabular">Rp 1.850.000/bln</div>
+                </button>
+                <button type="button" class="renewal-choice-card" data-extend-term="extend-6" role="radio" aria-checked="false">
+                  <div class="renewal-choice-top">
+                    <span class="renewal-choice-title">6 Bulan</span>
+                    <span class="badge badge-neutral badge-sm">Fleksibel</span>
+                  </div>
+                  <div class="renewal-choice-sub tabular">01 Feb 2027 &ndash; 31 Jul 2027</div>
+                  <div class="renewal-choice-price tabular">Rp 1.850.000/bln</div>
+                </button>
+              </div>
+            </div>
+
+            <label class="custom-checkbox renewal-addon-check" for="renewal-keep-addons">
+              <input type="checkbox" id="renewal-keep-addons" name="renewal_keep_addons" checked>
+              <span class="checkbox-box" aria-hidden="true"></span>
+              <span class="text-caption">Lanjutkan layanan rutin aktif (Parkir Slot M-04 &amp; Paket Laundry Reguler &bull; +Rp 150.000/bln)</span>
+            </label>
+
+            <div class="portal-surcharge-preview">
+              <div class="min-w-0">
+                <div class="portal-preview-title tabular" id="renewal-extend-title">Estimasi Tagihan/Bln: Rp 2.000.000 &bull; 12 Bulan</div>
+                <div class="text-caption text-muted tabular" id="renewal-extend-desc">Sewa pokok Rp 1.850.000 + layanan rutin Rp 150.000 &bull; Deposit Rp 1.850.000 tetap tersimpan.</div>
+              </div>
+              <span class="badge badge-brand badge-sm" id="renewal-extend-badge">Tarif Tetap</span>
+            </div>
+
+            <div class="input-wrapper">
+              <label class="custom-checkbox renewal-addon-check" for="renewal-extend-agree">
+                <input type="checkbox" id="renewal-extend-agree" name="renewal_extend_agree" required data-error-msg="Centang persetujuan ketentuan perpanjangan terlebih dahulu.">
+                <span class="checkbox-box" aria-hidden="true"></span>
+                <span class="text-caption">Saya menyetujui perpanjangan sewa mengikuti ketentuan kontrak &amp; tata tertib cabang Cilandak yang berlaku.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Conditional Panel B: Pindah Kamar (Room Transfer + Pilih Unit Kosong) -->
+          <div class="renewal-panel" data-renewal-panel="transfer" hidden>
+            <input type="hidden" name="renewal_target_room" id="renewal-target-room-value" value="204" disabled>
+
+            <div class="input-wrapper">
+              <div class="renewal-room-label-row">
+                <span class="renewal-section-label mb-0">Pilih Unit Kamar Tersedia <span class="required" aria-hidden="true">*</span></span>
+                <span class="text-caption text-muted tabular" id="renewal-room-count">8 unit tersedia</span>
+              </div>
+
+              <div class="renewal-room-toolbar">
+                <div class="pill-input-box is-search renewal-room-search-box">
+                  <span class="search-leading-icon" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  </span>
+                  <label for="renewal-room-search" class="sr-only">Cari nomor kamar, lantai, atau tipe</label>
+                  <input id="renewal-room-search" type="search" placeholder="Cari kamar, lantai, atau tipe..." disabled>
+                  <button type="button" class="input-icon-btn" aria-label="Bersihkan pencarian kamar" hidden data-search-clear="renewal-room-search">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+                <div class="btn-group renewal-floor-tabs" role="tablist" aria-label="Filter lantai unit tersedia">
+                  <button type="button" class="btn-group-item active" role="tab" aria-selected="true" data-renewal-floor="all">Semua</button>
+                  <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-renewal-floor="1">Lt. 1</button>
+                  <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-renewal-floor="2">Lt. 2</button>
+                  <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-renewal-floor="3">Lt. 3</button>
+                </div>
+              </div>
+
+              <div class="renewal-room-scroll" role="radiogroup" aria-label="Daftar unit kamar tersedia untuk pindah kamar">
+                <div class="renewal-choice-grid is-room-list" id="renewal-room-grid">
+                  <button type="button" class="renewal-choice-card is-compact" data-transfer-room="105" data-floor="1" data-search="kamar 105 lt 1 lantai 1 standard ac 1850000" role="radio" aria-checked="false">
+                    <div class="renewal-choice-top">
+                      <span class="renewal-choice-title">Kamar 105</span>
+                      <span class="badge badge-neutral badge-sm tabular">Tarif Sama</span>
+                    </div>
+                    <div class="renewal-choice-sub">Lt. 1 &bull; Standard AC</div>
+                    <div class="renewal-choice-price tabular">Rp 1.850.000/bln</div>
+                  </button>
+                  <button type="button" class="renewal-choice-card is-compact" data-transfer-room="109" data-floor="1" data-search="kamar 109 lt 1 lantai 1 standard ac taman 1950000" role="radio" aria-checked="false">
+                    <div class="renewal-choice-top">
+                      <span class="renewal-choice-title">Kamar 109</span>
+                      <span class="badge badge-neutral badge-sm tabular">+Rp 100rb/bln</span>
+                    </div>
+                    <div class="renewal-choice-sub">Lt. 1 &bull; Standard AC Taman</div>
+                    <div class="renewal-choice-price tabular">Rp 1.950.000/bln</div>
+                  </button>
+                  <button type="button" class="renewal-choice-card is-compact is-selected" data-transfer-room="204" data-floor="2" data-search="kamar 204 lt 2 lantai 2 deluxe balkon 2350000" role="radio" aria-checked="true">
+                    <div class="renewal-choice-top">
+                      <span class="renewal-choice-title">Kamar 204</span>
+                      <span class="badge badge-brand badge-sm tabular">+Rp 500rb/bln</span>
+                    </div>
+                    <div class="renewal-choice-sub">Lt. 2 &bull; Deluxe Balkon</div>
+                    <div class="renewal-choice-price tabular">Rp 2.350.000/bln</div>
+                  </button>
+                  <button type="button" class="renewal-choice-card is-compact" data-transfer-room="206" data-floor="2" data-search="kamar 206 lt 2 lantai 2 deluxe balkon 2350000" role="radio" aria-checked="false">
+                    <div class="renewal-choice-top">
+                      <span class="renewal-choice-title">Kamar 206</span>
+                      <span class="badge badge-neutral badge-sm tabular">+Rp 500rb/bln</span>
+                    </div>
+                    <div class="renewal-choice-sub">Lt. 2 &bull; Deluxe Balkon</div>
+                    <div class="renewal-choice-price tabular">Rp 2.350.000/bln</div>
+                  </button>
+                  <button type="button" class="renewal-choice-card is-compact" data-transfer-room="208" data-floor="2" data-search="kamar 208 lt 2 lantai 2 deluxe corner 2500000" role="radio" aria-checked="false">
+                    <div class="renewal-choice-top">
+                      <span class="renewal-choice-title">Kamar 208</span>
+                      <span class="badge badge-neutral badge-sm tabular">+Rp 650rb/bln</span>
+                    </div>
+                    <div class="renewal-choice-sub">Lt. 2 &bull; Deluxe Corner</div>
+                    <div class="renewal-choice-price tabular">Rp 2.500.000/bln</div>
+                  </button>
+                  <button type="button" class="renewal-choice-card is-compact" data-transfer-room="212" data-floor="2" data-search="kamar 212 lt 2 lantai 2 standard ac 1900000" role="radio" aria-checked="false">
+                    <div class="renewal-choice-top">
+                      <span class="renewal-choice-title">Kamar 212</span>
+                      <span class="badge badge-neutral badge-sm tabular">+Rp 50rb/bln</span>
+                    </div>
+                    <div class="renewal-choice-sub">Lt. 2 &bull; Standard AC</div>
+                    <div class="renewal-choice-price tabular">Rp 1.900.000/bln</div>
+                  </button>
+                  <button type="button" class="renewal-choice-card is-compact" data-transfer-room="301" data-floor="3" data-search="kamar 301 lt 3 lantai 3 suite co-tenant 2900000" role="radio" aria-checked="false">
+                    <div class="renewal-choice-top">
+                      <span class="renewal-choice-title">Kamar 301</span>
+                      <span class="badge badge-neutral badge-sm tabular">+Rp 1,05 Jt/bln</span>
+                    </div>
+                    <div class="renewal-choice-sub">Lt. 3 &bull; Suite Co-Tenant</div>
+                    <div class="renewal-choice-price tabular">Rp 2.900.000/bln</div>
+                  </button>
+                  <button type="button" class="renewal-choice-card is-compact" data-transfer-room="304" data-floor="3" data-search="kamar 304 lt 3 lantai 3 deluxe corner 2550000" role="radio" aria-checked="false">
+                    <div class="renewal-choice-top">
+                      <span class="renewal-choice-title">Kamar 304</span>
+                      <span class="badge badge-neutral badge-sm tabular">+Rp 700rb/bln</span>
+                    </div>
+                    <div class="renewal-choice-sub">Lt. 3 &bull; Deluxe Corner</div>
+                    <div class="renewal-choice-price tabular">Rp 2.550.000/bln</div>
+                  </button>
+                </div>
+                <div class="renewal-room-empty" id="renewal-room-empty" hidden>
+                  Tidak ada unit tersedia yang cocok dengan pencarian Anda. Ubah kata kunci atau pilih <strong>Biarkan Pengelola Pilihkan Unit</strong> di bawah.
+                </div>
+              </div>
+
+              <button type="button" class="renewal-choice-card is-fallback" data-transfer-room="auto" role="radio" aria-checked="false">
+                <div class="min-w-0">
+                  <div class="renewal-choice-title">Biarkan Pengelola Pilihkan Unit</div>
+                  <div class="renewal-choice-sub">Pilih opsi ini bila fleksibel atau ingin unit terdekat sesuai alasan pindah Anda</div>
+                </div>
+                <span class="badge badge-neutral badge-sm">Fleksibel</span>
+              </button>
+            </div>
+
+            <div class="portal-split-grid is-compact">
+              <div class="input-wrapper">
+                <label for="renewal-transfer-reason-trigger">Alasan Pindah Kamar</label>
+                <div class="custom-select-wrapper has-value" id="renewal-transfer-reason-wrap">
+                  <div id="renewal-transfer-reason-trigger" class="pill-input-box select-trigger has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="renewal-transfer-reason-listbox">
+                    <input id="renewal-transfer-reason-display" class="select-display" type="text" readonly tabindex="-1" aria-hidden="true" value="Upgrade Fasilitas / Ukuran">
+                    <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                  <input type="hidden" name="renewal_transfer_reason" class="select-value" value="upgrade" disabled>
+                  <div id="renewal-transfer-reason-listbox" class="select-popover" role="listbox" aria-label="Pilih alasan pindah kamar">
+                    <div class="select-option is-selected" data-value="upgrade" role="option" aria-selected="true"><span class="option-title">Upgrade Fasilitas / Ukuran</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="select-option" data-value="downgrade" role="option" aria-selected="false"><span class="option-title">Downgrade / Efisiensi Biaya</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="select-option" data-value="quiet" role="option" aria-selected="false"><span class="option-title">Cari Suasana Lebih Tenang</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="select-option" data-value="technical" role="option" aria-selected="false"><span class="option-title">Kendala Teknis Kamar</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="input-wrapper">
+                <label id="lbl-renewal-transfer-date" for="renewal-transfer-date-trigger">Tanggal Rencana Pindah <span class="required" aria-hidden="true">*</span></label>
+                <div class="datepicker-container" id="renewal-transfer-datepicker">
+                  <div id="renewal-transfer-date-trigger" class="pill-input-box datepicker-trigger" tabindex="0" role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-controls="renewal-transfer-date-popover" aria-required="true" aria-labelledby="lbl-renewal-transfer-date renewal-transfer-date-sr">
+                    <span id="renewal-transfer-date-sr" class="sr-only datepicker-sr-value"></span>
+                    <input id="renewal-transfer-date-display" class="datepicker-display tabular is-interactive-cursor" type="text" placeholder="Pilih tanggal..." value="Jumat, 1 Jan 2027" readonly tabindex="-1" aria-hidden="true">
+                    <input id="renewal-transfer-date-value" class="datepicker-value" type="hidden" value="2027-01-01" required disabled data-error-msg="Tanggal rencana pindah kamar wajib dipilih.">
+                    <span class="datepicker-trigger-icon" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </span>
+                  </div>
+                  <div id="renewal-transfer-date-popover" class="datepicker-popover" role="dialog" aria-modal="false" aria-label="Kalender rencana pindah kamar">
+                    <div class="datepicker-header">
+                      <span class="datepicker-title tabular">Januari 2027</span>
+                      <div class="datepicker-nav-buttons">
+                        <button type="button" class="datepicker-nav-btn prev-month" aria-label="Bulan sebelumnya"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+                        <button type="button" class="datepicker-nav-btn next-month" aria-label="Bulan berikutnya"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+                      </div>
+                    </div>
+                    <div class="datepicker-weekdays"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
+                    <div class="datepicker-days"></div>
+                    <div class="datepicker-footer">
+                      <button type="button" class="datepicker-today-btn">Hari Ini</button>
+                      <button type="button" class="datepicker-clear-btn">Reset</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="portal-surcharge-preview is-neutral">
+              <div class="min-w-0">
+                <div class="portal-preview-title tabular" id="renewal-transfer-title">Kamar 204 (Deluxe Balkon) &bull; Selisih +Rp 500.000/bln</div>
+                <div class="text-caption text-muted tabular" id="renewal-transfer-desc">Sewa dari Rp 1.850.000 menjadi Rp 2.350.000/bln &bull; Deposit Rp 1.850.000 otomatis dialihkan ke unit baru tanpa refund ulang.</div>
+              </div>
+              <span class="badge badge-neutral badge-sm tabular" id="renewal-transfer-badge">Pro-Rata</span>
+            </div>
+          </div>
+
+          <!-- Conditional Panel C: Jadwal Check-Out, Inspeksi & Refund Deposit -->
+          <div class="renewal-panel" data-renewal-panel="checkout" hidden>
+            <div class="portal-split-grid is-compact">
+              <div class="input-wrapper">
+                <label id="lbl-renewal-checkout-date" for="renewal-checkout-date-trigger">Tanggal Check-Out <span class="required" aria-hidden="true">*</span></label>
+                <div class="datepicker-container" id="renewal-checkout-datepicker">
+                  <div id="renewal-checkout-date-trigger" class="pill-input-box datepicker-trigger" tabindex="0" role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-controls="renewal-checkout-date-popover" aria-required="true" aria-labelledby="lbl-renewal-checkout-date renewal-checkout-date-sr">
+                    <span id="renewal-checkout-date-sr" class="sr-only datepicker-sr-value"></span>
+                    <input id="renewal-checkout-date-display" class="datepicker-display tabular is-interactive-cursor" type="text" placeholder="Pilih tanggal..." value="Minggu, 31 Jan 2027" readonly tabindex="-1" aria-hidden="true">
+                    <input id="renewal-checkout-date-value" class="datepicker-value" type="hidden" value="2027-01-31" required disabled data-error-msg="Tanggal check-out wajib dipilih.">
+                    <span class="datepicker-trigger-icon" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </span>
+                  </div>
+                  <div id="renewal-checkout-date-popover" class="datepicker-popover" role="dialog" aria-modal="false" aria-label="Kalender tanggal check-out">
+                    <div class="datepicker-header">
+                      <span class="datepicker-title tabular">Januari 2027</span>
+                      <div class="datepicker-nav-buttons">
+                        <button type="button" class="datepicker-nav-btn prev-month" aria-label="Bulan sebelumnya"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+                        <button type="button" class="datepicker-nav-btn next-month" aria-label="Bulan berikutnya"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+                      </div>
+                    </div>
+                    <div class="datepicker-weekdays"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
+                    <div class="datepicker-days"></div>
+                    <div class="datepicker-footer">
+                      <button type="button" class="datepicker-today-btn">Hari Ini</button>
+                      <button type="button" class="datepicker-clear-btn">Reset</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="input-wrapper">
+                <label for="renewal-inspect-slot-trigger">Metode &amp; Sesi Inspeksi <span class="required" aria-hidden="true">*</span></label>
+                <div class="custom-select-wrapper has-value" id="renewal-inspect-slot-wrap">
+                  <div id="renewal-inspect-slot-trigger" class="pill-input-box select-trigger has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="renewal-inspect-slot-listbox" aria-required="true">
+                    <input id="renewal-inspect-slot-display" class="select-display" type="text" readonly tabindex="-1" aria-hidden="true" value="Hadir Bersama &bull; Pagi (09.00&ndash;11.00)">
+                    <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                  <input type="hidden" name="renewal_inspect_slot" class="select-value" value="hadir-pagi" required disabled>
+                  <div id="renewal-inspect-slot-listbox" class="select-popover" role="listbox" aria-label="Pilih metode dan sesi inspeksi">
+                    <div class="select-option is-selected" data-value="hadir-pagi" role="option" aria-selected="true"><span class="option-title">Hadir Bersama &bull; Pagi (09.00&ndash;11.00)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="select-option" data-value="hadir-siang" role="option" aria-selected="false"><span class="option-title">Hadir Bersama &bull; Siang (13.00&ndash;15.00)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="select-option" data-value="hadir-sore" role="option" aria-selected="false"><span class="option-title">Hadir Bersama &bull; Sore (15.30&ndash;17.30)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="select-option" data-value="titip-kunci" role="option" aria-selected="false"><span class="option-title">Titip Kunci ke Pengelola (Tanpa Hadir)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="portal-surcharge-preview is-escalated" id="renewal-checkout-notice-warning" role="status" hidden>
+              <div class="min-w-0">
+                <div class="portal-preview-title" id="renewal-checkout-warning-title">Pemberitahuan Kurang dari H-14</div>
+                <div class="text-caption" id="renewal-checkout-warning-desc">Pengajuan check-out di bawah 14 hari sebelum keluar berpotensi dikenakan penyesuaian deposit sesuai pasal terminasi dini.</div>
+              </div>
+              <span class="badge badge-error badge-sm">Notice &lt; H-14</span>
+            </div>
+
+            <div class="renewal-bank-grid">
+              <div class="input-wrapper">
+                <label for="renewal-refund-bank-trigger">Bank <span class="required" aria-hidden="true">*</span></label>
+                <div class="custom-select-wrapper has-value" id="renewal-refund-bank-wrap">
+                  <div id="renewal-refund-bank-trigger" class="pill-input-box select-trigger has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="renewal-refund-bank-listbox" aria-required="true">
+                    <input id="renewal-refund-bank-display" class="select-display" type="text" readonly tabindex="-1" aria-hidden="true" value="BCA">
+                    <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                  <input type="hidden" name="renewal_refund_bank" class="select-value" value="BCA" required disabled data-error-msg="Bank refund wajib dipilih.">
+                  <div id="renewal-refund-bank-listbox" class="select-popover" role="listbox" aria-label="Pilih bank rekening refund">
+                    <div class="select-option is-selected" data-value="BCA" role="option" aria-selected="true"><span class="option-title">BCA</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="select-option" data-value="Mandiri" role="option" aria-selected="false"><span class="option-title">Mandiri</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="select-option" data-value="BRI" role="option" aria-selected="false"><span class="option-title">BRI</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="select-option" data-value="BNI" role="option" aria-selected="false"><span class="option-title">BNI</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="select-option" data-value="CIMB Niaga" role="option" aria-selected="false"><span class="option-title">CIMB Niaga</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="select-option" data-value="BSI" role="option" aria-selected="false"><span class="option-title">BSI</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="input-wrapper">
+                <label for="renewal-refund-account">No. Rekening Refund <span class="required" aria-hidden="true">*</span></label>
+                <input id="renewal-refund-account" class="input-pill tabular" type="text" inputmode="numeric" value="5420118933" placeholder="Contoh: 5420118933" required disabled data-error-msg="Nomor rekening refund deposit wajib diisi.">
+              </div>
+
+              <div class="input-wrapper">
+                <label for="renewal-refund-holder">Atas Nama (Sesuai KTP) <span class="required" aria-hidden="true">*</span></label>
+                <input id="renewal-refund-holder" class="input-pill" type="text" value="Rina Novita" placeholder="Nama pemilik rekening" required disabled data-error-msg="Nama pemilik rekening refund wajib diisi.">
+              </div>
+            </div>
+
+            <div class="input-wrapper">
+              <label for="renewal-reason-trigger">Alasan Check-Out</label>
+              <div class="custom-select-wrapper has-value" id="renewal-reason-wrap">
+                <div id="renewal-reason-trigger" class="pill-input-box select-trigger has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="renewal-reason-listbox">
+                  <input id="renewal-reason-display" class="select-display" type="text" readonly tabindex="-1" aria-hidden="true" value="Pindah Kerja / Lokasi">
+                  <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <input type="hidden" name="renewal_reason" class="select-value" value="work-relocation" disabled>
+                <div id="renewal-reason-listbox" class="select-popover" role="listbox" aria-label="Pilih alasan check-out">
+                  <div class="select-option is-selected" data-value="work-relocation" role="option" aria-selected="true"><span class="option-title">Pindah Kerja / Lokasi</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="select-option" data-value="study-done" role="option" aria-selected="false"><span class="option-title">Selesai Masa Studi</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="select-option" data-value="other-housing" role="option" aria-selected="false"><span class="option-title">Pindah Hunian Lain</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="select-option" data-value="other" role="option" aria-selected="false"><span class="option-title">Lainnya</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="portal-surcharge-preview">
+              <div class="min-w-0">
+                <div class="portal-preview-title tabular">Estimasi Refund Deposit: Rp 1.850.000</div>
+                <div class="text-caption text-muted">Ditransfer maks. H+7 hari kerja pasca inspeksi kondisi kamar &amp; serah terima kunci #K-102A serta RFID #884120.</div>
+              </div>
+              <span class="badge badge-brand badge-sm tabular">Maks. H+7</span>
+            </div>
+
+            <div class="input-wrapper">
+              <label class="custom-checkbox renewal-addon-check" for="renewal-checkout-agree">
+                <input type="checkbox" id="renewal-checkout-agree" name="renewal_checkout_agree" required disabled data-error-msg="Centang konfirmasi ketentuan pengembalian deposit terlebih dahulu.">
+                <span class="checkbox-box" aria-hidden="true"></span>
+                <span class="text-caption">Saya memahami refund final memperhitungkan tagihan listrik/layanan tertunggak atau kerusakan aset di luar pemakaian wajar.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="input-wrapper mb-0 renewal-notes-wrapper">
             <label for="renewal-notes">Catatan Tambahan untuk Pengelola</label>
-            <textarea id="renewal-notes" class="textarea-rounded" rows="3" maxlength="200" data-char-counter="renewal-notes-counter" placeholder="Contoh: Jadwalkan inspeksi handover pada pukul 10:00 WIB."></textarea>
+            <textarea id="renewal-notes" class="textarea-rounded" rows="2" maxlength="200" data-char-counter="renewal-notes-counter" placeholder="Contoh: Mohon konfirmasi jadwal inspeksi atau penyesuaian layanan tambahan."></textarea>
             <span id="renewal-notes-counter" class="input-hint tabular">0 / 200 karakter</span>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
-          <button type="submit" class="btn btn-primary" data-loading-text="Mengirim pengajuan...">Kirim Pengajuan</button>
+          <button type="submit" class="btn btn-primary" id="tenant-renewal-submit" data-loading-text="Mengirim pengajuan...">Ajukan Perpanjangan 12 Bln</button>
         </div>
       </form>
     </div>
@@ -2516,13 +3317,13 @@
               <label for="ticket-prio-trigger">Prioritas <span class="required" aria-hidden="true">*</span></label>
               <div class="custom-select-wrapper has-value" id="ticket-prio-wrap">
                 <div id="ticket-prio-trigger" class="pill-input-box select-trigger has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ticket-prio-listbox" aria-required="true">
-                  <input id="ticket-prio-display" class="select-display" type="text" readonly tabindex="-1" aria-hidden="true" value="Urgent (Target 4 Jam)">
+                  <input id="ticket-prio-display" class="select-display" type="text" readonly tabindex="-1" aria-hidden="true" value="Normal (Target 24 Jam)">
                   <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </div>
-                <input type="hidden" name="ticket_prio" class="select-value" value="urgent" required>
+                <input type="hidden" name="ticket_prio" class="select-value" value="normal" required>
                 <div id="ticket-prio-listbox" class="select-popover" role="listbox" aria-label="Pilih prioritas tiket">
-                  <div class="select-option is-selected" data-value="urgent" role="option" aria-selected="true"><span class="option-title">Urgent (Target 4 Jam)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
-                  <div class="select-option" data-value="normal" role="option" aria-selected="false"><span class="option-title">Normal (Target 24 Jam)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="select-option" data-value="urgent" role="option" aria-selected="false"><span class="option-title">Urgent (Target 4 Jam)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="select-option is-selected" data-value="normal" role="option" aria-selected="true"><span class="option-title">Normal (Target 24 Jam)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
                 </div>
               </div>
             </div>
@@ -2548,6 +3349,96 @@
           <button type="submit" class="btn btn-primary" data-loading-text="Mengirim tiket...">Kirim Tiket Perbaikan</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal 6: Galeri Foto Kondisi Awal Handover Check-In (Immutable Before Evidence) -->
+  <div id="modal-tenant-handover-photos" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-handover-photos-title" aria-hidden="true">
+    <div class="modal-content is-lg">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-dark badge-sm">Arsip Terkunci &bull; 01 Feb 2026</span>
+          <h2 id="modal-handover-photos-title" class="modal-title portal-modal-title">Galeri Foto Kondisi Awal Kamar 102</h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup galeri foto kondisi awal">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="handover-gallery-toolbar">
+          <div class="btn-group is-compact" role="group" aria-label="Filter kategori foto serah terima">
+            <button type="button" class="btn-group-item active" data-handover-cat="all" aria-pressed="true">Semua (6)</button>
+            <button type="button" class="btn-group-item" data-handover-cat="room" aria-pressed="false">Kamar &amp; Aset (3)</button>
+            <button type="button" class="btn-group-item" data-handover-cat="window" aria-pressed="false">Ruang &amp; Fasad (2)</button>
+            <button type="button" class="btn-group-item" data-handover-cat="utility" aria-pressed="false">Meter &amp; Kunci (1)</button>
+          </div>
+          <span class="badge badge-neutral badge-sm tabular" id="handover-gallery-counter">Foto 1 / 6</span>
+        </div>
+
+        <div class="proof-media-box is-wide handover-gallery-stage">
+          <img id="handover-stage-img" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=500&fit=crop" width="800" height="500" alt="Foto kondisi awal interior dan kasur Kamar 102 saat check-in 01 Feb 2026">
+          <span class="badge badge-overlay badge-sm tabular" id="handover-stage-badge">Interior &amp; Kasur &bull; 01 Feb 2026</span>
+        </div>
+        <div class="handover-caption-box">
+          <p class="text-caption text-muted handover-stage-caption" id="handover-stage-caption">Area kamar utama, meja kerja, kursi, dan lantai keramik dalam kondisi bersih tanpa noda maupun retak saat serah terima awal. Dinding cat putih mulus tanpa bekas paku serta instalasi lampu utama dan sakelar berfungsi normal. Dokumentasi ini diambil bersama oleh Pak Joko dan Rina Novita pada 01 Feb 2026 pukul 10:14 WIB sebagai acuan resmi pembanding kondisi check-out dan perlindungan deposit garansi 100% transparan.</p>
+        </div>
+
+        <div class="handover-gallery-thumbs" id="handover-gallery-thumbs" role="list" aria-label="Daftar foto dokumentasi serah terima awal">
+          <button type="button" class="handover-thumb-btn is-active" data-handover-thumb="0" data-cat="room" aria-pressed="true">
+            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=320&h=200&fit=crop" width="160" height="100" alt="Thumbnail Interior dan Kasur" loading="lazy">
+            <span class="handover-thumb-label">Interior</span>
+          </button>
+          <button type="button" class="handover-thumb-btn" data-handover-thumb="1" data-cat="room" aria-pressed="false">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=320&h=200&fit=crop" width="160" height="100" alt="Thumbnail Area Tidur dan AC" loading="lazy">
+            <span class="handover-thumb-label">Area Tidur</span>
+          </button>
+          <button type="button" class="handover-thumb-btn" data-handover-thumb="2" data-cat="utility" aria-pressed="false">
+            <img src="../../../assets/images/proof-kwh-meter.jpg" width="160" height="100" alt="Thumbnail Meteran Listrik Awal" loading="lazy">
+            <span class="handover-thumb-label" id="handover-thumb-meter-label">Meter kWh</span>
+          </button>
+          <button type="button" class="handover-thumb-btn" data-handover-thumb="3" data-cat="window" aria-pressed="false">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=320&h=200&fit=crop" width="160" height="100" alt="Thumbnail Jendela dan Pencahayaan" loading="lazy">
+            <span class="handover-thumb-label">Jendela</span>
+          </button>
+          <button type="button" class="handover-thumb-btn" data-handover-thumb="4" data-cat="room" aria-pressed="false">
+            <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=320&h=200&fit=crop" width="160" height="100" alt="Thumbnail Dipan dan Pelindung Kasur" loading="lazy">
+            <span class="handover-thumb-label">Kasur</span>
+          </button>
+          <button type="button" class="handover-thumb-btn" data-handover-thumb="5" data-cat="window" aria-pressed="false">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=320&h=200&fit=crop" width="160" height="100" alt="Thumbnail Fasad dan Akses Cabang" loading="lazy">
+            <span class="handover-thumb-label">Fasad</span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="text-caption text-muted mr-auto tabular">Terkunci oleh Pak Joko &amp; Rina Novita &bull; 01 Feb 2026</span>
+        <button type="button" class="btn btn-solid-dark" data-modal-close>Tutup Galeri</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: Pratinjau Foto Kondisi / Hasil Perbaikan Tiket -->
+  <div id="modal-tenant-ticket-photo" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-ticket-photo-title" aria-hidden="true">
+    <div class="modal-content is-lg">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-brand badge-sm" id="modal-ticket-photo-stage">Dokumentasi Tiket</span>
+          <h2 id="modal-ticket-photo-title" class="modal-title portal-modal-title">Foto Perbaikan Tiket</h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup pratinjau foto tiket">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="proof-media-box is-wide">
+          <img id="modal-ticket-photo-img" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=640&h=400&fit=crop" width="640" height="400" alt="Dokumentasi foto tiket perbaikan kamar">
+          <span class="badge badge-overlay badge-sm tabular" id="modal-ticket-photo-badge">Lampiran Resmi</span>
+        </div>
+        <p class="text-caption text-muted mt-3" id="modal-ticket-photo-caption"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-solid-dark" data-modal-close>Tutup Pratinjau</button>
+      </div>
     </div>
   </div>
 

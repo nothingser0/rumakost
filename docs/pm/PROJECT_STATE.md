@@ -9,13 +9,13 @@
 ## 1. Project Metadata
 
 - **Project Name**: Rumakost (Enterprise-Grade Multi-Property Boarding House & Coliving PMS)
-- **Current Active Module**: M04 · UI/UX & Prototyping (Stage 4 Screen Prototypes — Batch 1 LOCKED, Batch 2 Ready for Review)
+- **Current Active Module**: M04 · UI/UX & Prototyping (Stage 4 Screen Prototypes — Tenant Portal `03-tenant-portal.html` Dalam Review)
 - **Scale**: large
 - **Delivery**: portfolio
 - **Lifecycle Path**: Large (Solo Coding + Advisor — requires signed `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md`)
 - **Primary Tech Stack**: TBD (dikunci di M05 · Architecture & Technical Specifications)
 - **Project Language**: Indonesian (prose) / English (code, identifiers, schema)
-- **Last Active Session Date**: 2026-11-30
+- **Last Active Session Date**: 2026-12-01
 - **Session Operator**: Solo Dev + AI Agent
 - **Momentum**:
   - **Started**: 2026-11-23
@@ -118,17 +118,17 @@
 
 ## 6. Immediate Next Action for Resuming Session
 
-- **Next-Action**: Review visual Batch 2 (**Branch Staff & Caretaker Portal `SCR-014`–`SCR-031`** di `04-staff-portal.html`), lalu lanjutkan ke **Batch 3: Branch Finance Portal (`SCR-032`–`SCR-036`)**.
-- **Open-Decisions**: Konfirmasi visual portal operasional internal (Staff/Caretaker `04-staff-portal.html`, Finance, Owner, Super Admin) serta penyelarasan menuju M04 Gate Sign-off.
+- **Next-Action**: Review & setujui penyelarasan **Tenant Portal (`03-tenant-portal.html`, khususnya `SCR-009` Kontrak & Handover serta `SCR-010`–`SCR-013`)** sebelum melanjutkan review Batch 2 (`04-staff-portal.html`).
+- **Open-Decisions**: Konfirmasi visual **Tenant Portal (`SCR-006`–`SCR-013`)**, dilanjutkan review portal operasional internal (Staff/Caretaker `04-staff-portal.html`, Finance, Owner, Super Admin) menuju M04 Gate Sign-off.
 
-1. **Completed in M04**:
+1. **Completed & Active in M04**:
    - Stage 1–3: `docs/design/inspiration/notes.md`, `assets/logo/` SVG suite, `docs/specs/LOGO_DESIGN_BRIEF.md`, `docs/specs/SITEMAP.md` (57 screens), `docs/harness-root/DESIGN.md`, `docs/specs/COMPONENT_REQUIREMENTS.md` (`CMP-01`–`CMP-27` **LOCKED**), dan showcase Tier 1–3 (`components/`, `composites/`, `organisms/`).
-   - Stage 4 Batch 1 (**LOCKED 2026-11-30**, 13/57 screens + 2 halaman legal): `01-public-landing.html` (`SCR-001` **LOCKED**), `02-auth-portal.html` (`SCR-002`–`SCR-005` **LOCKED**), `03-tenant-portal.html` (`SCR-006`–`SCR-013` **LOCKED**), `legal-privacy.html` (**LOCKED**), dan `legal-terms.html` (**LOCKED**); kanvas portal & komponen global dikunci pada **Clean Flat `#F4F5F7`** (`body[data-auth-portal]` mempertahankan backdrop gradien halus khusus Auth).
-   - Stage 4 Batch 2 (**Ready for Review 2026-11-30**, 18/57 screens): `04-staff-portal.html` (`SCR-014`–`SCR-031` selesai dibangun dengan switcher simulasi Manajer Cabang vs Penjaga Kos, masking NIK e-KTP, checklist handover terkunci, turnover 10-poin wajib, kuota parkir ketat, kalkulator pro-rata, guard sub-meter &lt; bulan lalu, struk material wajib pada tiket SLA, dan ekspor CSV RT/RW aman).
+   - Stage 4 Batch 1 (**IN_PROGRESS** — `01-public-landing.html`, `02-auth-portal.html`, `legal-privacy.html`, `legal-terms.html` siap; `03-tenant-portal.html` `SCR-006`–`SCR-013` dalam penyempurnaan & review user, terbaru audit `SCR-009` Kontrak & Handover — tenant menampilkan salinan hasil scan kontrak bertanda tangan basah & bermeterai Rp 10.000, sedangkan draf cetak kosong + ruang meterai disiapkan untuk Staff/Owner `SCR-020` — serta `SCR-010`–`SCR-011` Tiket Perbaikan & Caretaker + sinkronisasi `#TK-204` di `04-staff-portal.html` pada `2026-12-01`); kanvas portal & komponen global dikunci pada **Clean Flat `#F4F5F7`** (`body[data-auth-portal]` mempertahankan backdrop gradien halus khusus Auth).
+   - Stage 4 Batch 2 (**Draft / Menunggu ACC Tenant Portal**, 18/57 screens): `04-staff-portal.html` (`SCR-014`–`SCR-031` sudah tersimpan di repo, namun belum ditinjau/disetujui human karena Tenant Portal masih dalam review).
 2. **Remaining M04 Screens (26/57)**:
    - Branch Finance Portal (`SCR-032`–`SCR-036`)
    - Owner Executive Portal (`SCR-037`–`SCR-047`)
    - Super Admin Portal (`SCR-048`–`SCR-053`)
    - System & Error Fallbacks (`SCR-054`–`SCR-057`)
 3. **Next Step Prompt**:
-   > *"M04 Batch 1 terkunci dan Batch 2 Branch Staff & Caretaker Portal (`04-staff-portal.html`, `SCR-014`–`SCR-031`) siap ditinjau sebelum lanjut ke Branch Finance Portal (`SCR-032`–`SCR-036`)."*
+   > *"Selesaikan review & ACC Tenant Portal (`03-tenant-portal.html`, `SCR-006`–`SCR-013`) terlebih dahulu sebelum meninjau `04-staff-portal.html` dan lanjut ke Branch Finance Portal (`SCR-032`–`SCR-036`)."*

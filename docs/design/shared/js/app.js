@@ -381,6 +381,7 @@ function initSearchClears() {
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && input.value) {
         e.preventDefault();
+        e.stopPropagation();
         input.value = '';
         syncVisibility();
         input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -2147,6 +2148,9 @@ function initDatepickers() {
       container.classList.add('is-open');
       if (trigger) trigger.setAttribute('aria-expanded', 'true');
       renderCalendar();
+      if (trigger) {
+        applyPopoverPlacement(trigger, popover, container);
+      }
       if (focusCalendar && daysEl) {
         const focusTarget =
           daysEl.querySelector('.datepicker-day.is-selected') ||
@@ -2156,7 +2160,7 @@ function initDatepickers() {
     }
 
     function closePicker(restoreFocus = false) {
-      container.classList.remove('is-open');
+      container.classList.remove('is-open', 'is-open-up', 'is-flip-right', 'is-flip-left');
       if (trigger) {
         trigger.setAttribute('aria-expanded', 'false');
         if (restoreFocus) trigger.focus();
@@ -2283,7 +2287,7 @@ function initDatepickers() {
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.datepicker-container')) {
       document.querySelectorAll('.datepicker-container.is-open').forEach(c => {
-        c.classList.remove('is-open');
+        c.classList.remove('is-open', 'is-open-up', 'is-flip-right', 'is-flip-left');
         const trigger = c.querySelector('.datepicker-trigger');
         if (trigger) trigger.setAttribute('aria-expanded', 'false');
       });
@@ -2294,7 +2298,7 @@ function initDatepickers() {
     if (e.key === 'Escape') {
       document.querySelectorAll('.datepicker-container.is-open').forEach(c => {
         const hasFocusInside = c.contains(document.activeElement);
-        c.classList.remove('is-open');
+        c.classList.remove('is-open', 'is-open-up', 'is-flip-right', 'is-flip-left');
         const trigger = c.querySelector('.datepicker-trigger');
         if (trigger) {
           trigger.setAttribute('aria-expanded', 'false');
@@ -2311,19 +2315,26 @@ let selectAutoIdCounter = 0;
 function applyPopoverPlacement(trigger, popover, wrapper) {
   wrapper.classList.remove('is-open-up', 'is-flip-right', 'is-flip-left');
   const triggerRect = trigger.getBoundingClientRect();
-  const popHeight = Math.min(popover.scrollHeight || 240, 320);
-  const spaceBelow = window.innerHeight - triggerRect.bottom;
-  const spaceAbove = triggerRect.top;
+  const vw = document.documentElement.clientWidth || window.innerWidth;
+  const scrollContainer = trigger.closest('.modal-body');
+  const boundRect = scrollContainer ? scrollContainer.getBoundingClientRect() : null;
+  const boundTop = boundRect ? Math.max(0, boundRect.top) : 0;
+  const boundBottom = boundRect ? Math.min(window.innerHeight, boundRect.bottom) : window.innerHeight;
+  const boundLeft = boundRect ? Math.max(12, boundRect.left) : 12;
+  const boundRight = boundRect ? Math.min(vw - 12, boundRect.right) : vw - 12;
+
+  const popHeight = Math.min(popover.scrollHeight || 240, 380);
+  const spaceBelow = boundBottom - triggerRect.bottom;
+  const spaceAbove = triggerRect.top - boundTop;
   if (spaceBelow < popHeight + 12 && spaceAbove > spaceBelow) {
     wrapper.classList.add('is-open-up');
   }
 
-  const vw = document.documentElement.clientWidth || window.innerWidth;
   const popRect = popover.getBoundingClientRect();
   const alignRight = wrapper.classList.contains('is-align-right');
-  if (!alignRight && popRect.right > vw - 12 && triggerRect.right > vw - triggerRect.left) {
+  if (!alignRight && popRect.right > boundRight && (triggerRect.right - boundLeft) > (boundRight - triggerRect.left)) {
     wrapper.classList.add('is-flip-right');
-  } else if (alignRight && popRect.left < 12 && (vw - triggerRect.left) > triggerRect.right) {
+  } else if (alignRight && popRect.left < boundLeft && (boundRight - triggerRect.left) > (triggerRect.right - boundLeft)) {
     wrapper.classList.add('is-flip-left');
   }
 }
@@ -2356,7 +2367,7 @@ function closeOtherFloatingMenus(excludeWrapper) {
   });
   document.querySelectorAll('.datepicker-container.is-open').forEach(d => {
     if (d !== excludeWrapper) {
-      d.classList.remove('is-open');
+      d.classList.remove('is-open', 'is-open-up', 'is-flip-right', 'is-flip-left');
       const t = d.querySelector('.datepicker-trigger');
       if (t) t.setAttribute('aria-expanded', 'false');
     }
@@ -7453,7 +7464,11 @@ function initTenantPortalPage() {
       id: 'TK-204',
       title: '#TK-204 • AC Kamar Kurang Dingin',
       meta: 'Ditangani Pak Joko (Penjaga Kos) • Target SLA 2j 15m',
-      assigneeShort: 'JP',
+      category: 'AC',
+      iconType: 'ac',
+      priority: 'urgent',
+      priorityLabel: 'Urgent',
+      priorityClass: 'badge-error',
       dashTask: 'Ditangani Pak Joko • Teknisi terjadwal 14:00 WIB',
       slaLabel: 'SLA 2j 15m',
       waPhone: '6281234567890',
@@ -7461,11 +7476,19 @@ function initTenantPortalPage() {
       status: 'progress',
       badgeText: 'Dalam Proses',
       badgeClass: 'badge-brand',
+      costNote: 'Ditanggung cabang (perawatan rutin AC)',
+      beforePhoto: {
+        src: '../../../assets/images/ticket-ac-before.jpg',
+        badge: 'Sebelum • Hari ini 09:45 WIB',
+        caption: 'Unit AC indoor Kamar 102 dilaporkan kurang dingin; inspeksi awal menunjukkan filter berdebu.'
+      },
+      afterPhoto: null,
+      afterPendingText: 'Foto hasil pengerjaan diunggah teknisi setelah cuci evaporator pukul 14:00 WIB.',
       steps: [
         { state: 'done', title: 'Laporan Diterima', time: 'Hari ini, 09:45 WIB', desc: 'Rina Novita melaporkan hembusan AC Kamar 102 kurang dingin.' },
         { state: 'done', title: 'Caretaker Ditugaskan', time: 'Hari ini, 10:02 WIB', desc: 'Pak Joko memeriksa unit dan memanggil teknisi cuci AC resmi cabang.' },
         { state: 'active', title: 'Pengerjaan Teknisi Terjadwal', time: 'Pukul 14:00 WIB', desc: 'Cuci evaporator, pengecekan tekanan freon, dan foto sebelum/sesudah.' },
-        { state: 'pending', title: 'Konfirmasi Selesai', time: 'Menunggu selesai', desc: 'Tiket ditutup otomatis setelah Anda mengonfirmasi AC kembali sejuk.' }
+        { state: 'pending', title: 'Konfirmasi Selesai', time: 'Menunggu konfirmasi', desc: 'Klik "Konfirmasi Selesai" di bawah setelah AC kembali sejuk.' }
       ],
       messages: [
         { dir: 'outgoing', sender: 'Rina Novita (Anda)', time: '09:45 WIB', text: 'Pagi Pak Joko, AC di Kamar 102 sejak semalam anginnya terasa kurang dingin.' },
@@ -7476,7 +7499,11 @@ function initTenantPortalPage() {
       id: 'TK-198',
       title: '#TK-198 • Keran Wastafel Rembes',
       meta: 'Diselesaikan Pak Joko • Selesai dalam 3j 10m',
-      assigneeShort: 'JP',
+      category: 'Air',
+      iconType: 'water',
+      priority: 'normal',
+      priorityLabel: 'Normal',
+      priorityClass: 'badge-neutral',
       dashTask: 'Diselesaikan Pak Joko • 18 Nov 2026',
       slaLabel: 'Selesai',
       waPhone: '6281234567890',
@@ -7484,6 +7511,19 @@ function initTenantPortalPage() {
       status: 'done',
       badgeText: 'Selesai',
       badgeClass: 'badge-neutral',
+      costNote: 'Material Rp 18.000 ditanggung cabang',
+      closedTitle: 'Tiket selesai pada 18 Nov 2026 • 11:40 WIB',
+      closedDesc: 'Perbaikan selesai dalam 3j 10m dengan bukti foto sebelum/sesudah dan struk material cabang.',
+      beforePhoto: {
+        src: '../../../assets/images/ticket-faucet-before.jpg',
+        badge: 'Sebelum • 18 Nov 08:30 WIB',
+        caption: 'Rembesan halus pada sambungan selang fleksibel bawah wastafel Kamar 102.'
+      },
+      afterPhoto: {
+        src: '../../../assets/images/ticket-faucet-after.jpg',
+        badge: 'Sesudah • 18 Nov 11:35 WIB',
+        caption: 'Seal karet diganti baru, sambungan kering dan diuji aliran penuh bebas bocor.'
+      },
       steps: [
         { state: 'done', title: 'Laporan Diterima', time: '18 Nov, 08:30 WIB', desc: 'Rembesan halus pada sambungan selang fleksibel wastafel.' },
         { state: 'done', title: 'Caretaker Ditugaskan', time: '18 Nov, 08:45 WIB', desc: 'Pak Joko menyiapkan seal karet baru dan kunci pipa.' },
@@ -7499,7 +7539,11 @@ function initTenantPortalPage() {
       id: 'TK-175',
       title: '#TK-175 • Sinyal Wi-Fi Lantai 1',
       meta: 'Diselesaikan Budi Santoso (Manajer Cabang) • 04 Nov 2026',
-      assigneeShort: 'BS',
+      category: 'WiFi',
+      iconType: 'wifi',
+      priority: 'normal',
+      priorityLabel: 'Normal',
+      priorityClass: 'badge-neutral',
       dashTask: 'Diselesaikan Budi Santoso • 04 Nov 2026',
       slaLabel: 'Selesai',
       waPhone: '6281122334455',
@@ -7507,6 +7551,13 @@ function initTenantPortalPage() {
       status: 'done',
       badgeText: 'Selesai',
       badgeClass: 'badge-neutral',
+      costNote: 'Optimasi internal cabang (Rp 0)',
+      closedTitle: 'Tiket selesai pada 04 Nov 2026 • 20:15 WIB',
+      closedDesc: 'Uji kecepatan Wi-Fi Lantai 1 stabil 45 Mbps setelah penyesuaian kanal repeater koridor.',
+      beforePhoto: null,
+      beforeEmptyText: 'Keluhan jaringan Wi-Fi tanpa lampiran foto fisik.',
+      afterPhoto: null,
+      afterEmptyText: 'Verifikasi kecepatan 45 Mbps tercatat oleh Manajer Cabang.',
       steps: [
         { state: 'done', title: 'Laporan Diterima', time: '04 Nov, 19:10 WIB', desc: 'Koneksi Wi-Fi di sudut Kamar 102 sempat melambat malam hari.' },
         { state: 'done', title: 'Pemeriksaan Jaringan', time: '04 Nov, 19:40 WIB', desc: 'Pengaturan ulang saluran kanal router Lantai 1 dan repeater koridor.' },
@@ -7708,7 +7759,7 @@ function initTenantPortalPage() {
       item.setAttribute('aria-current', match ? 'page' : 'false');
     });
 
-    const isCleanView = viewName === 'dashboard' || viewName === 'invoices' || viewName === 'invoice-detail';
+    const isCleanView = viewName === 'dashboard' || viewName === 'invoices' || viewName === 'invoice-detail' || viewName === 'contract' || viewName === 'tickets';
     document.title = meta.title;
     if (headerBarEl) headerBarEl.classList.toggle('is-dashboard-clean', isCleanView);
     if (headingEl) headingEl.textContent = meta.heading;
@@ -7753,6 +7804,11 @@ function initTenantPortalPage() {
       isLeaseTerminated ? 'Nonaktif' : 'Aktif',
       isLeaseTerminated ? 'badge-error' : 'badge-brand'
     );
+    const modalContractStatusBadge = document.getElementById('modal-contract-status-badge');
+    if (modalContractStatusBadge) {
+      modalContractStatusBadge.textContent = isLeaseTerminated ? 'BERAKHIR' : 'AKTIF';
+      modalContractStatusBadge.className = `badge ${isLeaseTerminated ? 'badge-error' : 'badge-brand'} badge-sm`;
+    }
 
     const kpiContractSub = document.getElementById('kpi-contract-sub');
     const kpiContractVal = document.getElementById('kpi-contract-val');
@@ -7768,6 +7824,36 @@ function initTenantPortalPage() {
       const activeMonths = isLeaseTerminated ? 12 : 10;
       kpiContractBars.setAttribute('aria-label', `Masa kontrak berjalan ${activeMonths} dari 12 bulan`);
       kpiContractBars.querySelectorAll('.kpi-seg-pill').forEach((pill, idx) => {
+        const filled = idx < activeMonths;
+        pill.classList.toggle('is-filled', filled);
+        pill.classList.toggle('is-dark', filled);
+      });
+    }
+
+    const contractBentoVal = document.getElementById('contract-bento-progress-val');
+    const contractBentoSub = document.getElementById('contract-bento-progress-sub');
+    const contractTimelineBadge = document.getElementById('contract-timeline-badge');
+    const contractProgressBars = document.getElementById('contract-progress-bars');
+    if (contractBentoVal) contractBentoVal.textContent = isLeaseTerminated ? '12 / 12 Bln' : '10 / 12 Bln';
+    if (contractBentoSub) contractBentoSub.textContent = isLeaseTerminated ? 'Kontrak selesai' : 'Sisa 2 bulan';
+    if (contractTimelineBadge) {
+      setBadge(
+        contractTimelineBadge,
+        isLeaseTerminated ? 'Selesai • 12/12 Bulan' : '10 Bulan Terjalan • Sisa 2 Bln',
+        isLeaseTerminated ? 'badge-error' : 'badge-neutral'
+      );
+      contractTimelineBadge.classList.add('tabular');
+    }
+    const contractCompareEl = document.getElementById('contract-checkout-compare-status');
+    if (contractCompareEl) {
+      contractCompareEl.textContent = isLeaseTerminated
+        ? 'Check-Out Selesai • 0 Kerusakan (Deposit Rp 1.850.000 Utuh)'
+        : 'Menunggu Jadwal Check-Out • 6 Foto Awal Siap';
+    }
+    if (contractProgressBars) {
+      const activeMonths = isLeaseTerminated ? 12 : 10;
+      contractProgressBars.setAttribute('aria-label', `Masa kontrak berjalan ${activeMonths} dari 12 bulan`);
+      contractProgressBars.querySelectorAll('.kpi-seg-pill').forEach((pill, idx) => {
         const filled = idx < activeMonths;
         pill.classList.toggle('is-filled', filled);
         pill.classList.toggle('is-dark', filled);
@@ -7797,11 +7883,9 @@ function initTenantPortalPage() {
     const ticketSendBtn = document.getElementById('tenant-ticket-send-btn');
     if (ticketInput) {
       ticketInput.disabled = isLeaseTerminated;
-      ticketInput.placeholder = isLeaseTerminated
-        ? 'Pengajuan pesan tiket dinonaktifkan karena masa sewa berakhir.'
-        : 'Tulis pesan atau jadwal teknisi ke Pak Joko...';
     }
     if (ticketSendBtn) ticketSendBtn.disabled = isLeaseTerminated;
+    syncTicketLeaseUi();
 
     leaseModeBtns.forEach(btn => {
       const match = btn.getAttribute('data-tenant-lease-mode') === (isLeaseTerminated ? 'terminated' : 'active');
@@ -7830,6 +7914,9 @@ function initTenantPortalPage() {
   });
 
   let refreshInvoiceTable = () => {};
+  let syncTicketLeaseUi = () => {};
+  let activeHandoverIndex = 0;
+  let renderHandoverGalleryPhoto = () => {};
 
   const syncMeterMode = () => {
     const isPrepaid = meterMode === 'prepaid';
@@ -7925,6 +8012,42 @@ function initTenantPortalPage() {
       if (activeInvoiceId === 'INV-2026-1201') {
         renderInvoiceDetail('INV-2026-1201');
       }
+    }
+
+    const contractMeterScheme = document.getElementById('contract-meter-scheme');
+    const contractHandoverAccessCode = document.getElementById('contract-handover-access-code');
+    const contractPhotoMeterBadge = document.getElementById('contract-photo-meter-badge');
+    const handoverThumbMeterLabel = document.getElementById('handover-thumb-meter-label');
+    const modalContractElecClause = document.getElementById('modal-contract-elec-clause');
+    if (contractMeterScheme) {
+      contractMeterScheme.textContent = isPrepaid
+        ? 'Token PLN Prabayar (ID #4412-0988-12)'
+        : 'Sub-Meter Pascabayar (Rp 1.700 / kWh)';
+    }
+    if (contractHandoverAccessCode) {
+      contractHandoverAccessCode.textContent = isPrepaid
+        ? 'Kunci #K-102A • RFID #884120 • Token #4412-0988-12 (50,0 kWh)'
+        : 'Kunci #K-102A • RFID #884120 • Meter Awal 120 kWh';
+    }
+    if (contractPhotoMeterBadge) {
+      contractPhotoMeterBadge.textContent = isPrepaid ? 'Saldo Awal 50,0 kWh' : 'Meter Awal 120 kWh';
+    }
+    if (handoverThumbMeterLabel) {
+      handoverThumbMeterLabel.textContent = isPrepaid ? 'Token kWh' : 'Meter kWh';
+    }
+    if (modalContractElecClause) {
+      modalContractElecClause.textContent = isPrepaid
+        ? 'Listrik mandiri Token PLN Prabayar (ID #4412-0988-12, saldo awal 50,0 kWh)'
+        : 'Sub-meter pascabayar berfoto Rp 1.700/kWh';
+    }
+    const pdfContractElecClause = document.getElementById('pdf-contract-elec-clause');
+    if (pdfContractElecClause) {
+      pdfContractElecClause.textContent = isPrepaid
+        ? 'Token PLN Prabayar Mandiri (ID #4412-0988-12, saldo awal 50,0 kWh)'
+        : 'Sub-meter pascabayar berfoto Rp 1.700/kWh';
+    }
+    if (typeof renderHandoverGalleryPhoto === 'function') {
+      renderHandoverGalleryPhoto(activeHandoverIndex);
     }
 
     meterModeBtns.forEach(btn => {
@@ -8976,46 +9099,732 @@ function initTenantPortalPage() {
   const contractPrintBtn = document.getElementById('tenant-contract-print-btn');
   if (contractPrintBtn) contractPrintBtn.addEventListener('click', () => window.print());
 
+  // Contract Document Modal Tabs & Scanned PDF Page Switcher (SCR-009)
+  const contractDocModal = document.getElementById('modal-tenant-contract-doc');
+  if (contractDocModal) {
+    const docTabBtns = Array.from(contractDocModal.querySelectorAll('[data-contract-doc-tab]'));
+    const docPanels = Array.from(contractDocModal.querySelectorAll('[data-contract-doc-panel]'));
+    docTabBtns.forEach(tabBtn => {
+      tabBtn.addEventListener('click', () => {
+        const targetTab = tabBtn.getAttribute('data-contract-doc-tab');
+        docTabBtns.forEach(b => {
+          const active = b === tabBtn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        docPanels.forEach(panel => {
+          panel.hidden = panel.getAttribute('data-contract-doc-panel') !== targetTab;
+        });
+      });
+    });
+
+    const pdfPageBtns = Array.from(contractDocModal.querySelectorAll('[data-contract-pdf-page]'));
+    const pdfSheets = Array.from(contractDocModal.querySelectorAll('[data-contract-pdf-sheet]'));
+    pdfPageBtns.forEach(pageBtn => {
+      pageBtn.addEventListener('click', () => {
+        const targetPage = pageBtn.getAttribute('data-contract-pdf-page');
+        pdfPageBtns.forEach(b => {
+          const active = b === pageBtn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        pdfSheets.forEach(sheet => {
+          sheet.hidden = sheet.getAttribute('data-contract-pdf-sheet') !== targetPage;
+        });
+      });
+    });
+  }
+
+  // Renewal / Room Transfer / Check-Out Conditional Flow (SCR-009 Modal 4)
+  const renewalForm = document.getElementById('tenant-renewal-form');
+  const renewalActionInput = document.getElementById('renewal-action-value');
+  if (renewalForm && renewalActionInput) {
+    const renewalPanels = Array.from(renewalForm.querySelectorAll('[data-renewal-panel]'));
+    const modeButtons = Array.from(renewalForm.querySelectorAll('[data-renewal-mode]'));
+    const extendTermCards = Array.from(renewalForm.querySelectorAll('[data-extend-term]'));
+    const transferRoomCards = Array.from(renewalForm.querySelectorAll('[data-transfer-room]'));
+    const keepAddonsCheck = document.getElementById('renewal-keep-addons');
+    const extendAgreeCheck = document.getElementById('renewal-extend-agree');
+    const checkoutAgreeCheck = document.getElementById('renewal-checkout-agree');
+    const extendTitleEl = document.getElementById('renewal-extend-title');
+    const extendDescEl = document.getElementById('renewal-extend-desc');
+    const extendBadgeEl = document.getElementById('renewal-extend-badge');
+    const transferTitleEl = document.getElementById('renewal-transfer-title');
+    const transferDescEl = document.getElementById('renewal-transfer-desc');
+    const transferBadgeEl = document.getElementById('renewal-transfer-badge');
+    const transferRoomInput = document.getElementById('renewal-target-room-value');
+    const checkoutDateInput = document.getElementById('renewal-checkout-date-value');
+    const checkoutWarningEl = document.getElementById('renewal-checkout-notice-warning');
+    const checkoutWarningTitleEl = document.getElementById('renewal-checkout-warning-title');
+    const checkoutWarningDescEl = document.getElementById('renewal-checkout-warning-desc');
+    const submitBtnEl = document.getElementById('tenant-renewal-submit');
+
+    const transferRoomGrid = document.getElementById('renewal-room-grid');
+    const transferRoomItems = transferRoomGrid
+      ? Array.from(transferRoomGrid.querySelectorAll('[data-transfer-room]'))
+      : [];
+    const transferRoomCountEl = document.getElementById('renewal-room-count');
+    const transferRoomEmptyEl = document.getElementById('renewal-room-empty');
+    const roomSearchInput = document.getElementById('renewal-room-search');
+    const floorFilterBtns = Array.from(renewalForm.querySelectorAll('[data-renewal-floor]'));
+
+    let activeExtendTerm = 'extend-12';
+    let activeTransferFloor = 'all';
+
+    const TRANSFER_UNIT_META = {
+      '105': {
+        label: 'Kamar 105 (Lt. 1 • Standard AC)',
+        delta: 'Tarif Sama (Rp 0/bln)',
+        targetRate: 'Rp 1.850.000/bln',
+        badge: 'Tarif Sama'
+      },
+      '109': {
+        label: 'Kamar 109 (Lt. 1 • Standard AC Taman)',
+        delta: '+Rp 100.000/bln',
+        targetRate: 'Rp 1.950.000/bln',
+        badge: 'Pro-Rata'
+      },
+      '204': {
+        label: 'Kamar 204 (Lt. 2 • Deluxe Balkon)',
+        delta: '+Rp 500.000/bln',
+        targetRate: 'Rp 2.350.000/bln',
+        badge: 'Pro-Rata'
+      },
+      '206': {
+        label: 'Kamar 206 (Lt. 2 • Deluxe Balkon)',
+        delta: '+Rp 500.000/bln',
+        targetRate: 'Rp 2.350.000/bln',
+        badge: 'Pro-Rata'
+      },
+      '208': {
+        label: 'Kamar 208 (Lt. 2 • Deluxe Corner)',
+        delta: '+Rp 650.000/bln',
+        targetRate: 'Rp 2.500.000/bln',
+        badge: 'Pro-Rata'
+      },
+      '212': {
+        label: 'Kamar 212 (Lt. 2 • Standard AC)',
+        delta: '+Rp 50.000/bln',
+        targetRate: 'Rp 1.900.000/bln',
+        badge: 'Pro-Rata'
+      },
+      '301': {
+        label: 'Kamar 301 (Lt. 3 • Suite Co-Tenant)',
+        delta: '+Rp 1.050.000/bln',
+        targetRate: 'Rp 2.900.000/bln',
+        badge: 'Pro-Rata'
+      },
+      '304': {
+        label: 'Kamar 304 (Lt. 3 • Deluxe Corner)',
+        delta: '+Rp 700.000/bln',
+        targetRate: 'Rp 2.550.000/bln',
+        badge: 'Pro-Rata'
+      },
+      'auto': {
+        label: 'Unit Rekomendasi Pengelola',
+        delta: 'Menyesuaikan unit tersedia',
+        targetRate: 'Konfirmasi via cabang',
+        badge: 'Fleksibel'
+      }
+    };
+
+    const filterTransferRooms = () => {
+      if (!transferRoomItems.length) return;
+      const query = (roomSearchInput ? roomSearchInput.value : '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      transferRoomItems.forEach(item => {
+        const floor = item.getAttribute('data-floor') || '';
+        const haystack = (item.getAttribute('data-search') || item.textContent || '').toLowerCase();
+        const matchesFloor = activeTransferFloor === 'all' || floor === activeTransferFloor;
+        const matchesQuery = !query || haystack.includes(query);
+        const visible = matchesFloor && matchesQuery;
+        item.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      if (transferRoomGrid) {
+        transferRoomGrid.hidden = visibleCount === 0;
+      }
+      if (transferRoomEmptyEl) {
+        transferRoomEmptyEl.hidden = visibleCount > 0;
+      }
+      if (transferRoomCountEl) {
+        transferRoomCountEl.textContent = `${visibleCount} unit tersedia`;
+      }
+    };
+
+    const syncExtendPreview = () => {
+      const term = activeExtendTerm === 'extend-6' ? 'extend-6' : 'extend-12';
+      const keepAddons = Boolean(keepAddonsCheck && keepAddonsCheck.checked);
+      const totalLabel = keepAddons ? 'Rp 2.000.000' : 'Rp 1.850.000';
+      const termLabel = term === 'extend-6' ? '6 Bulan' : '12 Bulan';
+      const breakdown = keepAddons
+        ? 'Sewa pokok Rp 1.850.000 + layanan rutin Rp 150.000 • Deposit Rp 1.850.000 tetap tersimpan.'
+        : 'Sewa pokok tanpa layanan rutin tambahan • Deposit Rp 1.850.000 tetap tersimpan.';
+
+      if (extendTitleEl) {
+        extendTitleEl.textContent = `Estimasi Tagihan/Bln: ${totalLabel} • ${termLabel}`;
+      }
+      if (extendDescEl) {
+        extendDescEl.textContent = breakdown;
+      }
+      if (extendBadgeEl) {
+        extendBadgeEl.textContent = term === 'extend-6' ? '6 Bulan' : 'Tarif Tetap';
+      }
+
+      extendTermCards.forEach(card => {
+        const selected = card.getAttribute('data-extend-term') === term;
+        card.classList.toggle('is-selected', selected);
+        card.setAttribute('aria-checked', String(selected));
+      });
+    };
+
+    const syncTransferRatePreview = () => {
+      const roomKey = (transferRoomInput && transferRoomInput.value) || '204';
+      const meta = TRANSFER_UNIT_META[roomKey] || TRANSFER_UNIT_META['204'];
+
+      transferRoomCards.forEach(card => {
+        const selected = card.getAttribute('data-transfer-room') === roomKey;
+        card.classList.toggle('is-selected', selected);
+        card.setAttribute('aria-checked', String(selected));
+        const cardBadge = card.querySelector('.badge');
+        if (cardBadge) {
+          cardBadge.classList.toggle('badge-brand', selected);
+          cardBadge.classList.toggle('badge-neutral', !selected);
+        }
+      });
+
+      if (transferTitleEl) {
+        transferTitleEl.textContent = (roomKey === 'auto' || roomKey === '105')
+          ? `${meta.label} • ${meta.delta}`
+          : `${meta.label} • Selisih ${meta.delta}`;
+      }
+      if (transferDescEl) {
+        transferDescEl.textContent = roomKey === 'auto'
+          ? 'Manajer Cabang mencarikan unit kosong terdekat • Deposit Rp 1.850.000 otomatis dialihkan tanpa refund ulang.'
+          : `Sewa dari Rp 1.850.000 menjadi ${meta.targetRate} • Deposit Rp 1.850.000 otomatis dialihkan ke unit baru tanpa refund ulang.`;
+      }
+      if (transferBadgeEl) {
+        transferBadgeEl.textContent = meta.badge;
+      }
+      if (renewalActionInput.value === 'transfer-room') {
+        renewalForm.setAttribute(
+          'data-success-toast',
+          `Permintaan pindah ke ${meta.label} dikirim ke Manajer Cabang untuk konfirmasi jadwal & pro-rata.`
+        );
+      }
+    };
+
+    const syncCheckoutNoticeWarning = () => {
+      if (!checkoutWarningEl || !checkoutDateInput) return;
+      const iso = checkoutDateInput.value;
+      if (!iso) {
+        checkoutWarningEl.hidden = true;
+        return;
+      }
+      const selected = new Date(`${iso}T00:00:00`);
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.round((selected.getTime() - todayMidnight.getTime()) / 86400000);
+
+      if (Number.isNaN(diffDays) || diffDays >= 14) {
+        checkoutWarningEl.hidden = true;
+        return;
+      }
+
+      checkoutWarningEl.hidden = false;
+      if (diffDays < 0) {
+        if (checkoutWarningTitleEl) checkoutWarningTitleEl.textContent = 'Tanggal Check-Out Sudah Lewat';
+        if (checkoutWarningDescEl) checkoutWarningDescEl.textContent = 'Pilih tanggal check-out minimal hari ini atau sesuai ketentuan pemberitahuan H-14.';
+      } else {
+        if (checkoutWarningTitleEl) checkoutWarningTitleEl.textContent = `Pemberitahuan H-${diffDays} (Di Bawah Batas H-14)`;
+        if (checkoutWarningDescEl) checkoutWarningDescEl.textContent = 'Pengajuan kurang dari 14 hari sebelum tanggal keluar berpotensi dikenakan penyesuaian deposit sesuai kontrak.';
+      }
+    };
+
+    const clearPanelErrors = (container) => {
+      container.querySelectorAll('.input-wrapper').forEach(w => {
+        const ctrl = w.querySelector('input:not([type="hidden"]), textarea, .select-trigger, .datepicker-trigger');
+        clearFieldError(w, ctrl);
+      });
+      container.querySelectorAll('[data-ff-touched]').forEach(el => delete el.dataset.ffTouched);
+    };
+
+    const syncRenewalPanels = () => {
+      const action = renewalActionInput.value || 'extend-12';
+      const activeGroup = action === 'transfer-room' ? 'transfer' : (action === 'checkout' ? 'checkout' : 'extend');
+
+      modeButtons.forEach(btn => {
+        const isActive = btn.getAttribute('data-renewal-mode') === activeGroup;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-checked', String(isActive));
+      });
+
+      renewalPanels.forEach(panel => {
+        const show = panel.getAttribute('data-renewal-panel') === activeGroup;
+        panel.hidden = !show;
+        panel.querySelectorAll('input, textarea, select').forEach(ctrl => {
+          ctrl.disabled = !show;
+        });
+        if (!show) clearPanelErrors(panel);
+      });
+      clearPanelErrors(renewalForm);
+
+      if (activeGroup === 'transfer') {
+        syncTransferRatePreview();
+        if (submitBtnEl) submitBtnEl.textContent = 'Ajukan Pindah Kamar';
+      } else if (activeGroup === 'checkout') {
+        syncCheckoutNoticeWarning();
+        if (submitBtnEl) submitBtnEl.textContent = 'Jadwalkan Check-Out';
+        renewalForm.setAttribute('data-success-toast', 'Jadwal check-out, metode inspeksi, dan rekening refund deposit dikirim ke Manajer Cabang.');
+      } else {
+        activeExtendTerm = action === 'extend-6' ? 'extend-6' : 'extend-12';
+        syncExtendPreview();
+        if (submitBtnEl) {
+          submitBtnEl.textContent = activeExtendTerm === 'extend-6' ? 'Ajukan Perpanjangan 6 Bln' : 'Ajukan Perpanjangan 12 Bln';
+        }
+        renewalForm.setAttribute(
+          'data-success-toast',
+          activeExtendTerm === 'extend-6'
+            ? 'Pengajuan perpanjangan 6 bulan dikirim ke Manajer Cabang Cilandak.'
+            : 'Pengajuan perpanjangan 12 bulan dikirim ke Manajer Cabang Cilandak.'
+        );
+      }
+    };
+
+    const restoreRenewalDefaults = () => {
+      activeExtendTerm = 'extend-12';
+      activeTransferFloor = 'all';
+      renewalActionInput.value = 'extend-12';
+      if (transferRoomInput) transferRoomInput.value = '204';
+      if (keepAddonsCheck) keepAddonsCheck.checked = true;
+      if (extendAgreeCheck) extendAgreeCheck.checked = false;
+      if (checkoutAgreeCheck) checkoutAgreeCheck.checked = false;
+
+      if (roomSearchInput) {
+        roomSearchInput.value = '';
+        roomSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      floorFilterBtns.forEach(btn => {
+        const isAll = btn.getAttribute('data-renewal-floor') === 'all';
+        btn.classList.toggle('active', isAll);
+        btn.setAttribute('aria-selected', String(isAll));
+      });
+      filterTransferRooms();
+
+      const defaults = [
+        ['renewal-transfer-reason-wrap', 'upgrade', 'Upgrade Fasilitas / Ukuran'],
+        ['renewal-inspect-slot-wrap', 'hadir-pagi', 'Hadir Bersama • Pagi (09.00–11.00)'],
+        ['renewal-refund-bank-wrap', 'BCA', 'BCA'],
+        ['renewal-reason-wrap', 'work-relocation', 'Pindah Kerja / Lokasi']
+      ];
+      defaults.forEach(([wrapId, val, label]) => {
+        const wrap = document.getElementById(wrapId);
+        if (!wrap) return;
+        const hidden = wrap.querySelector('.select-value');
+        const display = wrap.querySelector('.select-display');
+        const trigger = wrap.querySelector('.select-trigger');
+        if (hidden) hidden.value = val;
+        if (display) display.value = label;
+        wrap.classList.add('has-value');
+        if (trigger) trigger.classList.add('has-value');
+        wrap.querySelectorAll('.select-option').forEach(opt => {
+          const sel = opt.getAttribute('data-value') === val;
+          opt.classList.toggle('is-selected', sel);
+          opt.setAttribute('aria-selected', String(sel));
+        });
+      });
+
+      const dateDefaults = [
+        ['renewal-transfer-date-value', '2027-01-01', 'renewal-transfer-date-display', 'Jumat, 1 Jan 2027'],
+        ['renewal-checkout-date-value', '2027-01-31', 'renewal-checkout-date-display', 'Minggu, 31 Jan 2027']
+      ];
+      dateDefaults.forEach(([valId, val, dispId, disp]) => {
+        const valEl = document.getElementById(valId);
+        const dispEl = document.getElementById(dispId);
+        if (valEl && !valEl.value) valEl.value = val;
+        if (dispEl && !dispEl.value) dispEl.value = disp;
+      });
+      syncTransferRatePreview();
+      syncExtendPreview();
+      syncCheckoutNoticeWarning();
+      syncRenewalPanels();
+    };
+
+    modeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetMode = btn.getAttribute('data-renewal-mode');
+        closeOtherFloatingMenus(null);
+        renewalActionInput.value = targetMode === 'transfer'
+          ? 'transfer-room'
+          : (targetMode === 'checkout' ? 'checkout' : activeExtendTerm);
+        syncRenewalPanels();
+      });
+    });
+
+    extendTermCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const term = card.getAttribute('data-extend-term') || 'extend-12';
+        activeExtendTerm = term;
+        renewalActionInput.value = term;
+        syncRenewalPanels();
+      });
+    });
+
+    transferRoomCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const unit = card.getAttribute('data-transfer-room') || '204';
+        if (transferRoomInput) transferRoomInput.value = unit;
+        syncTransferRatePreview();
+      });
+    });
+
+    if (roomSearchInput) {
+      roomSearchInput.addEventListener('input', filterTransferRooms);
+    }
+    floorFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTransferFloor = btn.getAttribute('data-renewal-floor') || 'all';
+        floorFilterBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        filterTransferRooms();
+      });
+    });
+
+    if (keepAddonsCheck) {
+      keepAddonsCheck.addEventListener('change', syncExtendPreview);
+    }
+    if (checkoutDateInput) {
+      checkoutDateInput.addEventListener('change', syncCheckoutNoticeWarning);
+      checkoutDateInput.addEventListener('input', syncCheckoutNoticeWarning);
+    }
+    const renewalModalEl = document.getElementById('modal-tenant-renewal');
+    if (renewalModalEl) {
+      renewalModalEl.addEventListener('modal:opening', restoreRenewalDefaults);
+    }
+    renewalForm.addEventListener('reset', () => {
+      setTimeout(restoreRenewalDefaults, 10);
+    });
+    filterTransferRooms();
+    syncTransferRatePreview();
+    syncExtendPreview();
+    syncCheckoutNoticeWarning();
+    syncRenewalPanels();
+  }
+
+  // Handover Photo Gallery (SCR-009 Modal — Supports 6+ Before Photos & Category Filtering)
+  const HANDOVER_PHOTOS = [
+    {
+      src: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=500&fit=crop',
+      alt: 'Foto kondisi awal interior dan kasur Kamar 102 saat check-in 01 Feb 2026',
+      badge: 'Interior & Kasur • 01 Feb 2026',
+      caption: 'Area kamar utama, meja kerja, kursi, dan lantai keramik dalam kondisi bersih tanpa noda maupun retak saat serah terima awal. Dinding cat putih mulus tanpa bekas paku serta instalasi lampu utama dan sakelar berfungsi normal. Dokumentasi ini diambil bersama oleh Pak Joko dan Rina Novita pada 01 Feb 2026 pukul 10:14 WIB sebagai acuan resmi pembanding kondisi check-out dan perlindungan deposit garansi 100% transparan.'
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&h=500&fit=crop',
+      alt: 'Foto kondisi awal area tidur dan AC Daikin Kamar 102 saat check-in 01 Feb 2026',
+      badge: 'Area Tidur & AC • 01 Feb 2026',
+      caption: 'Unit AC Daikin Split 1 PK berembus dingin normal setelah diuji 15 menit, filter sudah dibersihkan, dan remot asli berfungsi lengkap. Dipan kayu solid kokoh tanpa bunyi berdecit serta meja kerja bebas goresan. Seluruh kondisi fasilitas kamar didokumentasikan bersama saat check-in dan dikunci permanen sebagai acuan resmi.'
+    },
+    {
+      src: '../../../assets/images/proof-kwh-meter.jpg',
+      alt: 'Foto angka awal meteran listrik Kamar 102 saat check-in 01 Feb 2026',
+      badge: 'Meter Awal 120 kWh • 01 Feb 2026',
+      caption: 'Pembacaan awal sub-meter listrik digital tercatat pada angka 120 kWh di panel lorong Kamar 102 sebelum pemakaian dimulai. Kunci fisik #K-102A (2 set) serta kartu akses RFID #884120 telah diuji langsung dan diserahterimakan lengkap bersama penghuni.'
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=500&fit=crop',
+      alt: 'Foto kondisi awal jendela, pencahayaan, dan ruang santai saat check-in 01 Feb 2026',
+      badge: 'Jendela & Ruang • 01 Feb 2026',
+      caption: 'Kaca jendela utuh tanpa retak rambut, grendel pengaman mengunci rapat, serta tirai blackout lengkap. Seluruh stopkontak dinding teruji menyala normal saat check-in.'
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&h=500&fit=crop',
+      alt: 'Foto kondisi awal kasur Queen, pelindung kasur, dan lampu tidur Kamar 102 saat check-in 01 Feb 2026',
+      badge: 'Kasur & Lampu • 01 Feb 2026',
+      caption: 'Kasur Queen, dipan, dan bantal dalam kondisi bersih tanpa noda atau robekan.'
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=500&fit=crop',
+      alt: 'Foto kondisi awal fasad bangunan dan akses masuk Cabang Cilandak saat check-in 01 Feb 2026',
+      badge: 'Fasad & Akses • 01 Feb 2026',
+      caption: 'Akses pintu utama gedung menggunakan kartu RFID #884120 aktif 24 jam, kamera CCTV area parkir menyala, dan slot parkir motor M-04 untuk Honda Vario 125 (B 4821 SYZ) siap digunakan. Penghuni telah menerima panduan jam tenang cabang.'
+    }
+  ];
+
+  renderHandoverGalleryPhoto = (idx) => {
+    const safeIdx = Math.max(0, Math.min(idx, HANDOVER_PHOTOS.length - 1));
+    activeHandoverIndex = safeIdx;
+    const item = HANDOVER_PHOTOS[safeIdx];
+    const stageImg = document.getElementById('handover-stage-img');
+    const stageBadge = document.getElementById('handover-stage-badge');
+    const stageCaption = document.getElementById('handover-stage-caption');
+    const galleryCounter = document.getElementById('handover-gallery-counter');
+    if (stageImg) {
+      stageImg.src = item.src;
+      stageImg.alt = item.alt;
+    }
+    if (stageBadge) {
+      stageBadge.textContent = (safeIdx === 2 && meterMode === 'prepaid')
+        ? 'Saldo Awal 50,0 kWh • 01 Feb 2026'
+        : item.badge;
+    }
+    if (stageCaption) {
+      stageCaption.textContent = (safeIdx === 2 && meterMode === 'prepaid')
+        ? 'Pencatatan saldo awal Token PLN prabayar (ID Meter #4412-0988-12) sebesar 50,0 kWh sebelum pemakaian penghuni dimulai. Kunci fisik #K-102A (2 set) serta kartu akses RFID #884120 telah diuji langsung di pintu kamar dan diserahterimakan lengkap. Saat check-out, saldo kWh wajib dikembalikan minimal sama dengan saldo awal serah terima.'
+        : item.caption;
+    }
+    if (galleryCounter) {
+      galleryCounter.textContent = `Foto ${safeIdx + 1} / ${HANDOVER_PHOTOS.length}`;
+    }
+    root.querySelectorAll('[data-handover-thumb]').forEach(btn => {
+      const match = Number(btn.getAttribute('data-handover-thumb')) === safeIdx;
+      btn.classList.toggle('is-active', match);
+      btn.setAttribute('aria-pressed', String(match));
+    });
+  };
+
+  const handoverModalEl = document.getElementById('modal-tenant-handover-photos');
+  if (handoverModalEl) {
+    document.querySelectorAll('[data-handover-open-index]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetIdx = Number(btn.getAttribute('data-handover-open-index')) || 0;
+        handoverModalEl.querySelectorAll('[data-handover-cat]').forEach(catBtn => {
+          const isAll = catBtn.getAttribute('data-handover-cat') === 'all';
+          catBtn.classList.toggle('active', isAll);
+          catBtn.setAttribute('aria-pressed', String(isAll));
+        });
+        handoverModalEl.querySelectorAll('[data-handover-thumb]').forEach(t => {
+          t.hidden = false;
+        });
+        renderHandoverGalleryPhoto(targetIdx);
+      });
+    });
+
+    handoverModalEl.querySelectorAll('[data-handover-thumb]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderHandoverGalleryPhoto(Number(btn.getAttribute('data-handover-thumb')) || 0);
+      });
+    });
+
+    handoverModalEl.querySelectorAll('[data-handover-cat]').forEach(catBtn => {
+      catBtn.addEventListener('click', () => {
+        const cat = catBtn.getAttribute('data-handover-cat') || 'all';
+        handoverModalEl.querySelectorAll('[data-handover-cat]').forEach(b => {
+          const active = b === catBtn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        let firstVisible = null;
+        handoverModalEl.querySelectorAll('[data-handover-thumb]').forEach(t => {
+          const show = cat === 'all' || t.getAttribute('data-cat') === cat;
+          t.hidden = !show;
+          if (show && firstVisible === null) {
+            firstVisible = Number(t.getAttribute('data-handover-thumb'));
+          }
+        });
+        const currentThumb = handoverModalEl.querySelector(`[data-handover-thumb="${activeHandoverIndex}"]`);
+        if (currentThumb && currentThumb.hidden && firstVisible !== null) {
+          renderHandoverGalleryPhoto(firstVisible);
+        }
+      });
+    });
+  }
+
   // 4. Maintenance Tickets, SLA Timeline & Real-Time Chat (SCR-010 & SCR-011)
   const ticketsWidget = root.querySelector('[data-tenant-tickets-widget]');
   if (ticketsWidget) {
+    const filterWrap = document.getElementById('tenant-ticket-filter-wrap');
     const filterHidden = ticketsWidget.querySelector('[data-tenant-ticket-filter-input]');
     const listWrap = ticketsWidget.querySelector('[data-tenant-ticket-list]');
+    const listSubEl = ticketsWidget.querySelector('[data-tenant-ticket-list-sub]');
+    const emptyEl = ticketsWidget.querySelector('[data-tenant-ticket-empty]');
+    const resetFilterBtn = ticketsWidget.querySelector('[data-tenant-ticket-reset-filter]');
+    const threadIconEl = ticketsWidget.querySelector('[data-tenant-ticket-icon]');
     const titleEl = ticketsWidget.querySelector('[data-tenant-ticket-title]');
     const metaEl = ticketsWidget.querySelector('[data-tenant-ticket-meta]');
+    const prioEl = ticketsWidget.querySelector('[data-tenant-ticket-priority]');
     const badgeEl = ticketsWidget.querySelector('[data-tenant-ticket-badge]');
     const timelineEl = ticketsWidget.querySelector('[data-tenant-ticket-timeline]');
+    const photosEl = ticketsWidget.querySelector('[data-tenant-ticket-photos]');
+    const costNoteEl = ticketsWidget.querySelector('[data-tenant-ticket-cost-note]');
+    const confirmBarEl = ticketsWidget.querySelector('[data-tenant-ticket-confirm-bar]');
+    const confirmBtnEl = ticketsWidget.querySelector('[data-tenant-ticket-confirm-btn]');
+    const stepDetailEl = ticketsWidget.querySelector('[data-tenant-ticket-step-detail]');
     const logEl = ticketsWidget.querySelector('[data-tenant-ticket-log]');
     const composerForm = ticketsWidget.querySelector('[data-tenant-ticket-composer]');
     const composerInput = ticketsWidget.querySelector('[data-tenant-ticket-input]');
-
+    const closedBarEl = ticketsWidget.querySelector('[data-tenant-ticket-closed-bar]');
+    const closedTitleEl = ticketsWidget.querySelector('[data-tenant-ticket-closed-title]');
+    const closedDescEl = ticketsWidget.querySelector('[data-tenant-ticket-closed-desc]');
+    const reopenBtnEl = ticketsWidget.querySelector('[data-tenant-ticket-reopen-btn]');
     const waLinkEl = ticketsWidget.querySelector('[data-tenant-ticket-wa]');
 
+    const createSvgEl = (tag, attrs) => {
+      const el = document.createElementNS(svgNs, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      return el;
+    };
+
     const createCheckSvg = () => {
-      const svg = document.createElementNS(svgNs, 'svg');
-      svg.setAttribute('aria-hidden', 'true');
-      svg.setAttribute('width', '12');
-      svg.setAttribute('height', '12');
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('fill', 'none');
-      svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', '2');
-      const poly = document.createElementNS(svgNs, 'polyline');
-      poly.setAttribute('points', '20 6 9 17 4 12');
-      svg.appendChild(poly);
+      const svg = createSvgEl('svg', {
+        'aria-hidden': 'true',
+        width: '12',
+        height: '12',
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '2'
+      });
+      svg.appendChild(createSvgEl('polyline', { points: '20 6 9 17 4 12' }));
       return svg;
     };
 
+    const createCategorySvg = (iconType, size = 18) => {
+      const svg = createSvgEl('svg', {
+        'aria-hidden': 'true',
+        width: String(size),
+        height: String(size),
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '2'
+      });
+      if (iconType === 'ac') {
+        svg.appendChild(createSvgEl('path', { d: 'M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83' }));
+      } else if (iconType === 'water') {
+        svg.appendChild(createSvgEl('path', { d: 'M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z' }));
+      } else if (iconType === 'wifi') {
+        svg.appendChild(createSvgEl('path', { d: 'M5 12.55a11 11 0 0 1 14.08 0' }));
+        svg.appendChild(createSvgEl('path', { d: 'M1.42 9a16 16 0 0 1 21.16 0' }));
+        svg.appendChild(createSvgEl('path', { d: 'M8.53 16.11a6 6 0 0 1 6.95 0' }));
+        svg.appendChild(createSvgEl('line', { x1: '12', y1: '20', x2: '12.01', y2: '20' }));
+      } else if (iconType === 'electric') {
+        svg.appendChild(createSvgEl('polygon', { points: '13 2 3 14 12 14 11 22 21 10 12 10 13 2' }));
+      } else {
+        svg.appendChild(createSvgEl('path', { d: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' }));
+      }
+      return svg;
+    };
+
+    const openTicketPhotoModal = (stageTitle, ticketTitle, photo, opener) => {
+      const mImg = document.getElementById('modal-ticket-photo-img');
+      const mStage = document.getElementById('modal-ticket-photo-stage');
+      const mTitle = document.getElementById('modal-ticket-photo-title');
+      const mBadge = document.getElementById('modal-ticket-photo-badge');
+      const mCaption = document.getElementById('modal-ticket-photo-caption');
+      if (mImg) {
+        mImg.src = photo.src;
+        mImg.alt = `${stageTitle} — ${ticketTitle}`;
+      }
+      if (mStage) mStage.textContent = stageTitle;
+      if (mTitle) mTitle.textContent = ticketTitle;
+      if (mBadge) mBadge.textContent = photo.badge || stageTitle;
+      if (mCaption) mCaption.textContent = photo.caption || '';
+      if (typeof window.openModalById === 'function') {
+        window.openModalById('modal-tenant-ticket-photo', opener);
+      }
+    };
+
+    const buildPhotoSlot = (stageLabel, ticketTitle, photo, emptyText) => {
+      if (photo && photo.src) {
+        const cardBtn = document.createElement('button');
+        cardBtn.type = 'button';
+        cardBtn.className = 'portal-ticket-photo-card';
+        cardBtn.setAttribute('aria-label', `Perbesar ${stageLabel} untuk ${ticketTitle}`);
+
+        const box = document.createElement('span');
+        box.className = 'proof-media-box';
+        const img = document.createElement('img');
+        img.src = photo.src;
+        img.alt = `${stageLabel} — ${ticketTitle}`;
+        img.width = 640;
+        img.height = 400;
+        img.loading = 'lazy';
+
+        const badge = document.createElement('span');
+        badge.className = 'badge badge-overlay badge-sm tabular';
+        badge.textContent = photo.badge || stageLabel;
+
+        const zoomIcon = document.createElement('span');
+        zoomIcon.className = 'circle-arrow-btn on-photo';
+        zoomIcon.setAttribute('aria-hidden', 'true');
+        const arrowSvg = createSvgEl('svg', {
+          'aria-hidden': 'true',
+          width: '14',
+          height: '14',
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          stroke: 'currentColor',
+          'stroke-width': '2'
+        });
+        arrowSvg.appendChild(createSvgEl('line', { x1: '7', y1: '17', x2: '17', y2: '7' }));
+        arrowSvg.appendChild(createSvgEl('polyline', { points: '7 7 17 7 17 17' }));
+        zoomIcon.appendChild(arrowSvg);
+
+        box.append(img, badge, zoomIcon);
+
+        const cap = document.createElement('span');
+        cap.className = 'portal-ticket-photo-caption';
+        cap.textContent = photo.caption || stageLabel;
+
+        cardBtn.append(box, cap);
+        cardBtn.addEventListener('click', () => openTicketPhotoModal(stageLabel, ticketTitle, photo, cardBtn));
+        return cardBtn;
+      }
+
+      const emptyCard = document.createElement('div');
+      emptyCard.className = 'portal-ticket-photo-placeholder';
+
+      const emptyBox = document.createElement('div');
+      emptyBox.className = 'portal-ticket-photo-empty-box';
+      const iconBox = document.createElement('div');
+      iconBox.className = 'icon-box icon-box-sm icon-box-neutral is-circle';
+      iconBox.setAttribute('aria-hidden', 'true');
+      const camSvg = createSvgEl('svg', {
+        'aria-hidden': 'true',
+        width: '16',
+        height: '16',
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '2'
+      });
+      camSvg.appendChild(createSvgEl('path', { d: 'M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z' }));
+      camSvg.appendChild(createSvgEl('circle', { cx: '12', cy: '13', r: '4' }));
+      iconBox.appendChild(camSvg);
+
+      const head = document.createElement('span');
+      head.className = 'portal-ticket-photo-placeholder-title';
+      head.textContent = stageLabel;
+      emptyBox.append(iconBox, head);
+
+      const desc = document.createElement('span');
+      desc.className = 'portal-ticket-photo-caption';
+      desc.textContent = emptyText;
+
+      emptyCard.append(emptyBox, desc);
+      return emptyCard;
+    };
+
     const syncUnreadCounter = () => {
-      const progressCount = Object.values(TICKETS).filter(t => t.status === 'progress').length;
+      const allTickets = Object.values(TICKETS);
+      const progressCount = allTickets.filter(t => t.status === 'progress').length;
       root.querySelectorAll('[data-tenant-ticket-count]').forEach(el => {
         el.textContent = String(progressCount);
         el.hidden = progressCount <= 0;
-        el.setAttribute('aria-label', `${progressCount} tiket aktif`);
+        el.setAttribute('aria-label', `${progressCount} tiket dalam proses`);
       });
       root.querySelectorAll('[data-tenant-ticket-active-badge]').forEach(el => {
         el.textContent = `${progressCount} Aktif`;
       });
+      if (listSubEl) {
+        listSubEl.textContent = `${allTickets.length} tiket tercatat • ${progressCount} dalam proses`;
+      }
     };
 
     const syncDashboardTicketSummary = (data) => {
@@ -9024,7 +9833,11 @@ function initTenantPortalPage() {
       const dName = document.getElementById('dash-ticket-name');
       const dTask = document.getElementById('dash-ticket-task');
       const dSla = document.getElementById('dash-ticket-sla');
-      if (dAvatar) dAvatar.textContent = data.assigneeShort || 'JP';
+      if (dAvatar) {
+        dAvatar.textContent = '';
+        dAvatar.className = `icon-box icon-box-sm ${data.status === 'done' ? 'icon-box-neutral' : 'icon-box-brand'} is-circle`;
+        dAvatar.appendChild(createCategorySvg(data.iconType || 'wrench', 16));
+      }
       if (dName) dName.textContent = data.title;
       if (dTask) dTask.textContent = data.dashTask || data.meta;
       if (dSla) dSla.textContent = data.slaLabel || 'Aktif';
@@ -9034,10 +9847,22 @@ function initTenantPortalPage() {
       const data = TICKETS[activeTicketId];
       if (!data) return;
 
+      if (threadIconEl) {
+        threadIconEl.textContent = '';
+        threadIconEl.className = `icon-box icon-box-sm ${data.status === 'done' ? 'icon-box-neutral' : 'icon-box-brand'} is-circle`;
+        threadIconEl.appendChild(createCategorySvg(data.iconType || 'wrench', 16));
+      }
       if (titleEl) titleEl.textContent = data.title;
       if (metaEl) metaEl.textContent = data.meta;
+      if (prioEl) {
+        prioEl.className = `badge ${data.priorityClass || 'badge-neutral'} badge-sm`;
+        prioEl.textContent = `${data.category || 'Umum'} • ${data.priorityLabel || 'Normal'}`;
+      }
       if (badgeEl) {
         setBadge(badgeEl, data.badgeText, data.badgeClass);
+      }
+      if (costNoteEl) {
+        costNoteEl.textContent = data.costNote || '';
       }
       if (waLinkEl) {
         const phone = data.waPhone || '6281234567890';
@@ -9045,40 +9870,66 @@ function initTenantPortalPage() {
         const msg = `Halo ${assignee}, tindak lanjut tiket ${data.id} Kamar 102`;
         waLinkEl.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
         waLinkEl.setAttribute('aria-label', `Hubungi ${assignee} via WhatsApp`);
+        waLinkEl.hidden = isLeaseTerminated;
       }
 
       if (timelineEl) {
         timelineEl.textContent = '';
-        data.steps.forEach(step => {
+        data.steps.forEach((step, idx) => {
           const li = document.createElement('li');
-          li.className = `timeline-item is-${step.state}`;
+          li.className = `ticket-step is-${step.state}`;
 
-          const marker = document.createElement('span');
-          marker.className = 'timeline-marker';
-          marker.setAttribute('aria-hidden', 'true');
-          if (step.state === 'done') marker.appendChild(createCheckSvg());
+          const track = document.createElement('div');
+          track.className = 'ticket-step-track';
+          const node = document.createElement('span');
+          node.className = 'ticket-step-node tabular';
+          node.setAttribute('aria-hidden', 'true');
+          if (step.state === 'done') {
+            node.appendChild(createCheckSvg());
+          } else {
+            node.textContent = String(idx + 1);
+          }
+          track.appendChild(node);
 
-          const body = document.createElement('div');
-          body.className = 'timeline-body';
-
-          const head = document.createElement('div');
-          head.className = 'timeline-head';
           const tTitle = document.createElement('span');
-          tTitle.className = 'timeline-title';
+          tTitle.className = 'ticket-step-label';
           tTitle.textContent = step.title;
+
           const tTime = document.createElement('span');
-          tTime.className = 'timeline-time tabular';
+          tTime.className = 'ticket-step-time tabular';
           tTime.textContent = step.time;
-          head.append(tTitle, tTime);
 
-          const desc = document.createElement('p');
-          desc.className = 'timeline-desc';
-          desc.textContent = step.desc;
-
-          body.append(head, desc);
-          li.append(marker, body);
+          li.append(track, tTitle, tTime);
           timelineEl.appendChild(li);
         });
+      }
+
+      if (stepDetailEl) {
+        const currentStep = data.steps.find(s => s.state === 'active') || data.steps[data.steps.length - 1];
+        stepDetailEl.textContent = '';
+        stepDetailEl.className = `ticket-stepper-detail${data.status === 'done' ? ' is-done' : ''}`;
+        if (currentStep) {
+          const labelStrong = document.createElement('strong');
+          labelStrong.textContent = `${currentStep.title}: `;
+          stepDetailEl.append(labelStrong, document.createTextNode(currentStep.desc));
+        }
+      }
+
+      if (photosEl) {
+        photosEl.textContent = '';
+        const beforeSlot = buildPhotoSlot(
+          'Foto Kondisi Awal (Sebelum)',
+          data.title,
+          data.beforePhoto,
+          data.beforeEmptyText || 'Penghuni tidak melampirkan foto kondisi awal saat pengajuan.'
+        );
+        const afterSlot = buildPhotoSlot(
+          'Foto Hasil Perbaikan (Sesudah)',
+          data.title,
+          data.afterPhoto,
+          data.afterPendingText || data.afterEmptyText || 'Belum ada foto hasil perbaikan.'
+        );
+        photosEl.append(beforeSlot, afterSlot);
       }
 
       if (logEl) {
@@ -9098,6 +9949,34 @@ function initTenantPortalPage() {
         logEl.scrollTop = logEl.scrollHeight;
       }
 
+      const isDone = data.status === 'done';
+      if (confirmBarEl) {
+        confirmBarEl.hidden = isDone || isLeaseTerminated;
+      }
+      if (composerForm) {
+        composerForm.hidden = isDone;
+      }
+      if (closedBarEl) {
+        closedBarEl.hidden = !isDone;
+      }
+      if (isDone) {
+        if (closedTitleEl) closedTitleEl.textContent = data.closedTitle || 'Tiket telah selesai & ditutup';
+        if (closedDescEl) {
+          closedDescEl.textContent = isLeaseTerminated
+            ? 'Masa sewa berakhir; arsip tiket tetap dapat dibaca tanpa membuka ulang komplain.'
+            : (data.closedDesc || 'Riwayat percakapan dan dokumentasi perbaikan tersimpan sebagai arsip.');
+        }
+        if (reopenBtnEl) {
+          reopenBtnEl.disabled = isLeaseTerminated;
+          reopenBtnEl.setAttribute('aria-disabled', String(isLeaseTerminated));
+        }
+      } else if (composerInput) {
+        composerInput.disabled = isLeaseTerminated;
+        composerInput.placeholder = isLeaseTerminated
+          ? 'Pengajuan pesan tiket dinonaktifkan karena masa sewa berakhir.'
+          : `Tulis pesan atau jadwal teknisi ke ${data.waAssignee || 'Caretaker'}...`;
+      }
+
       Array.from(listWrap.querySelectorAll('[data-tenant-ticket-id]')).forEach(row => {
         const isCurrent = row.getAttribute('data-tenant-ticket-id') === activeTicketId;
         row.classList.toggle('is-active', isCurrent);
@@ -9111,13 +9990,37 @@ function initTenantPortalPage() {
       });
     };
 
+    syncTicketLeaseUi = () => renderActiveTicket(false);
+
     const filterTicketsList = () => {
       const f = filterHidden ? filterHidden.value : 'all';
+      let visibleCount = 0;
       Array.from(listWrap.querySelectorAll('[data-tenant-ticket-id]')).forEach(row => {
         const st = row.getAttribute('data-status') || '';
-        row.hidden = f !== 'all' && st !== f;
+        const show = f === 'all' || st === f;
+        row.hidden = !show;
+        if (show) visibleCount++;
       });
+      if (emptyEl) {
+        emptyEl.hidden = visibleCount > 0;
+      }
     };
+
+    if (resetFilterBtn && filterWrap) {
+      resetFilterBtn.addEventListener('click', () => {
+        const trigger = filterWrap.querySelector('.select-trigger');
+        const labelSpan = filterWrap.querySelector('.select-label-text');
+        if (filterHidden) filterHidden.value = 'all';
+        if (labelSpan) labelSpan.textContent = 'Semua Tiket';
+        if (trigger) trigger.classList.add('has-value');
+        filterWrap.querySelectorAll('.select-option').forEach(opt => {
+          const match = opt.getAttribute('data-value') === 'all';
+          opt.classList.toggle('is-selected', match);
+          opt.setAttribute('aria-selected', String(match));
+        });
+        filterTicketsList();
+      });
+    }
 
     listWrap.addEventListener('click', (e) => {
       const row = e.target.closest('[data-tenant-ticket-id]');
@@ -9137,10 +10040,10 @@ function initTenantPortalPage() {
       composerForm.addEventListener('submit', (e) => {
         e.preventDefault();
         if (isLeaseTerminated) return;
+        const ticket = TICKETS[activeTicketId];
+        if (!ticket || ticket.status === 'done') return;
         const text = (composerInput?.value || '').trim();
         if (!text) return;
-        const ticket = TICKETS[activeTicketId];
-        if (!ticket) return;
 
         const now = new Date();
         const hh = String(now.getHours()).padStart(2, '0');
@@ -9160,7 +10063,97 @@ function initTenantPortalPage() {
         }
         composerInput.value = '';
         renderActiveTicket(true);
-        if (window.showToast) window.showToast('Pesan tiket terkirim ke Caretaker cabang.', 'brand', false);
+        if (window.showToast) window.showToast(`Pesan tiket terkirim ke ${ticket.waAssignee || 'Caretaker'}.`, 'brand', false);
+      });
+    }
+
+    if (confirmBtnEl) {
+      confirmBtnEl.addEventListener('click', () => {
+        if (isLeaseTerminated) return;
+        const ticket = TICKETS[activeTicketId];
+        if (!ticket || ticket.status === 'done') return;
+
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const timeStr = `Hari ini, ${hh}:${mm} WIB`;
+
+        ticket.status = 'done';
+        ticket.badgeText = 'Selesai';
+        ticket.badgeClass = 'badge-neutral';
+        ticket.slaLabel = 'Selesai';
+        ticket.dashTask = `Dikonfirmasi selesai • ${timeStr}`;
+        ticket.closedTitle = `Dikonfirmasi selesai pada ${timeStr}`;
+        ticket.closedDesc = 'Anda mengonfirmasi fasilitas kembali normal dan timer SLA ditutup.';
+        ticket.steps = ticket.steps.map((st, idx, arr) => {
+          if (idx === arr.length - 1) {
+            return { state: 'done', title: 'Selesai & Dikonfirmasi', time: timeStr, desc: 'Penghuni mengonfirmasi kendala telah teratasi dengan baik.' };
+          }
+          return { ...st, state: 'done', time: st.state === 'active' ? timeStr : st.time };
+        });
+
+        const row = listWrap.querySelector(`[data-tenant-ticket-id="${activeTicketId}"]`);
+        if (row) {
+          row.setAttribute('data-status', 'done');
+          const iconBox = row.querySelector('.icon-box');
+          if (iconBox) {
+            iconBox.classList.remove('icon-box-brand');
+            iconBox.classList.add('icon-box-neutral');
+          }
+          const snip = row.querySelector('.msg-contact-snippet');
+          const tm = row.querySelector('.msg-contact-time');
+          if (snip) snip.textContent = 'Selesai • Dikonfirmasi penghuni';
+          if (tm) tm.textContent = 'Baru saja';
+        }
+
+        renderActiveTicket(true);
+        filterTicketsList();
+        syncUnreadCounter();
+        syncDashboardTicketSummary(ticket);
+        if (window.showToast) window.showToast(`Tiket #${ticket.id} dikonfirmasi selesai & timer SLA ditutup.`, 'brand', false);
+      });
+    }
+
+    if (reopenBtnEl) {
+      reopenBtnEl.addEventListener('click', () => {
+        if (isLeaseTerminated) return;
+        const ticket = TICKETS[activeTicketId];
+        if (!ticket || ticket.status !== 'done') return;
+
+        ticket.status = 'progress';
+        ticket.badgeText = 'Dalam Proses';
+        ticket.badgeClass = 'badge-brand';
+        ticket.slaLabel = ticket.priority === 'urgent' ? 'SLA 4 Jam' : 'SLA 24 Jam';
+        ticket.dashTask = `Dibuka ulang • Menunggu pengecekan ${ticket.waAssignee || 'Caretaker'}`;
+        if (ticket.steps.length) {
+          ticket.steps[ticket.steps.length - 1] = {
+            state: 'active',
+            title: 'Tindak Lanjut Dibuka Ulang',
+            time: 'Baru saja',
+            desc: 'Penghuni membuka ulang tiket untuk pengecekan tambahan.'
+          };
+        }
+
+        const row = listWrap.querySelector(`[data-tenant-ticket-id="${activeTicketId}"]`);
+        if (row) {
+          row.setAttribute('data-status', 'progress');
+          const iconBox = row.querySelector('.icon-box');
+          if (iconBox) {
+            iconBox.classList.remove('icon-box-neutral');
+            iconBox.classList.add('icon-box-brand');
+          }
+          const snip = row.querySelector('.msg-contact-snippet');
+          const tm = row.querySelector('.msg-contact-time');
+          if (snip) snip.textContent = `${ticket.priorityLabel} • Dibuka ulang penghuni`;
+          if (tm) tm.textContent = 'Baru saja';
+        }
+
+        renderActiveTicket(true);
+        filterTicketsList();
+        syncUnreadCounter();
+        syncDashboardTicketSummary(ticket);
+        if (composerInput) composerInput.focus();
+        if (window.showToast) window.showToast(`Tiket #${ticket.id} dibuka ulang. Silakan jelaskan kendala lanjutan di chat.`, 'brand', false);
       });
     }
 
@@ -9170,7 +10163,7 @@ function initTenantPortalPage() {
       const resetTicketSelectDefaults = () => {
         [
           { wrapId: 'ticket-cat-wrap', val: 'Listrik', text: 'Listrik & Lampu' },
-          { wrapId: 'ticket-prio-wrap', val: 'urgent', text: 'Urgent (Target 4 Jam)' }
+          { wrapId: 'ticket-prio-wrap', val: 'normal', text: 'Normal (Target 24 Jam)' }
         ].forEach(cfg => {
           const wrap = document.getElementById(cfg.wrapId);
           if (!wrap) return;
@@ -9214,14 +10207,23 @@ function initTenantPortalPage() {
         });
       }
 
+      const catIconMap = {
+        Listrik: 'electric',
+        Air: 'water',
+        AC: 'ac',
+        WiFi: 'wifi'
+      };
+
       let nextTicketNum = 210;
       newTicketForm.addEventListener('submit', (e) => {
         e.preventDefault();
         if (isLeaseTerminated) return;
         const tTitle = document.getElementById('ticket-title-input');
         const tDesc = document.getElementById('ticket-desc-input');
+        const tCatVal = newTicketForm.querySelector('input[name="ticket_cat"]');
         const tCatDisp = document.getElementById('ticket-cat-display');
         const tPrio = newTicketForm.querySelector('input[name="ticket_prio"]');
+        const photoInput = document.getElementById('ticket-photo-input');
         const reqFields = [tTitle, tDesc];
         let firstInvalid = null;
         reqFields.forEach(el => {
@@ -9237,26 +10239,44 @@ function initTenantPortalPage() {
         }
 
         const tid = `TK-${nextTicketNum++}`;
-        const catText = tCatDisp?.value?.trim() || 'Umum';
+        const catKey = tCatVal?.value || 'Listrik';
+        const catText = tCatDisp?.value?.trim() || catKey;
+        const iconType = catIconMap[catKey] || 'wrench';
         const isUrgent = tPrio?.value === 'urgent';
-        const prioVal = isUrgent ? 'Urgent • SLA 4 Jam' : 'Normal • SLA 24 Jam';
+        const prioLabel = isUrgent ? 'Urgent' : 'Normal';
+        const slaLabel = isUrgent ? 'SLA 4 Jam' : 'SLA 24 Jam';
+        const uploadedFile = photoInput?.files && photoInput.files[0];
+        const previewSrc = uploadedFile ? URL.createObjectURL(uploadedFile) : '';
+
         TICKETS[tid] = {
           id: tid,
           title: `#${tid} • ${tTitle.value.trim()}`,
-          meta: `${catText} • ${prioVal}`,
-          assigneeShort: 'RN',
+          meta: `Ditangani Pak Joko (Penjaga Kos) • Target ${slaLabel}`,
+          category: catKey,
+          iconType,
+          priority: isUrgent ? 'urgent' : 'normal',
+          priorityLabel: prioLabel,
+          priorityClass: isUrgent ? 'badge-error' : 'badge-neutral',
           dashTask: `${catText} • Menunggu penugasan Pak Joko`,
-          slaLabel: isUrgent ? 'SLA 4 Jam' : 'SLA 24 Jam',
+          slaLabel,
           waPhone: '6281234567890',
           waAssignee: 'Pak Joko',
           status: 'progress',
           badgeText: 'Dalam Proses',
           badgeClass: 'badge-brand',
+          costNote: 'Menunggu inspeksi petugas cabang',
+          beforePhoto: previewSrc ? {
+            src: previewSrc,
+            badge: 'Sebelum • Baru saja',
+            caption: `Lampiran penghuni: ${uploadedFile.name}`
+          } : null,
+          afterPhoto: null,
+          afterPendingText: 'Foto hasil perbaikan akan diunggah setelah pengerjaan selesai.',
           steps: [
             { state: 'active', title: 'Tiket Baru Diterima', time: 'Baru saja', desc: tDesc.value.trim() },
             { state: 'pending', title: 'Penugasan Caretaker', time: 'Menunggu respons', desc: 'Notifikasi WhatsApp dikirim otomatis ke Pak Joko.' },
             { state: 'pending', title: 'Pengerjaan Perbaikan', time: 'Menunggu jadwal', desc: 'Foto kondisi dan biaya material dilampirkan setelah selesai.' },
-            { state: 'pending', title: 'Selesai', time: 'Menunggu selesai', desc: 'Konfirmasi penutupan oleh penghuni.' }
+            { state: 'pending', title: 'Konfirmasi Selesai', time: 'Menunggu selesai', desc: 'Konfirmasi penutupan oleh penghuni.' }
           ],
           messages: [
             { dir: 'outgoing', sender: 'Rina Novita (Anda)', time: 'Baru saja', text: tDesc.value.trim() }
@@ -9273,9 +10293,9 @@ function initTenantPortalPage() {
         const avWrap = document.createElement('span');
         avWrap.className = 'msg-contact-avatar';
         const av = document.createElement('span');
-        av.className = 'avatar avatar-md avatar-initials-brand';
+        av.className = 'icon-box icon-box-md icon-box-brand is-circle';
         av.setAttribute('aria-hidden', 'true');
-        av.textContent = 'RN';
+        av.appendChild(createCategorySvg(iconType, 18));
         avWrap.appendChild(av);
 
         const mainWrap = document.createElement('span');
@@ -9285,7 +10305,7 @@ function initTenantPortalPage() {
         nm.textContent = `#${tid} • ${tTitle.value.trim()}`;
         const sn = document.createElement('span');
         sn.className = 'msg-contact-snippet tabular';
-        sn.textContent = tDesc.value.trim();
+        sn.textContent = `${prioLabel} • ${tDesc.value.trim()}`;
         mainWrap.append(nm, sn);
 
         const metaWrap = document.createElement('span');
@@ -9304,13 +10324,16 @@ function initTenantPortalPage() {
         syncUnreadCounter();
         syncDashboardTicketSummary(TICKETS[tid]);
 
+        tTitle.value = '';
+        tDesc.value = '';
         if (ticketModal && typeof window.closeActiveModal === 'function') window.closeActiveModal(ticketModal);
         switchTenantView('tickets', true);
-        if (window.showToast) window.showToast(`Tiket #${tid} dikirim dengan pemantauan SLA aktif.`, 'brand', false);
+        if (window.showToast) window.showToast(`Tiket #${tid} dikirim dengan pemantauan ${slaLabel}.`, 'brand', false);
       });
     }
 
     renderActiveTicket(false);
+    filterTicketsList();
     syncDashboardTicketSummary(TICKETS[activeTicketId]);
     syncUnreadCounter();
   }
@@ -9951,18 +10974,18 @@ function initStaffPortalPage() {
         { who: 'Pak Joko (Penjaga Kos) • 09:18 WIB', out: true, text: 'Siap, saya sudah matikan katup bawah dan sedang beli seal karet ukuran 1/2 inci di toko material.' }
       ]
     },
-    'TK-102': {
-      title: '#TK-102 • Servis Cuci AC Kamar 102',
-      sub: 'Dilaporkan Rina Novita • Teknisi CV Sejuk Mandiri (15:00 WIB)',
-      slaText: 'Sisa SLA 3 Jam',
+    'TK-204': {
+      title: '#TK-204 • AC Kamar Kurang Dingin',
+      sub: 'Dilaporkan Rina Novita (Kamar 102) • Teknisi AC Cabang (14:00 WIB)',
+      slaText: 'Sisa SLA 2j 15m',
       slaClass: 'badge badge-brand badge-sm tabular',
-      chatName: 'Koordinasi #TK-102',
-      chatMeta: 'Rina Novita (Kamar 102) & Teknisi AC',
+      chatName: 'Koordinasi #TK-204',
+      chatMeta: 'Rina Novita (Kamar 102) & Pak Joko',
       defaultCost: '100000',
       resolved: false,
       messages: [
-        { who: 'Rina Novita • 10:15 WIB', out: false, text: 'AC Kamar 102 terasa kurang dingin sejak tadi malam, sepertinya perlu cuci filter.' },
-        { who: 'Budi Santoso (Manajer Cabang) • 10:30 WIB', out: true, text: 'Teknisi AC terjadwal tiba pukul 15:00 WIB sore ini, Pak Joko siap mendampingi.' }
+        { who: 'Rina Novita • 09:45 WIB', out: false, text: 'Pagi Pak Joko, AC di Kamar 102 sejak semalam anginnya terasa kurang dingin.' },
+        { who: 'Pak Joko (Penjaga Kos) • 10:02 WIB', out: true, text: 'Baik Mbak Rina, sudah saya cek filternya agak tebal. Teknisi AC cabang terjadwal masuk pukul 14:00 WIB hari ini ya.' }
       ]
     },
     'TK-301': {

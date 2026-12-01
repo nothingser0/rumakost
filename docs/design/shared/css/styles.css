@@ -2199,15 +2199,35 @@ input[type="search"]::-webkit-search-decoration {
   border-radius: 20px;
   box-shadow: var(--shadow-dropdown);
   padding: 1.25rem;
-  z-index: 55;
+  z-index: var(--z-popover);
   display: none;
   flex-direction: column;
   user-select: none;
 }
 
+.datepicker-container.is-open-up .datepicker-popover {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.datepicker-container.is-align-right .datepicker-popover,
+.datepicker-container.is-flip-right .datepicker-popover {
+  left: auto;
+  right: 0;
+}
+
+.datepicker-container.is-flip-left .datepicker-popover {
+  left: 0;
+  right: auto;
+}
+
 .datepicker-container.is-open .datepicker-popover {
   display: flex;
   animation: fadeInDown 120ms ease-out;
+}
+
+.datepicker-container.is-open.is-open-up .datepicker-popover {
+  animation: fadeInUp 120ms ease-out;
 }
 
 .datepicker-header {
@@ -13857,11 +13877,19 @@ body[data-legal-page] .auth-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.75rem 1rem;
   flex-wrap: wrap;
   padding: 0.875rem 1rem;
   border-radius: var(--radius-inner);
   background-color: #FFF7ED;
+}
+
+.portal-surcharge-preview > .min-w-0 {
+  flex: 1 1 220px;
+}
+
+.portal-surcharge-preview > .badge {
+  flex-shrink: 0;
 }
 
 .portal-surcharge-preview.is-neutral {
@@ -14981,6 +15009,335 @@ body[data-tenant-portal] .table-search-wrap {
   }
 }
 
+/* === Kontrak Sewa & Handover Penghuni (SCR-009): Full-Viewport & Kesejajaran Kartu === */
+body[data-tenant-portal] {
+  min-height: 100dvh;
+}
+
+body[data-tenant-portal] .portal-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-tenant-portal] .portal-shell {
+  flex: 1;
+  width: 100%;
+}
+
+[data-tenant-view="contract"]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-tenant-view="contract"] .card-content {
+  padding-bottom: 1.5rem;
+}
+
+[data-tenant-view="contract"] .invoice-hero-panel {
+  align-items: center;
+  background-color: #FFF7ED;
+  background-image: none;
+  padding: 0.9375rem 1.125rem;
+  margin-bottom: 0.75rem;
+}
+
+[data-tenant-view="contract"] .contract-bento-row {
+  margin-bottom: 0.5rem;
+}
+
+[data-tenant-view="contract"] .contract-bento-row .card-bento-tile {
+  padding: 0.75rem 0.875rem;
+}
+
+[data-tenant-view="contract"] .card-kv-row {
+  padding: 0.5rem 0;
+}
+
+[data-tenant-view="contract"] .card-kv-row:not(.is-total) .card-kv-val {
+  color: #334155;
+  font-weight: 500;
+}
+
+[data-tenant-view="contract"] .contract-timeline-band {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 0.9375rem;
+  border-radius: var(--radius-inner);
+  background-color: var(--color-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+[data-tenant-view="contract"] .contract-timeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+[data-tenant-view="contract"] .contract-timeline-title {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+[data-tenant-view="contract"] .access-strip {
+  background-color: #FFF7ED;
+  background-image: none;
+  padding: 0.8125rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+[data-tenant-view="contract"] .access-strip-code {
+  font-family: inherit;
+}
+
+[data-tenant-view="contract"] .contract-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+[data-tenant-view="contract"] .contract-photo-card {
+  aspect-ratio: auto;
+  height: 118px;
+  margin-bottom: 0;
+}
+
+[data-tenant-view="contract"] .contract-photo-more-pill {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 2;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+[data-tenant-view="contract"] .contract-photo-more-pill::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+[data-tenant-view="contract"] .contract-photo-more-pill:hover {
+  background-color: #262626;
+}
+
+[data-tenant-view="contract"] .portal-asset-grid {
+  gap: 0.6875rem;
+  margin-bottom: 0.625rem;
+}
+
+[data-tenant-view="contract"] .portal-asset-item {
+  background-color: var(--color-canvas);
+  padding: 0.75rem 0.875rem;
+}
+
+[data-tenant-view="contract"] .contract-handover-kv {
+  margin-bottom: 0.75rem;
+}
+
+[data-tenant-view="contract"] .contract-handover-kv .card-kv-row {
+  padding: 0.5625rem 0;
+}
+
+[data-tenant-view="contract"] .empty-state.is-compact.is-subtle {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-inner);
+}
+
+@media (max-width: 640px) {
+  [data-tenant-view="contract"] .contract-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-tenant-view="contract"] .contract-photo-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  [data-tenant-view="contract"] .contract-photo-card {
+    height: 136px;
+  }
+}
+
+[data-tenant-view="contract"] .empty-state.is-compact.is-subtle .empty-state-compact-lead {
+  align-items: flex-start;
+}
+
+[data-tenant-view="contract"] #contract-legal-note {
+  background-color: #FFF7ED;
+}
+
+[data-tenant-view="contract"] #contract-legal-note .empty-state-title {
+  color: #9A3412;
+}
+
+[data-tenant-view="contract"] #contract-handover-note {
+  background-color: var(--color-canvas);
+}
+
+@media (min-width: 961px) {
+  [data-tenant-view="contract"]:not([hidden]) {
+    min-height: calc(100vh - 8rem);
+    min-height: calc(100dvh - 8rem);
+  }
+
+  [data-tenant-view="contract"] .portal-split-grid {
+    flex: 1;
+    align-items: stretch;
+  }
+
+  [data-tenant-view="contract"] .portal-split-grid > .card-base {
+    height: 100%;
+  }
+
+  [data-tenant-view="contract"] .portal-split-grid > .card-base > .card-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-tenant-view="contract"] .card-content > .empty-state.is-compact.is-subtle {
+    margin-top: auto !important;
+  }
+}
+
+#modal-tenant-handover-photos .modal-content {
+  height: min(696px, calc(100dvh - 2rem));
+}
+
+#modal-tenant-handover-photos .modal-body {
+  flex: 1;
+  min-height: 0;
+  padding: 1.25rem 1.625rem;
+  gap: 0.75rem;
+  overflow: hidden;
+}
+
+.handover-gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.handover-gallery-stage {
+  aspect-ratio: auto;
+  flex: 1 1 0;
+  min-height: 204px;
+  height: auto;
+  margin-bottom: 0;
+}
+
+.handover-caption-box {
+  flex-shrink: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background-color: var(--color-canvas);
+}
+
+.handover-stage-caption {
+  margin: 0;
+  height: auto;
+  max-height: 7.4em;
+  line-height: 1.48;
+  color: #334155;
+  overflow-y: auto;
+}
+
+.handover-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  flex: 0 0 auto;
+  max-height: 184px;
+  overflow-y: auto;
+  align-content: start;
+  padding: 4px;
+}
+
+.handover-thumb-btn {
+  border: none;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--color-canvas);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.handover-thumb-btn:hover {
+  background-color: #E2E8F0;
+}
+
+.handover-thumb-btn:active {
+  transform: scale(0.98);
+}
+
+.handover-thumb-btn.is-active {
+  background-color: #FFF7ED;
+  box-shadow: 0 0 0 2px var(--color-brand);
+}
+
+.handover-thumb-btn img {
+  width: 100%;
+  height: 58px;
+  object-fit: cover;
+  display: block;
+}
+
+.handover-thumb-label {
+  padding: 0.3125rem 0.4375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.handover-thumb-btn.is-active .handover-thumb-label {
+  color: #C2410C;
+}
+
+@media (max-width: 640px) {
+  #modal-tenant-handover-photos .modal-content {
+    height: min(82dvh, 660px);
+  }
+
+  #modal-tenant-handover-photos .modal-body {
+    overflow-y: auto;
+  }
+
+  .handover-gallery-stage {
+    flex: 0 0 auto;
+    height: 204px;
+    min-height: 204px;
+  }
+
+  .handover-stage-caption {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .handover-gallery-thumbs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex: 0 0 auto;
+    max-height: 190px;
+  }
+}
+
 /* === Formal Online Receipt Modal & Print Format (Borderless) === */
 .portal-receipt-sheet.is-formal {
   gap: 0.75rem;
@@ -15221,27 +15578,557 @@ body[data-tenant-portal] .table-search-wrap {
   padding: 0.375rem;
 }
 
-#modal-tenant-receipt .modal-footer {
+#modal-tenant-receipt .modal-footer,
+#modal-tenant-contract-doc .modal-footer {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-#modal-tenant-receipt .modal-footer .btn-secondary {
+#modal-tenant-receipt .modal-footer .btn-secondary,
+#modal-tenant-contract-doc .modal-footer .btn-secondary {
   background-color: #F1F5F9;
   color: #0F172A;
   box-shadow: none;
 }
 
-#modal-tenant-receipt .modal-footer .btn-secondary:hover {
+#modal-tenant-receipt .modal-footer .btn-secondary:hover,
+#modal-tenant-contract-doc .modal-footer .btn-secondary:hover {
   background-color: #E2E8F0;
 }
 
-#modal-tenant-receipt .modal-footer .btn-secondary:active {
+#modal-tenant-receipt .modal-footer .btn-secondary:active,
+#modal-tenant-contract-doc .modal-footer .btn-secondary:active {
   background-color: #CBD5E1;
 }
 
+.portal-contract-preamble {
+  margin: 0;
+  font-size: var(--font-size-caption);
+  color: #334155;
+  line-height: 1.55;
+}
+
+.portal-contract-clauses {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.portal-contract-clauses li {
+  font-size: var(--font-size-caption);
+  color: #334155;
+  line-height: 1.55;
+  padding-top: 0.5rem;
+  box-shadow: inset 0 1px 0 #F1F5F9;
+}
+
+.portal-contract-clauses li:first-child {
+  padding-top: 0.125rem;
+  box-shadow: none;
+}
+
+.portal-contract-clauses li strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.contract-doc-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.contract-doc-panel[hidden] {
+  display: none;
+}
+
+.contract-pdf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0.9375rem;
+  border-radius: 14px;
+  background-color: var(--color-canvas);
+  margin-bottom: 0.875rem;
+}
+
+.contract-pdf-file-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6875rem;
+  min-width: 0;
+}
+
+.contract-pdf-filename {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.contract-pdf-fileinfo {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+.contract-pdf-stage {
+  padding: 1rem;
+  border-radius: 16px;
+  background-color: #E2E8F0;
+}
+
+.contract-pdf-page {
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  padding: 1.375rem 1.5rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contract-pdf-page[hidden] {
+  display: none;
+}
+
+.contract-pdf-doc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.625rem;
+  box-shadow: inset 0 -1px 0 #E2E8F0;
+}
+
+.contract-pdf-doc-title {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #000000;
+}
+
+.contract-pdf-doc-no {
+  font-size: 0.6875rem;
+  color: #475569;
+  margin-top: 0.125rem;
+}
+
+.contract-pdf-stamp-badge {
+  padding: 0.25rem 0.5625rem;
+  border-radius: 8px;
+  background-color: #FFF7ED;
+  color: #C2410C;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.contract-pdf-para,
+.contract-pdf-party-list,
+.contract-pdf-clause-list {
+  font-size: 0.75rem;
+  color: #334155;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.contract-pdf-party-list,
+.contract-pdf-clause-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+}
+
+.contract-pdf-clause-list p {
+  margin: 0;
+}
+
+.contract-pdf-para strong,
+.contract-pdf-party-list strong,
+.contract-pdf-clause-list strong {
+  color: #000000;
+  font-weight: 600;
+}
+
+.contract-pdf-page-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.625rem;
+  margin-top: 0.25rem;
+  box-shadow: inset 0 1px 0 #E2E8F0;
+  font-size: 0.6875rem;
+  color: #64748B;
+}
+
+@media (max-width: 640px) {
+  .contract-pdf-stage {
+    padding: 0.625rem;
+  }
+
+  .contract-pdf-page {
+    padding: 1rem;
+  }
+}
+
+.renewal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.renewal-panel[hidden] {
+  display: none !important;
+}
+
+.renewal-addon-check {
+  align-items: flex-start;
+  padding: 0.25rem 0;
+}
+
+.renewal-section-label {
+  display: block;
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 0.4375rem;
+}
+
+.renewal-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+  padding: 0.25rem;
+  border-radius: 16px;
+  background-color: var(--color-canvas);
+}
+
+.renewal-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4375rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 12px;
+  background-color: transparent;
+  color: #475569;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.renewal-mode-btn:hover {
+  color: #000000;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.renewal-mode-btn.is-active {
+  background-color: #FFFFFF;
+  color: #000000;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.renewal-mode-btn.is-active svg {
+  color: var(--color-brand-hover);
+}
+
+.renewal-mode-btn:focus-visible {
+  outline: 2px solid var(--color-brand-hover);
+  outline-offset: 2px;
+}
+
+.renewal-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.renewal-choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  text-align: left;
+  padding: 0.8125rem 0.9375rem;
+  border: none;
+  border-radius: var(--radius-inner);
+  background-color: #F8FAFC;
+  color: #000000;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.renewal-choice-card:hover {
+  background-color: #F1F5F9;
+}
+
+.renewal-choice-card.is-selected {
+  background-color: #FFF7ED;
+  box-shadow: inset 0 0 0 2px var(--color-brand);
+}
+
+.renewal-choice-card:focus-visible {
+  outline: 2px solid var(--color-brand-hover);
+  outline-offset: 2px;
+}
+
+.renewal-choice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.renewal-choice-title {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: #000000;
+}
+
+.renewal-choice-sub {
+  font-size: var(--font-size-caption);
+  color: #475569;
+  line-height: 1.4;
+}
+
+.renewal-choice-price {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: #000000;
+  margin-top: 0.125rem;
+}
+
+.renewal-choice-card.is-selected .renewal-choice-price {
+  color: #C2410C;
+}
+
+#modal-tenant-renewal .modal-content {
+  height: min(760px, calc(100dvh - 2rem));
+}
+
+#modal-tenant-renewal .modal-content > form,
+#modal-tenant-renewal .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#modal-tenant-renewal .renewal-notes-wrapper {
+  margin-top: auto;
+}
+
+.renewal-room-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4375rem;
+}
+
+.renewal-room-label-row .renewal-section-label {
+  margin-bottom: 0;
+}
+
+.renewal-room-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5625rem;
+}
+
+.renewal-room-search-box {
+  flex: 1 1 220px;
+  min-height: 40px;
+}
+
+.renewal-floor-tabs {
+  flex-shrink: 0;
+}
+
+.renewal-room-scroll {
+  max-height: 158px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.375rem;
+  border-radius: 16px;
+  background-color: var(--color-canvas);
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+.renewal-choice-grid.is-room-list {
+  gap: 0.5rem;
+}
+
+.renewal-choice-card.is-compact {
+  padding: 0.625rem 0.75rem;
+  gap: 0.125rem;
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.renewal-choice-card.is-compact:hover {
+  background-color: #F8FAFC;
+}
+
+.renewal-choice-card.is-compact.is-selected {
+  background-color: #FFF7ED;
+  box-shadow: inset 0 0 0 2px var(--color-brand);
+}
+
+.renewal-choice-card[hidden] {
+  display: none !important;
+}
+
+.renewal-choice-card.is-fallback {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.6875rem 0.875rem;
+}
+
+.renewal-choice-card.is-fallback > .badge {
+  flex-shrink: 0;
+}
+
+.renewal-room-empty {
+  padding: 1.125rem 0.75rem;
+  text-align: center;
+  font-size: var(--font-size-caption);
+  color: #475569;
+  line-height: 1.5;
+}
+
+.renewal-bank-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 148px) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+#renewal-checkout-notice-warning .portal-preview-title {
+  color: #991B1B;
+}
+
+#renewal-checkout-notice-warning .text-caption {
+  color: #991B1B;
+}
+
+@media (max-width: 640px) {
+  .renewal-mode-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .renewal-choice-grid,
+  .renewal-bank-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.portal-contract-scan-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0.9375rem;
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.portal-contract-scan-lead {
+  display: flex;
+  align-items: center;
+  gap: 0.6875rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.portal-contract-scan-title {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.portal-contract-scan-meta {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-top: 0.125rem;
+}
+
+.portal-contract-sign-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.portal-contract-sign-stamp {
+  margin: 0.25rem 0 0.375rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 10px;
+  background-color: #FFF7ED;
+  color: #C2410C;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.portal-contract-signed-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 46px;
+  margin: 0.25rem 0 0.375rem;
+  padding: 0.25rem 0;
+  box-shadow: inset 0 -1px 0 #E2E8F0;
+}
+
+.portal-contract-sig-svg {
+  height: 36px;
+  width: auto;
+  max-width: 150px;
+  display: block;
+}
+
+.portal-contract-meterai-applied {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 58px;
+  height: 36px;
+  border-radius: 7px;
+  background-color: #FFF7ED;
+  box-shadow: inset 0 0 0 1px #FDBA74;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #C2410C;
+  flex-shrink: 0;
+}
+
 @media (min-width: 641px) {
-  #modal-tenant-receipt .portal-receipt-close-btn {
+  #modal-tenant-receipt .portal-receipt-close-btn,
+  #modal-tenant-contract-doc .portal-receipt-close-btn {
     margin-right: auto;
   }
 }
@@ -15251,7 +16138,8 @@ body[data-tenant-portal] .table-search-wrap {
     padding: 0.875rem;
   }
 
-  .portal-receipt-meta-grid {
+  .portal-receipt-meta-grid,
+  .portal-contract-sign-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -15276,24 +16164,373 @@ body[data-tenant-portal] .table-search-wrap {
 }
 
 @media print {
-  #modal-tenant-receipt .modal-header {
+  #modal-tenant-receipt .modal-header,
+  #modal-tenant-contract-doc .modal-header {
     display: none !important;
   }
 
-  #modal-tenant-receipt .modal-body {
+  #modal-tenant-receipt .modal-body,
+  #modal-tenant-contract-doc .modal-body {
     padding: 0 !important;
   }
 
-  .portal-receipt-meta-grid {
+  .portal-receipt-meta-grid,
+  .portal-contract-sign-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 
   .portal-receipt-logo,
   .portal-receipt-terbilang,
+  .portal-contract-sign-stamp,
+  .portal-contract-meterai-applied,
   .portal-receipt-stamp-note.is-required,
   .portal-receipt-sheet.is-formal .badge,
   .portal-receipt-sheet.is-formal .badge-dot {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+}
+
+/* === Tenant Tickets View Polish (SCR-010 & SCR-011 — 100% Borderless) === */
+[data-tenant-view="tickets"] .msg-widget-grid {
+  align-items: start;
+}
+
+.portal-ticket-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.625rem;
+}
+
+.portal-ticket-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+/* Horizontal 4-Stage SLA Stepper */
+.ticket-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.ticket-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.ticket-step-track {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.ticket-step-track::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  margin-left: 0.5rem;
+  border-radius: 9999px;
+  background-color: #E2E8F0;
+}
+
+.ticket-step:last-child .ticket-step-track::after {
+  display: none;
+}
+
+.ticket-step.is-done .ticket-step-track::after {
+  background-color: #000000;
+}
+
+.ticket-step.is-active .ticket-step-track::after {
+  background: linear-gradient(90deg, var(--color-brand-hover) 0%, #E2E8F0 100%);
+}
+
+.ticket-step-node {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: #E2E8F0;
+  color: #475569;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ticket-step.is-done .ticket-step-node {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.ticket-step.is-active .ticket-step-node {
+  background-color: var(--color-brand-hover);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 4px var(--color-brand-subtle);
+}
+
+.ticket-step-label {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.ticket-step.is-pending .ticket-step-label {
+  color: #475569;
+  font-weight: 500;
+}
+
+.ticket-step-time {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  line-height: 1.25;
+}
+
+.ticket-step.is-active .ticket-step-time {
+  color: #C2410C;
+  font-weight: 600;
+}
+
+.ticket-stepper-detail {
+  margin-top: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-brand-subtle);
+  color: #0F172A;
+  font-size: var(--font-size-caption);
+  line-height: 1.45;
+}
+
+.ticket-stepper-detail.is-done {
+  background-color: var(--color-canvas);
+}
+
+.ticket-stepper-detail strong {
+  color: #9A3412;
+  font-weight: 600;
+}
+
+.ticket-stepper-detail.is-done strong {
+  color: var(--color-text-primary);
+}
+
+/* Equal-Height Before/After Photo Grid */
+.portal-ticket-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.portal-ticket-photo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 14px;
+}
+
+.portal-ticket-photo-card .proof-media-box {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+}
+
+.portal-ticket-photo-card:hover .circle-arrow-btn.on-photo,
+.portal-ticket-photo-card:focus-visible .circle-arrow-btn.on-photo {
+  background-color: var(--color-brand);
+  color: #FFFFFF;
+}
+
+.portal-ticket-photo-caption {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.portal-ticket-photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.portal-ticket-photo-empty-box {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  background-color: var(--color-canvas);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.portal-ticket-photo-placeholder-title {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Calm Chat Surface (White Incoming / Pure Black Outgoing) */
+.portal-ticket-chat-surface {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border: none;
+  border-radius: 18px;
+  background-color: var(--color-canvas);
+}
+
+.portal-ticket-chat-surface .msg-thread-log {
+  max-height: 240px;
+  padding: 0.125rem 0;
+}
+
+.portal-ticket-chat-surface .msg-bubble-wrap.is-incoming .msg-bubble {
+  background-color: #FFFFFF;
+  color: #000000;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.portal-ticket-chat-surface .msg-bubble-wrap.is-outgoing .msg-bubble {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.portal-ticket-chat-surface .msg-composer-pill {
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.portal-ticket-chat-surface .msg-composer-pill:hover:not(:focus-within) {
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.portal-ticket-confirm-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.875rem 1rem;
+  border: none;
+  border-radius: 14px;
+  background-color: var(--color-canvas);
+}
+
+.portal-ticket-confirm-title {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
+.portal-ticket-closed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.875rem 1rem;
+  border: none;
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.portal-ticket-closed-title {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
+.msg-wa-pill-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 34px;
+  padding: 0.25rem 0.75rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-canvas);
+  color: #0F172A;
+  font-family: inherit;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.msg-wa-pill-btn::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+
+.msg-wa-pill-btn:hover {
+  background-color: #E2E8F0;
+}
+
+.msg-wa-pill-btn:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 760px) {
+  .ticket-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .ticket-step:nth-child(2) .ticket-step-track::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .portal-ticket-photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-ticket-confirm-bar,
+  .portal-ticket-closed-bar {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
