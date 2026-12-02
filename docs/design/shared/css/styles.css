@@ -98,6 +98,82 @@ body::-webkit-scrollbar,
   height: 0;
 }
 
+/* Standardized 6px Slim Scrollbar for Internal Scrollable Components */
+.modal-body,
+.select-popover,
+.popover-menu,
+.notif-popover-body,
+.table-scroll,
+.state-matrix-wrap,
+.msg-thread-log,
+.handover-stage-caption,
+.handover-gallery-thumbs,
+.renewal-room-scroll,
+.ui-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+  -ms-overflow-style: auto;
+}
+
+.modal-body::-webkit-scrollbar,
+.select-popover::-webkit-scrollbar,
+.popover-menu::-webkit-scrollbar,
+.notif-popover-body::-webkit-scrollbar,
+.table-scroll::-webkit-scrollbar,
+.state-matrix-wrap::-webkit-scrollbar,
+.msg-thread-log::-webkit-scrollbar,
+.handover-stage-caption::-webkit-scrollbar,
+.handover-gallery-thumbs::-webkit-scrollbar,
+.renewal-room-scroll::-webkit-scrollbar,
+.ui-scroll::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+  height: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track,
+.select-popover::-webkit-scrollbar-track,
+.popover-menu::-webkit-scrollbar-track,
+.notif-popover-body::-webkit-scrollbar-track,
+.table-scroll::-webkit-scrollbar-track,
+.state-matrix-wrap::-webkit-scrollbar-track,
+.msg-thread-log::-webkit-scrollbar-track,
+.handover-stage-caption::-webkit-scrollbar-track,
+.handover-gallery-thumbs::-webkit-scrollbar-track,
+.renewal-room-scroll::-webkit-scrollbar-track,
+.ui-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb,
+.select-popover::-webkit-scrollbar-thumb,
+.popover-menu::-webkit-scrollbar-thumb,
+.notif-popover-body::-webkit-scrollbar-thumb,
+.table-scroll::-webkit-scrollbar-thumb,
+.state-matrix-wrap::-webkit-scrollbar-thumb,
+.msg-thread-log::-webkit-scrollbar-thumb,
+.handover-stage-caption::-webkit-scrollbar-thumb,
+.handover-gallery-thumbs::-webkit-scrollbar-thumb,
+.renewal-room-scroll::-webkit-scrollbar-thumb,
+.ui-scroll::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: var(--radius-pill);
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover,
+.select-popover::-webkit-scrollbar-thumb:hover,
+.popover-menu::-webkit-scrollbar-thumb:hover,
+.notif-popover-body::-webkit-scrollbar-thumb:hover,
+.table-scroll::-webkit-scrollbar-thumb:hover,
+.state-matrix-wrap::-webkit-scrollbar-thumb:hover,
+.msg-thread-log::-webkit-scrollbar-thumb:hover,
+.handover-stage-caption::-webkit-scrollbar-thumb:hover,
+.handover-gallery-thumbs::-webkit-scrollbar-thumb:hover,
+.renewal-room-scroll::-webkit-scrollbar-thumb:hover,
+.ui-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #94A3B8;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -151,7 +227,21 @@ a {
   pointer-events: none;
 }
 
+.top-nav::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(1.25rem + 34px);
+  background-color: var(--color-canvas);
+  pointer-events: auto;
+  z-index: 0;
+}
+
 .top-nav-inner {
+  position: relative;
+  z-index: 1;
   pointer-events: auto;
   width: 100%;
   max-width: 1440px;
@@ -182,6 +272,10 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.top-nav.is-showcase-frame::before {
+  content: none;
 }
 
 .top-nav.is-showcase-frame .nav-pill {
@@ -501,6 +595,9 @@ a {
 @media (max-width: 640px) {
   .top-nav {
     padding: 1rem 1rem 0;
+  }
+  .top-nav::before {
+    height: calc(1rem + 30px);
   }
   .top-nav-inner,
   .top-nav.is-showcase-frame {
@@ -1016,8 +1113,6 @@ a {
   max-height: min(280px, 42dvh);
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #CBD5E1 transparent;
   user-select: none;
 }
 
@@ -1430,27 +1525,6 @@ a {
   max-height: min(320px, 52dvh);
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #CBD5E1 transparent;
-  -ms-overflow-style: auto;
-}
-
-.notif-popover-body::-webkit-scrollbar {
-  display: block;
-  width: 6px;
-}
-
-.notif-popover-body::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.notif-popover-body::-webkit-scrollbar-thumb {
-  background-color: #CBD5E1;
-  border-radius: var(--radius-pill);
-}
-
-.notif-popover-body::-webkit-scrollbar-thumb:hover {
-  background-color: #94A3B8;
 }
 
 .notif-popover-footer {
@@ -1468,7 +1542,7 @@ a {
 @media (max-width: 768px) {
   .notif-popover {
     position: fixed;
-    top: calc(1rem + 68px + 0.5rem);
+    top: calc(1.25rem + 68px + 0.5rem);
     left: 1rem;
     right: 1rem;
     width: auto;
@@ -1479,7 +1553,7 @@ a {
 
 @media (max-width: 640px) {
   .notif-popover {
-    top: calc(0.75rem + 60px + 0.5rem);
+    top: calc(1rem + 60px + 0.5rem);
     max-width: none;
     margin-left: 0;
   }
@@ -4027,7 +4101,7 @@ button.badge.badge-destructive:focus-visible,
 }
 
 .card-base:has(.custom-select-wrapper.is-open, .popover-menu-wrapper.is-open) {
-  z-index: 25;
+  z-index: 15;
 }
 
 .card-base.is-interactive,
@@ -7190,14 +7264,37 @@ button.card-list-row.is-interactive.is-brand:focus-visible .circle-arrow-btn.on-
   margin-bottom: 1rem;
 }
 
+button.ticket-assignee-band.is-interactive {
+  width: 100%;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+button.ticket-assignee-band.is-interactive:hover {
+  background-color: #F1F5F9;
+}
+
+button.ticket-assignee-band.is-interactive:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+button.ticket-assignee-band.is-interactive:active {
+  transform: scale(0.99);
+}
+
 .ticket-assignee-lead {
   display: flex;
   align-items: center;
   gap: 0.625rem;
+  flex: 1 1 0;
   min-width: 0;
 }
 
 .ticket-assignee-name {
+  display: block;
   font-size: var(--font-size-small);
   font-weight: 600;
   color: var(--color-text-primary);
@@ -7205,6 +7302,7 @@ button.card-list-row.is-interactive.is-brand:focus-visible .circle-arrow-btn.on-
 }
 
 .ticket-assignee-task {
+  display: block;
   font-size: var(--font-size-caption);
   color: #475569;
   margin-top: 0.0625rem;
@@ -7978,24 +8076,28 @@ button.card-list-row.is-interactive.is-brand:focus-visible .circle-arrow-btn.on-
 .pagination-jump {
   display: inline-flex;
   align-items: center;
-  gap: 0.4375rem;
+  gap: 0.375rem;
+  height: 36px;
+  padding: 0.1875rem 0.25rem 0.1875rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: #F4F5F7;
 }
 
 .pagination-jump-label {
   font-size: var(--font-size-caption);
-  font-weight: 600;
-  color: #475569;
+  font-weight: 500;
+  color: #64748B;
   white-space: nowrap;
 }
 
 .pagination-jump-input {
-  width: 52px;
-  height: 34px;
-  padding: 0 0.5rem;
+  width: 42px;
+  height: 28px;
+  padding: 0 0.375rem;
   border: none;
   border-radius: var(--radius-pill);
   background-color: #FFFFFF;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
   color: #000000;
   font-family: inherit;
   font-size: var(--font-size-caption);
@@ -8033,17 +8135,23 @@ button.card-list-row.is-interactive.is-brand:focus-visible .circle-arrow-btn.on-
 }
 
 .pagination-jump-btn {
-  background-color: #000000;
-  color: #FFFFFF;
+  min-width: 0;
+  height: 28px;
+  padding: 0 0.75rem;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  font-weight: 600;
 }
 
 .pagination-jump-btn:hover:not(:disabled) {
-  background-color: var(--color-dark-hover);
+  background-color: var(--color-brand);
   color: #FFFFFF;
+  box-shadow: none;
 }
 
 .pagination-jump-btn:active:not(:disabled) {
-  background-color: #171717;
+  background-color: var(--color-brand-hover);
   color: #FFFFFF;
   transform: scale(0.96);
 }
@@ -8421,6 +8529,10 @@ body.is-modal-open {
   max-width: 680px;
 }
 
+.modal-content.is-ticket-modal {
+  max-width: 640px;
+}
+
 .modal-content > form {
   display: flex;
   flex-direction: column;
@@ -8601,7 +8713,8 @@ body.is-modal-open {
     align-items: flex-end;
   }
   .modal-content,
-  .modal-content.is-lg {
+  .modal-content.is-lg,
+  .modal-content.is-ticket-modal {
     max-width: 100%;
     max-height: 90dvh;
     border-radius: var(--radius-card) var(--radius-card) 0 0;
@@ -8625,7 +8738,8 @@ body.is-modal-open {
 @media (prefers-reduced-motion: reduce) {
   .modal-backdrop.is-open,
   .modal-content,
-  .modal-content.is-lg {
+  .modal-content.is-lg,
+  .modal-content.is-ticket-modal {
     animation: none;
   }
 }
@@ -11232,31 +11346,20 @@ body[data-landing-page] {
   background-image: none;
 }
 
-body[data-landing-page] .top-nav {
-  height: 80px;
-  padding: 0 2rem;
-  pointer-events: auto;
+body[data-landing-page] .top-nav::before {
   background-color: #FFFBF7;
-  box-shadow: inset 0 -1px 0 rgba(249, 115, 22, 0.10);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
 }
 
-body[data-landing-page] .top-nav .nav-pill-group {
-  background-color: var(--color-surface);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-body[data-landing-page] .top-nav .action-circle-btn {
-  background-color: var(--color-surface);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+body[data-landing-page] .top-nav.is-scrolled::before {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 body[data-landing-page] .top-nav-inner {
   max-width: 1120px;
-  height: auto;
-  padding: 0;
-  background-color: transparent;
-  border-radius: 0;
-  box-shadow: none;
 }
 
 body[data-landing-page] .top-nav .nav-pill:not(.active):hover,
@@ -11312,7 +11415,17 @@ body[data-landing-page] .btn-secondary:active {
   color: #000000;
 }
 
-.landing-drawer-shell,
+.landing-drawer-shell {
+  position: sticky;
+  top: calc(1.25rem + 68px);
+  z-index: calc(var(--z-header) + 1);
+  width: 100%;
+  max-width: 1184px; /* 1120px content + 2rem gutters */
+  margin: 0 auto;
+  padding: 0 2rem;
+  pointer-events: none;
+}
+
 .landing-shell {
   width: 100%;
   max-width: 1184px; /* 1120px content + 2rem gutters */
@@ -11321,9 +11434,14 @@ body[data-landing-page] .btn-secondary:active {
 }
 
 .landing-drawer-shell .nav-mobile-drawer {
+  position: absolute;
+  left: 2rem;
+  right: 2rem;
+  top: 0;
   margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-  background-color: #FFFBF7;
+  margin-bottom: 0;
+  background-color: #FFFFFF;
+  pointer-events: auto;
 }
 
 /* Band 1: Warm Sunlit Real-Estate Editorial Hero */
@@ -11333,7 +11451,8 @@ body[data-landing-page] .btn-secondary:active {
     radial-gradient(circle at 84% 18%, rgba(254, 215, 170, 0.52) 0%, rgba(255, 237, 213, 0.32) 34%, transparent 62%),
     radial-gradient(circle at 12% 76%, rgba(254, 215, 170, 0.22) 0%, transparent 48%),
     linear-gradient(180deg, #FFFBF7 0%, #FFF7ED 58%, #FFFFFF 100%);
-  padding: 3.25rem 0 4.25rem;
+  margin-top: calc(-1.25rem - 68px);
+  padding: calc(1.25rem + 68px + 2.25rem) 0 4.25rem;
   scroll-margin-top: 96px;
 }
 
@@ -11623,13 +11742,13 @@ body[data-landing-page] .btn-secondary:active {
     radial-gradient(ellipse 56% 320px at 88% 12%, rgba(255, 237, 213, 0.55) 0%, transparent 72%),
     radial-gradient(ellipse 46% 280px at 8% 88%, rgba(254, 215, 170, 0.25) 0%, transparent 70%);
   padding: 4.5rem 0;
-  scroll-margin-top: 88px;
+  scroll-margin-top: 96px;
 }
 
 .landing-band-white {
   background-color: #FFFFFF;
   padding: 5rem 0;
-  scroll-margin-top: 88px;
+  scroll-margin-top: 96px;
 }
 
 .landing-band-canvas {
@@ -11640,7 +11759,7 @@ body[data-landing-page] .btn-secondary:active {
     radial-gradient(ellipse 62% 280px at 16% 14%, rgba(255, 255, 255, 0.72) 0%, transparent 72%),
     radial-gradient(ellipse 52% 260px at 88% 86%, rgba(255, 237, 213, 0.44) 0%, transparent 72%);
   padding: 4.75rem 0;
-  scroll-margin-top: 88px;
+  scroll-margin-top: 96px;
 }
 
 .landing-band-canvas > .landing-shell {
@@ -12414,6 +12533,22 @@ body[data-landing-page] .btn-secondary:active {
   color: #000000;
 }
 
+.landing-band-soft .pagination-jump {
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.landing-band-soft .pagination-jump-input,
+.landing-band-soft .pagination-jump-btn {
+  background-color: #F4F5F7;
+  box-shadow: none;
+}
+
+.landing-band-soft .pagination-jump-btn:hover:not(:disabled) {
+  background-color: var(--color-brand);
+  color: #FFFFFF;
+}
+
 .landing-room-cover {
   position: relative;
   width: 100%;
@@ -12830,29 +12965,46 @@ body[data-auth-portal] {
   padding: 0.25rem 0;
 }
 
+.auth-view[data-auth-view="login"]:has(#auth-login-alert:not([hidden])) {
+  gap: 0.625rem;
+  padding: 0;
+}
+
 .auth-view[data-auth-view="login"]:has(#auth-login-alert:not([hidden])) .card-auth-header .icon-box,
-.auth-view[data-auth-view="login"]:has(#auth-role-preview-tray:not([hidden])) .card-auth-header .icon-box,
-.auth-view[data-auth-view="login"]:has(#auth-role-preview-tray:not([hidden])) #auth-identifier-hint,
+.auth-view[data-auth-view="login"]:has(#auth-login-alert:not([hidden])) .card-auth-sub,
 .auth-view[data-auth-view="forgot"]:has(#auth-forgot-sent:not([hidden])) .card-auth-header .icon-box,
 .auth-view[data-auth-view="forgot"]:has(#auth-forgot-sent:not([hidden])) #auth-forgot-guide {
   display: none;
 }
 
-.auth-view[data-auth-view="login"]:has(#auth-role-preview-tray:not([hidden])) {
+.auth-view[data-auth-view="login"]:has(#auth-login-alert:not([hidden])) .card-auth-form {
   gap: 0.5625rem;
 }
 
-.auth-view[data-auth-view="login"]:has(#auth-role-preview-tray:not([hidden])) .card-auth-form {
-  gap: 0.5rem;
-}
-
 .auth-view[data-auth-view="activate"] {
-  gap: 0.6875rem;
+  gap: 0.5rem;
   padding: 0;
 }
 
 .auth-view[data-auth-view="activate"] .card-auth-form {
-  gap: 0.5625rem;
+  gap: 0.5rem;
+}
+
+.auth-view[data-auth-view="activate"] .input-wrapper {
+  gap: 0.25rem;
+}
+
+.auth-view[data-auth-view="activate"] .input-wrapper > label:not(.btn):not(.custom-checkbox):not(.custom-radio):not(.choice-card):not(.settings-row):not(.toggle-switch-wrapper) {
+  margin-bottom: 0.125rem;
+}
+
+.auth-view[data-auth-view="activate"] .input-hint {
+  margin-top: 0;
+}
+
+.auth-view[data-auth-view="activate"] .auth-switch-strip {
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
 }
 
 .auth-dot-sep {
@@ -12909,7 +13061,12 @@ body[data-auth-portal] {
   color: #C2410C;
 }
 
+.auth-portal-card:has(#auth-role-preview-tray:not([hidden])) {
+  z-index: 15;
+}
+
 .auth-role-anchor {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
@@ -12924,12 +13081,20 @@ body[data-auth-portal] {
 }
 
 .auth-role-tray {
-  background-color: var(--color-canvas);
-  border-radius: 14px;
-  padding: 0.625rem 0.75rem;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  z-index: var(--z-popover);
+  background-color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-inner);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), var(--shadow-dropdown);
+  padding: 0.75rem 0.875rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4375rem;
+  gap: 0.5rem;
+  animation: fadeInDown 120ms ease-out;
 }
 
 .auth-role-tray-head {
@@ -12957,7 +13122,7 @@ body[data-auth-portal] {
   padding: 0.25rem 0.5rem;
   border: none;
   border-radius: var(--radius-pill);
-  background-color: #FFFFFF;
+  background-color: var(--color-canvas);
   color: #000000;
   font-family: inherit;
   font-size: var(--font-size-caption);
@@ -12967,7 +13132,6 @@ body[data-auth-portal] {
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
@@ -13007,8 +13171,8 @@ body[data-auth-portal] {
 }
 
 .auth-role-tray-foot {
-  padding-top: 0.3125rem;
-  box-shadow: inset 0 1px 0 #E2E8F0;
+  padding-top: 0.375rem;
+  box-shadow: inset 0 1px 0 #F1F5F9;
 }
 
 .auth-switch-strip {
@@ -13161,11 +13325,11 @@ body[data-auth-portal] {
 
 @media (min-width: 921px) {
   .auth-showcase-panel {
-    min-height: 684px;
+    min-height: 704px;
   }
   .card-base.card-auth.auth-portal-card {
     flex: 1;
-    min-height: 684px;
+    min-height: 704px;
     gap: 0.875rem;
   }
   .auth-showcase-stage {
@@ -13575,9 +13739,15 @@ body[data-legal-page] .auth-topbar {
 }
 
 @media (max-width: 640px) {
-  body[data-landing-page] .top-nav {
-    height: 72px;
-    padding: 0 1rem;
+  body[data-landing-page] .top-nav .nav-actions .btn {
+    display: none;
+  }
+  .landing-drawer-shell {
+    top: calc(1rem + 60px);
+  }
+  .landing-drawer-shell .nav-mobile-drawer {
+    left: 1rem;
+    right: 1rem;
   }
   .landing-drawer-shell,
   .landing-shell,
@@ -13607,11 +13777,15 @@ body[data-legal-page] .auth-topbar {
     padding: 1.5rem 1.25rem;
     border-radius: 24px;
   }
+  .auth-view[data-auth-view="activate"] .auth-switch-strip {
+    white-space: normal;
+  }
   .auth-session-meta {
     grid-template-columns: 1fr;
   }
   .landing-hero-band {
-    padding: 1.5rem 0 2.5rem;
+    margin-top: calc(-1rem - 60px);
+    padding: calc(1rem + 60px + 1.5rem) 0 2.5rem;
   }
   .landing-hero-stage {
     min-height: 368px;
@@ -13648,12 +13822,16 @@ body[data-legal-page] .auth-topbar {
   .btn-group.is-radio-pills {
     border-radius: 18px;
   }
+  .pagination-jump {
+    height: 40px;
+  }
   .pagination-jump-input {
-    height: 38px;
+    height: 32px;
     font-size: 1rem;
   }
+  .pagination-jump-btn,
   .landing-catalog-footer .pagination-jump-btn {
-    height: 38px;
+    height: 32px;
   }
   .landing-footer {
     padding: 2.5rem 0 1.75rem;
@@ -13687,9 +13865,23 @@ body[data-legal-page] .auth-topbar {
    100% Borderless, Top-Nav Archetype on Soft Canvas (#F4F5F7)
    ========================================================================== */
 .portal-drawer-shell {
+  position: sticky;
+  top: calc(1.25rem + 68px);
+  z-index: calc(var(--z-header) + 1);
+  width: 100%;
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 2rem;
+  pointer-events: none;
+}
+
+.portal-drawer-shell .nav-mobile-drawer {
+  position: absolute;
+  left: 2rem;
+  right: 2rem;
+  top: 0;
+  margin-top: 0.5rem;
+  pointer-events: auto;
 }
 
 .portal-main {
@@ -14119,13 +14311,21 @@ body[data-legal-page] .auth-topbar {
   .portal-split-grid,
   .portal-split-grid.is-wide-left,
   .portal-split-grid.is-wide-right {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portal-split-grid > * {
+    min-width: 0;
   }
 }
 
 @media (max-width: 640px) {
   .portal-drawer-shell {
+    top: calc(1rem + 60px);
     padding: 0 1rem;
+  }
+  .portal-drawer-shell .nav-mobile-drawer {
+    left: 1rem;
+    right: 1rem;
   }
   .portal-main {
     padding: 1rem;
@@ -14155,10 +14355,15 @@ body[data-legal-page] .auth-topbar {
   .toast-container {
     display: none !important;
   }
-  body {
+  html,
+  body,
+  body.is-modal-open {
+    display: block !important;
     background-color: #FFFFFF !important;
     background-image: none !important;
     min-height: auto !important;
+    height: auto !important;
+    overflow: visible !important;
   }
   body.is-modal-open > :not(.modal-backdrop.is-open) {
     display: none !important;
@@ -14167,24 +14372,35 @@ body[data-legal-page] .auth-topbar {
     position: static !important;
     inset: auto !important;
     display: block !important;
+    width: 100% !important;
+    height: auto !important;
     padding: 0 !important;
+    overflow: visible !important;
     background-color: #FFFFFF !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
   body.is-modal-open .modal-content,
   body.is-modal-open .modal-content.is-lg {
+    display: block !important;
+    width: 100% !important;
     max-width: 100% !important;
     max-height: none !important;
+    height: auto !important;
     overflow: visible !important;
     box-shadow: none !important;
+    border-radius: 0 !important;
     animation: none !important;
   }
   body.is-modal-open .modal-body {
+    display: block !important;
     overflow: visible !important;
-    padding: 1rem 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    padding: 0 !important;
   }
   .portal-receipt-sheet {
+    display: block !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -14343,13 +14559,83 @@ body[data-tenant-portal] .table-search-wrap {
   padding: 0.75rem 0.9375rem;
 }
 
+[data-tenant-view="dashboard"] #dash-bento-park-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-tenant-view="profile"] .profile-grid {
+  align-items: stretch;
+}
+
+[data-tenant-view="profile"] .profile-grid > .card-base {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-tenant-view="profile"] .card-base-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+[data-tenant-view="profile"] .card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+}
+
+[data-tenant-view="profile"] .card-content > .empty-state.is-compact.is-subtle {
+  margin-top: auto;
+}
+
+[data-tenant-view="profile"] .input-wrapper {
+  margin-bottom: 0;
+}
+
+[data-tenant-view="profile"] .card-base-form .card-content {
+  gap: 1rem;
+}
+
+[data-tenant-view="profile"] .card-footer {
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+[data-tenant-view="profile"] .card-kv-row {
+  align-items: flex-start;
+  padding: 0.5625rem 0;
+}
+
+[data-tenant-view="profile"] .card-kv-val {
+  text-align: right;
+  min-width: 0;
+}
+
+.kv-stack-val {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
 [data-tenant-view="dashboard"] .notice-stack {
   gap: 0.625rem;
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
 }
 
 [data-tenant-view="dashboard"] .notice-card {
   padding: 0.9375rem 1.125rem;
   border-radius: var(--radius-inner);
+  flex: 0 0 auto;
 }
 
 @media (min-width: 1025px) {
@@ -14368,10 +14654,11 @@ body[data-tenant-portal] .table-search-wrap {
 
   [data-tenant-view="dashboard"] .notice-stack {
     flex: 1;
+    max-height: 246px;
   }
 
   [data-tenant-view="dashboard"] .notice-card {
-    flex: 1;
+    flex: 1 0 auto;
     align-items: center;
   }
 }
@@ -14464,11 +14751,6 @@ body[data-tenant-portal] .table-search-wrap {
 [data-tenant-view="invoices"] .table-footer {
   margin-top: 0.25rem;
   padding: 0.875rem 1.375rem;
-}
-
-[data-tenant-view="invoices"] .pagination-jump-input {
-  background-color: var(--color-canvas);
-  box-shadow: none;
 }
 
 [data-tenant-view="invoices"] .pagination-jump-input:hover:not(:disabled):not(:focus) {
@@ -14836,6 +15118,404 @@ body[data-tenant-portal] .table-search-wrap {
   line-height: 1.45;
 }
 
+[data-tenant-view="invoice-detail"] .billing-status-banner {
+  border: none;
+  border-radius: var(--radius-inner);
+  background-color: #FFF7ED;
+  padding: 0.75rem 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-status-banner.is-rejected {
+  background-color: #FEF2F2;
+}
+
+[data-tenant-view="invoice-detail"] .billing-status-banner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-status-banner-title {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: #9A3412;
+}
+
+[data-tenant-view="invoice-detail"] .billing-status-banner.is-rejected .billing-status-banner-title {
+  color: #B91C1C;
+}
+
+[data-tenant-view="invoice-detail"] .billing-status-banner-desc {
+  margin: 0;
+  font-size: var(--font-size-caption);
+  color: #475569;
+  line-height: 1.45;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-choice-box {
+  border: none;
+  border-radius: var(--radius-inner);
+  background-color: #F8FAFC;
+  padding: 0.8125rem 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-choice-box[hidden],
+[data-tenant-view="invoice-detail"] .billing-overpay-credit-desc[hidden],
+[data-tenant-view="invoice-detail"] .billing-overpay-refund-panel[hidden],
+[data-tenant-view="invoice-detail"] .billing-overpay-refund-fields[hidden],
+[data-tenant-view="invoice-detail"] .billing-overpay-refund-cash-note[hidden] {
+  display: none !important;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-title {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: #000000;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-segment {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background-color: #E2E8F0;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-seg-btn {
+  border: none;
+  border-radius: 999px;
+  min-height: 34px;
+  padding: 0.375rem 0.75rem;
+  background-color: transparent;
+  color: #475569;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-seg-btn:hover:not(.is-selected) {
+  color: #000000;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-seg-btn.is-selected {
+  background-color: #FFFFFF;
+  color: #000000;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-seg-btn:focus-visible {
+  outline: 2px solid var(--color-brand-hover);
+  outline-offset: 2px;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-credit-desc {
+  margin: 0;
+  font-size: var(--font-size-caption);
+  color: #475569;
+  line-height: 1.45;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-credit-desc strong {
+  color: #9A3412;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-refund-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-top: 0.125rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-refund-method-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+[data-tenant-view="invoice-detail"] .billing-refund-pill {
+  border: none;
+  border-radius: 999px;
+  min-height: 30px;
+  padding: 0.3125rem 0.75rem;
+  background-color: #FFFFFF;
+  color: #475569;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+[data-tenant-view="invoice-detail"] .billing-refund-pill:hover:not(.active) {
+  color: #000000;
+  background-color: #F1F5F9;
+}
+
+[data-tenant-view="invoice-detail"] .billing-refund-pill.active {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+[data-tenant-view="invoice-detail"] .billing-refund-pill:focus-visible {
+  outline: 2px solid var(--color-brand-hover);
+  outline-offset: 2px;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-refund-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 0.5625rem 0.625rem;
+  align-items: start;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-refund-fields .input-wrapper.is-full {
+  grid-column: 1 / -1;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-refund-fields .input-pill,
+[data-tenant-view="invoice-detail"] #tenant-pay-form-card .billing-overpay-refund-fields .pill-input-box:where(:not(.is-disabled):not(.is-readonly):not(.has-error)) {
+  background-color: #FFFFFF;
+  box-shadow: none;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-refund-fields .input-pill:hover:not(:focus):not(.has-error),
+[data-tenant-view="invoice-detail"] #tenant-pay-form-card .billing-overpay-refund-fields .pill-input-box:hover:where(:not(:focus):not(:focus-within):not(.has-error)) {
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-refund-fields .input-pill:focus:not(.has-error),
+[data-tenant-view="invoice-detail"] #tenant-pay-form-card .billing-overpay-refund-fields .pill-input-box:focus-within:not(.has-error) {
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-refund-cash-note {
+  border: none;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  padding: 0.625rem 0.75rem;
+  font-size: var(--font-size-caption);
+  color: #475569;
+  line-height: 1.45;
+}
+
+[data-tenant-view="invoice-detail"] .billing-overpay-refund-sla {
+  margin: 0;
+  font-size: 0.6875rem;
+  color: #64748B;
+  line-height: 1.4;
+}
+
+[data-tenant-view="invoice-detail"] #tenant-official-channel-card.is-channel-focused {
+  box-shadow: 0 0 0 2px var(--color-brand), 0 10px 28px rgba(234, 88, 12, 0.14);
+}
+
+[data-tenant-view="invoice-detail"] .portal-meter-history-bento {
+  margin-top: 0.875rem;
+}
+
+[data-tenant-view="invoice-detail"] .portal-meter-history-bento .card-bento-tile.is-active {
+  background-color: #FFF7ED;
+}
+
+[data-tenant-view="invoice-detail"] .portal-meter-history-bento .card-bento-tile.is-active .card-bento-label {
+  color: #9A3412;
+}
+
+[data-tenant-view="invoice-detail"] .billing-ledger-credit-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--radius-inner);
+  background-color: #FFF7ED;
+  margin-bottom: 0.75rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-ledger-credit-label {
+  display: block;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: #9A3412;
+}
+
+[data-tenant-view="invoice-detail"] .billing-ledger-credit-sub {
+  display: block;
+  font-size: 0.6875rem;
+  color: #C2410C;
+  margin-top: 0.125rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-ledger-credit-val {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: #9A3412;
+  white-space: nowrap;
+}
+
+[data-tenant-view="invoice-detail"] .billing-ledger-rows {
+  padding-top: 0.125rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-steps {
+  border: none;
+  border-radius: var(--radius-inner);
+  background-color: #F8FAFC;
+  padding: 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6875rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background-color: #E2E8F0;
+  color: #475569;
+  margin-top: 0.0625rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-step.is-done .billing-paid-step-num {
+  background-color: #FFF7ED;
+  color: var(--color-brand-hover);
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-step.is-active .billing-paid-step-num {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  min-width: 0;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-step-title {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: #000000;
+  line-height: 1.35;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-step-desc {
+  font-size: 0.6875rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-audit-card {
+  border: none;
+  border-radius: var(--radius-inner);
+  background-color: #F8FAFC;
+  padding: 0.75rem 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-audit-card[hidden] {
+  display: none !important;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-audit-lead {
+  display: flex;
+  align-items: center;
+  gap: 0.6875rem;
+  min-width: 0;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-qr-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 2px;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-audit-title {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: #000000;
+}
+
+[data-tenant-view="invoice-detail"] .billing-paid-audit-sub {
+  font-size: 0.6875rem;
+  color: #475569;
+  margin-top: 0.125rem;
+  word-break: break-word;
+}
+
+@media (max-width: 560px) {
+  [data-tenant-view="invoice-detail"] .billing-overpay-segment,
+  [data-tenant-view="invoice-detail"] .billing-overpay-refund-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+[data-tenant-view="invoice-detail"] .billing-sim-verify-bar {
+  border: none;
+  border-radius: var(--radius-inner);
+  background-color: #FFF7ED;
+  padding: 0.6875rem 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+[data-tenant-view="invoice-detail"] .billing-sim-verify-label {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: #9A3412;
+}
+
+[data-tenant-view="invoice-detail"] .billing-sim-verify-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
 [data-tenant-view="invoice-detail"] .portal-meter-prepaid-body {
   flex: 1;
   display: flex;
@@ -14878,10 +15558,12 @@ body[data-tenant-portal] .table-search-wrap {
 }
 
 @media (max-width: 960px) {
+  [data-tenant-view="invoice-detail"] .portal-detail-col { display: contents; }
   [data-tenant-view="invoice-detail"] #inv-detail-summary-card { order: 1; }
   [data-tenant-view="invoice-detail"] #inv-detail-meter-card { order: 2; }
   [data-tenant-view="invoice-detail"] #tenant-official-channel-card { order: 3; }
   [data-tenant-view="invoice-detail"] #tenant-pay-form-card { order: 4; }
+  [data-tenant-view="invoice-detail"] #inv-detail-ledger-card { order: 5; }
 }
 
 @media (max-width: 640px) {
@@ -14895,27 +15577,56 @@ body[data-tenant-portal] .table-search-wrap {
     align-items: stretch;
   }
 
-  [data-tenant-view="invoice-detail"] #inv-detail-summary-card {
-    grid-column: 1;
-    grid-row: 1;
+  [data-tenant-view="invoice-detail"] .portal-detail-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
   }
 
-  [data-tenant-view="invoice-detail"] #tenant-official-channel-card {
-    grid-column: 2;
-    grid-row: 1;
+  [data-tenant-view="invoice-detail"] #inv-detail-ledger-card {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
   }
 
-  [data-tenant-view="invoice-detail"] #inv-detail-meter-card {
-    grid-column: 1;
-    grid-row: 2;
+  [data-tenant-view="invoice-detail"] #inv-detail-ledger-card > .card-content,
+  [data-tenant-view="invoice-detail"] #tenant-pay-form-card > .card-content {
+    flex: 1 1 auto;
+  }
+
+  [data-tenant-view="invoice-detail"] #inv-detail-ledger-card .billing-ledger-rows {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-tenant-view="invoice-detail"] #inv-detail-ledger-card .billing-ledger-rows .is-total {
+    margin-top: auto;
   }
 
   [data-tenant-view="invoice-detail"] #tenant-pay-form-card {
-    grid-column: 2;
-    grid-row: 2;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
   }
 
-  [data-tenant-view="invoice-detail"] .portal-detail-grid > .card-base > .card-content {
+  [data-tenant-view="invoice-detail"] #tenant-pay-proof-wrapper {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-tenant-view="invoice-detail"] #tenant-pay-proof-wrapper .dropzone-card {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 156px;
+  }
+
+  [data-tenant-view="invoice-detail"] .portal-detail-col > .card-base > .card-content {
     display: flex;
     flex-direction: column;
   }
@@ -14924,34 +15635,12 @@ body[data-tenant-portal] .table-search-wrap {
     margin-bottom: 0.875rem;
   }
 
-  [data-tenant-view="invoice-detail"] #inv-detail-summary-card .invoice-policy-note {
-    margin-top: auto;
-  }
-
-  [data-tenant-view="invoice-detail"] #tenant-official-channel-card .empty-state.is-compact.is-subtle {
-    margin-top: auto !important;
-  }
-
-  [data-tenant-view="invoice-detail"] #tenant-official-channel-card .billing-channel-panel {
-    margin-bottom: 0.75rem;
-    display: flex;
-    flex-direction: column;
-  }
-
   [data-tenant-view="invoice-detail"] #tenant-official-channel-card .billing-channel-panel[hidden] {
     display: none;
   }
 
   [data-tenant-view="invoice-detail"] #tenant-official-channel-card .billing-transfer-card {
-    padding: 0.8125rem 0.9375rem;
-    min-height: 218px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  [data-tenant-view="invoice-detail"] #tenant-official-channel-card .billing-transfer-memo {
-    margin-top: auto;
-    padding-top: 0.5rem;
+    padding: 0.875rem 0.9375rem;
   }
 
   [data-tenant-view="invoice-detail"] .portal-meter-prepaid-body .billing-paid-note {
@@ -14977,9 +15666,8 @@ body[data-tenant-portal] .table-search-wrap {
 
   [data-tenant-view="invoice-detail"] #inv-detail-meter-card .proof-media-box {
     position: relative;
-    flex: 1 1 0;
-    height: auto;
-    min-height: 220px;
+    flex: 0 0 auto;
+    height: 220px;
   }
 
   [data-tenant-view="invoice-detail"] #inv-detail-meter-card .proof-media-box img {
@@ -14996,6 +15684,10 @@ body[data-tenant-portal] .table-search-wrap {
     flex-shrink: 0;
   }
 
+  [data-tenant-view="invoice-detail"] .portal-meter-body > .empty-state.is-compact.is-subtle {
+    margin-top: 0.75rem !important;
+  }
+
   [data-tenant-view="invoice-detail"] #tenant-payment-form,
   [data-tenant-view="invoice-detail"] .portal-paid-state {
     flex: 1;
@@ -15003,9 +15695,20 @@ body[data-tenant-portal] .table-search-wrap {
     flex-direction: column;
   }
 
-  [data-tenant-view="invoice-detail"] #tenant-pay-submit,
-  [data-tenant-view="invoice-detail"] #tenant-paid-receipt-btn {
+  [data-tenant-view="invoice-detail"] #tenant-paid-steps {
+    flex: 1 1 auto;
+    justify-content: space-evenly;
+    padding: 1rem 1rem;
+  }
+
+  [data-tenant-view="invoice-detail"] #tenant-pay-submit {
     margin-top: auto;
+  }
+
+  [data-tenant-view="invoice-detail"] #tenant-paid-audit-card,
+  [data-tenant-view="invoice-detail"] #tenant-paid-note,
+  [data-tenant-view="invoice-detail"] #tenant-paid-receipt-btn {
+    margin-top: 0;
   }
 }
 
@@ -15052,11 +15755,14 @@ body[data-tenant-portal] .portal-shell {
 
 [data-tenant-view="contract"] .card-kv-row {
   padding: 0.5rem 0;
+  align-items: flex-start;
 }
 
 [data-tenant-view="contract"] .card-kv-row:not(.is-total) .card-kv-val {
   color: #334155;
   font-weight: 500;
+  text-align: right;
+  min-width: 0;
 }
 
 [data-tenant-view="contract"] .contract-timeline-band {
@@ -15340,8 +16046,9 @@ body[data-tenant-portal] .portal-shell {
 
 /* === Formal Online Receipt Modal & Print Format (Borderless) === */
 .portal-receipt-sheet.is-formal {
-  gap: 0.75rem;
-  padding: 1.0625rem;
+  background-color: #FFFFFF;
+  gap: 0.875rem;
+  padding: 0.25rem 0.125rem;
 }
 
 .portal-receipt-head {
@@ -15444,13 +16151,22 @@ body[data-tenant-portal] .portal-shell {
   gap: 0.75rem;
 }
 
-.portal-receipt-meta-card,
+.portal-receipt-meta-card {
+  background-color: #F8FAFC;
+  border-radius: 14px;
+  padding: 0.8125rem 0.9375rem;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+
 .portal-receipt-items-card,
 .portal-receipt-summary-card {
   background-color: #FFFFFF;
-  border-radius: 14px;
-  padding: 0.75rem 0.9375rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  border-radius: 0;
+  padding: 0.875rem 0 0;
+  box-shadow: inset 0 1px 0 #E2E8F0;
   display: flex;
   flex-direction: column;
   gap: 0.3125rem;
@@ -15515,6 +16231,12 @@ body[data-tenant-portal] .portal-shell {
   padding-top: 0.5rem;
   margin-top: 0.125rem;
   box-shadow: inset 0 1px 0 #E2E8F0;
+}
+
+.portal-receipt-sheet .card-kv-row.is-credit .card-kv-label,
+.portal-receipt-sheet .card-kv-row.is-credit .card-kv-val {
+  color: var(--color-brand-hover);
+  font-weight: 600;
 }
 
 .portal-receipt-terbilang {
@@ -15614,14 +16336,14 @@ body[data-tenant-portal] .portal-shell {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.875rem;
 }
 
 .portal-contract-clauses li {
-  font-size: var(--font-size-caption);
+  font-size: 0.8125rem;
   color: #334155;
-  line-height: 1.55;
-  padding-top: 0.5rem;
+  line-height: 1.65;
+  padding-top: 0.75rem;
   box-shadow: inset 0 1px 0 #F1F5F9;
 }
 
@@ -15635,147 +16357,440 @@ body[data-tenant-portal] .portal-shell {
   font-weight: 600;
 }
 
-.contract-doc-tabs-bar {
-  display: flex;
+#modal-tenant-contract-doc .modal-header-lead {
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  width: 100%;
+  padding-right: 0.75rem;
 }
 
-.contract-doc-panel[hidden] {
-  display: none;
+#modal-tenant-contract-doc .modal-content.is-lg {
+  max-width: min(900px, calc(100vw - 2rem));
 }
 
-.contract-pdf-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  padding: 0.75rem 0.9375rem;
-  border-radius: 14px;
+#modal-tenant-contract-doc .modal-header {
+  padding: 1.375rem 2rem 1.125rem;
+}
+
+#modal-tenant-contract-doc .modal-body {
   background-color: var(--color-canvas);
-  margin-bottom: 0.875rem;
-}
-
-.contract-pdf-file-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.6875rem;
-  min-width: 0;
-}
-
-.contract-pdf-filename {
-  font-size: var(--font-size-caption);
-  font-weight: 600;
-  color: var(--color-text-primary);
-}
-
-.contract-pdf-fileinfo {
-  font-size: 0.6875rem;
-  color: var(--color-text-muted);
-}
-
-.contract-pdf-stage {
-  padding: 1rem;
-  border-radius: 16px;
-  background-color: #E2E8F0;
-}
-
-.contract-pdf-page {
-  background-color: #FFFFFF;
-  border-radius: 10px;
-  padding: 1.375rem 1.5rem;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  padding: 1.5rem 2rem;
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+}
+
+#modal-tenant-contract-doc .modal-footer {
+  padding: 1.125rem 2rem 1.375rem;
   gap: 0.75rem;
 }
 
-.contract-pdf-page[hidden] {
-  display: none;
+.contract-scan-archive-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem 1.25rem;
+  flex-wrap: wrap;
+  padding: 0.9375rem 1.125rem;
+  background-color: #FFFFFF;
+  border-radius: var(--radius-inner);
+  box-shadow: var(--shadow-card);
 }
 
-.contract-pdf-doc-head {
+.contract-scan-archive-lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.contract-scan-archive-title {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.35;
+}
+
+.contract-scan-archive-meta {
+  margin: 0.1875rem 0 0;
+  font-size: var(--font-size-caption);
+  color: #475569;
+  line-height: 1.45;
+}
+
+.contract-scan-pdf-frame {
+  width: 100%;
+  height: 540px;
+  border: none;
+  border-radius: var(--radius-inner);
+  background-color: #FFFFFF;
+  box-shadow: var(--shadow-card);
+}
+
+.staff-contract-scan-hint {
+  margin: 0.25rem 0 0;
+  font-size: var(--font-size-caption);
+  color: #475569;
+  line-height: 1.45;
+}
+
+.contract-tpl-shell {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contract-tpl-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  background-color: #FFFFFF;
+  border-radius: var(--radius-inner);
+  box-shadow: var(--shadow-card);
+}
+
+.contract-tpl-toolbar-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.contract-tpl-toolbar-sub {
+  margin: 0.125rem 0 0;
+  font-size: var(--font-size-caption);
+  color: #475569;
+}
+
+.contract-std-doc {
+  background-color: #FFFFFF;
+  color: #1E293B;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2.25rem 2.5rem;
+  border-radius: var(--radius-inner);
+  box-shadow: var(--shadow-card);
+}
+
+.contract-std-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding-bottom: 0.625rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.875rem;
   box-shadow: inset 0 -1px 0 #E2E8F0;
 }
 
-.contract-pdf-doc-title {
-  font-size: var(--font-size-small);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #000000;
-}
-
-.contract-pdf-doc-no {
-  font-size: 0.6875rem;
-  color: #475569;
-  margin-top: 0.125rem;
-}
-
-.contract-pdf-stamp-badge {
-  padding: 0.25rem 0.5625rem;
-  border-radius: 8px;
-  background-color: #FFF7ED;
-  color: #C2410C;
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  flex-shrink: 0;
-}
-
-.contract-pdf-para,
-.contract-pdf-party-list,
-.contract-pdf-clause-list {
-  font-size: 0.75rem;
-  color: #334155;
-  line-height: 1.55;
-  margin: 0;
-}
-
-.contract-pdf-party-list,
-.contract-pdf-clause-list {
+.contract-std-brand {
   display: flex;
-  flex-direction: column;
-  gap: 0.4375rem;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
 }
 
-.contract-pdf-clause-list p {
+.contract-std-title {
   margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: #0F172A;
 }
 
-.contract-pdf-para strong,
-.contract-pdf-party-list strong,
-.contract-pdf-clause-list strong {
-  color: #000000;
+.contract-std-no {
+  margin: 0.1875rem 0 0;
+  font-size: var(--font-size-caption);
+  color: #475569;
+}
+
+.contract-std-meta-right {
+  text-align: right;
+  font-size: var(--font-size-caption);
+  color: #475569;
+  line-height: 1.45;
+}
+
+.contract-std-meta-right strong {
+  color: #0F172A;
   font-weight: 600;
 }
 
-.contract-pdf-page-foot {
+.contract-std-preamble {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #334155;
+  line-height: 1.68;
+}
+
+.contract-std-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-top: 0.25rem;
+}
+
+.contract-std-section-title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #0F172A;
+  padding-bottom: 0.4375rem;
+  box-shadow: inset 0 -1px 0 #E2E8F0;
+}
+
+.contract-std-parties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.contract-std-party-role {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 0.25rem;
+}
+
+.contract-std-party-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 0.25rem;
+}
+
+.contract-std-party-detail {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.contract-std-kv .card-kv-row {
+  padding: 0.25rem 0;
+  box-shadow: none;
+}
+
+.contract-std-kv .card-kv-row:last-child {
+  box-shadow: none;
+}
+
+.contract-std-kv .card-kv-val {
+  text-align: right;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.contract-std-terbilang {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.contract-std-terbilang strong {
+  color: #0F172A;
+}
+
+.contract-std-clauses {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.contract-std-clause {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.contract-std-clause-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.45;
+}
+
+.contract-std-clause p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #334155;
+  line-height: 1.72;
+}
+
+.contract-std-clause strong {
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.contract-std-bullets {
+  margin: 0.125rem 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  color: #334155;
+  line-height: 1.68;
+}
+
+.contract-std-bullets strong {
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.contract-std-closing {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: #334155;
+  line-height: 1.65;
+}
+
+.contract-std-sign-block {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.625rem;
+}
+
+.contract-std-sign-date {
+  margin: 0 0 2.625rem;
+  text-align: right;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #0F172A;
+  line-height: 1.5;
+}
+
+.contract-std-sign-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.contract-std-sign-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+
+.contract-std-sign-role {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: #475569;
+}
+
+.contract-std-sign-box {
+  position: relative;
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0;
+  margin-bottom: 0.25rem;
+}
+
+.contract-std-sign-placeholder {
+  font-size: var(--font-size-caption);
+  font-weight: 500;
+  color: #94A3B8;
+  letter-spacing: 0.01em;
+}
+
+.contract-std-sign-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.contract-std-sign-sub {
+  font-size: var(--font-size-caption);
+  color: #475569;
+}
+
+.contract-std-verify {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 0.625rem;
-  margin-top: 0.25rem;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 0.875rem;
   box-shadow: inset 0 1px 0 #E2E8F0;
-  font-size: 0.6875rem;
-  color: #64748B;
+}
+
+.contract-std-verify-title {
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 0.25rem;
+}
+
+.contract-std-verify-meta,
+.contract-std-verify-note {
+  margin: 0.125rem 0 0;
+  font-size: 0.75rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.contract-std-qr {
+  flex-shrink: 0;
 }
 
 @media (max-width: 640px) {
-  .contract-pdf-stage {
-    padding: 0.625rem;
+  #modal-tenant-contract-doc .modal-content.is-lg {
+    max-width: 100%;
   }
 
-  .contract-pdf-page {
-    padding: 1rem;
+  #modal-tenant-contract-doc .modal-header {
+    padding: 1.125rem 1.25rem 1rem;
+  }
+
+  #modal-tenant-contract-doc .modal-body {
+    padding: 0.75rem;
+  }
+
+  #modal-tenant-contract-doc .modal-footer {
+    padding: 0.875rem 1.25rem max(1.125rem, env(safe-area-inset-bottom));
+  }
+
+  .contract-std-doc {
+    padding: 1.125rem;
+    border-radius: 12px;
+  }
+
+  .contract-std-parties,
+  .contract-std-sign-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contract-std-sign-date {
+    margin-bottom: 2.25rem;
+  }
+
+  .contract-std-meta-right {
+    text-align: left;
+  }
+
+  .contract-std-verify {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
@@ -15933,12 +16948,35 @@ body[data-tenant-portal] .portal-shell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.4375rem;
+  gap: 0.5rem 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+
+.renewal-room-label-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .renewal-room-label-row .renewal-section-label {
   margin-bottom: 0;
+}
+
+.renewal-branch-note {
+  margin: 0 0 0.5rem;
+  line-height: 1.45;
+}
+
+.renewal-mode-tabs.is-compact .renewal-mode-btn {
+  min-height: 38px;
+  padding: 0.375rem 0.625rem;
+  font-size: var(--font-size-caption);
+}
+
+.renewal-refund-subpanel[hidden] {
+  display: none !important;
 }
 
 .renewal-room-toolbar {
@@ -15965,8 +17003,6 @@ body[data-tenant-portal] .portal-shell {
   padding: 0.375rem;
   border-radius: 16px;
   background-color: var(--color-canvas);
-  scrollbar-width: thin;
-  scrollbar-color: #CBD5E1 transparent;
 }
 
 .renewal-choice-grid.is-room-list {
@@ -16164,25 +17200,275 @@ body[data-tenant-portal] .portal-shell {
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 11mm 14mm;
+  }
+
   #modal-tenant-receipt .modal-header,
-  #modal-tenant-contract-doc .modal-header {
+  #modal-tenant-contract-doc .modal-header,
+  .contract-tpl-toolbar {
     display: none !important;
   }
 
+  .contract-tpl-shell {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  #modal-tenant-receipt .modal-content,
   #modal-tenant-receipt .modal-body,
+  #modal-tenant-contract-doc .modal-content,
   #modal-tenant-contract-doc .modal-body {
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background-color: #FFFFFF !important;
+  }
+
+  .contract-std-doc {
+    display: block !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+  }
+
+  .contract-std-head {
+    box-shadow: none !important;
+    border-bottom: 1px solid #CBD5E1 !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .contract-std-preamble {
+    font-size: 9pt !important;
+    line-height: 1.48 !important;
+    color: #1E293B !important;
+    margin-bottom: 14px !important;
+  }
+
+  .contract-std-section {
+    display: block !important;
+    margin-bottom: 14px !important;
+  }
+
+  .contract-std-section-title {
+    box-shadow: none !important;
+    border-bottom: 1px solid #CBD5E1 !important;
+    font-size: 8.5pt !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 8px !important;
+    color: #000000 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .contract-std-parties,
+  .contract-std-sign-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .contract-std-party-role,
+  .contract-std-party-detail,
+  .contract-std-terbilang {
+    font-size: 8.75pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .contract-std-party-name {
+    font-size: 9.5pt !important;
+  }
+
+  .contract-std-kv .card-kv-row {
+    box-shadow: none !important;
+    border-bottom: none !important;
+    padding: 2.5px 0 !important;
+    font-size: 9pt !important;
+  }
+
+  .contract-std-kv .card-kv-row:last-child {
+    border-bottom: none !important;
+  }
+
+  .contract-std-kv .card-kv-val {
+    color: #000000 !important;
+    font-weight: 700 !important;
+  }
+
+  .contract-std-terbilang {
+    margin-top: 10px !important;
+  }
+
+  .contract-std-clauses {
+    display: block !important;
+  }
+
+  .contract-std-clause {
+    display: block !important;
+    margin-bottom: 10px !important;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .contract-std-clause-title {
+    font-size: 9pt !important;
+    line-height: 1.4 !important;
+    margin-bottom: 3px !important;
+    color: #000000 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .contract-std-clause p,
+  .contract-std-bullets {
+    font-size: 8.75pt !important;
+    line-height: 1.46 !important;
+    color: #1E293B !important;
+  }
+
+  .contract-std-clause p {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .contract-std-bullets {
+    display: block !important;
+  }
+
+  .contract-std-bullets li {
+    margin-bottom: 3px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .contract-std-bullets li:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .contract-std-closing {
+    font-size: 8.75pt !important;
+    line-height: 1.46 !important;
+    color: #1E293B !important;
+    margin-top: 12px !important;
+    margin-bottom: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .contract-std-sign-block {
+    display: block !important;
+    padding-top: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .contract-std-sign-date {
+    font-size: 9pt !important;
+    text-align: right !important;
+    margin: 22px 0 36px !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .contract-std-sign-box {
+    min-height: 52px !important;
+    padding: 4px 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .contract-std-sign-placeholder {
+    font-size: 8.5pt !important;
+    color: #94A3B8 !important;
+  }
+
+  .contract-std-verify {
+    box-shadow: none !important;
+    border-top: 1px solid #CBD5E1 !important;
+    margin-top: 24px !important;
+    padding-top: 10px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .portal-receipt-sheet,
+  .portal-receipt-sheet.is-formal,
+  .portal-receipt-sheet.is-formal * {
+    box-shadow: none !important;
+  }
+
+  .portal-receipt-sheet,
+  .portal-receipt-sheet.is-formal {
+    display: block !important;
+    background-color: #FFFFFF !important;
     padding: 0 !important;
   }
 
-  .portal-receipt-meta-grid,
-  .portal-contract-sign-grid {
+  .portal-receipt-head {
+    border-bottom: 1px solid #E2E8F0 !important;
+    padding-bottom: 0.875rem !important;
+    margin-bottom: 1rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .portal-receipt-meta-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    margin-bottom: 1rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .portal-receipt-meta-card {
+    background-color: #FFFFFF !important;
+    padding: 0.25rem 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .portal-receipt-items-card,
+  .portal-receipt-summary-card,
+  .portal-receipt-qr-row {
+    background-color: #FFFFFF !important;
+    border-top: 1px solid #E2E8F0 !important;
+    padding-top: 0.875rem !important;
+    margin-top: 0.875rem !important;
+    border-radius: 0 !important;
+  }
+
+  .portal-receipt-summary-card,
+  .portal-receipt-qr-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .portal-receipt-qr-row {
+    display: flex !important;
+  }
+
+  .portal-receipt-terbilang {
+    background-color: #F8FAFC !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 0.625rem 0.75rem !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .portal-qr-box.is-receipt-qr {
+    background-color: #FFFFFF !important;
+    border: none !important;
+    padding: 0 !important;
   }
 
   .portal-receipt-logo,
-  .portal-receipt-terbilang,
-  .portal-contract-sign-stamp,
-  .portal-contract-meterai-applied,
   .portal-receipt-stamp-note.is-required,
   .portal-receipt-sheet.is-formal .badge,
   .portal-receipt-sheet.is-formal .badge-dot {
@@ -16191,9 +17477,302 @@ body[data-tenant-portal] .portal-shell {
   }
 }
 
-/* === Tenant Tickets View Polish (SCR-010 & SCR-011 — 100% Borderless) === */
-[data-tenant-view="tickets"] .msg-widget-grid {
-  align-items: start;
+/* === Tenant Tickets View — Opsi 3: Horizontal Scroll Strip + Viewport-Matched 50:50 Split (100% Borderless) === */
+[data-tenant-view="tickets"] > .portal-stack {
+  gap: 1.25rem;
+}
+
+.ticket-master-strip .card-header {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 1.125rem 1.5rem 0.5rem;
+}
+
+.ticket-master-strip > .card-content {
+  padding: 0.25rem 1.5rem 1rem;
+}
+
+.ticket-master-strip .card-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ticket-strip-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.ticket-strip-nav[hidden] {
+  display: none !important;
+}
+
+.ticket-strip-nav-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-canvas);
+  color: #0F172A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.ticket-strip-nav-btn::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+
+.ticket-strip-nav-btn:hover:not(:disabled) {
+  background-color: #E2E8F0;
+}
+
+.ticket-strip-nav-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.ticket-strip-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ticket-strip-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+  padding: 0.375rem 0.3125rem;
+  margin: -0.25rem -0.3125rem 0;
+}
+
+.ticket-strip-grid::-webkit-scrollbar,
+.portal-ticket-chat-surface .msg-thread-log::-webkit-scrollbar,
+.portal-ticket-photo-caption::-webkit-scrollbar,
+.ticket-stepper-detail::-webkit-scrollbar {
+  width: 4px;
+  height: 5px;
+}
+
+.ticket-strip-grid::-webkit-scrollbar-track,
+.portal-ticket-chat-surface .msg-thread-log::-webkit-scrollbar-track,
+.portal-ticket-photo-caption::-webkit-scrollbar-track,
+.ticket-stepper-detail::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ticket-strip-grid::-webkit-scrollbar-thumb,
+.portal-ticket-chat-surface .msg-thread-log::-webkit-scrollbar-thumb,
+.portal-ticket-photo-caption::-webkit-scrollbar-thumb,
+.ticket-stepper-detail::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.ticket-strip-grid .msg-contact-row {
+  flex: 0 0 calc((100% - 1.5rem) / 3);
+  min-width: 260px;
+  min-height: 56px;
+  padding: 0.5rem 0.875rem;
+  border-radius: 16px;
+  background-color: var(--color-canvas);
+  scroll-snap-align: start;
+}
+
+.ticket-strip-grid .msg-contact-row[hidden] {
+  display: none !important;
+}
+
+.ticket-strip-grid .msg-contact-row:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.ticket-strip-grid .msg-contact-row.is-active {
+  background-color: var(--color-brand-subtle);
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.12);
+}
+
+.ticket-detail-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.ticket-progress-card,
+.ticket-chat-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ticket-progress-card .card-header,
+.ticket-chat-card .card-header {
+  padding: 1.125rem 1.5rem 0.5rem;
+}
+
+.ticket-progress-card > .card-content {
+  padding: 0.25rem 1.5rem 0.625rem;
+  gap: 0.5rem;
+}
+
+.ticket-chat-card > .card-content {
+  padding: 0.25rem 1.5rem 1.125rem;
+}
+
+.ticket-progress-card > .card-content,
+.ticket-chat-card > .card-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-progress-footer {
+  margin-top: auto;
+  padding: 0 1.5rem 1.125rem;
+  box-shadow: none;
+}
+
+.ticket-confirm-footer-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.5rem 0.875rem;
+  border: none;
+  border-radius: 14px;
+  background-color: var(--color-canvas);
+}
+
+.ticket-archive-footer-note {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.portal-ticket-chat-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.portal-ticket-chat-surface {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding: 0.875rem;
+  border: none;
+  border-radius: 18px;
+  background-color: var(--color-canvas);
+}
+
+.portal-ticket-chat-surface .msg-thread-log {
+  flex: 1 1 0;
+  min-height: 200px;
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+  padding: 0.125rem 0.375rem 0.375rem 0;
+}
+
+.portal-ticket-chat-surface .msg-bubble-wrap {
+  max-width: 78%;
+}
+
+.portal-ticket-chat-surface .msg-bubble-wrap.is-incoming .msg-bubble {
+  background-color: #FFFFFF;
+  color: #000000;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.portal-ticket-chat-surface .msg-bubble-wrap.is-outgoing .msg-bubble {
+  background-color: var(--color-brand-subtle);
+  color: #000000;
+}
+
+.portal-ticket-chat-surface .msg-composer-pill {
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.portal-ticket-chat-surface .msg-composer-pill:hover:not(:focus-within) {
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+@media (min-width: 1025px) {
+  [data-tenant-view="tickets"] > .portal-stack {
+    min-height: calc(100dvh - 128px);
+  }
+
+  .ticket-detail-split {
+    flex: 1 1 auto;
+    min-height: 440px;
+  }
+
+  .portal-ticket-chat-surface .msg-thread-log {
+    max-height: calc(100dvh - 465px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .ticket-strip-grid .msg-contact-row {
+    flex: 0 0 calc((100% - 0.75rem) / 2);
+  }
+
+  .ticket-detail-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticket-detail-split > * {
+    min-width: 0;
+  }
+
+  .portal-ticket-chat-surface .msg-thread-log {
+    flex: 0 1 auto;
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ticket-master-strip .card-header,
+  .ticket-master-strip > .card-content {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .ticket-strip-grid .msg-contact-row {
+    flex: 0 0 86%;
+    min-width: 235px;
+  }
+
+  .ticket-confirm-footer-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
 .portal-ticket-section-head {
@@ -16202,7 +17781,7 @@ body[data-tenant-portal] .portal-shell {
   justify-content: space-between;
   gap: 0.5rem 1rem;
   flex-wrap: wrap;
-  margin-bottom: 0.625rem;
+  margin-bottom: 0.4375rem;
 }
 
 .portal-ticket-section-title {
@@ -16311,14 +17890,19 @@ body[data-tenant-portal] .portal-shell {
 }
 
 .ticket-stepper-detail {
-  margin-top: 0.625rem;
-  padding: 0.625rem 0.875rem;
+  margin-top: 0.4375rem;
+  padding: 0.5rem 0.75rem;
   border: none;
   border-radius: 12px;
   background-color: var(--color-brand-subtle);
   color: #0F172A;
   font-size: var(--font-size-caption);
-  line-height: 1.45;
+  line-height: 1.4;
+  max-height: 3.35rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
 }
 
 .ticket-stepper-detail.is-done {
@@ -16339,12 +17923,13 @@ body[data-tenant-portal] .portal-shell {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
+  align-items: start;
 }
 
 .portal-ticket-photo-card {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: 0.5rem;
   padding: 0;
   border: none;
   background: transparent;
@@ -16356,8 +17941,9 @@ body[data-tenant-portal] .portal-shell {
 
 .portal-ticket-photo-card .proof-media-box {
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
+  height: clamp(110px, calc(100dvh - 688px), 215px);
+  aspect-ratio: auto;
+  margin-bottom: 0;
   border-radius: 14px;
 }
 
@@ -16370,21 +17956,22 @@ body[data-tenant-portal] .portal-shell {
 .portal-ticket-photo-caption {
   font-size: var(--font-size-caption);
   color: var(--color-text-muted);
-  line-height: 1.4;
+  line-height: 1.45;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  min-height: 2.175rem;
 }
 
 .portal-ticket-photo-placeholder {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: 0.5rem;
 }
 
 .portal-ticket-photo-empty-box {
-  aspect-ratio: 16 / 10;
+  height: clamp(110px, calc(100dvh - 688px), 215px);
   width: 100%;
   border: none;
   border-radius: 14px;
@@ -16402,54 +17989,6 @@ body[data-tenant-portal] .portal-shell {
   font-size: var(--font-size-caption);
   font-weight: 600;
   color: var(--color-text-primary);
-}
-
-/* Calm Chat Surface (White Incoming / Pure Black Outgoing) */
-.portal-ticket-chat-surface {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.875rem;
-  border: none;
-  border-radius: 18px;
-  background-color: var(--color-canvas);
-}
-
-.portal-ticket-chat-surface .msg-thread-log {
-  max-height: 240px;
-  padding: 0.125rem 0;
-}
-
-.portal-ticket-chat-surface .msg-bubble-wrap.is-incoming .msg-bubble {
-  background-color: #FFFFFF;
-  color: #000000;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-}
-
-.portal-ticket-chat-surface .msg-bubble-wrap.is-outgoing .msg-bubble {
-  background-color: #000000;
-  color: #FFFFFF;
-}
-
-.portal-ticket-chat-surface .msg-composer-pill {
-  background-color: #FFFFFF;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-.portal-ticket-chat-surface .msg-composer-pill:hover:not(:focus-within) {
-  background-color: #FFFFFF;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-.portal-ticket-confirm-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  padding: 0.875rem 1rem;
-  border: none;
-  border-radius: 14px;
-  background-color: var(--color-canvas);
 }
 
 .portal-ticket-confirm-title {
@@ -16512,6 +18051,129 @@ body[data-tenant-portal] .portal-shell {
   transform: scale(0.98);
 }
 
+#modal-tenant-new-ticket .modal-header {
+  padding: 1.125rem 1.5rem 0.875rem;
+}
+
+#modal-tenant-new-ticket .modal-body {
+  padding: 1rem 1.5rem;
+  gap: 0.75rem;
+}
+
+#modal-tenant-new-ticket .modal-footer {
+  padding: 0.875rem 1.5rem 1.125rem;
+}
+
+.ticket-sla-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: nowrap;
+  min-height: 42px;
+  padding: 0.5625rem 0.875rem;
+  border: none;
+  border-radius: 14px;
+  background-color: #F8FAFC;
+  transition: background-color var(--transition-fast);
+}
+
+#ticket-sla-notice-text {
+  min-width: 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 520px) {
+  .ticket-sla-notice {
+    flex-wrap: wrap;
+    min-height: 58px;
+  }
+}
+
+.ticket-sla-notice.is-urgent {
+  background-color: #FEF2F2;
+}
+
+.ticket-access-pills {
+  width: 100%;
+}
+
+.ticket-access-pills .btn-group-item {
+  flex: 1 1 200px;
+  white-space: normal;
+  text-align: center;
+  padding: 0.375rem 0.75rem;
+}
+
+.ticket-upload-clear {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: #F1F5F9;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.ticket-upload-clear[hidden] {
+  display: none;
+}
+
+.ticket-upload-clear::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+.ticket-upload-clear:hover {
+  background-color: #E2E8F0;
+  color: #000000;
+}
+
+.ticket-upload-clear:active {
+  transform: scale(0.96);
+}
+
+.ticket-upload-clear:focus-visible {
+  outline: 2px solid var(--color-brand-hover);
+  outline-offset: 2px;
+}
+
+.ticket-upload-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 14px;
+  background-color: #F8FAFC;
+}
+
+.ticket-upload-preview[hidden] {
+  display: none;
+}
+
+.ticket-upload-preview img {
+  width: 56px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ticket-upload-preview-title {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
 @media (max-width: 760px) {
   .ticket-stepper {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -16528,9 +18190,297 @@ body[data-tenant-portal] .portal-shell {
     grid-template-columns: 1fr;
   }
 
-  .portal-ticket-confirm-bar,
   .portal-ticket-closed-bar {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+/* === Tenant Guests View (SCR-012): Top Master Strip + Equal-Height 50:50 Split (100% Borderless) === */
+[data-tenant-view="guests"]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.guest-quota-strip .card-header {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem 1rem;
+  padding: 1.125rem 1.5rem 0.625rem;
+}
+
+.guest-quota-strip > .card-content {
+  padding: 0.25rem 1.5rem 1.125rem;
+}
+
+.guest-quota-strip .card-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.guest-quota-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.875rem;
+  align-items: stretch;
+}
+
+.guest-quota-meter-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: none;
+  border-radius: var(--radius-inner);
+  background-color: var(--color-canvas);
+}
+
+.guest-quota-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  flex-wrap: wrap;
+}
+
+.guest-quota-grid .card-bento-tile {
+  padding: 0.875rem 1rem;
+  background-color: var(--color-canvas);
+}
+
+.guest-detail-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.guest-form-card,
+.guest-history-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.guest-form-card .card-header,
+.guest-history-card .card-header {
+  padding: 1.125rem 1.5rem 0.625rem;
+}
+
+.guest-form-card > .card-content,
+.guest-history-card > .card-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.375rem 1.5rem 1.125rem;
+}
+
+.guest-history-card > .guest-history-body {
+  padding: 0.375rem 1.5rem 0.75rem;
+}
+
+.guest-register-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.guest-nights-stepper {
+  width: 100%;
+  min-height: 44px;
+  height: 44px;
+}
+
+.guest-stepper-unit {
+  margin-left: auto;
+  padding-right: 0.5rem;
+  white-space: nowrap;
+}
+
+.guest-form-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0;
+}
+
+[data-tenant-view="guests"] .portal-surcharge-preview {
+  padding: 0.75rem 1rem;
+}
+
+.guest-parking-info {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border: none;
+  border-radius: 14px;
+  background-color: var(--color-canvas);
+}
+
+.guest-parking-info-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.125rem;
+}
+
+.guest-table-surface {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0.875rem 0.5rem;
+  border: none;
+  border-radius: var(--radius-inner);
+  background-color: var(--color-canvas);
+}
+
+.guest-table-surface .table-scroll {
+  flex: 1 1 auto;
+  min-height: 220px;
+  max-height: 360px;
+  overflow-y: auto;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+  padding-right: 0.25rem;
+}
+
+@media (min-width: 1025px) {
+  .guest-table-surface {
+    min-height: 280px;
+  }
+
+  .guest-table-surface .table-scroll {
+    position: absolute;
+    inset: 0.75rem 0.625rem 0.75rem 0.875rem;
+    width: auto;
+    min-height: 0;
+    max-height: none;
+  }
+}
+
+.guest-table-surface .table-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.guest-table-surface .table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.guest-table-surface .table-scroll::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.guest-table-surface .table-estify {
+  margin-top: -8px;
+}
+
+.guest-table-surface .table-estify th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--color-canvas);
+  padding: 0.375rem 0.625rem 0.5rem;
+}
+
+.guest-table-surface .table-estify tbody tr:not(.table-empty-row) td {
+  padding: 0.8125rem 0.625rem;
+}
+
+@media (min-width: 641px) {
+  .guest-table-surface .table-sub-cell,
+  .guest-table-surface .table-estify td[data-label="Check-In & Durasi"] {
+    white-space: nowrap;
+  }
+}
+
+.guest-history-footer {
+  margin-top: auto;
+  padding: 0.75rem 1.5rem 1.125rem;
+}
+
+.guest-history-note {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border: none;
+  border-radius: 14px;
+  background-color: var(--color-canvas);
+}
+
+.guest-history-note-title {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
+@media (min-width: 961px) {
+  [data-tenant-view="guests"]:not([hidden]) {
+    min-height: calc(100vh - 8rem);
+    min-height: calc(100dvh - 8rem);
+  }
+
+  .guest-detail-split {
+    flex: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .guest-quota-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guest-detail-split {
+    grid-template-columns: 1fr;
+  }
+
+  .guest-table-surface .table-scroll {
+    position: static;
+    width: 100%;
+    flex: 1 1 auto;
+    max-height: 340px;
+  }
+}
+
+@media (max-width: 640px) {
+  .guest-table-surface {
+    padding: 0.75rem;
+  }
+
+  .guest-table-surface .table-scroll {
+    position: static;
+    width: 100%;
+    flex: none;
+    min-height: 0;
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+
+  .guest-table-surface .table-estify {
+    margin-top: 0;
+  }
+
+  .guest-table-surface .table-estify tbody tr:not(.table-empty-row) td {
+    padding: 0.4375rem 0;
   }
 }

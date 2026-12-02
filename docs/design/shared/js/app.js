@@ -396,13 +396,18 @@ function initSearchClears() {
   });
 }
 
-function validateUploadFile(file, maxMb = 5) {
+function validateUploadFile(file, maxMb = 5, allowedKind = 'image') {
   if (!file) return { valid: false, message: 'Tidak ada berkas yang dipilih.' };
-  const allowedTypes = ['image/jpeg', 'image/png'];
+  const isPdf = allowedKind === 'pdf';
+  const allowedTypes = isPdf ? ['application/pdf'] : ['image/jpeg', 'image/png'];
+  const extPattern = isPdf ? /\.pdf$/i : /\.(jpe?g|png)$/i;
   const hasValidMime = allowedTypes.includes(file.type);
-  const hasValidExt = /\.(jpe?g|png)$/i.test(file.name);
+  const hasValidExt = extPattern.test(file.name);
   if (!hasValidMime && !(file.type === '' && hasValidExt)) {
-    return { valid: false, message: 'Format berkas harus JPG atau PNG.' };
+    return {
+      valid: false,
+      message: isPdf ? 'Format berkas harus PDF.' : 'Format berkas harus JPG atau PNG.'
+    };
   }
   if (file.size > maxMb * 1024 * 1024) {
     return { valid: false, message: `Ukuran berkas melebihi batas maksimal ${maxMb} MB.` };
@@ -518,17 +523,20 @@ function initCompactUploads() {
     if (!fileInput || !nameEl) return;
 
     const maxMb = parseInt(box.getAttribute('data-max-mb') || '5', 10);
+    const uploadKind = box.getAttribute('data-upload-kind') || 'image';
     const wrapper = box.closest('.input-wrapper');
+    const defaultText = nameEl.textContent.trim() || 'Belum ada berkas terpilih';
+    const parentForm = box.closest('form');
 
     fileInput.addEventListener('change', () => {
       const file = fileInput.files && fileInput.files[0];
       if (!file) {
-        nameEl.textContent = 'Belum ada berkas terpilih';
+        nameEl.textContent = defaultText;
         box.classList.remove('has-error');
         clearFieldError(wrapper, fileInput);
         return;
       }
-      const check = validateUploadFile(file, maxMb);
+      const check = validateUploadFile(file, maxMb, uploadKind);
       if (!check.valid) {
         fileInput.value = '';
         nameEl.textContent = 'Berkas ditolak';
@@ -544,6 +552,16 @@ function initCompactUploads() {
         window.showToast(`Berkas "${file.name}" siap diunggah.`, 'success', false);
       }
     });
+
+    if (parentForm) {
+      parentForm.addEventListener('reset', () => {
+        setTimeout(() => {
+          nameEl.textContent = defaultText;
+          box.classList.remove('has-error');
+          clearFieldError(wrapper, fileInput);
+        }, 0);
+      });
+    }
   });
 }
 
@@ -578,6 +596,9 @@ function initDropzones() {
       if (window.showToast) {
         window.showToast(`Berkas "${file.name}" siap diunggah.`, 'success', false);
       }
+      fileInput.dispatchEvent(new CustomEvent('dropzone:selected', {
+        detail: { file, zone, statusEl, wrapper }
+      }));
     };
 
     const isDisabled = () => zone.classList.contains('is-disabled') || fileInput.disabled;
@@ -5410,6 +5431,14 @@ function initPublicLandingPage() {
   ];
 
   // 1. Sync Public Top-Nav Pills & Mobile Drawer Links (Click + Scroll)
+  const landingTopNav = pageRoot.querySelector('.top-nav');
+  if (landingTopNav) {
+    const syncLandingNavScroll = () => {
+      landingTopNav.classList.toggle('is-scrolled', window.scrollY > 48);
+    };
+    syncLandingNavScroll();
+    window.addEventListener('scroll', syncLandingNavScroll, { passive: true });
+  }
   const navGroup = pageRoot.querySelector('[data-pill-nav]');
   const mobileDrawer = document.getElementById('landing-mobile-drawer');
   const mobileToggle = pageRoot.querySelector('[data-nav-mobile-toggle]');
@@ -6575,7 +6604,8 @@ function initAuthPortalPage() {
     });
   }
 
-  // Optional 6-Role Quick Preview Inline Panel
+  // Optional 6-Role Quick Preview Floating Popover
+  const roleAnchor = authRoot.querySelector('.auth-role-anchor');
   const roleTrayCloseBtn = document.getElementById('auth-role-tray-close');
   const setRoleTrayOpen = (isOpen) => {
     if (!roleTray || !roleTrayToggle) return;
@@ -6594,6 +6624,12 @@ function initAuthPortalPage() {
         roleTrayToggle.focus();
       });
     }
+
+    document.addEventListener('click', (e) => {
+      if (!roleTray.hidden && roleAnchor && e.target instanceof Node && !roleAnchor.contains(e.target)) {
+        setRoleTrayOpen(false);
+      }
+    });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !roleTray.hidden) {
@@ -6614,6 +6650,7 @@ function initAuthPortalPage() {
       clearFieldError(identifierInput.closest('.input-wrapper'), identifierInput);
       setCustomSelectValue(branchSelect, role.defaultBranch);
       hideLoginAlert();
+      setRoleTrayOpen(false);
       if (passwordInput) passwordInput.focus();
     });
   });
@@ -7138,12 +7175,126 @@ function initLegalPage() {
 }
 
 
+const CONTRACT_SCAN_STORAGE_KEY = 'rumakost_contract_scan_c102';
+
+const DEFAULT_CONTRACT_SCAN_RECORD = {
+  status: 'uploaded',
+  contractCode: '#KTR-CIL-2026-102',
+  verifyCode: 'RK-KTR-20260201-102C',
+  fileName: 'Kontrak-KTR-CIL-2026-102-Rina-Novita-Signed.pdf',
+  fileSize: '428 KB',
+  uploadedBy: 'Budi Santoso (Manajer Cabang)',
+  uploadedAt: '01 Feb 2026, 10:30 WIB',
+  notes: 'Dokumen fisik rangkap dua ditandatangani basah & bermeterai Rp 10.000.',
+  pdfDataUrl: null
+};
+
+function getContractScanRecord() {
+  try {
+    const raw = window.localStorage.getItem(CONTRACT_SCAN_STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_CONTRACT_SCAN_RECORD };
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return { ...DEFAULT_CONTRACT_SCAN_RECORD };
+    return { ...DEFAULT_CONTRACT_SCAN_RECORD, ...parsed };
+  } catch {
+    return { ...DEFAULT_CONTRACT_SCAN_RECORD };
+  }
+}
+
+function saveContractScanRecord(record) {
+  try {
+    window.localStorage.setItem(CONTRACT_SCAN_STORAGE_KEY, JSON.stringify(record));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function buildContractArchivePdfBlob(record) {
+  if (record && typeof record.pdfDataUrl === 'string' && record.pdfDataUrl.startsWith('data:')) {
+    const commaIdx = record.pdfDataUrl.indexOf(',');
+    if (commaIdx !== -1) {
+      const b64 = record.pdfDataUrl.slice(commaIdx + 1);
+      const bin = window.atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new Blob([bytes], { type: 'application/pdf' });
+    }
+  }
+
+  const lines = [
+    'SURAT PERJANJIAN SEWA KAMAR KOST - ARSIP SCAN RESMI RUMAKOST',
+    `Nomor: 001/SP-SK/CIL/II/2026 | Ref: ${record?.contractCode || '#KTR-CIL-2026-102'}`,
+    'Cabang: RumaKost Cilandak Executive | Salinan Sah Bermeterai Rp 10.000',
+    '------------------------------------------------------------------------',
+    'Pihak Pertama: Hendra Wijaya (Pemilik RumaKost Cilandak Executive)',
+    'Pihak Kedua  : Rina Novita (Kamar 102, NIK 3273 **** **** 0004)',
+    'Periode Sewa : 01 Feb 2026 - 31 Jan 2027 (12 Bulan)',
+    'Sewa Pokok   : Rp 1.850.000 / bulan | Deposit: Rp 1.850.000 (Tersimpan)',
+    'Pasal Inti   : Pasal 1-8 berlaku mengikat sesuai dokumen fisik bertanda',
+    '               tangan basah & bermeterai Rp 10.000 (UU No. 10/2020).',
+    '------------------------------------------------------------------------',
+    `File Arsip   : ${record?.fileName || DEFAULT_CONTRACT_SCAN_RECORD.fileName}`,
+    `Diunggah Oleh: ${record?.uploadedBy || DEFAULT_CONTRACT_SCAN_RECORD.uploadedBy}`,
+    `Waktu Arsip  : ${record?.uploadedAt || DEFAULT_CONTRACT_SCAN_RECORD.uploadedAt}`,
+    `Catatan      : ${record?.notes || DEFAULT_CONTRACT_SCAN_RECORD.notes}`,
+    `Kode Validasi: ${record?.verifyCode || DEFAULT_CONTRACT_SCAN_RECORD.verifyCode}`
+  ];
+
+  const escapePdfText = (txt) => String(txt)
+    .replace(/[^\x20-\x7E]/g, ' ')
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)');
+
+  let stream = 'BT\n/F1 10 Tf\n50 780 Td\n15 TL\n';
+  lines.forEach((line, idx) => {
+    stream += idx === 0 ? `(${escapePdfText(line)}) Tj\n` : `T* (${escapePdfText(line)}) Tj\n`;
+  });
+  stream += 'ET';
+
+  const objects = [
+    '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+    '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
+    '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj',
+    '4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj',
+    `5 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj`
+  ];
+
+  let pdf = '%PDF-1.4\n';
+  const offsets = [0];
+  objects.forEach((obj) => {
+    offsets.push(pdf.length);
+    pdf += `${obj}\n`;
+  });
+  const xrefPos = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i < offsets.length; i += 1) {
+    pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+  }
+  pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+  return new Blob([pdf], { type: 'application/pdf' });
+}
+
 /* ==========================================================================
    SCR-006..013: Interactive Tenant Portal Engine
    ========================================================================== */
 function initTenantPortalPage() {
   const root = document.querySelector('[data-tenant-portal]');
   if (!root) return;
+
+  let activeInvoiceId = 'INV-2026-1201';
+  let activeTicketId = 'TK-204';
+  let isLeaseTerminated = false;
+  let meterMode = 'postpaid';
+  let guestFreeRemaining = 1;
+  let guestUsedNights = 1;
+  let availableCreditBalance = 150000;
+  let activePayChannelTab = 'transfer';
+  const usedProofSignatures = new Set();
+  const rejectedProofSignatures = new Set();
 
   const VIEW_META = {
     dashboard: {
@@ -7213,6 +7364,39 @@ function initTenantPortalPage() {
         { label: 'Paket Laundry Reguler', val: 'Rp 100.000' }
       ]
     },
+    'INV-2026-1202': {
+      id: 'INV-2026-1202',
+      period: 'Desember 2026 (Tambahan)',
+      dueLabel: 'Sisa Rp 200.000',
+      heroLabel: 'Tagihan Tambahan • Terbit 30 Nov 2026',
+      policyNote: 'Cicilan Rp 250.000 sudah diverifikasi Finance • Sisa Rp 200.000 jatuh tempo 10 Des 2026.',
+      amount: 450000,
+      paidAmount: 250000,
+      creditApplied: 0,
+      installmentCount: 1,
+      status: 'partial',
+      statusText: 'Cicilan Sebagian',
+      statusClass: 'badge-neutral',
+      payMethodCode: 'qris',
+      payMethodLabel: 'QRIS Statis Cabang (E-Wallet / M-Banking)',
+      transferRef: 'QRS-2026-1202-618K',
+      meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Nov 2026',
+      meterTag: '01250.4 kWh • Kamar 102',
+      meterDelta: '1.100 → 1.250 kWh (+150 kWh)',
+      meterCost: 'Rp 255.000 (ditagih di #INV-2026-1201)',
+      meterPrev: '1.100 kWh',
+      meterCurrent: '1.250 kWh',
+      meterDiff: '150 kWh',
+      meterZoomBadge: 'Dicatat Pak Joko • 25 Nov 2026',
+      paidInfo: '01 Des 2026 • Nadia Kusuma (Keuangan)',
+      receiptRef: '#KWT-2026-1202-C1',
+      verifyCode: 'RK-VRF-20261202-618K',
+      items: [
+        { label: 'Add-On Cleaning Mingguan • 2× Kunjungan', val: 'Rp 150.000' },
+        { label: 'Tamu Menginap Ekstra • 3 Malam × Rp 50.000', val: 'Rp 150.000' },
+        { label: 'Sewa Dispenser & Galon Bulanan', val: 'Rp 150.000' }
+      ]
+    },
     'INV-2026-1101': {
       id: 'INV-2026-1101',
       period: 'November 2026',
@@ -7220,9 +7404,14 @@ function initTenantPortalPage() {
       heroLabel: 'Total Tagihan • Terbit 28 Okt 2026',
       amount: 2134600,
       paidAmount: 2134600,
+      overpayAmount: 150000,
+      overpayAction: 'credit',
       status: 'paid',
       statusText: 'Lunas',
       statusClass: 'badge-brand',
+      payMethodCode: 'bca',
+      payMethodLabel: 'Transfer Bank BCA (Sesama Rekening)',
+      transferRef: 'TRF-2026-1101-884A',
       meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Okt 2026',
       meterTag: '01100.0 kWh • Kamar 102',
       meterDelta: '962 → 1.100 kWh (+138 kWh)',
@@ -7247,9 +7436,15 @@ function initTenantPortalPage() {
       heroLabel: 'Total Tagihan • Terbit 28 Sep 2026',
       amount: 2191400,
       paidAmount: 2191400,
+      overpayAmount: 100000,
+      overpayAction: 'refund',
+      overpayRefundDest: 'BCA 5420118933 (a.n. Rina Novita)',
       status: 'paid',
       statusText: 'Lunas',
       statusClass: 'badge-brand',
+      payMethodCode: 'bca',
+      payMethodLabel: 'Transfer Bank BCA (Sesama Rekening)',
+      transferRef: 'TRF-2026-1001-419C',
       meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Sep 2026',
       meterTag: '00962.0 kWh • Kamar 102',
       meterDelta: '820 → 962 kWh (+142 kWh)',
@@ -7359,6 +7554,9 @@ function initTenantPortalPage() {
       status: 'paid',
       statusText: 'Lunas',
       statusClass: 'badge-brand',
+      payMethodCode: 'cash',
+      payMethodLabel: 'Tunai di Loket Keuangan Cabang',
+      transferRef: 'CSH-2026-0601-214G',
       meterRecorder: 'Dicatat oleh Pak Joko (Penjaga Kos) • 25 Mei 2026',
       meterTag: '00448.0 kWh • Kamar 102',
       meterDelta: '328 → 448 kWh (+120 kWh)',
@@ -7480,10 +7678,10 @@ function initTenantPortalPage() {
       beforePhoto: {
         src: '../../../assets/images/ticket-ac-before.jpg',
         badge: 'Sebelum • Hari ini 09:45 WIB',
-        caption: 'Unit AC indoor Kamar 102 dilaporkan kurang dingin; inspeksi awal menunjukkan filter berdebu.'
+        caption: 'Unit AC split Kamar 102 kurang dingin karena tumpukan debu tebal pada kedua filter indoor, aliran udara terhambat di sisi evaporator atas, dan kisi-kisi perlu pencucian menyeluruh serta pengecekan tekanan freon.'
       },
       afterPhoto: null,
-      afterPendingText: 'Foto hasil pengerjaan diunggah teknisi setelah cuci evaporator pukul 14:00 WIB.',
+      afterPendingText: 'Foto hasil pengerjaan diunggah teknisi setelah servis pukul 14:00 WIB.',
       steps: [
         { state: 'done', title: 'Laporan Diterima', time: 'Hari ini, 09:45 WIB', desc: 'Rina Novita melaporkan hembusan AC Kamar 102 kurang dingin.' },
         { state: 'done', title: 'Caretaker Ditugaskan', time: 'Hari ini, 10:02 WIB', desc: 'Pak Joko memeriksa unit dan memanggil teknisi cuci AC resmi cabang.' },
@@ -7491,8 +7689,13 @@ function initTenantPortalPage() {
         { state: 'pending', title: 'Konfirmasi Selesai', time: 'Menunggu konfirmasi', desc: 'Klik "Konfirmasi Selesai" di bawah setelah AC kembali sejuk.' }
       ],
       messages: [
-        { dir: 'outgoing', sender: 'Rina Novita (Anda)', time: '09:45 WIB', text: 'Pagi Pak Joko, AC di Kamar 102 sejak semalam anginnya terasa kurang dingin.' },
-        { dir: 'incoming', sender: 'Pak Joko (Penjaga Kos)', time: '10:02 WIB', text: 'Baik Mbak Rina, sudah saya cek filternya agak tebal. Teknisi AC cabang terjadwal masuk pukul 14:00 WIB hari ini ya.' }
+        { dir: 'outgoing', sender: 'Rina Novita (Anda)', time: '09:45 WIB', text: 'Pagi Pak Joko, AC di Kamar 102 sejak semalam anginnya terasa kurang dingin meskipun suhu sudah disetel 18°C.' },
+        { dir: 'incoming', sender: 'Pak Joko (Penjaga Kos)', time: '10:02 WIB', text: 'Baik Mbak Rina, sudah saya cek bagian dalam cover depan dan filternya memang agak tebal berdebu.' },
+        { dir: 'incoming', sender: 'Pak Joko (Penjaga Kos)', time: '10:04 WIB', text: 'Saya sudah hubungi teknisi AC resmi cabang, terjadwal masuk pukul 14:00 WIB hari ini ya.' },
+        { dir: 'outgoing', sender: 'Rina Novita (Anda)', time: '10:08 WIB', text: 'Siap Pak Joko, pukul 14:00 WIB saya kebetulan ada di kamar. Apakah perlu saya siapkan akses atau pindahkan meja kerja di bawah AC?' },
+        { dir: 'incoming', sender: 'Pak Joko (Penjaga Kos)', time: '10:12 WIB', text: 'Tidak perlu repot Mbak, nanti saya bawa terpal pelindung khusus supaya air cucian tidak menetes ke meja maupun kasur.' },
+        { dir: 'outgoing', sender: 'Rina Novita (Anda)', time: '10:15 WIB', text: 'Oke terima kasih banyak Pak. Sekalian tolong dicek tekanan freonnya ya takutnya ada kebocoran halus.' },
+        { dir: 'incoming', sender: 'Pak Joko (Penjaga Kos)', time: '10:18 WIB', text: 'Siap Mbak Rina, sudah saya catatkan ke teknisi untuk cek tekanan freon sekaligus foto sebelum dan sesudah pembersihan.' }
       ]
     },
     'TK-198': {
@@ -7568,8 +7771,346 @@ function initTenantPortalPage() {
         { dir: 'outgoing', sender: 'Rina Novita (Anda)', time: '04 Nov, 19:10 WIB', text: 'Sore Pak, Wi-Fi lantai 1 agak putus-nyambung untuk panggilan video kerja.' },
         { dir: 'incoming', sender: 'Budi Santoso (Manajer Cabang)', time: '04 Nov, 20:10 WIB', text: 'Repeater koridor Lantai 1 sudah kami optimalkan ulang. Silakan dicoba kembali ya Mbak Rina.' }
       ]
+    },
+    'TK-162': {
+      id: 'TK-162',
+      title: '#TK-162 • Lampu Kamar Mandi Redup',
+      meta: 'Diselesaikan Pak Joko • 29 Okt 2026',
+      category: 'Listrik',
+      iconType: 'electric',
+      priority: 'normal',
+      priorityLabel: 'Normal',
+      priorityClass: 'badge-neutral',
+      dashTask: 'Diselesaikan Pak Joko • 29 Okt 2026',
+      slaLabel: 'Selesai',
+      waPhone: '6281234567890',
+      waAssignee: 'Pak Joko',
+      status: 'done',
+      badgeText: 'Selesai',
+      badgeClass: 'badge-neutral',
+      costNote: 'Bohlam LED 12W Rp 28.000 ditanggung cabang',
+      closedTitle: 'Tiket selesai pada 29 Okt 2026 • 16:20 WIB',
+      closedDesc: 'Penggantian bohlam LED 12W putih terang selesai dalam 1j 40m.',
+      beforePhoto: null,
+      beforeEmptyText: 'Laporan lampu berkedip cepat ditangani langsung pada hari yang sama.',
+      afterPhoto: null,
+      afterEmptyText: 'Pencahayaan kamar mandi normal kembali dengan bohlam LED 12W baru.',
+      steps: [
+        { state: 'done', title: 'Laporan Diterima', time: '29 Okt, 14:40 WIB', desc: 'Lampu plafon kamar mandi mulai redup dan berkedip saat dinyalakan.' },
+        { state: 'done', title: 'Caretaker Ditugaskan', time: '29 Okt, 15:00 WIB', desc: 'Pak Joko membawa stok bohlam LED 12W cadangan cabang.' },
+        { state: 'done', title: 'Penggantian Bohlam', time: '29 Okt, 16:05 WIB', desc: 'Bohlam lama diganti LED 12W baru dan fitting dibersihkan.' },
+        { state: 'done', title: 'Selesai & Dikonfirmasi', time: '29 Okt, 16:20 WIB', desc: 'Lampu menyala terang stabil tanpa kedipan.' }
+      ],
+      messages: [
+        { dir: 'outgoing', sender: 'Rina Novita (Anda)', time: '29 Okt, 14:40 WIB', text: 'Pak Joko, lampu kamar mandi Kamar 102 mulai redup dan berkedip sejak pagi.' },
+        { dir: 'incoming', sender: 'Pak Joko (Penjaga Kos)', time: '29 Okt, 16:10 WIB', text: 'Sudah saya ganti bohlam LED 12W baru ya Mbak Rina, sekarang sudah terang kembali.' }
+      ]
+    },
+    'TK-149': {
+      id: 'TK-149',
+      title: '#TK-149 • Kunci Pintu Kamar Seret',
+      meta: 'Diselesaikan Pak Joko • 14 Okt 2026',
+      category: 'Umum',
+      iconType: 'wrench',
+      priority: 'normal',
+      priorityLabel: 'Normal',
+      priorityClass: 'badge-neutral',
+      dashTask: 'Diselesaikan Pak Joko • 14 Okt 2026',
+      slaLabel: 'Selesai',
+      waPhone: '6281234567890',
+      waAssignee: 'Pak Joko',
+      status: 'done',
+      badgeText: 'Selesai',
+      badgeClass: 'badge-neutral',
+      costNote: 'Perawatan kunci internal cabang (Rp 0)',
+      closedTitle: 'Tiket selesai pada 14 Okt 2026 • 13:15 WIB',
+      closedDesc: 'Silinder kunci #K-102A dilumasi dan plat kait pintu disetel ulang.',
+      beforePhoto: null,
+      beforeEmptyText: 'Keluhan mekanik kunci pintu kamar tanpa lampiran foto.',
+      afterPhoto: null,
+      afterEmptyText: 'Uji buka-tutup kunci #K-102A dan smartcard RFID berjalan mulus.',
+      steps: [
+        { state: 'done', title: 'Laporan Diterima', time: '14 Okt, 11:00 WIB', desc: 'Anak kunci #K-102A terasa agak seret saat diputar dari luar.' },
+        { state: 'done', title: 'Caretaker Ditugaskan', time: '14 Okt, 11:30 WIB', desc: 'Pak Joko memeriksa keselarasan plat kait kusen pintu.' },
+        { state: 'done', title: 'Penyetelan & Pelumasan', time: '14 Okt, 13:00 WIB', desc: 'Silinder dilumasi pelumas kering dan sekrup plat kait dirapatkan.' },
+        { state: 'done', title: 'Selesai & Dikonfirmasi', time: '14 Okt, 13:15 WIB', desc: 'Putaran kunci kembali ringan dan pintu mengunci rapat.' }
+      ],
+      messages: [
+        { dir: 'outgoing', sender: 'Rina Novita (Anda)', time: '14 Okt, 11:00 WIB', text: 'Pak Joko, kunci pintu Kamar 102 agak seret waktu diputar dari luar.' },
+        { dir: 'incoming', sender: 'Pak Joko (Penjaga Kos)', time: '14 Okt, 13:10 WIB', text: 'Sudah saya setel ulang plat kait dan lumasi silinder kuncinya ya Mbak Rina, sekarang sudah lancar.' }
+      ]
     }
   };
+
+  const PARKING_SLOTS = [
+    { slot: 'M-04', type: 'Motor', model: 'Honda Vario 125', plate: 'B 4821 SYZ', fee: 50000 }
+  ];
+  const ACTIVE_ADDONS = [
+    { name: 'Paket Laundry Reguler', shortLabel: 'Laundry', shortVal: 'Reguler', fee: 100000 }
+  ];
+  const DECLARED_APPLIANCES = [
+    { name: 'Dispenser Mini', fee: 0, note: 'Termasuk Kamar' }
+  ];
+  const BASE_ROOM_RENT = 1850000;
+  const SUBMETER_DEC_FEE = 255000;
+
+  const formatCompactIdr = (num) => {
+    const val = Number(num || 0);
+    if (val >= 1000000) {
+      return `Rp ${(val / 1000000).toLocaleString('id-ID', { maximumFractionDigits: 2 })} Jt`;
+    }
+    if (val >= 1000) {
+      return `Rp ${(val / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 })} Rb`;
+    }
+    return `Rp ${val.toLocaleString('id-ID')}`;
+  };
+
+  const getAddonsSummary = (addons = ACTIVE_ADDONS, appliances = DECLARED_APPLIANCES) => {
+    const addonList = Array.isArray(addons) ? addons : [];
+    const applianceList = Array.isArray(appliances) ? appliances : [];
+    const paidItems = [
+      ...addonList,
+      ...applianceList.filter(a => Number(a.fee || 0) > 0)
+    ];
+    const totalFee = paidItems.reduce((sum, item) => sum + Number(item.fee || 0), 0);
+    const shortTitle = paidItems.length === 0
+      ? 'Tanpa Add-On'
+      : paidItems.map(item => item.shortLabel || item.name).join(' + ');
+    const invoiceItems = paidItems.map(item => ({
+      label: item.name,
+      val: `Rp ${Number(item.fee || 0).toLocaleString('id-ID')}`
+    }));
+    const searchKeywords = paidItems
+      .map(item => String(item.shortLabel || item.name).toLowerCase())
+      .join(' ');
+    return { addonList, applianceList, paidItems, totalFee, shortTitle, invoiceItems, searchKeywords };
+  };
+
+  const getParkingSummary = (slots = PARKING_SLOTS) => {
+    const list = Array.isArray(slots) ? slots : [];
+    const addonSummary = getAddonsSummary();
+    const totalFee = list.reduce((sum, s) => sum + Number(s.fee || 0), 0);
+    const addonTotal = totalFee + addonSummary.totalFee;
+    const count = list.length;
+    const slotCodes = list.map(s => s.slot).join(', ');
+    const shortSlotLabel = count === 0
+      ? 'Tanpa Parkir'
+      : (count === 1 ? `Parkir ${list[0].type} ${list[0].slot}` : `Parkir ${slotCodes}`);
+    const clauseText = count === 0
+      ? 'tanpa alokasi slot parkir'
+      : (count === 1
+        ? `parkir ${list[0].type} ${list[0].slot} (${list[0].plate})`
+        : `${count} slot parkir (${list.map(s => `${s.type} ${s.slot} • ${s.plate}`).join(', ')})`);
+    const invoiceItems = list.map(s => ({
+      label: `Parkir ${s.type} • Slot ${s.slot}`,
+      val: `Rp ${Number(s.fee || 0).toLocaleString('id-ID')}`
+    }));
+    const stickerCodes = list.map(s => `#${s.slot}`).join(', ');
+    const returnItemsText = count === 0
+      ? 'kunci #K-102A serta RFID #884120'
+      : `kunci #K-102A, RFID #884120, serta stiker parkir ${stickerCodes}`;
+    return { list, count, totalFee, addonTotal, addonSummary, slotCodes, stickerCodes, shortSlotLabel, clauseText, returnItemsText, invoiceItems };
+  };
+
+  const syncHandoverAccessCode = (isPrepaid = false, slots = PARKING_SLOTS) => {
+    const el = document.getElementById('contract-handover-access-code');
+    const accessDescEl = document.getElementById('handover-asset-access-desc');
+    const { count, stickerCodes } = getParkingSummary(slots);
+    if (el) {
+      const stickerPart = count > 0 ? ` • Stiker ${stickerCodes}` : '';
+      const meterPart = isPrepaid ? 'Token #4412-0988-12 (50,0 kWh)' : 'Meter Awal 120 kWh';
+      el.textContent = `Kunci #K-102A • RFID #884120${stickerPart} • ${meterPart}`;
+    }
+    if (accessDescEl) {
+      accessDescEl.textContent = count > 0
+        ? `Lengkap • Stiker ${stickerCodes} aktif`
+        : 'Lengkap • Kunci & RFID aktif';
+    }
+  };
+
+  const renderKvLines = (el, lines, emptyText) => {
+    if (!el) return;
+    el.textContent = '';
+    if (!lines.length) {
+      el.textContent = emptyText;
+      return;
+    }
+    if (lines.length === 1) {
+      el.textContent = lines[0];
+      return;
+    }
+    const stack = document.createElement('span');
+    stack.className = 'kv-stack-val';
+    lines.forEach(line => {
+      const row = document.createElement('span');
+      row.textContent = line;
+      stack.appendChild(row);
+    });
+    el.appendChild(stack);
+  };
+
+  const renderKvRowList = (container, rows) => {
+    if (!container) return;
+    container.textContent = '';
+    rows.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'card-kv-row';
+      const lbl = document.createElement('span');
+      lbl.className = 'card-kv-label';
+      lbl.textContent = item.label;
+      const val = document.createElement('span');
+      val.className = 'card-kv-val tabular';
+      val.textContent = item.val;
+      row.append(lbl, val);
+      container.appendChild(row);
+    });
+  };
+
+  function setBadge(el, text, cls) {
+    if (!el) return;
+    el.className = `badge ${cls} badge-sm`;
+    el.textContent = '';
+    const dot = document.createElement('span');
+    dot.className = 'badge-dot';
+    el.appendChild(dot);
+    el.appendChild(document.createTextNode(text));
+  }
+
+  const syncDashboardParking = (slots = PARKING_SLOTS, terminated = false) => {
+    const summary = getParkingSummary(slots);
+    const { list, count, totalFee, addonTotal, addonSummary, slotCodes, shortSlotLabel, clauseText } = summary;
+    const labelEl = document.getElementById('dash-bento-park-label');
+    const valEl = document.getElementById('dash-bento-park-val');
+    const subEl = document.getElementById('dash-bento-park-sub');
+    const dashAddonLabel = document.getElementById('dash-bento-addon-label');
+    const dashAddonVal = document.getElementById('dash-bento-addon-val');
+    const profSlotsEl = document.getElementById('prof-park-slots');
+    const profFeeEl = document.getElementById('prof-park-fee');
+    const profAddonsEl = document.getElementById('prof-addons-list');
+    const profAppliancesEl = document.getElementById('prof-appliances-list');
+    const contractBentoVal = document.getElementById('contract-bento-addon-val');
+    const contractBentoSub = document.getElementById('contract-bento-addon-sub');
+    const contractParkVal = document.getElementById('contract-park-slots-val');
+    const contractAddonsVal = document.getElementById('contract-addons-val');
+    const renewalAddonsLabel = document.getElementById('renewal-addons-label');
+
+    if (count === 0) {
+      if (labelEl) labelEl.textContent = 'Parkir';
+      if (valEl) valEl.textContent = 'Tidak Ada';
+      if (subEl) subEl.textContent = 'Tanpa slot';
+    } else if (count === 1) {
+      const item = list[0];
+      if (labelEl) labelEl.textContent = 'Parkir';
+      if (valEl) valEl.textContent = `Slot ${item.slot}`;
+      if (subEl) subEl.textContent = terminated ? 'Nonaktif • Berakhir' : `${item.type} • ${item.plate}`;
+    } else {
+      if (labelEl) labelEl.textContent = `Parkir (${count})`;
+      if (valEl) valEl.textContent = `${count} Slot Aktif`;
+      if (subEl) subEl.textContent = terminated ? 'Nonaktif • Berakhir' : slotCodes;
+    }
+
+    if (dashAddonLabel) {
+      dashAddonLabel.textContent = addonSummary.paidItems.length === 1
+        ? (addonSummary.paidItems[0].shortLabel || 'Add-On')
+        : (addonSummary.paidItems.length === 0 ? 'Add-On' : `Add-On (${addonSummary.paidItems.length})`);
+    }
+    if (dashAddonVal) {
+      dashAddonVal.textContent = addonSummary.paidItems.length === 0
+        ? 'Tidak Ada'
+        : (addonSummary.paidItems.length === 1
+          ? (addonSummary.paidItems[0].shortVal || formatCompactIdr(addonSummary.totalFee))
+          : formatCompactIdr(addonSummary.totalFee));
+    }
+
+    renderKvLines(
+      profSlotsEl,
+      list.map(s => `${s.model || s.type} (${s.plate}) • Slot ${s.slot}`),
+      'Tidak ada slot parkir terdaftar'
+    );
+    if (profFeeEl) {
+      profFeeEl.textContent = `Rp ${totalFee.toLocaleString('id-ID')} / bulan`;
+    }
+    renderKvLines(
+      profAddonsEl,
+      addonSummary.addonList.map(a => `${a.name} (Rp ${Number(a.fee || 0).toLocaleString('id-ID')} / bulan)`),
+      'Tidak ada layanan add-on aktif'
+    );
+    renderKvLines(
+      profAppliancesEl,
+      addonSummary.applianceList.map(a => `${a.name} (Rp ${Number(a.fee || 0).toLocaleString('id-ID')}${a.note ? ` — ${a.note}` : ' / bulan'})`),
+      'Tidak ada deklarasi alat elektronik tambahan'
+    );
+
+    const hasPaidAddons = addonSummary.paidItems.length > 0;
+    const contractAddonSummarySub = count === 0
+      ? (hasPaidAddons ? addonSummary.shortTitle : 'Tanpa Layanan')
+      : (hasPaidAddons
+        ? `${count === 1 ? 'Parkir' : `Parkir (${count})`} + ${addonSummary.shortTitle}`
+        : (count === 1 ? 'Parkir Aktif' : `Parkir (${count} Slot)`));
+
+    if (contractBentoVal) contractBentoVal.textContent = formatCompactIdr(addonTotal);
+    if (contractBentoSub) contractBentoSub.textContent = contractAddonSummarySub;
+
+    const profServicesBadge = document.getElementById('prof-services-total-badge');
+    if (profServicesBadge) {
+      if (terminated) {
+        setBadge(profServicesBadge, 'Nonaktif', 'badge-error');
+      } else {
+        setBadge(
+          profServicesBadge,
+          addonTotal > 0 ? `${formatCompactIdr(addonTotal)}/bln` : 'Rp 0/bln',
+          'badge-neutral'
+        );
+      }
+      profServicesBadge.classList.add('tabular');
+    }
+
+    renderKvLines(
+      contractParkVal,
+      list.map(s => `${s.type} • ${s.model || s.type} (${s.plate}) • Slot ${s.slot} (Rp ${Number(s.fee || 0).toLocaleString('id-ID')}/bln)`),
+      'Tidak ada slot parkir (Rp 0/bln)'
+    );
+    renderKvLines(
+      contractAddonsVal,
+      addonSummary.paidItems.map(a => `${a.name} (Rp ${Number(a.fee || 0).toLocaleString('id-ID')}/bln)`),
+      'Tidak ada add-on berbayar (Rp 0/bln)'
+    );
+    const appTitleEl = document.getElementById('handover-asset-appliance-title');
+    const appDescEl = document.getElementById('handover-asset-appliance-desc');
+    if (appTitleEl) {
+      appTitleEl.textContent = addonSummary.applianceList.length === 0
+        ? 'Elektronik Tambahan'
+        : (addonSummary.applianceList.length === 1
+          ? `${addonSummary.applianceList[0].name} (Kamar)`
+          : `${addonSummary.applianceList.length} Alat Elektronik`);
+    }
+    if (appDescEl) {
+      appDescEl.textContent = addonSummary.applianceList.length === 0
+        ? 'Tidak ada deklarasi tambahan'
+        : 'Baik • Sesuai deklarasi awal';
+    }
+    syncHandoverAccessCode(typeof meterMode !== 'undefined' && meterMode === 'prepaid', list);
+
+    const addonTitleDetail = count === 0
+      ? (hasPaidAddons ? addonSummary.shortTitle : 'Tanpa Add-On')
+      : (hasPaidAddons ? `${shortSlotLabel} & ${addonSummary.shortTitle}` : shortSlotLabel);
+    if (renewalAddonsLabel) {
+      renewalAddonsLabel.textContent = addonTotal === 0
+        ? 'Tidak ada layanan rutin tambahan aktif (+Rp 0/bln)'
+        : `Lanjutkan layanan rutin aktif (${addonTitleDetail} • +Rp ${addonTotal.toLocaleString('id-ID')}/bln)`;
+    }
+  };
+
+  const syncDashboardNotices = () => {
+    const stack = document.getElementById('dash-notice-stack');
+    const badge = document.getElementById('dash-notice-count-badge');
+    if (!stack || !badge) return;
+    const count = stack.querySelectorAll('.notice-card').length;
+    badge.textContent = `Cilandak • ${count} Info`;
+  };
+
+  syncDashboardParking();
+  syncDashboardNotices();
 
   const svgNs = 'http://www.w3.org/2000/svg';
   const views = Array.from(root.querySelectorAll('[data-tenant-view]'));
@@ -7587,15 +8128,6 @@ function initTenantPortalPage() {
   const simContractBadge = document.getElementById('tenant-sim-contract-badge');
   const dashWifiBadge = document.getElementById('dash-wifi-badge');
   const contractStatusPill = document.getElementById('contract-status-pill');
-
-  let activeInvoiceId = 'INV-2026-1201';
-  let activeTicketId = 'TK-204';
-  let isLeaseTerminated = false;
-  let meterMode = 'postpaid';
-  let guestFreeRemaining = 1;
-  let guestUsedNights = 1;
-  let availableCreditBalance = 150000;
-  let activePayChannelTab = 'transfer';
 
   const formatIdr = (num) => `Rp ${Number(num || 0).toLocaleString('id-ID')}`;
 
@@ -7638,7 +8170,8 @@ function initTenantPortalPage() {
     const yr = Number(parts[1]);
     if (!info || !Number.isFinite(yr)) return periodStr;
     const lastDay = new Date(yr, info.idx + 1, 0).getDate();
-    return `01–${String(lastDay).padStart(2, '0')} ${info.abbr} ${yr}`;
+    const suffix = parts.slice(2).join(' ');
+    return `01–${String(lastDay).padStart(2, '0')} ${info.abbr} ${yr}${suffix ? ` ${suffix}` : ''}`;
   };
 
   const renderReceiptQrPattern = (svgEl, seedStr) => {
@@ -7702,16 +8235,6 @@ function initTenantPortalPage() {
     svgEl.append(bg, finder, modules, centerBg, centerDot);
   };
 
-  const setBadge = (el, text, cls) => {
-    if (!el) return;
-    el.className = `badge ${cls} badge-sm`;
-    el.textContent = '';
-    const dot = document.createElement('span');
-    dot.className = 'badge-dot';
-    el.appendChild(dot);
-    el.appendChild(document.createTextNode(text));
-  };
-
   const closeOverlaysForNav = () => {
     if (mobileDrawer && !mobileDrawer.hidden) {
       mobileDrawer.hidden = true;
@@ -7759,7 +8282,7 @@ function initTenantPortalPage() {
       item.setAttribute('aria-current', match ? 'page' : 'false');
     });
 
-    const isCleanView = viewName === 'dashboard' || viewName === 'invoices' || viewName === 'invoice-detail' || viewName === 'contract' || viewName === 'tickets';
+    const isCleanView = Boolean(meta);
     document.title = meta.title;
     if (headerBarEl) headerBarEl.classList.toggle('is-dashboard-clean', isCleanView);
     if (headingEl) headingEl.textContent = meta.heading;
@@ -7767,6 +8290,9 @@ function initTenantPortalPage() {
 
     if (focusHeading && headingEl && !isCleanView) {
       headingEl.focus({ preventScroll: true });
+    }
+    if (viewName === 'tickets') {
+      setTimeout(syncTicketStripLayout, 0);
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
@@ -7806,8 +8332,11 @@ function initTenantPortalPage() {
     );
     const modalContractStatusBadge = document.getElementById('modal-contract-status-badge');
     if (modalContractStatusBadge) {
-      modalContractStatusBadge.textContent = isLeaseTerminated ? 'BERAKHIR' : 'AKTIF';
-      modalContractStatusBadge.className = `badge ${isLeaseTerminated ? 'badge-error' : 'badge-brand'} badge-sm`;
+      const scanRec = getContractScanRecord();
+      modalContractStatusBadge.textContent = isLeaseTerminated
+        ? 'BERAKHIR'
+        : (scanRec.status === 'uploaded' ? 'SCAN SAH' : 'MENUNGGU SCAN');
+      modalContractStatusBadge.className = `badge ${isLeaseTerminated ? 'badge-error' : (scanRec.status === 'uploaded' ? 'badge-brand' : 'badge-neutral')} badge-sm`;
     }
 
     const kpiContractSub = document.getElementById('kpi-contract-sub');
@@ -7862,11 +8391,22 @@ function initTenantPortalPage() {
 
     const addonPill = document.getElementById('dash-bento-addon-pill');
     const addonSub = document.getElementById('dash-bento-addon-sub');
+    const hasPaidAddons = getAddonsSummary().paidItems.length > 0;
     if (addonPill) {
-      addonPill.textContent = isLeaseTerminated ? 'Nonaktif' : 'Aktif';
-      addonPill.className = `badge ${isLeaseTerminated ? 'badge-error' : 'badge-white'} badge-sm`;
+      if (!hasPaidAddons) {
+        addonPill.textContent = 'Kosong';
+        addonPill.className = 'badge badge-neutral badge-sm';
+      } else {
+        addonPill.textContent = isLeaseTerminated ? 'Nonaktif' : 'Aktif';
+        addonPill.className = `badge ${isLeaseTerminated ? 'badge-error' : 'badge-white'} badge-sm`;
+      }
     }
-    if (addonSub) addonSub.textContent = isLeaseTerminated ? 'Dihentikan' : 'Bulanan';
+    if (addonSub) {
+      addonSub.textContent = !hasPaidAddons
+        ? 'Belum ada'
+        : (isLeaseTerminated ? 'Dihentikan' : 'Bulanan');
+    }
+    syncDashboardParking(PARKING_SLOTS, isLeaseTerminated);
 
     root.querySelectorAll('[data-lease-active-only]').forEach(el => {
       el.hidden = isLeaseTerminated;
@@ -7915,11 +8455,15 @@ function initTenantPortalPage() {
 
   let refreshInvoiceTable = () => {};
   let syncTicketLeaseUi = () => {};
+  let syncTicketStripLayout = () => {};
   let activeHandoverIndex = 0;
   let renderHandoverGalleryPhoto = () => {};
 
   const syncMeterMode = () => {
     const isPrepaid = meterMode === 'prepaid';
+    const parkSummary = getParkingSummary();
+    const decTotal = BASE_ROOM_RENT + (isPrepaid ? 0 : SUBMETER_DEC_FEE) + parkSummary.addonTotal;
+    const decTotalStr = formatIdr(decTotal);
     const elecTitle = document.getElementById('kpi-elec-title');
     const elecArrow = document.getElementById('kpi-elec-arrow-btn');
     const elecSub = document.getElementById('kpi-elec-sub');
@@ -7928,7 +8472,7 @@ function initTenantPortalPage() {
     const elecBadge = document.getElementById('kpi-elec-badge');
     const elecFoot = document.getElementById('kpi-elec-foot');
     const elecCopy = document.getElementById('kpi-elec-copy-btn');
-    const dashInvElecRow = document.getElementById('dash-inv-elec-row');
+    const dashInvItems = document.getElementById('dash-inv-items');
     const dashInvTotal = document.getElementById('dash-inv-total-val');
 
     if (elecTitle) elecTitle.textContent = isPrepaid ? 'Listrik Mandiri (Token)' : 'Pemakaian Listrik Des';
@@ -7951,28 +8495,59 @@ function initTenantPortalPage() {
       }
     }
 
-    if (dashInvElecRow) dashInvElecRow.hidden = isPrepaid;
-    if (dashInvTotal) dashInvTotal.textContent = isPrepaid ? 'Rp 2.000.000' : 'Rp 2.255.000';
+    if (dashInvItems) {
+      const dashRows = [
+        { label: 'Sewa Kamar 102 • Standard Single', val: formatIdr(BASE_ROOM_RENT) },
+        ...(isPrepaid ? [] : [{ label: 'Sub-Meter Listrik (1.100 → 1.250 kWh)', val: formatIdr(SUBMETER_DEC_FEE), id: 'dash-inv-elec-row' }]),
+        ...parkSummary.invoiceItems,
+        ...parkSummary.addonSummary.invoiceItems
+      ];
+      dashInvItems.textContent = '';
+      dashRows.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'card-kv-row';
+        if (item.id) row.id = item.id;
+        const lbl = document.createElement('span');
+        lbl.className = 'card-kv-label';
+        lbl.textContent = item.label;
+        const val = document.createElement('span');
+        val.className = 'card-kv-val tabular';
+        val.textContent = item.val;
+        row.append(lbl, val);
+        dashInvItems.appendChild(row);
+      });
+    }
+    if (dashInvTotal) dashInvTotal.textContent = decTotalStr;
     const dashInvPayBtn = document.getElementById('dash-inv-pay-btn');
     if (dashInvPayBtn) {
       dashInvPayBtn.textContent = isPrepaid ? 'Upload Bukti Bayar' : 'Foto Meteran & Upload Bayar';
     }
 
+    const hasPark = parkSummary.count > 0;
+    const hasAddons = parkSummary.addonSummary.paidItems.length > 0;
+    const parkItemLabel = hasPark ? ' + Parkir' : '';
+    const addonItemLabel = hasAddons ? ` + ${parkSummary.addonSummary.shortTitle}` : '';
+    const parkSearchKw = hasPark ? ' parkir' : '';
+    const addonSearchKw = parkSummary.addonSummary.searchKeywords ? ` ${parkSummary.addonSummary.searchKeywords}` : '';
     const row1201 = root.querySelector('tr[data-inv-id="INV-2026-1201"]');
     if (row1201) {
-      row1201.setAttribute('data-amount', isPrepaid ? '2000000' : '2255000');
+      row1201.setAttribute('data-amount', String(decTotal));
       row1201.setAttribute(
         'data-search',
         isPrepaid
-          ? 'inv-2026-1201 desember 2026 sewa token pln mandiri parkir laundry menunggu'
-          : 'inv-2026-1201 desember 2026 sewa listrik sub-meter parkir laundry menunggu'
+          ? `inv-2026-1201 desember 2026 sewa token pln mandiri${parkSearchKw}${addonSearchKw} menunggu`
+          : `inv-2026-1201 desember 2026 sewa listrik sub-meter${parkSearchKw}${addonSearchKw} menunggu`
       );
       const row1201Items = document.getElementById('inv-row-1201-items');
       const row1201Sub = document.getElementById('inv-row-1201-sub');
       const row1201Total = document.getElementById('inv-row-1201-total');
-      if (row1201Items) row1201Items.textContent = isPrepaid ? 'Sewa Kamar + Parkir + Laundry' : 'Sewa + Sub-Meter 150 kWh + Parkir + Laundry';
+      if (row1201Items) {
+        row1201Items.textContent = isPrepaid
+          ? `Sewa Kamar${parkItemLabel}${addonItemLabel}`
+          : `Sewa + Sub-Meter 150 kWh${parkItemLabel}${addonItemLabel}`;
+      }
       if (row1201Sub) row1201Sub.textContent = isPrepaid ? 'Listrik Token PLN mandiri (tanpa tagihan kWh)' : 'Foto angka meteran 1.250 kWh dilampirkan';
-      if (row1201Total) row1201Total.textContent = isPrepaid ? 'Rp 2.000.000' : 'Rp 2.255.000';
+      if (row1201Total) row1201Total.textContent = decTotalStr;
     }
     refreshInvoiceTable();
 
@@ -7982,53 +8557,51 @@ function initTenantPortalPage() {
     const invKpiAvgVal = document.getElementById('inv-kpi-avg-val');
     const invKpiTrendBadge = document.getElementById('inv-kpi-trend-badge');
     const invKpiDesBar = document.getElementById('inv-kpi-des-bar');
-    if (invKpiActiveVal) invKpiActiveVal.textContent = isPrepaid ? 'Rp 2.000.000' : 'Rp 2.255.000';
+    if (invKpiActiveVal) invKpiActiveVal.textContent = decTotalStr;
     if (invKpiActiveFoot && (!decInv || decInv.status === 'pending')) {
       invKpiActiveFoot.textContent = isPrepaid
         ? '#INV-2026-1201 • Tanpa tagihan listrik'
         : '#INV-2026-1201 • Sub-Meter 150 kWh';
     }
-    if (invKpiAvgVal) invKpiAvgVal.textContent = isPrepaid ? 'Rp 2.106.650' : 'Rp 2.170.400';
-    if (invKpiTrendBadge) {
-      invKpiTrendBadge.textContent = isPrepaid ? '-4,8% vs Sep' : '+7,4% vs Sep';
-    }
+    const sepAmt = 2100600;
+    const avg4M = Math.round((sepAmt + 2191400 + 2134600 + decTotal) / 4);
+    const pctVsSep = ((decTotal - sepAmt) / sepAmt) * 100;
+    const pctStr = `${pctVsSep >= 0 ? '+' : ''}${pctVsSep.toFixed(1).replace('.', ',')}% vs Sep`;
+    if (invKpiAvgVal) invKpiAvgVal.textContent = formatIdr(avg4M);
+    if (invKpiTrendBadge) invKpiTrendBadge.textContent = pctStr;
     if (invKpiDesBar) invKpiDesBar.classList.toggle('is-prepaid', isPrepaid);
 
     if (decInv) {
-      decInv.amount = isPrepaid ? 2000000 : 2255000;
-      decInv.items = isPrepaid
-        ? [
-            { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
-            { label: 'Listrik Kamar • Token PLN Mandiri', val: 'Isi Mandiri (Rp 0)' },
-            { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' },
-            { label: 'Paket Laundry Reguler', val: 'Rp 100.000' }
-          ]
-        : [
-            { label: 'Sewa Kamar 102 • Standard Single', val: 'Rp 1.850.000' },
-            { label: 'Sub-Meter Listrik • 150 kWh × Rp 1.700', val: 'Rp 255.000' },
-            { label: 'Parkir Motor • Slot M-04', val: 'Rp 50.000' },
-            { label: 'Paket Laundry Reguler', val: 'Rp 100.000' }
-          ];
+      decInv.amount = decTotal;
+      decInv.items = [
+        { label: 'Sewa Kamar 102 • Standard Single', val: formatIdr(BASE_ROOM_RENT) },
+        isPrepaid
+          ? { label: 'Listrik Kamar • Token PLN Mandiri', val: 'Isi Mandiri (Rp 0)' }
+          : { label: 'Sub-Meter Listrik • 150 kWh × Rp 1.700', val: formatIdr(SUBMETER_DEC_FEE) },
+        ...parkSummary.invoiceItems,
+        ...parkSummary.addonSummary.invoiceItems
+      ];
       if (activeInvoiceId === 'INV-2026-1201') {
         renderInvoiceDetail('INV-2026-1201');
       }
     }
 
     const contractMeterScheme = document.getElementById('contract-meter-scheme');
-    const contractHandoverAccessCode = document.getElementById('contract-handover-access-code');
     const contractPhotoMeterBadge = document.getElementById('contract-photo-meter-badge');
     const handoverThumbMeterLabel = document.getElementById('handover-thumb-meter-label');
     const modalContractElecClause = document.getElementById('modal-contract-elec-clause');
+    const modalContractElecSummary = document.getElementById('modal-contract-elec-summary');
     if (contractMeterScheme) {
       contractMeterScheme.textContent = isPrepaid
         ? 'Token PLN Prabayar (ID #4412-0988-12)'
         : 'Sub-Meter Pascabayar (Rp 1.700 / kWh)';
     }
-    if (contractHandoverAccessCode) {
-      contractHandoverAccessCode.textContent = isPrepaid
-        ? 'Kunci #K-102A • RFID #884120 • Token #4412-0988-12 (50,0 kWh)'
-        : 'Kunci #K-102A • RFID #884120 • Meter Awal 120 kWh';
+    if (modalContractElecSummary) {
+      modalContractElecSummary.textContent = isPrepaid
+        ? 'Token PLN Prabayar (ID #4412-0988-12)'
+        : 'Sub-Meter Pascabayar (Rp 1.700 / kWh)';
     }
+    syncHandoverAccessCode(isPrepaid);
     if (contractPhotoMeterBadge) {
       contractPhotoMeterBadge.textContent = isPrepaid ? 'Saldo Awal 50,0 kWh' : 'Meter Awal 120 kWh';
     }
@@ -8038,12 +8611,6 @@ function initTenantPortalPage() {
     if (modalContractElecClause) {
       modalContractElecClause.textContent = isPrepaid
         ? 'Listrik mandiri Token PLN Prabayar (ID #4412-0988-12, saldo awal 50,0 kWh)'
-        : 'Sub-meter pascabayar berfoto Rp 1.700/kWh';
-    }
-    const pdfContractElecClause = document.getElementById('pdf-contract-elec-clause');
-    if (pdfContractElecClause) {
-      pdfContractElecClause.textContent = isPrepaid
-        ? 'Token PLN Prabayar Mandiri (ID #4412-0988-12, saldo awal 50,0 kWh)'
         : 'Sub-meter pascabayar berfoto Rp 1.700/kWh';
     }
     if (typeof renderHandoverGalleryPhoto === 'function') {
@@ -8275,12 +8842,243 @@ function initTenantPortalPage() {
   const payMethodWrap = document.getElementById('tenant-pay-method-wrap');
   const payMethodHidden = document.getElementById('tenant-pay-method-value');
 
+  const payAlertBox = document.getElementById('tenant-pay-alert-box');
+  const payAlertTitle = document.getElementById('tenant-pay-alert-title');
+  const payAlertDesc = document.getElementById('tenant-pay-alert-desc');
+  const payPartialReceiptBtn = document.getElementById('tenant-pay-partial-receipt-btn');
+  const overpayChoiceBox = document.getElementById('tenant-overpay-choice-box');
+  const overpayNoteEl = document.getElementById('tenant-pay-overpay-note');
+  const overpayCreditDesc = document.getElementById('tenant-overpay-credit-desc');
+  const overpayActionInput = document.getElementById('tenant-overpay-action-value');
+  const overpayActionBtns = Array.from(root.querySelectorAll('[data-overpay-action]'));
+  const overpayRefundPanel = document.getElementById('tenant-overpay-refund-panel');
+  const overpayRefundMethodInput = document.getElementById('tenant-overpay-refund-method-value');
+  const overpayRefundMethodBtns = Array.from(root.querySelectorAll('[data-overpay-refund-method]'));
+  const overpayRefundPanels = Array.from(root.querySelectorAll('[data-overpay-refund-panel]'));
+  const simVerifyBar = document.getElementById('tenant-sim-verify-bar');
+  const simApproveBtn = document.getElementById('tenant-sim-approve-btn');
+  const simRejectBtn = document.getElementById('tenant-sim-reject-btn');
+
+  const isPayableStatus = (status) => status === 'pending' || status === 'partial';
+
+  const getApprovedPrincipal = (inv) => {
+    if (!inv) return 0;
+    return Math.min(inv.amount || 0, (inv.paidAmount || 0) + (inv.creditApplied || 0));
+  };
+
+  const getRemainingPrincipal = (inv) => {
+    if (!inv) return 0;
+    return Math.max(0, (inv.amount || 0) - getApprovedPrincipal(inv));
+  };
+
   const getActiveCreditApplied = (inv) => {
     if (!inv) return 0;
-    if (inv.status !== 'pending') return inv.creditApplied || 0;
+    if (!isPayableStatus(inv.status)) {
+      return (inv.creditApplied || 0) + (inv.pendingSubmission?.creditApplied || 0);
+    }
     if (!useCreditCheckbox || !useCreditCheckbox.checked || availableCreditBalance <= 0) return 0;
-    return Math.min(availableCreditBalance, inv.amount);
+    return Math.min(availableCreditBalance, getRemainingPrincipal(inv));
   };
+
+  const getChannelPrefix = (methodCode, cashPaid, creditApplied) => {
+    if (cashPaid === 0 && creditApplied > 0) return 'CRD';
+    if (methodCode === 'qris') return 'QRS';
+    if (methodCode === 'cash') return 'CSH';
+    return 'TRF';
+  };
+
+  const getOverpayRefundDestination = () => {
+    const method = overpayRefundMethodInput?.value || 'bank';
+    if (method === 'cash') return 'Tunai di Loket Keuangan Cabang';
+    if (method === 'ewallet') {
+      const provider = document.getElementById('tenant-overpay-refund-ewallet')?.value?.trim() || 'E-Wallet';
+      const phone = document.getElementById('tenant-overpay-refund-phone')?.value?.trim() || '';
+      const holder = document.getElementById('tenant-overpay-refund-ewallet-holder')?.value?.trim() || 'Rina Novita';
+      return `${provider} ${phone} (a.n. ${holder})`.trim();
+    }
+    const bank = document.getElementById('tenant-overpay-refund-bank')?.value?.trim() || 'Bank';
+    const acct = document.getElementById('tenant-overpay-refund-account')?.value?.trim() || '';
+    const holder = document.getElementById('tenant-overpay-refund-holder')?.value?.trim() || 'Rina Novita';
+    return `${bank} ${acct} (a.n. ${holder})`.trim();
+  };
+
+  const syncOverpayRefundMethodUI = () => {
+    const method = overpayRefundMethodInput?.value || 'bank';
+    const refundActive = Boolean(
+      overpayChoiceBox && !overpayChoiceBox.hidden && overpayActionInput?.value === 'refund'
+    );
+    overpayRefundMethodBtns.forEach(btn => {
+      const match = btn.getAttribute('data-overpay-refund-method') === method;
+      btn.classList.toggle('active', match);
+      btn.setAttribute('aria-selected', String(match));
+    });
+    overpayRefundPanels.forEach(panel => {
+      const show = panel.getAttribute('data-overpay-refund-panel') === method;
+      panel.hidden = !show;
+      panel.querySelectorAll('input:not(.select-display)').forEach(inp => {
+        inp.disabled = !(refundActive && show);
+        if (!(refundActive && show)) {
+          const wrap = inp.closest('.input-wrapper');
+          const target = getFormFieldTarget(inp);
+          if (wrap) clearFieldError(wrap, target);
+        }
+      });
+    });
+  };
+
+  const renderInvoiceLedgerCard = (inv) => {
+    const ledgerSubEl = document.getElementById('inv-ledger-subtitle');
+    const ledgerBadgeEl = document.getElementById('inv-ledger-credit-badge');
+    const ledgerCreditValEl = document.getElementById('inv-ledger-credit-val');
+    const ledgerCreditOriginEl = document.getElementById('inv-ledger-credit-origin');
+    const ledgerRowsEl = document.getElementById('inv-ledger-rows');
+    if (!inv || !ledgerRowsEl) return;
+
+    if (ledgerSubEl) ledgerSubEl.textContent = `Riwayat transaksi #${inv.id}`;
+    if (ledgerBadgeEl) ledgerBadgeEl.textContent = `Credit: ${formatIdr(availableCreditBalance)}`;
+    if (ledgerCreditValEl) ledgerCreditValEl.textContent = formatIdr(availableCreditBalance);
+    if (ledgerCreditOriginEl) {
+      ledgerCreditOriginEl.textContent = availableCreditBalance > 0
+        ? 'Dapat dipakai untuk memotong tagihan aktif atau dicatat dari kelebihan bayar'
+        : 'Saldo habis terpakai pada tagihan; kelebihan bayar baru dapat masuk ke saldo ini';
+    }
+
+    ledgerRowsEl.textContent = '';
+    const appendLedgerRow = (label, val, rowClass = '') => {
+      const row = document.createElement('div');
+      row.className = rowClass ? `card-kv-row ${rowClass}` : 'card-kv-row';
+      const lbl = document.createElement('span');
+      lbl.className = 'card-kv-label';
+      lbl.textContent = label;
+      const valSpan = document.createElement('span');
+      valSpan.className = 'card-kv-val tabular';
+      valSpan.textContent = val;
+      row.append(lbl, valSpan);
+      ledgerRowsEl.appendChild(row);
+    };
+
+    const approvedCash = inv.paidAmount || 0;
+    const approvedCredit = inv.creditApplied || 0;
+    const pendingSub = inv.status === 'verifying' ? inv.pendingSubmission : null;
+
+    if (approvedCash > 0) {
+      appendLedgerRow(
+        inv.status === 'partial'
+          ? `Cicilan Terverifikasi (${inv.payMethodLabel || 'Transfer'})`
+          : `Pembayaran Terverifikasi (${inv.payMethodLabel || 'Transfer'})`,
+        formatIdr(approvedCash),
+        'is-partial'
+      );
+    }
+    if (approvedCredit > 0) {
+      appendLedgerRow('Potongan Credit Balance Terverifikasi', `-${formatIdr(approvedCredit)}`, 'is-credit');
+    }
+    if (pendingSub) {
+      appendLedgerRow(
+        `Menunggu Verifikasi (${pendingSub.methodLabel})`,
+        formatIdr(pendingSub.cashAmount + pendingSub.creditApplied)
+      );
+      if (pendingSub.overpayAmount > 0) {
+        appendLedgerRow(
+          pendingSub.overpayAction === 'refund'
+            ? `Kelebihan → Refund (${pendingSub.overpayRefundDest})`
+            : 'Kelebihan → Credit Balance (Menunggu Verifikasi)',
+          `+${formatIdr(pendingSub.overpayAmount)}`,
+          'is-credit'
+        );
+      }
+    }
+    if (inv.overpayAmount > 0 && inv.status === 'paid') {
+      appendLedgerRow(
+        inv.overpayAction === 'refund'
+          ? `Refund Kelebihan (${inv.overpayRefundDest || 'Rekening'})`
+          : 'Kelebihan Masuk Credit Balance',
+        inv.overpayAction === 'refund' ? `${formatIdr(inv.overpayAmount)} (Proses H+3)` : `+${formatIdr(inv.overpayAmount)}`,
+        'is-credit'
+      );
+    }
+    if (approvedCash === 0 && approvedCredit === 0 && !pendingSub) {
+      appendLedgerRow('Riwayat Pembayaran Tagihan Ini', 'Belum ada pembayaran masuk');
+    }
+
+    const remainingPrincipal = getRemainingPrincipal(inv);
+    appendLedgerRow(
+      remainingPrincipal > 0 ? 'Sisa Tagihan Belum Terbayar' : 'Status Saldo Tagihan',
+      remainingPrincipal > 0 ? formatIdr(remainingPrincipal) : 'Rp 0 (Lunas)',
+      'is-total'
+    );
+  };
+
+  const syncOverpayUI = () => {
+    const currentInv = INVOICES[activeInvoiceId];
+    const payAmtInput = document.getElementById('tenant-pay-amount');
+    if (!currentInv || !isPayableStatus(currentInv.status) || !overpayChoiceBox) {
+      if (overpayChoiceBox) overpayChoiceBox.hidden = true;
+      if (overpayRefundPanel) overpayRefundPanel.hidden = true;
+      syncOverpayRefundMethodUI();
+      return { overpayAmt: 0, remainingDue: 0 };
+    }
+    const creditApplied = getActiveCreditApplied(currentInv);
+    const remainingDue = Math.max(0, getRemainingPrincipal(currentInv) - creditApplied);
+    const amtDigits = Number((payAmtInput?.value || '').replace(/\D/g, ''));
+    const overpayAmt = Math.max(0, amtDigits - remainingDue);
+
+    const hasOverpay = overpayAmt > 0;
+    overpayChoiceBox.hidden = !hasOverpay;
+    if (hasOverpay && overpayNoteEl) {
+      overpayNoteEl.textContent = `+${formatIdr(overpayAmt)}`;
+    }
+    const action = overpayActionInput?.value === 'refund' ? 'refund' : 'credit';
+    overpayActionBtns.forEach(btn => {
+      const active = btn.getAttribute('data-overpay-action') === action;
+      btn.classList.toggle('is-selected', active);
+      btn.setAttribute('aria-checked', String(active));
+    });
+    if (overpayCreditDesc) {
+      overpayCreditDesc.hidden = !(hasOverpay && action === 'credit');
+    }
+    if (overpayRefundPanel) {
+      overpayRefundPanel.hidden = !(hasOverpay && action === 'refund');
+    }
+    syncOverpayRefundMethodUI();
+    return { overpayAmt, remainingDue };
+  };
+
+  const syncZeroCashCreditUI = (inv, remainingDue, creditApplied) => {
+    const proofWrap = document.getElementById('tenant-pay-proof-wrapper');
+    const submitBtn = document.getElementById('tenant-pay-submit');
+    const payAmtInput = document.getElementById('tenant-pay-amount');
+    const amtDigits = Number((payAmtInput?.value || '').replace(/\D/g, ''));
+    const isFullCredit = Boolean(inv && isPayableStatus(inv.status) && remainingDue === 0 && creditApplied > 0 && amtDigits === 0);
+    if (proofWrap) {
+      proofWrap.hidden = isFullCredit;
+      if (isFullCredit) {
+        const proofZone = proofWrap.querySelector('[data-dropzone="tenant-pay-proof-input"]');
+        if (proofZone) clearFieldError(proofWrap, proofZone);
+      }
+    }
+    if (submitBtn && !submitBtn.classList.contains('is-loading')) {
+      submitBtn.textContent = isFullCredit
+        ? 'Lunasi dengan Credit Balance'
+        : (inv?.status === 'partial' ? 'Kirim Bukti Cicilan / Pelunasan' : 'Kirim Bukti Pembayaran');
+    }
+  };
+
+  overpayActionBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextAction = btn.getAttribute('data-overpay-action') === 'refund' ? 'refund' : 'credit';
+      if (overpayActionInput) overpayActionInput.value = nextAction;
+      syncOverpayUI();
+    });
+  });
+
+  overpayRefundMethodBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextMethod = btn.getAttribute('data-overpay-refund-method') || 'bank';
+      if (overpayRefundMethodInput) overpayRefundMethodInput.value = nextMethod;
+      syncOverpayRefundMethodUI();
+    });
+  });
 
   const syncPayMethodHints = (methodVal) => {
     const proofInput = document.getElementById('tenant-pay-proof-input');
@@ -8370,32 +9168,51 @@ function initTenantPortalPage() {
       itemsWrap.appendChild(row);
     });
 
-    if (creditApplied > 0) {
+    const pendingSub = inv.status === 'verifying' ? inv.pendingSubmission : null;
+    const approvedCash = inv.paidAmount || 0;
+    const displayCredit = isPayableStatus(inv.status)
+      ? (inv.creditApplied || 0) + creditApplied
+      : creditApplied;
+
+    if (displayCredit > 0) {
       const creditRow = document.createElement('div');
       creditRow.className = 'card-kv-row is-credit';
       const cLbl = document.createElement('span');
       cLbl.className = 'card-kv-label';
-      cLbl.textContent = inv.status === 'pending'
+      cLbl.textContent = isPayableStatus(inv.status)
         ? 'Potongan Credit Balance (Dipakai)'
         : 'Potongan Credit Balance';
       const cVal = document.createElement('span');
       cVal.className = 'card-kv-val tabular';
-      cVal.textContent = `-${formatIdr(creditApplied)}`;
+      cVal.textContent = `-${formatIdr(displayCredit)}`;
       creditRow.append(cLbl, cVal);
       itemsWrap.appendChild(creditRow);
     }
 
-    const totalCovered = (inv.paidAmount || 0) + creditApplied;
-    const isPartialPending = inv.status === 'verifying' && totalCovered > 0 && totalCovered < inv.amount;
-    if (isPartialPending && inv.paidAmount > 0) {
+    if (inv.status !== 'paid' && approvedCash > 0) {
+      const approvedRow = document.createElement('div');
+      approvedRow.className = 'card-kv-row is-partial';
+      const aLbl = document.createElement('span');
+      aLbl.className = 'card-kv-label';
+      aLbl.textContent = 'Cicilan Terverifikasi Finance';
+      const aVal = document.createElement('span');
+      aVal.className = 'card-kv-val tabular';
+      aVal.textContent = `-${formatIdr(approvedCash)}`;
+      approvedRow.append(aLbl, aVal);
+      itemsWrap.appendChild(approvedRow);
+    }
+
+    if (pendingSub && pendingSub.appliedToInvoice > 0) {
       const partialRow = document.createElement('div');
       partialRow.className = 'card-kv-row is-partial';
       const pLbl = document.createElement('span');
       pLbl.className = 'card-kv-label';
-      pLbl.textContent = 'Cicilan Diajukan (Menunggu Verifikasi)';
+      pLbl.textContent = pendingSub.appliedToInvoice < getRemainingPrincipal(inv)
+        ? 'Cicilan Diajukan (Menunggu Verifikasi)'
+        : 'Pembayaran Diajukan (Menunggu Verifikasi)';
       const pVal = document.createElement('span');
       pVal.className = 'card-kv-val tabular';
-      pVal.textContent = `-${formatIdr(inv.paidAmount)}`;
+      pVal.textContent = `-${formatIdr(pendingSub.appliedToInvoice)}`;
       partialRow.append(pLbl, pVal);
       itemsWrap.appendChild(partialRow);
     }
@@ -8404,15 +9221,21 @@ function initTenantPortalPage() {
     totalRow.className = 'card-kv-row is-total';
     const tLbl = document.createElement('span');
     tLbl.className = 'card-kv-label';
-    const remainingVal = inv.status === 'pending'
-      ? Math.max(0, inv.amount - creditApplied)
-      : (isPartialPending ? Math.max(0, inv.amount - totalCovered) : inv.amount);
-    if (isPartialPending) {
-      tLbl.textContent = 'Sisa Tagihan';
-    } else if (inv.status === 'pending' && creditApplied > 0) {
+    const pendingPrincipal = pendingSub ? (pendingSub.appliedToInvoice + pendingSub.creditApplied) : 0;
+    const remainingVal = isPayableStatus(inv.status)
+      ? Math.max(0, getRemainingPrincipal(inv) - creditApplied)
+      : (inv.status === 'verifying'
+        ? Math.max(0, getRemainingPrincipal(inv) - pendingPrincipal)
+        : inv.amount);
+
+    if (inv.status === 'partial') {
+      tLbl.textContent = 'Sisa Tagihan Saat Ini';
+    } else if (inv.status === 'verifying') {
+      tLbl.textContent = remainingVal > 0 ? 'Sisa Tagihan Setelah Verifikasi' : 'Sisa Tagihan (Menunggu Verifikasi)';
+    } else if (isPayableStatus(inv.status) && creditApplied > 0) {
       tLbl.textContent = 'Sisa yang Harus Dibayar';
     } else if (inv.status === 'paid') {
-      tLbl.textContent = 'Total Dibayarkan (Lunas)';
+      tLbl.textContent = 'Total Tagihan (Lunas)';
     } else {
       tLbl.textContent = 'Total yang Harus Dibayar';
     }
@@ -8421,6 +9244,123 @@ function initTenantPortalPage() {
     tVal.textContent = formatIdr(remainingVal);
     totalRow.append(tLbl, tVal);
     itemsWrap.appendChild(totalRow);
+  };
+
+  const syncInvoiceSummaryTargets = (inv) => {
+    if (!inv) return;
+    const approvedTotal = getApprovedPrincipal(inv);
+    const remaining = Math.max(0, inv.amount - approvedTotal);
+    const tableRow = root.querySelector(`tr[data-inv-id="${inv.id}"]`);
+    if (tableRow) {
+      tableRow.setAttribute('data-status', inv.status);
+      const rowBadge = tableRow.querySelector('[data-inv-row-badge]');
+      if (inv.status === 'paid') {
+        setBadge(rowBadge, 'Lunas', 'badge-brand');
+      } else if (inv.status === 'partial') {
+        setBadge(rowBadge, 'Cicilan Sebagian', 'badge-neutral');
+      } else if (inv.status === 'verifying') {
+        setBadge(rowBadge, 'Menunggu Verifikasi', 'badge-dark');
+      } else {
+        setBadge(rowBadge, 'Menunggu Bayar', 'badge-neutral');
+      }
+
+      const subEl = tableRow.querySelector('td[data-label="Rincian Item"] .table-sub-cell');
+      if (subEl && (inv.id === 'INV-2026-1201' || inv.id === 'INV-2026-1202')) {
+        if (inv.status === 'paid') {
+          subEl.textContent = inv.overpayAmount > 0
+            ? `Lunas • Kelebihan ${formatIdr(inv.overpayAmount)} (${inv.overpayAction === 'refund' ? 'Refund H+3' : 'Credit Balance'})`
+            : `Terverifikasi ${inv.payMethodLabel || 'Cabang'} • 02 Des 2026`;
+        } else if (inv.status === 'partial') {
+          subEl.textContent = `Cicilan ${formatIdr(approvedTotal)} terverifikasi • Sisa ${formatIdr(remaining)}`;
+        } else if (inv.status === 'verifying') {
+          subEl.textContent = 'Bukti pembayaran sedang diverifikasi Keuangan Cabang';
+        } else {
+          subEl.textContent = inv.lastRejectionReason
+            ? 'Bukti ditolak Finance • Perlu unggah ulang'
+            : 'Foto angka meteran 1.250 kWh dilampirkan';
+        }
+      }
+
+      const actionCell = tableRow.querySelector('td[data-label="Aksi"]');
+      if (actionCell) {
+        actionCell.textContent = '';
+        if (inv.status === 'paid' || inv.status === 'partial') {
+          const wrap = document.createElement('div');
+          wrap.className = 'flex justify-end items-center gap-2 flex-wrap';
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = inv.status === 'partial' ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm';
+          openBtn.setAttribute('data-tenant-open-invoice', inv.id);
+          openBtn.textContent = inv.status === 'partial' ? 'Bayar Sisa' : 'Rincian';
+          const receiptBtn = document.createElement('button');
+          receiptBtn.type = 'button';
+          receiptBtn.className = 'btn btn-secondary btn-sm';
+          receiptBtn.setAttribute('data-tenant-open-receipt', inv.id);
+          receiptBtn.textContent = inv.status === 'partial' ? 'Kwitansi Cicilan' : 'Kwitansi PDF';
+          wrap.append(openBtn, receiptBtn);
+          actionCell.appendChild(wrap);
+        } else {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = inv.status === 'verifying' ? 'btn btn-ghost btn-sm' : 'btn btn-primary btn-sm';
+          btn.setAttribute('data-tenant-open-invoice', inv.id);
+          btn.textContent = inv.status === 'verifying' ? 'Rincian' : 'Detail & Bayar';
+          actionCell.appendChild(btn);
+        }
+      }
+    }
+
+    if (inv.id === 'INV-2026-1201') {
+      const dashStatusBadge = document.getElementById('dash-inv-status-badge');
+      const dashHeroPanel = document.getElementById('dash-inv-hero-panel');
+      const dashHeroBadge = document.getElementById('dash-inv-hero-badge');
+      const dashPayBtn = document.getElementById('dash-inv-pay-btn');
+      const invKpiBadge = document.getElementById('inv-kpi-active-badge');
+      const invKpiFoot = document.getElementById('inv-kpi-active-foot');
+      const invKpiPayBtn = document.getElementById('inv-kpi-pay-shortcut');
+
+      if (inv.status === 'paid') {
+        setBadge(dashStatusBadge, 'Lunas', 'badge-brand');
+        if (dashHeroPanel) dashHeroPanel.classList.remove('is-verifying');
+        setBadge(dashHeroBadge, 'Lunas Terverifikasi', 'badge-brand');
+        if (dashPayBtn) dashPayBtn.textContent = 'Lihat Rincian & Kwitansi';
+        setBadge(invKpiBadge, 'Lunas', 'badge-brand');
+        if (invKpiFoot) invKpiFoot.textContent = `#INV-2026-1201 • Kwitansi ${inv.receiptRef}`;
+        if (invKpiPayBtn) invKpiPayBtn.textContent = 'Kwitansi';
+      } else if (inv.status === 'verifying') {
+        setBadge(dashStatusBadge, 'Verifikasi', 'badge-dark');
+        if (dashHeroPanel) dashHeroPanel.classList.add('is-verifying');
+        setBadge(dashHeroBadge, 'Sedang Diverifikasi', 'badge-neutral');
+        if (dashPayBtn) dashPayBtn.textContent = 'Pantau Verifikasi';
+        setBadge(invKpiBadge, 'Verifikasi', 'badge-dark');
+        if (invKpiFoot) invKpiFoot.textContent = '#INV-2026-1201 • Bukti sedang dicek';
+        if (invKpiPayBtn) invKpiPayBtn.textContent = 'Rincian';
+      } else if (inv.status === 'partial') {
+        setBadge(dashStatusBadge, 'Cicilan', 'badge-neutral');
+        if (dashHeroPanel) dashHeroPanel.classList.remove('is-verifying');
+        setBadge(dashHeroBadge, `Sisa ${formatIdr(remaining)}`, 'badge-dark');
+        if (dashPayBtn) dashPayBtn.textContent = 'Bayar Sisa Tagihan';
+        setBadge(invKpiBadge, 'Cicilan', 'badge-neutral');
+        if (invKpiFoot) invKpiFoot.textContent = `#INV-2026-1201 • Sisa ${formatIdr(remaining)}`;
+        if (invKpiPayBtn) invKpiPayBtn.textContent = 'Bayar Sisa';
+      } else {
+        setBadge(dashStatusBadge, inv.lastRejectionReason ? 'Perlu Upload Ulang' : 'Menunggu Bayar', inv.lastRejectionReason ? 'badge-error' : 'badge-brand');
+        if (dashHeroPanel) dashHeroPanel.classList.remove('is-verifying');
+        setBadge(dashHeroBadge, inv.dueLabel || 'Tempo 05 Des • H-5', 'badge-dark');
+        if (dashPayBtn) dashPayBtn.textContent = 'Foto Meteran & Upload Bayar';
+        setBadge(invKpiBadge, inv.lastRejectionReason ? 'Ditolak' : 'H-5 Tempo', inv.lastRejectionReason ? 'badge-error' : 'badge-brand');
+        if (invKpiFoot) {
+          invKpiFoot.textContent = inv.lastRejectionReason
+            ? '#INV-2026-1201 • Upload ulang bukti'
+            : (meterMode === 'prepaid' ? '#INV-2026-1201 • Tanpa tagihan listrik' : '#INV-2026-1201 • Sub-Meter 150 kWh');
+        }
+        if (invKpiPayBtn) invKpiPayBtn.textContent = 'Bayar';
+      }
+      if (dashHeroBadge) dashHeroBadge.classList.add('tabular');
+      if (invKpiBadge) invKpiBadge.classList.add('tabular');
+    }
+
+    if (typeof refreshInvoiceTable === 'function') refreshInvoiceTable();
   };
 
   const renderInvoiceDetail = (invId) => {
@@ -8460,6 +9400,9 @@ function initTenantPortalPage() {
     const paidMethodEl = document.getElementById('tenant-paid-method');
     const paidVerifierEl = document.getElementById('tenant-paid-verifier');
     const paidVerifyCodeEl = document.getElementById('tenant-paid-verify-code');
+    const paidOverpayRow = document.getElementById('tenant-paid-overpay-row');
+    const paidOverpayLabel = document.getElementById('tenant-paid-overpay-label');
+    const paidOverpayVal = document.getElementById('tenant-paid-overpay-val');
     const paidNoteEl = document.getElementById('tenant-paid-note');
     const paidReceiptBtn = document.getElementById('tenant-paid-receipt-btn');
     const payAmtInput = document.getElementById('tenant-pay-amount');
@@ -8506,22 +9449,23 @@ function initTenantPortalPage() {
       }
     }
 
-    const isPending = inv.status === 'pending';
+    const canPay = isPayableStatus(inv.status);
+    const remainingPrincipal = getRemainingPrincipal(inv);
     if (creditBoxEl) {
-      creditBoxEl.hidden = !isPending || availableCreditBalance <= 0;
-      if (!isPending && useCreditCheckbox) useCreditCheckbox.checked = false;
-      const applicableCredit = Math.min(availableCreditBalance, inv.amount);
+      creditBoxEl.hidden = !canPay || availableCreditBalance <= 0;
+      if (!canPay && useCreditCheckbox) useCreditCheckbox.checked = false;
+      const applicableCredit = Math.min(availableCreditBalance, remainingPrincipal);
       if (creditAvailSubEl) {
         creditAvailSubEl.textContent = `Credit Balance tersedia: ${formatIdr(availableCreditBalance)}`;
       }
       if (creditBadgeEl) {
         creditBadgeEl.textContent = `-${formatIdr(applicableCredit)}`;
       }
-      creditBoxEl.classList.toggle('is-applied', Boolean(useCreditCheckbox?.checked && isPending));
+      creditBoxEl.classList.toggle('is-applied', Boolean(useCreditCheckbox?.checked && canPay));
     }
 
     const creditApplied = getActiveCreditApplied(inv);
-    const remainingDue = isPending ? Math.max(0, inv.amount - creditApplied) : inv.amount;
+    const remainingDue = canPay ? Math.max(0, remainingPrincipal - creditApplied) : inv.amount;
 
     const policyNoteEl = document.getElementById('inv-detail-policy-note');
     const transferMemoEl = document.getElementById('inv-transfer-memo');
@@ -8542,6 +9486,8 @@ function initTenantPortalPage() {
         policyNoteEl.textContent = `Terverifikasi lunas pada ${inv.paidInfo} • Kwitansi ${inv.receiptRef}.`;
       } else if (inv.status === 'verifying') {
         policyNoteEl.textContent = 'Bukti pembayaran sedang diverifikasi Keuangan Cabang; hitungan denda dijeda sejak pengiriman.';
+      } else if (inv.status === 'partial') {
+        policyNoteEl.textContent = `Cicilan ${formatIdr(getApprovedPrincipal(inv))} terverifikasi Finance • Sisa tagihan ${formatIdr(remainingPrincipal)}.`;
       } else {
         policyNoteEl.textContent = inv.policyNote || 'Masa tenggang 3 hari setelah jatuh tempo • Denda keterlambatan Rp 25.000/hari setelahnya.';
       }
@@ -8583,16 +9529,40 @@ function initTenantPortalPage() {
 
     renderInvoiceItems(inv, creditApplied);
 
+    if (payAlertBox) {
+      const hasRejection = canPay && Boolean(inv.lastRejectionReason);
+      const hasApprovedPartial = inv.status === 'partial' && getApprovedPrincipal(inv) > 0;
+      payAlertBox.hidden = !(hasRejection || hasApprovedPartial);
+      payAlertBox.classList.toggle('is-rejected', hasRejection);
+      if (payPartialReceiptBtn) {
+        payPartialReceiptBtn.hidden = !hasApprovedPartial;
+        payPartialReceiptBtn.setAttribute('data-tenant-open-receipt', inv.id);
+      }
+      if (hasRejection) {
+        if (payAlertTitle) payAlertTitle.textContent = 'Bukti Pembayaran Ditolak Finance';
+        if (payAlertDesc) {
+          payAlertDesc.textContent = hasApprovedPartial
+            ? `${inv.lastRejectionReason} Cicilan sebelumnya (${formatIdr(getApprovedPrincipal(inv))}) tetap tercatat; silakan unggah ulang bukti untuk sisa ${formatIdr(remainingPrincipal)}.`
+            : `${inv.lastRejectionReason} Silakan unggah ulang foto bukti transaksi yang jelas dan sesuai nominal.`;
+        }
+      } else if (hasApprovedPartial) {
+        if (payAlertTitle) payAlertTitle.textContent = `Cicilan Terverifikasi (${formatIdr(getApprovedPrincipal(inv))})`;
+        if (payAlertDesc) {
+          payAlertDesc.textContent = `Kwitansi cicilan sudah tersedia. Sisa tagihan saat ini ${formatIdr(remainingPrincipal)} — silakan kirim pelunasan atau cicilan berikutnya.`;
+        }
+      }
+    }
+
     if (payForm && paidBox) {
-      payForm.hidden = !isPending;
-      paidBox.hidden = isPending;
+      payForm.hidden = !canPay;
+      paidBox.hidden = canPay;
       if (payCardTitle) {
-        payCardTitle.textContent = isPending
-          ? 'Unggah Bukti Pembayaran'
+        payCardTitle.textContent = canPay
+          ? (inv.status === 'partial' ? 'Unggah Cicilan / Pelunasan Sisa' : 'Unggah Bukti Pembayaran')
           : (inv.status === 'verifying' ? 'Status Verifikasi Pembayaran' : 'Status Pelunasan & Kwitansi');
       }
       if (payCardSubtitle) {
-        payCardSubtitle.textContent = isPending
+        payCardSubtitle.textContent = canPay
           ? 'Kirim struk transfer atau resi QRIS ke Keuangan Cabang'
           : (inv.status === 'verifying'
             ? 'Bukti bayar sedang dicek oleh Keuangan Cabang'
@@ -8608,7 +9578,7 @@ function initTenantPortalPage() {
         iconSvg.setAttribute('fill', 'none');
         iconSvg.setAttribute('stroke', 'currentColor');
         iconSvg.setAttribute('stroke-width', '2');
-        if (isPending) {
+        if (canPay) {
           const p = document.createElementNS(svgNs, 'path');
           p.setAttribute('d', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4');
           const poly = document.createElementNS(svgNs, 'polyline');
@@ -8637,15 +9607,27 @@ function initTenantPortalPage() {
         payCardIcon.replaceChildren(iconSvg);
       }
       if (modePill) {
-        modePill.textContent = isPending ? 'Manual / Cicilan' : inv.statusText;
+        modePill.textContent = inv.status === 'pending'
+          ? 'Manual / Cicilan'
+          : (inv.status === 'partial' ? 'Cicilan Sebagian' : inv.statusText);
         modePill.className = `badge ${inv.statusClass} badge-sm`;
       }
-      if (!isPending) {
-        const totalCovered = (inv.paidAmount || 0) + (inv.creditApplied || 0);
-        const settledAmt = totalCovered > 0 ? totalCovered : inv.amount;
-        const isPartial = inv.status === 'verifying' && settledAmt < inv.amount;
-        const methodText = inv.payMethodLabel || 'Transfer Bank BCA (Sesama Rekening)';
-        const creditNote = inv.creditApplied > 0 ? ` + Credit Balance ${formatIdr(inv.creditApplied)}` : '';
+
+      if (!canPay) {
+        const pendingSub = inv.status === 'verifying' ? inv.pendingSubmission : null;
+        const cashVal = pendingSub ? pendingSub.cashAmount : (inv.paidAmount || 0);
+        const credVal = pendingSub ? pendingSub.creditApplied : (inv.creditApplied || 0);
+        const overpayVal = pendingSub ? (pendingSub.overpayAmount || 0) : (inv.overpayAmount || 0);
+        const overpayAction = pendingSub ? pendingSub.overpayAction : inv.overpayAction;
+        const overpayDest = pendingSub ? pendingSub.overpayRefundDest : inv.overpayRefundDest;
+        const settledAmt = pendingSub
+          ? (cashVal + credVal)
+          : ((inv.paidAmount || 0) + (inv.creditApplied || 0) + overpayVal || inv.amount);
+        const isPartial = inv.status === 'verifying' && ((getApprovedPrincipal(inv) + (pendingSub ? pendingSub.appliedToInvoice + pendingSub.creditApplied : 0)) < inv.amount);
+        const methodText = pendingSub
+          ? (cashVal === 0 && credVal > 0 ? 'Credit Balance (Saldo Kelebihan Bayar)' : pendingSub.methodLabel)
+          : (inv.payMethodLabel || 'Transfer Bank BCA (Sesama Rekening)');
+        const creditNote = (credVal > 0 && cashVal > 0) ? ` + Credit Balance ${formatIdr(credVal)}` : '';
 
         if (paidLabel) {
           paidLabel.textContent = inv.status === 'verifying'
@@ -8658,10 +9640,11 @@ function initTenantPortalPage() {
           paidBadge.className = `badge ${inv.status === 'verifying' ? 'badge-dark' : 'badge-brand'} badge-sm`;
         }
         if (paidSub) {
+          const projectedRemaining = Math.max(0, getRemainingPrincipal(inv) - (pendingSub ? pendingSub.appliedToInvoice + pendingSub.creditApplied : 0));
           paidSub.textContent = inv.status === 'verifying'
             ? (isPartial
-              ? `Sisa tagihan ${formatIdr(inv.amount - settledAmt)} dari ${formatIdr(inv.amount)}`
-              : 'Sedang ditinjau staf Keuangan Cabang')
+              ? `Sisa tagihan ${formatIdr(projectedRemaining)} dari ${formatIdr(inv.amount)}`
+              : (overpayVal > 0 ? `Termasuk kelebihan bayar +${formatIdr(overpayVal)}` : 'Sedang ditinjau staf Keuangan Cabang'))
             : (inv.paidInfo || 'Kwitansi resmi siap diunduh');
         }
         if (paidReceiptNo) {
@@ -8678,19 +9661,120 @@ function initTenantPortalPage() {
         if (paidVerifyCodeEl) {
           paidVerifyCodeEl.textContent = inv.status === 'verifying' ? 'Menunggu validasi' : (inv.verifyCode || '-');
         }
+        if (paidOverpayRow) {
+          paidOverpayRow.hidden = overpayVal <= 0;
+          if (overpayVal > 0) {
+            if (paidOverpayLabel) {
+              paidOverpayLabel.textContent = overpayAction === 'refund'
+                ? 'Permintaan Refund Kelebihan'
+                : 'Kelebihan ke Credit Balance';
+            }
+            if (paidOverpayVal) {
+              paidOverpayVal.textContent = overpayAction === 'refund'
+                ? `${formatIdr(overpayVal)} → ${overpayDest || 'Rekening Penghuni'} (${inv.status === 'paid' ? 'Proses H+3' : 'Menunggu Verifikasi'})`
+                : `+${formatIdr(overpayVal)} (${inv.status === 'paid' ? 'Aktif di Saldo' : 'Masuk Pasca Verifikasi'})`;
+            }
+          }
+        }
         if (paidNoteEl) {
           paidNoteEl.textContent = inv.status === 'verifying'
             ? 'Sidik berkas bukti pembayaran sudah tercatat. Hitungan denda keterlambatan otomatis dijeda selama proses verifikasi.'
             : 'Bukti pembayaran tervalidasi anti-duplikat, tercatat pada buku kas cabang, dan kwitansi resmi sah sebagai bukti pelunasan.';
         }
+
+        const step1Desc = document.getElementById('tenant-paid-step-1-desc');
+        const step2El = document.getElementById('tenant-paid-step-2');
+        const step2Desc = document.getElementById('tenant-paid-step-2-desc');
+        const step3El = document.getElementById('tenant-paid-step-3');
+        const step3Desc = document.getElementById('tenant-paid-step-3-desc');
+        const paidAuditCard = document.getElementById('tenant-paid-audit-card');
+        const paidQrSvg = document.getElementById('tenant-paid-qr-svg');
+        const paidAuditSub = document.getElementById('tenant-paid-audit-sub');
+        const paidCopyBtn = document.getElementById('tenant-paid-copy-code-btn');
+        const paidBentoLedger = document.getElementById('tenant-paid-bento-ledger');
+        const paidBentoLedgerSub = document.getElementById('tenant-paid-bento-ledger-sub');
+        const paidBentoPenalty = document.getElementById('tenant-paid-bento-penalty');
+        const paidBentoPenaltySub = document.getElementById('tenant-paid-bento-penalty-sub');
+
+        if (paidBentoLedger) {
+          paidBentoLedger.textContent = inv.status === 'verifying' ? 'Menunggu' : 'Tercatat';
+        }
+        if (paidBentoLedgerSub) {
+          paidBentoLedgerSub.textContent = inv.status === 'verifying' ? 'Antrean verifikasi kas' : 'Jurnal Cabang Cilandak';
+        }
+        if (paidBentoPenalty) {
+          paidBentoPenalty.textContent = inv.status === 'verifying' ? 'Dijeda' : 'Rp 0';
+        }
+        if (paidBentoPenaltySub) {
+          paidBentoPenaltySub.textContent = inv.status === 'verifying' ? 'Aman selama proses cek' : 'Lunas Tepat Waktu';
+        }
+
+        const activeRefPrefix = getChannelPrefix(
+          pendingSub ? pendingSub.methodCode : (inv.payMethodCode || 'bca'),
+          cashVal,
+          credVal
+        );
+        const refLabel = inv.transferRef || `${activeRefPrefix}-${String(inv.id || '').replace('INV-', '')}-${String(inv.verifyCode || '').slice(-4)}`;
+
+        if (step1Desc) {
+          step1Desc.textContent = (cashVal === 0 && credVal > 0)
+            ? `Pelunasan otomatis saldo Credit Balance • Ref. ${refLabel}`
+            : (inv.payMethodCode === 'cash'
+              ? `Pembayaran tunai diterima di Loket Cabang • Ref. ${refLabel}`
+              : `Sidik berkas tervalidasi unik • Ref. ${refLabel}`);
+        }
+        if (step2El) {
+          step2El.className = `billing-paid-step ${inv.status === 'verifying' ? 'is-active' : 'is-done'}`;
+        }
+        if (step2Desc) {
+          step2Desc.textContent = inv.status === 'verifying'
+            ? 'Sedang ditinjau oleh Nadia Kusuma (Keuangan Cabang)'
+            : `Disetujui ${inv.paidInfo || 'Nadia Kusuma (Keuangan)'}`;
+        }
+        if (step3El) {
+          step3El.className = `billing-paid-step ${inv.status === 'paid' ? 'is-done' : ''}`;
+        }
+        if (step3Desc) {
+          step3Desc.textContent = inv.status === 'verifying'
+            ? 'Kwitansi resmi dan entri Buku Kas terbit setelah disetujui Finance'
+            : `${inv.receiptRef || '#KWT'} tercatat pada Buku Kas Cabang Cilandak`;
+        }
+        if (paidAuditCard) {
+          paidAuditCard.hidden = inv.status !== 'paid';
+          if (inv.status === 'paid') {
+            if (paidQrSvg) renderReceiptQrPattern(paidQrSvg, inv.verifyCode);
+            if (paidAuditSub) paidAuditSub.textContent = `rumakost.id/verify/${inv.verifyCode}`;
+            if (paidCopyBtn) {
+              paidCopyBtn.setAttribute('data-copy-text', inv.verifyCode);
+              paidCopyBtn.setAttribute('data-copy-toast', `Kode validasi ${inv.verifyCode} berhasil disalin.`);
+            }
+          }
+        }
+        if (simVerifyBar) {
+          simVerifyBar.hidden = inv.status !== 'verifying';
+        }
         if (paidReceiptBtn) {
           paidReceiptBtn.hidden = inv.status !== 'paid';
           paidReceiptBtn.setAttribute('data-tenant-open-receipt', inv.id);
         }
-      } else if (payAmtInput) {
-        payAmtInput.value = Number(remainingDue).toLocaleString('id-ID');
+      } else {
+        if (simVerifyBar) simVerifyBar.hidden = true;
+        if (payAmtInput) {
+          payAmtInput.value = Number(remainingDue).toLocaleString('id-ID');
+        }
       }
     }
+
+    syncOverpayUI();
+    syncZeroCashCreditUI(inv, remainingDue, creditApplied);
+    renderInvoiceLedgerCard(inv);
+
+    const activeBentoMonth = inv.id === 'INV-2026-1001'
+      ? 'okt'
+      : (inv.id === 'INV-2026-1101' ? 'nov' : 'des');
+    root.querySelectorAll('[data-meter-bento-month]').forEach(tile => {
+      tile.classList.toggle('is-active', tile.getAttribute('data-meter-bento-month') === activeBentoMonth);
+    });
 
     const periodSelectWrap = document.getElementById('inv-period-select-wrap');
     const periodSelectLabel = document.getElementById('inv-period-select-label');
@@ -8711,7 +9795,7 @@ function initTenantPortalPage() {
       const statusMeta = periodSelectWrap.querySelector(`[data-period-status="${inv.id}"]`);
       if (statusMeta) {
         statusMeta.textContent = `#${inv.id} • ${inv.statusText}`;
-        statusMeta.classList.toggle('is-pending', inv.status === 'pending');
+        statusMeta.classList.toggle('is-pending', isPayableStatus(inv.status));
       }
     }
 
@@ -8760,9 +9844,9 @@ function initTenantPortalPage() {
   if (useCreditCheckbox) {
     useCreditCheckbox.addEventListener('change', () => {
       const currentInv = INVOICES[activeInvoiceId];
-      if (!currentInv || currentInv.status !== 'pending') return;
+      if (!currentInv || !isPayableStatus(currentInv.status)) return;
       const creditApplied = getActiveCreditApplied(currentInv);
-      const remainingDue = Math.max(0, currentInv.amount - creditApplied);
+      const remainingDue = Math.max(0, getRemainingPrincipal(currentInv) - creditApplied);
       if (creditBoxEl) creditBoxEl.classList.toggle('is-applied', useCreditCheckbox.checked);
       renderInvoiceItems(currentInv, creditApplied);
       const qrisAmountEl = document.getElementById('inv-qris-amount');
@@ -8775,6 +9859,8 @@ function initTenantPortalPage() {
         const amtTarget = payAmtInput.closest('.pill-input-box') || payAmtInput;
         if (amtWrap && amtTarget) clearFieldError(amtWrap, amtTarget);
       }
+      syncOverpayUI();
+      syncZeroCashCreditUI(currentInv, remainingDue, creditApplied);
       if (window.showToast) {
         window.showToast(
           useCreditCheckbox.checked
@@ -8839,9 +9925,24 @@ function initTenantPortalPage() {
     const openInvBtn = e.target.closest('[data-tenant-open-invoice]');
     if (openInvBtn) {
       const invId = openInvBtn.getAttribute('data-tenant-open-invoice');
+      const shouldFocusChannel = openInvBtn.hasAttribute('data-tenant-focus-channel');
       if (invId && INVOICES[invId]) {
         renderInvoiceDetail(invId);
-        switchTenantView('invoice-detail', true);
+        switchTenantView('invoice-detail', !shouldFocusChannel);
+        if (shouldFocusChannel) {
+          const channelCard = document.getElementById('tenant-official-channel-card');
+          const transferTab = document.getElementById('tab-pay-transfer');
+          requestAnimationFrame(() => {
+            if (channelCard) {
+              channelCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              channelCard.classList.remove('is-channel-focused');
+              void channelCard.offsetWidth;
+              channelCard.classList.add('is-channel-focused');
+              setTimeout(() => channelCard.classList.remove('is-channel-focused'), 1800);
+            }
+            if (transferTab) transferTab.focus({ preventScroll: true });
+          });
+        }
       }
       return;
     }
@@ -8853,9 +9954,13 @@ function initTenantPortalPage() {
       const paidInfoParts = String(inv.paidInfo || 'Terverifikasi Cabang • Nadia Kusuma (Keuangan)').split('•').map(s => s.trim());
       const paidDateText = paidInfoParts[0] || 'Terverifikasi Cabang';
       const verifierText = paidInfoParts[1] || 'Nadia Kusuma (Keuangan Cabang)';
-      const paidTotal = Math.max(0, Number(inv.paidAmount || 0) + Number(inv.creditApplied || 0)) || Number(inv.amount || 0);
-      const remaining = Math.max(0, Number(inv.amount || 0) - paidTotal);
-      const isPartial = remaining > 0;
+      const cashPaid = Number(inv.paidAmount || 0);
+      const creditUsed = Number(inv.creditApplied || 0);
+      const overpayVal = Number(inv.overpayAmount || 0);
+      const principalPaid = Math.min(Number(inv.amount || 0), cashPaid + creditUsed);
+      const paidTotal = (cashPaid + creditUsed + overpayVal) || Number(inv.amount || 0);
+      const remaining = Math.max(0, Number(inv.amount || 0) - principalPaid);
+      const isPartial = inv.status === 'partial' || remaining > 0;
 
       const rTitle = document.getElementById('modal-receipt-title');
       const rDocNo = document.getElementById('receipt-doc-no');
@@ -8870,9 +9975,17 @@ function initTenantPortalPage() {
       const rTransferRef = document.getElementById('receipt-transfer-ref');
       const rItemsWrap = document.getElementById('receipt-line-items');
       const rInvoiceTotal = document.getElementById('receipt-invoice-total');
+      const rCreditRow = document.getElementById('receipt-credit-row');
+      const rCreditVal = document.getElementById('receipt-credit-val');
+      const rCashRow = document.getElementById('receipt-cash-row');
+      const rCashLabel = document.getElementById('receipt-cash-label');
+      const rCashVal = document.getElementById('receipt-cash-val');
       const rAmountLabel = document.getElementById('receipt-amount-label');
       const rAmount = document.getElementById('receipt-amount');
       const rRemaining = document.getElementById('receipt-remaining');
+      const rOverpayRow = document.getElementById('receipt-overpay-row');
+      const rOverpayLabel = document.getElementById('receipt-overpay-label');
+      const rOverpayVal = document.getElementById('receipt-overpay');
       const rTerbilang = document.getElementById('receipt-terbilang');
       const rStampNote = document.getElementById('receipt-stamp-note');
       const rIssuedPlace = document.getElementById('receipt-issued-place');
@@ -8882,7 +9995,14 @@ function initTenantPortalPage() {
       const rCopyBtn = document.getElementById('tenant-receipt-copy-btn');
       const rQrSvg = document.getElementById('receipt-qr-svg');
 
-      const transferRef = inv.transferRef || `TRF-${String(inv.id || '').replace('INV-', '')}-${String(inv.verifyCode || '').slice(-4)}`;
+      const methodCode = inv.payMethodCode || (inv.payMethodLabel?.toLowerCase().includes('qris') ? 'qris' : (inv.payMethodLabel?.toLowerCase().includes('tunai') ? 'cash' : 'bca'));
+      const refPrefix = getChannelPrefix(methodCode, cashPaid, creditUsed);
+      const transferRef = inv.transferRef || `${refPrefix}-${String(inv.id || '').replace('INV-', '')}-${String(inv.verifyCode || '').slice(-4)}`;
+      const baseMethodLabel = inv.payMethodLabel || 'Transfer Bank BCA (Sesama Rekening)';
+      const channelText = (cashPaid === 0 && creditUsed > 0)
+        ? 'Credit Balance (Saldo Kelebihan Bayar)'
+        : (creditUsed > 0 ? `${baseMethodLabel} + Credit Balance` : baseMethodLabel);
+      const cashReceived = cashPaid + overpayVal;
       const needsStampDuty = paidTotal > 5000000;
 
       if (rTitle) rTitle.textContent = `Kwitansi ${inv.receiptRef}`;
@@ -8897,7 +10017,7 @@ function initTenantPortalPage() {
       if (rRef) rRef.textContent = `#${inv.id}`;
       if (rPeriod) rPeriod.textContent = getPeriodRangeLabel(inv.period);
       if (rPaidDate) rPaidDate.textContent = paidDateText;
-      if (rChannel) rChannel.textContent = inv.payMethodLabel || 'Transfer BCA •••• 4219';
+      if (rChannel) rChannel.textContent = channelText;
       if (rTransferRef) rTransferRef.textContent = transferRef;
 
       if (rItemsWrap) {
@@ -8922,25 +10042,57 @@ function initTenantPortalPage() {
           row.append(lbl, val);
           rItemsWrap.appendChild(row);
         });
-        if (inv.creditApplied > 0) {
-          const creditRow = document.createElement('div');
-          creditRow.className = 'card-kv-row is-credit';
-          const cLbl = document.createElement('span');
-          cLbl.className = 'card-kv-label';
-          cLbl.textContent = 'Potongan Credit Balance';
-          const cVal = document.createElement('span');
-          cVal.className = 'card-kv-val tabular';
-          cVal.textContent = `-${formatIdr(inv.creditApplied)}`;
-          creditRow.append(cLbl, cVal);
-          rItemsWrap.appendChild(creditRow);
-        }
       }
 
       if (rInvoiceTotal) rInvoiceTotal.textContent = formatIdr(inv.amount);
-      if (rAmountLabel) rAmountLabel.textContent = isPartial ? 'Jumlah Dibayarkan (Cicilan)' : 'Jumlah Dibayarkan (Lunas)';
+      if (rCreditRow) {
+        rCreditRow.hidden = creditUsed <= 0;
+        if (rCreditVal && creditUsed > 0) {
+          rCreditVal.textContent = `-${formatIdr(creditUsed)}`;
+        }
+      }
+      if (rCashRow) {
+        rCashRow.hidden = creditUsed <= 0;
+        if (creditUsed > 0) {
+          if (rCashLabel) {
+            rCashLabel.textContent = cashReceived > 0 ? 'Nominal Diterima via Kanal' : 'Nominal Dibayar via Transfer/Tunai';
+          }
+          if (rCashVal) {
+            rCashVal.textContent = cashReceived > 0 ? formatIdr(cashReceived) : 'Rp 0 (Penuh dari Credit Balance)';
+          }
+        }
+      }
+      if (rAmountLabel) {
+        rAmountLabel.textContent = creditUsed > 0
+          ? (isPartial ? 'Total Terbayar (Cicilan)' : 'Total Pelunasan (Lunas)')
+          : (isPartial ? 'Jumlah Dibayarkan (Cicilan)' : 'Jumlah Dibayarkan (Lunas)');
+      }
       if (rAmount) rAmount.textContent = formatIdr(paidTotal);
       if (rRemaining) rRemaining.textContent = isPartial ? formatIdr(remaining) : 'Rp 0 (Lunas)';
-      if (rTerbilang) rTerbilang.textContent = toIndonesianWords(paidTotal);
+      if (rOverpayRow) {
+        rOverpayRow.hidden = overpayVal <= 0;
+        if (overpayVal > 0) {
+          if (rOverpayLabel) {
+            rOverpayLabel.textContent = inv.overpayAction === 'refund'
+              ? `Kelebihan Diajukan Refund (${inv.overpayRefundDest || 'Rekening Penghuni'})`
+              : 'Kelebihan Masuk Credit Balance';
+          }
+          if (rOverpayVal) {
+            rOverpayVal.textContent = inv.overpayAction === 'refund'
+              ? `${formatIdr(overpayVal)} (Proses H+3)`
+              : `+${formatIdr(overpayVal)}`;
+          }
+        }
+      }
+      if (rTerbilang) {
+        if (creditUsed > 0 && cashReceived === 0) {
+          rTerbilang.textContent = `${toIndonesianWords(paidTotal)} (dipotong penuh dari saldo Credit Balance)`;
+        } else if (creditUsed > 0) {
+          rTerbilang.textContent = `${toIndonesianWords(paidTotal)} (pembayaran ${formatIdr(cashReceived)} + Credit Balance ${formatIdr(creditUsed)})`;
+        } else {
+          rTerbilang.textContent = toIndonesianWords(paidTotal);
+        }
+      }
       if (rStampNote) {
         rStampNote.classList.toggle('is-required', needsStampDuty);
         rStampNote.textContent = needsStampDuty
@@ -8966,28 +10118,90 @@ function initTenantPortalPage() {
   const payForm = document.getElementById('tenant-payment-form');
   if (payForm) {
     const payAmtInput = document.getElementById('tenant-pay-amount');
+    const proofInputEl = document.getElementById('tenant-pay-proof-input');
+    const getProofSig = (file) => (file ? `${file.name}::${file.size}::${file.lastModified || 0}` : '');
+
+    if (proofInputEl) {
+      proofInputEl.addEventListener('dropzone:selected', (ev) => {
+        const file = ev.detail?.file;
+        const zone = ev.detail?.zone;
+        const statusEl = ev.detail?.statusEl;
+        const wrapper = ev.detail?.wrapper;
+        if (!file) return;
+        const sig = getProofSig(file);
+        if (usedProofSignatures.has(sig)) {
+          proofInputEl.value = '';
+          if (zone) zone.classList.add('has-error');
+          if (statusEl) statusEl.textContent = 'Terdeteksi berkas duplikat — pilih foto bukti baru.';
+          if (wrapper && zone) {
+            renderFieldError(wrapper, zone, 'DUPLICATE_PROOF_WARNING: Berkas bukti ini sudah pernah dikirim sebelumnya. Unggah foto bukti transaksi baru.');
+          }
+          if (window.showToast) {
+            window.showToast('Berkas bukti bayar terdeteksi duplikat dengan kiriman sebelumnya.', 'error', true);
+          }
+          return;
+        }
+        if (rejectedProofSignatures.has(sig)) {
+          proofInputEl.value = '';
+          if (zone) zone.classList.add('has-error');
+          if (statusEl) statusEl.textContent = 'Berkas ini sama dengan bukti yang ditolak — pilih foto lebih jelas.';
+          if (wrapper && zone) {
+            renderFieldError(wrapper, zone, 'Berkas ini sama dengan bukti yang baru ditolak Finance. Unggah foto baru yang lebih jelas.');
+          }
+          if (window.showToast) {
+            window.showToast('Pilih foto bukti bayar baru yang lebih jelas.', 'error', true);
+          }
+        }
+      });
+    }
+
     const validatePayAmount = () => {
       const currentInv = INVOICES[activeInvoiceId];
       const creditApplied = getActiveCreditApplied(currentInv);
-      const maxAmt = currentInv ? Math.max(0, currentInv.amount - creditApplied) : Number.MAX_SAFE_INTEGER;
+      const remainingDue = currentInv ? Math.max(0, getRemainingPrincipal(currentInv) - creditApplied) : 0;
       const amtDigits = Number((payAmtInput?.value || '').replace(/\D/g, ''));
       const amtWrap = payAmtInput?.closest('.input-wrapper');
       const amtTarget = payAmtInput?.closest('.pill-input-box') || payAmtInput;
-      if (maxAmt > 0 && (!amtDigits || amtDigits < 10000)) {
+      if (remainingDue > 0 && (!amtDigits || amtDigits < 10000)) {
         if (amtWrap && amtTarget) renderFieldError(amtWrap, amtTarget, 'Nominal pembayaran minimal Rp 10.000.');
-        return { valid: false, amtDigits };
-      }
-      if (amtDigits > maxAmt) {
-        if (amtWrap && amtTarget) renderFieldError(amtWrap, amtTarget, `Nominal tidak boleh melebihi sisa tagihan (${formatIdr(maxAmt)}).`);
-        return { valid: false, amtDigits };
+        return { valid: false, amtDigits, remainingDue, overpayAmt: 0 };
       }
       if (amtWrap && amtTarget) clearFieldError(amtWrap, amtTarget);
-      return { valid: true, amtDigits };
+      const overpayAmt = Math.max(0, amtDigits - remainingDue);
+      return { valid: true, amtDigits, remainingDue, overpayAmt };
+    };
+
+    const validateOverpayRefundFields = () => {
+      if (!overpayChoiceBox || overpayChoiceBox.hidden || overpayActionInput?.value !== 'refund') return true;
+      const method = overpayRefundMethodInput?.value || 'bank';
+      if (method === 'cash') return true;
+      const activePanel = overpayRefundPanel?.querySelector(`[data-overpay-refund-panel="${method}"]`);
+      if (!activePanel) return true;
+      let firstBad = null;
+      activePanel.querySelectorAll('input:not(:disabled):not(.select-display)').forEach(inp => {
+        const wrap = inp.closest('.input-wrapper');
+        const target = getFormFieldTarget(inp);
+        if (!inp.value.trim()) {
+          if (wrap) renderFieldError(wrap, target, inp.getAttribute('data-error-msg') || 'Wajib diisi.');
+          if (!firstBad) firstBad = target;
+        } else if (wrap) {
+          clearFieldError(wrap, target);
+        }
+      });
+      if (firstBad) {
+        firstBad.focus();
+        return false;
+      }
+      return true;
     };
 
     if (payAmtInput) {
       payAmtInput.addEventListener('input', () => {
         payAmtInput.dataset.payTouched = 'true';
+        const currentInv = INVOICES[activeInvoiceId];
+        const creditApplied = getActiveCreditApplied(currentInv);
+        const { remainingDue } = syncOverpayUI();
+        syncZeroCashCreditUI(currentInv, remainingDue, creditApplied);
         if (payAmtInput.closest('.input-wrapper')?.classList.contains('has-error')) {
           validatePayAmount();
         }
@@ -9011,6 +10225,11 @@ function initTenantPortalPage() {
         return;
       }
 
+      if (amtCheck.overpayAmt > 0 && !validateOverpayRefundFields()) {
+        if (window.showToast) window.showToast('Lengkapi tujuan pengembalian kelebihan pembayaran.', 'error', true);
+        return;
+      }
+
       const proofInput = document.getElementById('tenant-pay-proof-input');
       const proofZone = payForm.querySelector('[data-dropzone="tenant-pay-proof-input"]');
       const proofWrap = proofZone?.closest('.input-wrapper');
@@ -9031,8 +10250,16 @@ function initTenantPortalPage() {
       }
       if (proofWrap && proofZone) clearFieldError(proofWrap, proofZone);
 
+      const selectedFile = proofInput?.files?.[0] || null;
+      const proofSig = getProofSig(selectedFile);
+      const methodCode = payMethodHidden?.value || 'bca';
       const methodDisplay = document.getElementById('tenant-pay-method-display');
-      const selectedMethod = methodDisplay?.value?.trim() || 'Transfer Bank BCA';
+      const selectedMethod = amtCheck.amtDigits === 0
+        ? 'Credit Balance (Saldo Kelebihan Bayar)'
+        : (methodDisplay?.value?.trim() || 'Transfer Bank BCA');
+      const overpayAction = amtCheck.overpayAmt > 0 ? (overpayActionInput?.value === 'refund' ? 'refund' : 'credit') : null;
+      const overpayRefundDest = overpayAction === 'refund' ? getOverpayRefundDestination() : '';
+
       const origNodes = submitBtn ? Array.from(submitBtn.childNodes).map(n => n.cloneNode(true)) : [];
       if (submitBtn) {
         submitBtn.classList.add('is-loading');
@@ -9052,88 +10279,235 @@ function initTenantPortalPage() {
           if (appliedCredit > 0) {
             availableCreditBalance = Math.max(0, availableCreditBalance - appliedCredit);
           }
-          currentInv.creditApplied = appliedCredit;
-          currentInv.paidAmount = amtCheck.amtDigits;
-          currentInv.payMethodLabel = selectedMethod;
+          if (proofSig) usedProofSignatures.add(proofSig);
+
+          const appliedToInvoice = Math.min(amtCheck.amtDigits, Math.max(0, getRemainingPrincipal(currentInv) - appliedCredit));
+          currentInv.lastRejectionReason = '';
+          currentInv.pendingSubmission = {
+            cashAmount: amtCheck.amtDigits,
+            appliedToInvoice,
+            overpayAmount: amtCheck.overpayAmt,
+            overpayAction,
+            overpayRefundDest,
+            creditApplied: appliedCredit,
+            methodCode: amtCheck.amtDigits === 0 ? 'credit' : methodCode,
+            methodLabel: selectedMethod,
+            proofSig
+          };
           currentInv.status = 'verifying';
           currentInv.statusText = 'Verifikasi';
           currentInv.statusClass = 'badge-dark';
+
           renderInvoiceDetail(currentInv.id);
-
-          const tableRow = root.querySelector(`tr[data-inv-id="${currentInv.id}"]`);
-          if (tableRow) {
-            tableRow.setAttribute('data-status', 'verifying');
-            const rowBadge = tableRow.querySelector('[data-inv-row-badge]');
-            setBadge(rowBadge, 'Menunggu Verifikasi', 'badge-dark');
-          }
-          if (currentInv.id === 'INV-2026-1201') {
-            setBadge(document.getElementById('dash-inv-status-badge'), 'Verifikasi', 'badge-dark');
-            const dashHeroPanel = document.getElementById('dash-inv-hero-panel');
-            if (dashHeroPanel) {
-              dashHeroPanel.classList.add('is-verifying');
-            }
-            const dashHeroBadge = document.getElementById('dash-inv-hero-badge');
-            setBadge(dashHeroBadge, 'Sedang Diverifikasi', 'badge-neutral');
-            if (dashHeroBadge) dashHeroBadge.classList.add('tabular');
-
-            const invKpiBadge = document.getElementById('inv-kpi-active-badge');
-            setBadge(invKpiBadge, 'Verifikasi', 'badge-dark');
-            if (invKpiBadge) invKpiBadge.classList.add('tabular');
-            const invKpiFoot = document.getElementById('inv-kpi-active-foot');
-            if (invKpiFoot) invKpiFoot.textContent = '#INV-2026-1201 • Bukti sedang dicek';
-            const invKpiPayBtn = document.getElementById('inv-kpi-pay-shortcut');
-            if (invKpiPayBtn) invKpiPayBtn.textContent = 'Rincian';
-          }
+          syncInvoiceSummaryTargets(currentInv);
         }
         if (proofInput) proofInput.value = '';
         syncPayMethodHints('bca');
         if (window.showToast) {
-          window.showToast('Bukti pembayaran diterima & dikirim ke antrean verifikasi Keuangan Cabang.', 'brand', false);
+          window.showToast(
+            amtCheck.overpayAmt > 0
+              ? `Bukti & kelebihan ${formatIdr(amtCheck.overpayAmt)} (${overpayAction === 'refund' ? 'Minta Refund' : 'Credit Balance'}) dikirim ke antrean Finance.`
+              : 'Bukti pembayaran diterima & dikirim ke antrean verifikasi Keuangan Cabang.',
+            'brand',
+            false
+          );
         }
-      }, 900);
+      }, 750);
+    });
+  }
+
+  if (simApproveBtn) {
+    simApproveBtn.addEventListener('click', () => {
+      const inv = INVOICES[activeInvoiceId];
+      if (!inv || inv.status !== 'verifying' || !inv.pendingSubmission) return;
+      const sub = inv.pendingSubmission;
+      inv.paidAmount = (inv.paidAmount || 0) + sub.appliedToInvoice;
+      inv.creditApplied = (inv.creditApplied || 0) + sub.creditApplied;
+      inv.payMethodCode = sub.methodCode;
+      inv.payMethodLabel = sub.methodLabel;
+      const refPrefix = getChannelPrefix(sub.methodCode, inv.paidAmount, inv.creditApplied);
+      inv.transferRef = `${refPrefix}-${String(inv.id || '').replace('INV-', '')}-${String(inv.verifyCode || '').slice(-4)}`;
+      inv.paidInfo = '02 Des 2026 • Nadia Kusuma (Keuangan)';
+      inv.lastRejectionReason = '';
+      inv.pendingSubmission = null;
+
+      const totalPrincipal = getApprovedPrincipal(inv);
+      const isFullyPaid = totalPrincipal >= inv.amount;
+      if (isFullyPaid) {
+        inv.status = 'paid';
+        inv.statusText = 'Lunas';
+        inv.statusClass = 'badge-brand';
+        inv.dueLabel = 'Lunas 02 Des';
+        inv.receiptRef = `#KWT-${String(inv.id || '').replace('INV-', '')}`;
+        if (sub.overpayAmount > 0) {
+          inv.overpayAmount = (inv.overpayAmount || 0) + sub.overpayAmount;
+          inv.overpayAction = sub.overpayAction;
+          inv.overpayRefundDest = sub.overpayRefundDest;
+          if (sub.overpayAction === 'credit') {
+            availableCreditBalance += sub.overpayAmount;
+          }
+        }
+      } else {
+        inv.installmentCount = (inv.installmentCount || 0) + 1;
+        inv.status = 'partial';
+        inv.statusText = 'Cicilan Sebagian';
+        inv.statusClass = 'badge-neutral';
+        inv.dueLabel = `Sisa ${formatIdr(inv.amount - totalPrincipal)}`;
+        inv.receiptRef = `#KWT-${String(inv.id || '').replace('INV-', '')}-C${inv.installmentCount}`;
+      }
+
+      renderInvoiceDetail(inv.id);
+      syncInvoiceSummaryTargets(inv);
+
+      if (window.showToast) {
+        if (isFullyPaid && sub.overpayAmount > 0) {
+          window.showToast(
+            sub.overpayAction === 'refund'
+              ? `Tagihan Lunas! Pengajuan refund kelebihan ${formatIdr(sub.overpayAmount)} ke ${sub.overpayRefundDest} sedang diproses.`
+              : `Tagihan Lunas! Kelebihan ${formatIdr(sub.overpayAmount)} ditambahkan ke Credit Balance (Total: ${formatIdr(availableCreditBalance)}).`,
+            'success',
+            false
+          );
+        } else if (isFullyPaid) {
+          window.showToast(`Pembayaran #${inv.id} disetujui Finance. Kwitansi resmi siap diunduh.`, 'success', false);
+        } else {
+          window.showToast(`Cicilan ${formatIdr(totalPrincipal)} disetujui Finance. Sisa tagihan ${formatIdr(inv.amount - totalPrincipal)} siap dibayar.`, 'brand', false);
+        }
+      }
+    });
+  }
+
+  if (simRejectBtn) {
+    simRejectBtn.addEventListener('click', () => {
+      const inv = INVOICES[activeInvoiceId];
+      if (!inv || inv.status !== 'verifying' || !inv.pendingSubmission) return;
+      const sub = inv.pendingSubmission;
+      if (sub.creditApplied > 0) {
+        availableCreditBalance += sub.creditApplied;
+      }
+      if (sub.proofSig) {
+        usedProofSignatures.delete(sub.proofSig);
+        rejectedProofSignatures.add(sub.proofSig);
+      }
+      inv.pendingSubmission = null;
+      inv.lastRejectionReason = 'Nominal atau foto struk bukti transfer buram / tidak sesuai.';
+      const hasApprovedPartial = getApprovedPrincipal(inv) > 0;
+      inv.status = hasApprovedPartial ? 'partial' : 'pending';
+      inv.statusText = hasApprovedPartial ? 'Cicilan Sebagian' : 'Menunggu Bayar';
+      inv.statusClass = hasApprovedPartial ? 'badge-neutral' : 'badge-brand';
+
+      renderInvoiceDetail(inv.id);
+      syncInvoiceSummaryTargets(inv);
+
+      if (window.showToast) {
+        window.showToast('Simulasi Finance: bukti ditolak. Penghuni dapat mengunggah ulang bukti baru.', 'error', true);
+      }
     });
   }
 
   const receiptPrintBtn = document.getElementById('tenant-receipt-print-btn');
   if (receiptPrintBtn) receiptPrintBtn.addEventListener('click', () => window.print());
-  const contractPrintBtn = document.getElementById('tenant-contract-print-btn');
-  if (contractPrintBtn) contractPrintBtn.addEventListener('click', () => window.print());
 
-  // Contract Document Modal Tabs & Scanned PDF Page Switcher (SCR-009)
-  const contractDocModal = document.getElementById('modal-tenant-contract-doc');
-  if (contractDocModal) {
-    const docTabBtns = Array.from(contractDocModal.querySelectorAll('[data-contract-doc-tab]'));
-    const docPanels = Array.from(contractDocModal.querySelectorAll('[data-contract-doc-panel]'));
-    docTabBtns.forEach(tabBtn => {
-      tabBtn.addEventListener('click', () => {
-        const targetTab = tabBtn.getAttribute('data-contract-doc-tab');
-        docTabBtns.forEach(b => {
-          const active = b === tabBtn;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        docPanels.forEach(panel => {
-          panel.hidden = panel.getAttribute('data-contract-doc-panel') !== targetTab;
-        });
-      });
-    });
+  const contractLegalNoteTitle = document.getElementById('contract-legal-note-title');
+  const contractLegalNoteDesc = document.getElementById('contract-legal-note-desc');
+  const modalContractSubtitle = document.getElementById('modal-contract-doc-subtitle');
+  const modalContractBadge = document.getElementById('modal-contract-status-badge');
+  const scanFileEl = document.getElementById('tenant-contract-scan-filename');
+  const scanMetaEl = document.getElementById('tenant-contract-scan-meta');
+  const scanNotesEl = document.getElementById('tenant-contract-scan-notes');
+  const scanBadgeEl = document.getElementById('tenant-contract-scan-badge');
+  const scanCopyLabelEl = document.getElementById('modal-contract-doc-copy-label');
+  const scanPdfFrameEl = document.getElementById('tenant-contract-pdf-frame');
+  const scanPreviewSheetEl = document.getElementById('tenant-contract-preview-sheet');
+  const contractDownloadBtn = document.getElementById('tenant-contract-download-btn');
 
-    const pdfPageBtns = Array.from(contractDocModal.querySelectorAll('[data-contract-pdf-page]'));
-    const pdfSheets = Array.from(contractDocModal.querySelectorAll('[data-contract-pdf-sheet]'));
-    pdfPageBtns.forEach(pageBtn => {
-      pageBtn.addEventListener('click', () => {
-        const targetPage = pageBtn.getAttribute('data-contract-pdf-page');
-        pdfPageBtns.forEach(b => {
-          const active = b === pageBtn;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
-        pdfSheets.forEach(sheet => {
-          sheet.hidden = sheet.getAttribute('data-contract-pdf-sheet') !== targetPage;
-        });
-      });
+  function syncContractScanView() {
+    const rec = getContractScanRecord();
+    const isUploaded = rec.status === 'uploaded';
+    const isTerminated = Boolean(isLeaseTerminated);
+
+    if (contractLegalNoteTitle) {
+      contractLegalNoteTitle.textContent = isUploaded
+        ? 'Scan Kontrak Bermeterai Tersimpan'
+        : 'Menunggu Unggahan Scan Kontrak';
+    }
+    if (contractLegalNoteDesc) {
+      contractLegalNoteDesc.textContent = isUploaded
+        ? `Diunggah oleh ${rec.uploadedBy} pada ${rec.uploadedAt} • ${rec.fileName} (${rec.fileSize}). Tarif sewa pokok & deposit terkunci; perubahan parkir atau layanan add-on diproses melalui pengelola cabang.`
+        : 'Dokumen fisik sedang diproses tanda tangan basah bermeterai Rp 10.000. Anda dapat mengunduh PDF setelah Manajer Cabang mengunggah hasil scan.';
+    }
+    if (modalContractSubtitle) {
+      modalContractSubtitle.textContent = isUploaded
+        ? `Diunggah oleh ${rec.uploadedBy} • ${rec.contractCode}`
+        : `Draf kontrak menunggu unggahan scan Manajer Cabang • ${rec.contractCode}`;
+    }
+    if (modalContractBadge) {
+      modalContractBadge.textContent = isTerminated ? 'BERAKHIR' : (isUploaded ? 'SCAN SAH' : 'MENUNGGU SCAN');
+      modalContractBadge.className = `badge ${isTerminated ? 'badge-error' : (isUploaded ? 'badge-brand' : 'badge-neutral')} badge-sm`;
+    }
+    if (scanFileEl) {
+      scanFileEl.textContent = isUploaded
+        ? `${rec.fileName} (${rec.fileSize})`
+        : 'Belum ada file scan PDF diunggah oleh Manajer Cabang';
+    }
+    if (scanMetaEl) {
+      scanMetaEl.textContent = isUploaded
+        ? `Diunggah oleh ${rec.uploadedBy} • ${rec.uploadedAt}`
+        : 'Menunggu penandatanganan basah bermeterai Rp 10.000 dan unggahan PDF cabang';
+    }
+    if (scanNotesEl) {
+      scanNotesEl.textContent = rec.notes || 'Dokumen fisik rangkap dua ditandatangani basah & bermeterai Rp 10.000.';
+    }
+    if (scanBadgeEl) {
+      setBadge(scanBadgeEl, isUploaded ? 'Tersimpan' : 'Menunggu Scan', isUploaded ? 'badge-dark' : 'badge-neutral');
+    }
+    if (scanCopyLabelEl) {
+      scanCopyLabelEl.textContent = isUploaded ? 'Arsip Scan Sah • Meterai Rp 10.000' : 'Draf • Menunggu Scan Bermeterai';
+    }
+    if (scanPdfFrameEl && scanPreviewSheetEl) {
+      if (isUploaded && rec.pdfDataUrl) {
+        scanPdfFrameEl.src = rec.pdfDataUrl;
+        scanPdfFrameEl.hidden = false;
+        scanPreviewSheetEl.hidden = true;
+      } else {
+        scanPdfFrameEl.removeAttribute('src');
+        scanPdfFrameEl.hidden = true;
+        scanPreviewSheetEl.hidden = false;
+      }
+    }
+    if (contractDownloadBtn) {
+      contractDownloadBtn.disabled = !isUploaded;
+      contractDownloadBtn.textContent = isUploaded ? 'Unduh Scan Kontrak (PDF)' : 'Menunggu Scan Manajer';
+    }
+  }
+
+  if (contractDownloadBtn) {
+    contractDownloadBtn.addEventListener('click', () => {
+      const rec = getContractScanRecord();
+      if (rec.status !== 'uploaded') return;
+      const pdfBlob = buildContractArchivePdfBlob(rec);
+      const url = URL.createObjectURL(pdfBlob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = rec.fileName || 'Kontrak-KTR-CIL-2026-102-Signed.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (window.showToast) {
+        window.showToast(`Mengunduh arsip scan "${link.download}" dari Manajer Cabang.`, 'success');
+      }
     });
   }
+
+  const contractModalEl = document.getElementById('modal-tenant-contract-doc');
+  if (contractModalEl) {
+    contractModalEl.addEventListener('modal:opening', syncContractScanView);
+  }
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === CONTRACT_SCAN_STORAGE_KEY) syncContractScanView();
+  });
+  syncContractScanView();
 
   // Renewal / Room Transfer / Check-Out Conditional Flow (SCR-009 Modal 4)
   const renewalForm = document.getElementById('tenant-renewal-form');
@@ -9167,6 +10541,11 @@ function initTenantPortalPage() {
     const transferRoomEmptyEl = document.getElementById('renewal-room-empty');
     const roomSearchInput = document.getElementById('renewal-room-search');
     const floorFilterBtns = Array.from(renewalForm.querySelectorAll('[data-renewal-floor]'));
+    const refundMethodInput = document.getElementById('renewal-refund-method-value');
+    const refundMethodBtns = Array.from(renewalForm.querySelectorAll('[data-refund-method]'));
+    const refundSubpanels = Array.from(renewalForm.querySelectorAll('[data-refund-panel]'));
+    const checkoutRefundDescEl = document.getElementById('renewal-checkout-refund-desc');
+    const checkoutRefundBadgeEl = document.getElementById('renewal-checkout-refund-badge');
 
     let activeExtendTerm = 'extend-12';
     let activeTransferFloor = 'all';
@@ -9257,11 +10636,12 @@ function initTenantPortalPage() {
     const syncExtendPreview = () => {
       const term = activeExtendTerm === 'extend-6' ? 'extend-6' : 'extend-12';
       const keepAddons = Boolean(keepAddonsCheck && keepAddonsCheck.checked);
-      const totalLabel = keepAddons ? 'Rp 2.000.000' : 'Rp 1.850.000';
+      const { addonTotal } = getParkingSummary();
+      const totalLabel = formatIdr(BASE_ROOM_RENT + (keepAddons ? addonTotal : 0));
       const termLabel = term === 'extend-6' ? '6 Bulan' : '12 Bulan';
       const breakdown = keepAddons
-        ? 'Sewa pokok Rp 1.850.000 + layanan rutin Rp 150.000 • Deposit Rp 1.850.000 tetap tersimpan.'
-        : 'Sewa pokok tanpa layanan rutin tambahan • Deposit Rp 1.850.000 tetap tersimpan.';
+        ? `Sewa pokok ${formatIdr(BASE_ROOM_RENT)} + layanan rutin ${formatIdr(addonTotal)} • Deposit ${formatIdr(BASE_ROOM_RENT)} tetap tersimpan.`
+        : `Sewa pokok tanpa layanan rutin tambahan • Deposit ${formatIdr(BASE_ROOM_RENT)} tetap tersimpan.`;
 
       if (extendTitleEl) {
         extendTitleEl.textContent = `Estimasi Tagihan/Bln: ${totalLabel} • ${termLabel}`;
@@ -9301,9 +10681,17 @@ function initTenantPortalPage() {
           : `${meta.label} • Selisih ${meta.delta}`;
       }
       if (transferDescEl) {
+        const { count, shortSlotLabel, addonTotal, addonSummary } = getParkingSummary();
+        const hasAddons = addonSummary.paidItems.length > 0;
+        const addonCarryParts = [];
+        if (count > 0) addonCarryParts.push(shortSlotLabel);
+        if (hasAddons) addonCarryParts.push(addonSummary.shortTitle);
+        const addonCarryNote = addonTotal > 0
+          ? ` & layanan rutin ${addonCarryParts.join(' + ')} (${formatIdr(addonTotal)}/bln) otomatis dialihkan`
+          : ' otomatis dialihkan';
         transferDescEl.textContent = roomKey === 'auto'
-          ? 'Manajer Cabang mencarikan unit kosong terdekat • Deposit Rp 1.850.000 otomatis dialihkan tanpa refund ulang.'
-          : `Sewa dari Rp 1.850.000 menjadi ${meta.targetRate} • Deposit Rp 1.850.000 otomatis dialihkan ke unit baru tanpa refund ulang.`;
+          ? `Manajer Cabang mencarikan unit kosong terdekat • Deposit ${formatIdr(BASE_ROOM_RENT)}${addonCarryNote}.`
+          : `Sewa dari ${formatIdr(BASE_ROOM_RENT)} menjadi ${meta.targetRate} • Deposit ${formatIdr(BASE_ROOM_RENT)}${addonCarryNote} ke unit baru.`;
       }
       if (transferBadgeEl) {
         transferBadgeEl.textContent = meta.badge;
@@ -9351,6 +10739,59 @@ function initTenantPortalPage() {
       container.querySelectorAll('[data-ff-touched]').forEach(el => delete el.dataset.ffTouched);
     };
 
+    const syncCheckoutRefundMethod = () => {
+      const method = (refundMethodInput && refundMethodInput.value) || 'bank';
+      const checkoutVisible = renewalActionInput.value === 'checkout';
+
+      refundMethodBtns.forEach(btn => {
+        const active = btn.getAttribute('data-refund-method') === method;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-checked', String(active));
+      });
+
+      refundSubpanels.forEach(sub => {
+        const show = sub.getAttribute('data-refund-panel') === method;
+        sub.hidden = !show;
+        sub.querySelectorAll('input, textarea, select').forEach(ctrl => {
+          ctrl.disabled = !(checkoutVisible && show);
+        });
+        if (!show) clearPanelErrors(sub);
+      });
+
+      const { returnItemsText } = getParkingSummary();
+      if (method === 'cash') {
+        if (checkoutRefundDescEl) {
+          checkoutRefundDescEl.textContent = `Diserahkan tunai dengan kuitansi resmi oleh Manajer Cabang saat inspeksi & serah terima ${returnItemsText}.`;
+        }
+        if (checkoutRefundBadgeEl) {
+          checkoutRefundBadgeEl.textContent = 'Tunai di Cabang';
+        }
+        if (checkoutVisible) {
+          renewalForm.setAttribute('data-success-toast', 'Jadwal check-out dan permintaan refund tunai di cabang dikirim ke Manajer Cabang.');
+        }
+      } else if (method === 'ewallet') {
+        if (checkoutRefundDescEl) {
+          checkoutRefundDescEl.textContent = `Dikirim ke akun e-wallet terdaftar maks. H+3 hari kerja pasca inspeksi kondisi kamar & serah terima ${returnItemsText}.`;
+        }
+        if (checkoutRefundBadgeEl) {
+          checkoutRefundBadgeEl.textContent = 'Maks. H+3';
+        }
+        if (checkoutVisible) {
+          renewalForm.setAttribute('data-success-toast', 'Jadwal check-out, metode inspeksi, dan akun e-wallet refund dikirim ke Manajer Cabang.');
+        }
+      } else {
+        if (checkoutRefundDescEl) {
+          checkoutRefundDescEl.textContent = `Ditransfer ke rekening bank maks. H+7 hari kerja pasca inspeksi kondisi kamar & serah terima ${returnItemsText}.`;
+        }
+        if (checkoutRefundBadgeEl) {
+          checkoutRefundBadgeEl.textContent = 'Maks. H+7';
+        }
+        if (checkoutVisible) {
+          renewalForm.setAttribute('data-success-toast', 'Jadwal check-out, metode inspeksi, dan rekening refund deposit dikirim ke Manajer Cabang.');
+        }
+      }
+    };
+
     const syncRenewalPanels = () => {
       const action = renewalActionInput.value || 'extend-12';
       const activeGroup = action === 'transfer-room' ? 'transfer' : (action === 'checkout' ? 'checkout' : 'extend');
@@ -9376,8 +10817,8 @@ function initTenantPortalPage() {
         if (submitBtnEl) submitBtnEl.textContent = 'Ajukan Pindah Kamar';
       } else if (activeGroup === 'checkout') {
         syncCheckoutNoticeWarning();
+        syncCheckoutRefundMethod();
         if (submitBtnEl) submitBtnEl.textContent = 'Jadwalkan Check-Out';
-        renewalForm.setAttribute('data-success-toast', 'Jadwal check-out, metode inspeksi, dan rekening refund deposit dikirim ke Manajer Cabang.');
       } else {
         activeExtendTerm = action === 'extend-6' ? 'extend-6' : 'extend-12';
         syncExtendPreview();
@@ -9398,6 +10839,7 @@ function initTenantPortalPage() {
       activeTransferFloor = 'all';
       renewalActionInput.value = 'extend-12';
       if (transferRoomInput) transferRoomInput.value = '204';
+      if (refundMethodInput) refundMethodInput.value = 'bank';
       if (keepAddonsCheck) keepAddonsCheck.checked = true;
       if (extendAgreeCheck) extendAgreeCheck.checked = false;
       if (checkoutAgreeCheck) checkoutAgreeCheck.checked = false;
@@ -9417,6 +10859,7 @@ function initTenantPortalPage() {
         ['renewal-transfer-reason-wrap', 'upgrade', 'Upgrade Fasilitas / Ukuran'],
         ['renewal-inspect-slot-wrap', 'hadir-pagi', 'Hadir Bersama • Pagi (09.00–11.00)'],
         ['renewal-refund-bank-wrap', 'BCA', 'BCA'],
+        ['renewal-refund-ewallet-wrap', 'GoPay', 'GoPay'],
         ['renewal-reason-wrap', 'work-relocation', 'Pindah Kerja / Lokasi']
       ];
       defaults.forEach(([wrapId, val, label]) => {
@@ -9492,6 +10935,15 @@ function initTenantPortalPage() {
           b.setAttribute('aria-selected', String(active));
         });
         filterTransferRooms();
+      });
+    });
+
+    refundMethodBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const method = btn.getAttribute('data-refund-method') || 'bank';
+        if (refundMethodInput) refundMethodInput.value = method;
+        closeOtherFloatingMenus(null);
+        syncCheckoutRefundMethod();
       });
     });
 
@@ -9574,9 +11026,19 @@ function initTenantPortalPage() {
         : item.badge;
     }
     if (stageCaption) {
-      stageCaption.textContent = (safeIdx === 2 && meterMode === 'prepaid')
-        ? 'Pencatatan saldo awal Token PLN prabayar (ID Meter #4412-0988-12) sebesar 50,0 kWh sebelum pemakaian penghuni dimulai. Kunci fisik #K-102A (2 set) serta kartu akses RFID #884120 telah diuji langsung di pintu kamar dan diserahterimakan lengkap. Saat check-out, saldo kWh wajib dikembalikan minimal sama dengan saldo awal serah terima.'
-        : item.caption;
+      if (safeIdx === 2 && meterMode === 'prepaid') {
+        stageCaption.textContent = 'Pencatatan saldo awal Token PLN prabayar (ID Meter #4412-0988-12) sebesar 50,0 kWh sebelum pemakaian penghuni dimulai. Kunci fisik #K-102A (2 set) serta kartu akses RFID #884120 telah diuji langsung di pintu kamar dan diserahterimakan lengkap. Saat check-out, saldo kWh wajib dikembalikan minimal sama dengan saldo awal serah terima.';
+      } else if (safeIdx === 5) {
+        const { list, count } = getParkingSummary();
+        const parkHandoverText = count === 0
+          ? 'serta area parkir penghuni dipantau CCTV 24 jam (penghuni saat ini tanpa alokasi slot parkir)'
+          : (count === 1
+            ? `dan slot parkir ${list[0].type.toLowerCase()} ${list[0].slot} untuk ${list[0].model || list[0].type} (${list[0].plate}) siap digunakan`
+            : `dan ${count} slot parkir (${list.map(s => `${s.type} ${s.slot} • ${s.plate}`).join(', ')}) siap digunakan`);
+        stageCaption.textContent = `Akses pintu utama gedung menggunakan kartu RFID #884120 aktif 24 jam, kamera CCTV area parkir menyala, ${parkHandoverText}. Penghuni telah menerima panduan jam tenang cabang.`;
+      } else {
+        stageCaption.textContent = item.caption;
+      }
     }
     if (galleryCounter) {
       galleryCounter.textContent = `Foto ${safeIdx + 1} / ${HANDOVER_PHOTOS.length}`;
@@ -9638,6 +11100,9 @@ function initTenantPortalPage() {
   // 4. Maintenance Tickets, SLA Timeline & Real-Time Chat (SCR-010 & SCR-011)
   const ticketsWidget = root.querySelector('[data-tenant-tickets-widget]');
   if (ticketsWidget) {
+    const stripNavEl = ticketsWidget.querySelector('[data-tenant-ticket-strip-nav]');
+    const stripPrevBtn = ticketsWidget.querySelector('[data-tenant-ticket-strip-prev]');
+    const stripNextBtn = ticketsWidget.querySelector('[data-tenant-ticket-strip-next]');
     const filterWrap = document.getElementById('tenant-ticket-filter-wrap');
     const filterHidden = ticketsWidget.querySelector('[data-tenant-ticket-filter-input]');
     const listWrap = ticketsWidget.querySelector('[data-tenant-ticket-list]');
@@ -9654,6 +11119,9 @@ function initTenantPortalPage() {
     const costNoteEl = ticketsWidget.querySelector('[data-tenant-ticket-cost-note]');
     const confirmBarEl = ticketsWidget.querySelector('[data-tenant-ticket-confirm-bar]');
     const confirmBtnEl = ticketsWidget.querySelector('[data-tenant-ticket-confirm-btn]');
+    const archiveNoteEl = ticketsWidget.querySelector('[data-tenant-ticket-archive-note]');
+    const archiveTextEl = ticketsWidget.querySelector('[data-tenant-ticket-archive-text]');
+    const chatSubEl = ticketsWidget.querySelector('[data-tenant-ticket-chat-sub]');
     const stepDetailEl = ticketsWidget.querySelector('[data-tenant-ticket-step-detail]');
     const logEl = ticketsWidget.querySelector('[data-tenant-ticket-log]');
     const composerForm = ticketsWidget.querySelector('[data-tenant-ticket-composer]');
@@ -9705,6 +11173,12 @@ function initTenantPortalPage() {
         svg.appendChild(createSvgEl('line', { x1: '12', y1: '20', x2: '12.01', y2: '20' }));
       } else if (iconType === 'electric') {
         svg.appendChild(createSvgEl('polygon', { points: '13 2 3 14 12 14 11 22 21 10 12 10 13 2' }));
+      } else if (iconType === 'key') {
+        svg.appendChild(createSvgEl('circle', { cx: '7.5', cy: '15.5', r: '5.5' }));
+        svg.appendChild(createSvgEl('path', { d: 'm21 2-9.6 9.6' }));
+        svg.appendChild(createSvgEl('path', { d: 'm15.5 7.5 3 3L22 7l-3-3' }));
+      } else if (iconType === 'check') {
+        svg.appendChild(createSvgEl('polyline', { points: '20 6 9 17 4 12' }));
       } else {
         svg.appendChild(createSvgEl('path', { d: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' }));
       }
@@ -9823,25 +11297,60 @@ function initTenantPortalPage() {
         el.textContent = `${progressCount} Aktif`;
       });
       if (listSubEl) {
-        listSubEl.textContent = `${allTickets.length} tiket tercatat • ${progressCount} dalam proses`;
+        listSubEl.textContent = `${allTickets.length} tiket tercatat • ${progressCount} dalam proses • SLA Urgent ≤ 4j, Normal ≤ 24j`;
       }
     };
 
-    const syncDashboardTicketSummary = (data) => {
-      if (!data) return;
+    const syncDashboardTicketSummary = () => {
+      const activeList = Object.values(TICKETS).filter(t => t.status === 'progress');
+      activeList.sort((a, b) => (a.priority === 'urgent' ? 0 : 1) - (b.priority === 'urgent' ? 0 : 1));
+      const topTicket = activeList[0] || null;
+      const dBand = document.getElementById('dash-ticket-band');
       const dAvatar = document.getElementById('dash-ticket-avatar');
       const dName = document.getElementById('dash-ticket-name');
       const dTask = document.getElementById('dash-ticket-task');
       const dSla = document.getElementById('dash-ticket-sla');
+
+      if (!topTicket) {
+        if (dBand) dBand.setAttribute('data-tenant-open-active-ticket', '');
+        if (dAvatar) {
+          dAvatar.textContent = '';
+          dAvatar.className = 'icon-box icon-box-sm icon-box-neutral is-circle';
+          dAvatar.appendChild(createCategorySvg('check', 16));
+        }
+        if (dName) dName.textContent = 'Tidak ada tiket perbaikan aktif';
+        if (dTask) dTask.textContent = 'Semua fasilitas kamar normal • Lihat riwayat di Chat Tiket';
+        if (dSla) dSla.textContent = 'Aman';
+        return;
+      }
+
+      if (dBand) dBand.setAttribute('data-tenant-open-active-ticket', topTicket.id);
       if (dAvatar) {
         dAvatar.textContent = '';
-        dAvatar.className = `icon-box icon-box-sm ${data.status === 'done' ? 'icon-box-neutral' : 'icon-box-brand'} is-circle`;
-        dAvatar.appendChild(createCategorySvg(data.iconType || 'wrench', 16));
+        dAvatar.className = 'icon-box icon-box-sm icon-box-brand is-circle';
+        dAvatar.appendChild(createCategorySvg(topTicket.iconType || 'wrench', 16));
       }
-      if (dName) dName.textContent = data.title;
-      if (dTask) dTask.textContent = data.dashTask || data.meta;
-      if (dSla) dSla.textContent = data.slaLabel || 'Aktif';
+      if (dName) dName.textContent = topTicket.title;
+      if (dTask) {
+        const baseTask = topTicket.dashTask || topTicket.meta;
+        dTask.textContent = activeList.length > 1
+          ? `${baseTask} • +${activeList.length - 1} tiket aktif lain`
+          : baseTask;
+      }
+      if (dSla) dSla.textContent = topTicket.slaLabel || 'Aktif';
     };
+
+    const dashTicketBand = document.getElementById('dash-ticket-band');
+    if (dashTicketBand) {
+      dashTicketBand.addEventListener('click', () => {
+        const tid = dashTicketBand.getAttribute('data-tenant-open-active-ticket');
+        if (tid && TICKETS[tid]) {
+          activeTicketId = tid;
+          renderActiveTicket(true);
+        }
+        switchTenantView('tickets', true);
+      });
+    }
 
     const renderActiveTicket = (markAsRead = true) => {
       const data = TICKETS[activeTicketId];
@@ -9863,6 +11372,11 @@ function initTenantPortalPage() {
       }
       if (costNoteEl) {
         costNoteEl.textContent = data.costNote || '';
+      }
+      if (chatSubEl) {
+        const assignee = data.waAssignee || 'Pak Joko';
+        const roleLabel = assignee === 'Budi Santoso' ? 'Manajer Cabang' : 'Penjaga Kos';
+        chatSubEl.textContent = `Koordinasi dengan ${assignee} (${roleLabel}) • Siaga 24 Jam`;
       }
       if (waLinkEl) {
         const phone = data.waPhone || '6281234567890';
@@ -9953,6 +11467,14 @@ function initTenantPortalPage() {
       if (confirmBarEl) {
         confirmBarEl.hidden = isDone || isLeaseTerminated;
       }
+      if (archiveNoteEl) {
+        archiveNoteEl.hidden = !(isDone || isLeaseTerminated);
+      }
+      if (archiveTextEl && (isDone || isLeaseTerminated)) {
+        archiveTextEl.textContent = isLeaseTerminated
+          ? 'Masa sewa berakhir • Arsip tiket tetap tersedia untuk ditinjau.'
+          : (data.closedTitle || 'Tiket selesai • Dokumentasi & SLA tersimpan permanen.');
+      }
       if (composerForm) {
         composerForm.hidden = isDone;
       }
@@ -9992,6 +11514,32 @@ function initTenantPortalPage() {
 
     syncTicketLeaseUi = () => renderActiveTicket(false);
 
+    const updateStripNavButtons = () => {
+      if (!listWrap || !stripNavEl) return;
+      const canScroll = listWrap.scrollWidth > listWrap.clientWidth + 4;
+      stripNavEl.hidden = !canScroll;
+      if (canScroll) {
+        if (stripPrevBtn) stripPrevBtn.disabled = listWrap.scrollLeft <= 2;
+        if (stripNextBtn) stripNextBtn.disabled = listWrap.scrollLeft + listWrap.clientWidth >= listWrap.scrollWidth - 2;
+      }
+    };
+
+    syncTicketStripLayout = () => {
+      updateStripNavButtons();
+      if (logEl) logEl.scrollTop = logEl.scrollHeight;
+    };
+
+    if (stripPrevBtn && stripNextBtn && listWrap) {
+      const stepScroll = (dir) => {
+        const delta = Math.max(260, Math.round(listWrap.clientWidth * 0.72));
+        listWrap.scrollBy({ left: dir * delta, behavior: 'smooth' });
+      };
+      stripPrevBtn.addEventListener('click', () => stepScroll(-1));
+      stripNextBtn.addEventListener('click', () => stepScroll(1));
+      listWrap.addEventListener('scroll', updateStripNavButtons, { passive: true });
+      window.addEventListener('resize', updateStripNavButtons);
+    }
+
     const filterTicketsList = () => {
       const f = filterHidden ? filterHidden.value : 'all';
       let visibleCount = 0;
@@ -10004,6 +11552,7 @@ function initTenantPortalPage() {
       if (emptyEl) {
         emptyEl.hidden = visibleCount > 0;
       }
+      setTimeout(updateStripNavButtons, 0);
     };
 
     if (resetFilterBtn && filterWrap) {
@@ -10043,7 +11592,10 @@ function initTenantPortalPage() {
         const ticket = TICKETS[activeTicketId];
         if (!ticket || ticket.status === 'done') return;
         const text = (composerInput?.value || '').trim();
-        if (!text) return;
+        if (!text) {
+          if (composerInput) composerInput.focus();
+          return;
+        }
 
         const now = new Date();
         const hh = String(now.getHours()).padStart(2, '0');
@@ -10109,7 +11661,7 @@ function initTenantPortalPage() {
         renderActiveTicket(true);
         filterTicketsList();
         syncUnreadCounter();
-        syncDashboardTicketSummary(ticket);
+        syncDashboardTicketSummary();
         if (window.showToast) window.showToast(`Tiket #${ticket.id} dikonfirmasi selesai & timer SLA ditutup.`, 'brand', false);
       });
     }
@@ -10124,6 +11676,8 @@ function initTenantPortalPage() {
         ticket.badgeText = 'Dalam Proses';
         ticket.badgeClass = 'badge-brand';
         ticket.slaLabel = ticket.priority === 'urgent' ? 'SLA 4 Jam' : 'SLA 24 Jam';
+        ticket.meta = `Ditangani ${ticket.waAssignee || 'Pak Joko'} • Dibuka ulang (${ticket.slaLabel})`;
+        ticket.costNote = 'Menunggu pengecekan ulang petugas cabang';
         ticket.dashTask = `Dibuka ulang • Menunggu pengecekan ${ticket.waAssignee || 'Caretaker'}`;
         if (ticket.steps.length) {
           ticket.steps[ticket.steps.length - 1] = {
@@ -10151,7 +11705,7 @@ function initTenantPortalPage() {
         renderActiveTicket(true);
         filterTicketsList();
         syncUnreadCounter();
-        syncDashboardTicketSummary(ticket);
+        syncDashboardTicketSummary();
         if (composerInput) composerInput.focus();
         if (window.showToast) window.showToast(`Tiket #${ticket.id} dibuka ulang. Silakan jelaskan kendala lanjutan di chat.`, 'brand', false);
       });
@@ -10160,46 +11714,152 @@ function initTenantPortalPage() {
     const newTicketForm = document.getElementById('tenant-new-ticket-form');
     if (newTicketForm) {
       const ticketModal = newTicketForm.closest('.modal-backdrop');
-      const resetTicketSelectDefaults = () => {
-        [
-          { wrapId: 'ticket-cat-wrap', val: 'Listrik', text: 'Listrik & Lampu' },
-          { wrapId: 'ticket-prio-wrap', val: 'normal', text: 'Normal (Target 24 Jam)' }
-        ].forEach(cfg => {
-          const wrap = document.getElementById(cfg.wrapId);
-          if (!wrap) return;
-          const hiddenInp = wrap.querySelector('.select-value');
-          const dispInp = wrap.querySelector('.select-display');
-          const trigger = wrap.querySelector('.select-trigger');
-          if (hiddenInp) hiddenInp.value = cfg.val;
-          if (dispInp) dispInp.value = cfg.text;
-          wrap.classList.add('has-value');
-          if (trigger) trigger.classList.add('has-value');
-          wrap.querySelectorAll('.select-option').forEach(opt => {
-            const match = opt.getAttribute('data-value') === cfg.val;
-            opt.classList.toggle('is-selected', match);
-            opt.setAttribute('aria-selected', String(match));
-          });
+      const photoInput = document.getElementById('ticket-photo-input');
+      const photoClearBtn = document.getElementById('ticket-photo-clear');
+      const photoPreviewWrap = document.getElementById('ticket-photo-preview-wrap');
+      const photoPreviewImg = document.getElementById('ticket-photo-preview-img');
+      const photoPreviewMeta = document.getElementById('ticket-photo-preview-meta');
+      const prioHiddenInput = newTicketForm.querySelector('input[name="ticket_prio"]');
+      const slaNoticeEl = document.getElementById('ticket-sla-notice');
+      const slaNoticeBadge = document.getElementById('ticket-sla-notice-badge');
+      const slaNoticeText = document.getElementById('ticket-sla-notice-text');
+      const submitBtn = document.getElementById('ticket-submit-btn');
+      let draftPhotoUrl = '';
+
+      const syncTicketPriorityNotice = () => {
+        const isUrgent = prioHiddenInput?.value === 'urgent';
+        if (slaNoticeEl) slaNoticeEl.classList.toggle('is-urgent', isUrgent);
+        if (slaNoticeBadge) {
+          slaNoticeBadge.className = `badge ${isUrgent ? 'badge-error' : 'badge-neutral'} badge-sm shrink-0`;
+          slaNoticeBadge.textContent = isUrgent ? 'SLA ≤ 4 Jam' : 'SLA ≤ 24 Jam';
+        }
+        if (slaNoticeText) {
+          slaNoticeText.textContent = isUrgent
+            ? 'Khusus darurat: air mati, listrik padam, AC mati, atau terkunci.'
+            : 'Untuk lampu redup, perabot, kunci seret, atau optimasi Wi-Fi.';
+        }
+      };
+
+      const clearTicketPhotoPreview = (revokeUrl = true, preserveError = false) => {
+        if (revokeUrl && draftPhotoUrl) {
+          URL.revokeObjectURL(draftPhotoUrl);
+        }
+        draftPhotoUrl = '';
+        if (photoInput) photoInput.value = '';
+        const photoName = newTicketForm.querySelector('[data-upload-filename]');
+        const photoBox = newTicketForm.querySelector('[data-compact-upload]');
+        if (!preserveError) {
+          if (photoName) photoName.textContent = 'Belum ada foto dipilih';
+          if (photoBox) photoBox.classList.remove('has-error');
+        }
+        if (photoClearBtn) photoClearBtn.hidden = true;
+        if (photoPreviewWrap) photoPreviewWrap.hidden = true;
+        if (photoPreviewImg) photoPreviewImg.removeAttribute('src');
+        if (photoPreviewMeta) photoPreviewMeta.textContent = '';
+      };
+
+      if (photoInput) {
+        photoInput.addEventListener('change', () => {
+          const file = photoInput.files && photoInput.files[0];
+          const photoBox = newTicketForm.querySelector('[data-compact-upload]');
+          if (!file) {
+            clearTicketPhotoPreview(true, Boolean(photoBox && photoBox.classList.contains('has-error')));
+            return;
+          }
+          if (draftPhotoUrl) URL.revokeObjectURL(draftPhotoUrl);
+          draftPhotoUrl = URL.createObjectURL(file);
+          if (photoClearBtn) photoClearBtn.hidden = false;
+          if (photoPreviewImg) photoPreviewImg.src = draftPhotoUrl;
+          if (photoPreviewMeta) photoPreviewMeta.textContent = `${file.name} • ${formatUploadSize(file.size)}`;
+          if (photoPreviewWrap) photoPreviewWrap.hidden = false;
+        });
+      }
+
+      if (photoClearBtn) {
+        photoClearBtn.addEventListener('click', () => {
+          clearTicketPhotoPreview(true);
+          if (photoInput) photoInput.focus();
+        });
+      }
+
+      if (prioHiddenInput) {
+        prioHiddenInput.addEventListener('change', syncTicketPriorityNotice);
+      }
+
+      const setTicketSelectOption = (wrapId, val, text) => {
+        const wrap = document.getElementById(wrapId);
+        if (!wrap) return;
+        const hiddenInp = wrap.querySelector('.select-value');
+        const dispInp = wrap.querySelector('.select-display');
+        const trigger = wrap.querySelector('.select-trigger');
+        if (hiddenInp) hiddenInp.value = val;
+        if (dispInp) dispInp.value = text;
+        wrap.classList.add('has-value');
+        if (trigger) trigger.classList.add('has-value');
+        wrap.querySelectorAll('.select-option').forEach(opt => {
+          const match = opt.getAttribute('data-value') === val;
+          opt.classList.toggle('is-selected', match);
+          opt.setAttribute('aria-selected', String(match));
         });
       };
 
+      const resetTicketSelectDefaults = () => {
+        [
+          { wrapId: 'ticket-cat-wrap', val: 'Listrik', text: 'Listrik & Lampu' },
+          { wrapId: 'ticket-loc-wrap', val: 'Dalam Kamar 102', text: 'Dalam Kamar 102' },
+          { wrapId: 'ticket-prio-wrap', val: 'normal', text: 'Normal (Target 24 Jam)' },
+          { wrapId: 'ticket-visit-wrap', val: 'Fleksibel (08.00–20.00 WIB)', text: 'Fleksibel (08.00–20.00 WIB)' }
+        ].forEach(cfg => setTicketSelectOption(cfg.wrapId, cfg.val, cfg.text));
+      };
+
       const resetNewTicketModalState = () => {
+        const tTitle = document.getElementById('ticket-title-input');
+        const tDesc = document.getElementById('ticket-desc-input');
+        if (tTitle) tTitle.value = '';
+        if (tDesc) {
+          tDesc.value = '';
+          tDesc.placeholder = 'Jelaskan lokasi titik rusak atau gejala agar teknisi siap membawa perlengkapan...';
+        }
         newTicketForm.querySelectorAll('.input-wrapper').forEach(w => {
           clearFieldError(w, w.querySelector('input:not([type="hidden"]), textarea'));
         });
-        const tDesc = document.getElementById('ticket-desc-input');
-        const tCounter = document.getElementById('ticket-desc-counter');
-        if (tCounter) {
-          tCounter.textContent = `${tDesc ? tDesc.value.length : 0} / 250 karakter`;
-          tCounter.classList.remove('input-counter-warning');
-        }
-        const photoInput = document.getElementById('ticket-photo-input');
-        const photoName = newTicketForm.querySelector('[data-upload-filename]');
-        const photoBox = newTicketForm.querySelector('[data-compact-upload]');
-        if (photoInput) photoInput.value = '';
-        if (photoName) photoName.textContent = 'Belum ada foto dipilih';
-        if (photoBox) photoBox.classList.remove('has-error');
+        newTicketForm.querySelectorAll('[data-char-counter]').forEach(field => {
+          const counter = document.getElementById(field.getAttribute('data-char-counter'));
+          if (counter) {
+            const maxLen = field.getAttribute('maxlength') || '250';
+            counter.textContent = `${field.value.length} / ${maxLen} karakter`;
+            counter.classList.remove('input-counter-warning');
+          }
+        });
+        clearTicketPhotoPreview(true);
+        const defaultAccess = newTicketForm.querySelector('input[name="ticket_access"][value="konfirmasi"]');
+        if (defaultAccess) defaultAccess.checked = true;
         resetTicketSelectDefaults();
+        syncTicketPriorityNotice();
       };
+
+      const profRequestAddonBtn = document.getElementById('prof-request-addon-btn');
+      if (profRequestAddonBtn) {
+        profRequestAddonBtn.addEventListener('click', () => {
+          if (isLeaseTerminated) return;
+          resetNewTicketModalState();
+          setTicketSelectOption('ticket-cat-wrap', 'Umum', 'Perabot & Umum');
+          const tTitle = document.getElementById('ticket-title-input');
+          const tDesc = document.getElementById('ticket-desc-input');
+          if (tTitle) {
+            tTitle.value = 'Pengajuan Tambah / Ubah Layanan Kamar';
+            tTitle.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          if (tDesc) {
+            tDesc.value = '';
+            tDesc.placeholder = 'Tuliskan layanan yang ingin ditambah/dihentikan (Laundry, Parkir, atau Elektronik) beserta tanggal mulai yang diinginkan...';
+            tDesc.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          if (typeof window.openModalById === 'function') {
+            window.openModalById('modal-tenant-new-ticket', profRequestAddonBtn);
+          }
+        });
+      }
 
       if (ticketModal) {
         ticketModal.addEventListener('modal:closed', () => {
@@ -10211,20 +11871,25 @@ function initTenantPortalPage() {
         Listrik: 'electric',
         Air: 'water',
         AC: 'ac',
-        WiFi: 'wifi'
+        WiFi: 'wifi',
+        Akses: 'key',
+        Umum: 'wrench'
       };
 
       let nextTicketNum = 210;
       newTicketForm.addEventListener('submit', (e) => {
         e.preventDefault();
         if (isLeaseTerminated) return;
+        if (submitBtn && submitBtn.classList.contains('is-loading')) return;
+
         const tTitle = document.getElementById('ticket-title-input');
         const tDesc = document.getElementById('ticket-desc-input');
         const tCatVal = newTicketForm.querySelector('input[name="ticket_cat"]');
         const tCatDisp = document.getElementById('ticket-cat-display');
-        const tPrio = newTicketForm.querySelector('input[name="ticket_prio"]');
-        const photoInput = document.getElementById('ticket-photo-input');
-        const reqFields = [tTitle, tDesc];
+        const tLocVal = newTicketForm.querySelector('input[name="ticket_loc"]');
+        const tVisitVal = newTicketForm.querySelector('input[name="ticket_visit"]');
+        const tAccessVal = newTicketForm.querySelector('input[name="ticket_access"]:checked');
+        const reqFields = [tTitle, tDesc, tCatVal, tLocVal, prioHiddenInput];
         let firstInvalid = null;
         reqFields.forEach(el => {
           if (el) {
@@ -10238,103 +11903,132 @@ function initTenantPortalPage() {
           return;
         }
 
-        const tid = `TK-${nextTicketNum++}`;
+        const titleVal = tTitle.value.trim();
+        const descVal = tDesc.value.trim();
         const catKey = tCatVal?.value || 'Listrik';
         const catText = tCatDisp?.value?.trim() || catKey;
+        const locText = tLocVal?.value || 'Dalam Kamar 102';
+        const visitText = tVisitVal?.value || 'Fleksibel (08.00–20.00 WIB)';
+        const accessLabel = tAccessVal?.value === 'kunci-cadangan'
+          ? 'Boleh masuk pakai kunci cadangan'
+          : 'Konfirmasi saat di kamar';
         const iconType = catIconMap[catKey] || 'wrench';
-        const isUrgent = tPrio?.value === 'urgent';
+        const isUrgent = prioHiddenInput?.value === 'urgent';
         const prioLabel = isUrgent ? 'Urgent' : 'Normal';
         const slaLabel = isUrgent ? 'SLA 4 Jam' : 'SLA 24 Jam';
         const uploadedFile = photoInput?.files && photoInput.files[0];
-        const previewSrc = uploadedFile ? URL.createObjectURL(uploadedFile) : '';
+        const previewSrc = uploadedFile ? (draftPhotoUrl || URL.createObjectURL(uploadedFile)) : '';
+        draftPhotoUrl = '';
 
-        TICKETS[tid] = {
-          id: tid,
-          title: `#${tid} • ${tTitle.value.trim()}`,
-          meta: `Ditangani Pak Joko (Penjaga Kos) • Target ${slaLabel}`,
-          category: catKey,
-          iconType,
-          priority: isUrgent ? 'urgent' : 'normal',
-          priorityLabel: prioLabel,
-          priorityClass: isUrgent ? 'badge-error' : 'badge-neutral',
-          dashTask: `${catText} • Menunggu penugasan Pak Joko`,
-          slaLabel,
-          waPhone: '6281234567890',
-          waAssignee: 'Pak Joko',
-          status: 'progress',
-          badgeText: 'Dalam Proses',
-          badgeClass: 'badge-brand',
-          costNote: 'Menunggu inspeksi petugas cabang',
-          beforePhoto: previewSrc ? {
-            src: previewSrc,
-            badge: 'Sebelum • Baru saja',
-            caption: `Lampiran penghuni: ${uploadedFile.name}`
-          } : null,
-          afterPhoto: null,
-          afterPendingText: 'Foto hasil perbaikan akan diunggah setelah pengerjaan selesai.',
-          steps: [
-            { state: 'active', title: 'Tiket Baru Diterima', time: 'Baru saja', desc: tDesc.value.trim() },
-            { state: 'pending', title: 'Penugasan Caretaker', time: 'Menunggu respons', desc: 'Notifikasi WhatsApp dikirim otomatis ke Pak Joko.' },
-            { state: 'pending', title: 'Pengerjaan Perbaikan', time: 'Menunggu jadwal', desc: 'Foto kondisi dan biaya material dilampirkan setelah selesai.' },
-            { state: 'pending', title: 'Konfirmasi Selesai', time: 'Menunggu selesai', desc: 'Konfirmasi penutupan oleh penghuni.' }
-          ],
-          messages: [
-            { dir: 'outgoing', sender: 'Rina Novita (Anda)', time: 'Baru saja', text: tDesc.value.trim() }
-          ]
-        };
+        const origNodes = submitBtn ? Array.from(submitBtn.childNodes).map(n => n.cloneNode(true)) : [];
+        if (submitBtn) {
+          submitBtn.classList.add('is-loading');
+          submitBtn.setAttribute('aria-busy', 'true');
+          setButtonLoadingContent(submitBtn, 'spinner-white', submitBtn.getAttribute('data-loading-text') || 'Mengirim tiket...');
+        }
 
-        const rowBtn = document.createElement('button');
-        rowBtn.type = 'button';
-        rowBtn.className = 'msg-contact-row';
-        rowBtn.setAttribute('data-tenant-ticket-id', tid);
-        rowBtn.setAttribute('data-status', 'progress');
-        rowBtn.setAttribute('data-unread', '0');
+        setTimeout(() => {
+          if (submitBtn) {
+            submitBtn.classList.remove('is-loading');
+            submitBtn.removeAttribute('aria-busy');
+            submitBtn.replaceChildren(...origNodes);
+          }
 
-        const avWrap = document.createElement('span');
-        avWrap.className = 'msg-contact-avatar';
-        const av = document.createElement('span');
-        av.className = 'icon-box icon-box-md icon-box-brand is-circle';
-        av.setAttribute('aria-hidden', 'true');
-        av.appendChild(createCategorySvg(iconType, 18));
-        avWrap.appendChild(av);
+          const tid = `TK-${nextTicketNum++}`;
+          TICKETS[tid] = {
+            id: tid,
+            title: `#${tid} • ${titleVal}`,
+            meta: `Ditangani Pak Joko (Penjaga Kos) • ${locText} • Target ${slaLabel}`,
+            category: catKey,
+            iconType,
+            priority: isUrgent ? 'urgent' : 'normal',
+            priorityLabel: prioLabel,
+            priorityClass: isUrgent ? 'badge-error' : 'badge-neutral',
+            dashTask: `${catText} • ${locText} • Menunggu Pak Joko`,
+            slaLabel,
+            waPhone: '6281234567890',
+            waAssignee: 'Pak Joko',
+            status: 'progress',
+            badgeText: 'Dalam Proses',
+            badgeClass: 'badge-brand',
+            costNote: 'Menunggu inspeksi petugas cabang',
+            beforePhoto: previewSrc ? {
+              src: previewSrc,
+              badge: 'Sebelum • Baru saja',
+              caption: `Lampiran penghuni (${locText}): ${uploadedFile.name}`
+            } : null,
+            afterPhoto: null,
+            afterPendingText: 'Foto hasil perbaikan akan diunggah setelah pengerjaan selesai.',
+            steps: [
+              { state: 'active', title: 'Tiket Baru Diterima', time: 'Baru saja', desc: `${descVal} (${locText} • ${accessLabel} • Kunjungan: ${visitText})` },
+              { state: 'pending', title: 'Penugasan Caretaker', time: 'Menunggu respons', desc: 'Notifikasi WhatsApp dikirim otomatis ke Pak Joko.' },
+              { state: 'pending', title: 'Pengerjaan Perbaikan', time: 'Menunggu jadwal', desc: 'Foto kondisi dan biaya material dilampirkan setelah selesai.' },
+              { state: 'pending', title: 'Konfirmasi Selesai', time: 'Menunggu selesai', desc: 'Konfirmasi penutupan oleh penghuni.' }
+            ],
+            messages: [
+              {
+                dir: 'outgoing',
+                sender: 'Rina Novita (Anda)',
+                time: 'Baru saja',
+                text: `${descVal} (${locText} • Akses: ${accessLabel} • Jadwal: ${visitText})`
+              }
+            ]
+          };
 
-        const mainWrap = document.createElement('span');
-        mainWrap.className = 'msg-contact-main';
-        const nm = document.createElement('span');
-        nm.className = 'msg-contact-name';
-        nm.textContent = `#${tid} • ${tTitle.value.trim()}`;
-        const sn = document.createElement('span');
-        sn.className = 'msg-contact-snippet tabular';
-        sn.textContent = `${prioLabel} • ${tDesc.value.trim()}`;
-        mainWrap.append(nm, sn);
+          const rowBtn = document.createElement('button');
+          rowBtn.type = 'button';
+          rowBtn.className = 'msg-contact-row';
+          rowBtn.setAttribute('data-tenant-ticket-id', tid);
+          rowBtn.setAttribute('data-status', 'progress');
+          rowBtn.setAttribute('data-unread', '0');
 
-        const metaWrap = document.createElement('span');
-        metaWrap.className = 'msg-contact-meta';
-        const tm = document.createElement('span');
-        tm.className = 'msg-contact-time tabular';
-        tm.textContent = 'Baru saja';
-        metaWrap.appendChild(tm);
+          const avWrap = document.createElement('span');
+          avWrap.className = 'msg-contact-avatar';
+          const av = document.createElement('span');
+          av.className = 'icon-box icon-box-md icon-box-brand is-circle';
+          av.setAttribute('aria-hidden', 'true');
+          av.appendChild(createCategorySvg(iconType, 18));
+          avWrap.appendChild(av);
 
-        rowBtn.append(avWrap, mainWrap, metaWrap);
-        listWrap.prepend(rowBtn);
+          const mainWrap = document.createElement('span');
+          mainWrap.className = 'msg-contact-main';
+          const nm = document.createElement('span');
+          nm.className = 'msg-contact-name';
+          nm.textContent = `#${tid} • ${titleVal}`;
+          const sn = document.createElement('span');
+          sn.className = 'msg-contact-snippet tabular';
+          sn.textContent = `${prioLabel} • ${locText} • ${descVal}`;
+          mainWrap.append(nm, sn);
 
-        activeTicketId = tid;
-        renderActiveTicket(true);
-        filterTicketsList();
-        syncUnreadCounter();
-        syncDashboardTicketSummary(TICKETS[tid]);
+          const metaWrap = document.createElement('span');
+          metaWrap.className = 'msg-contact-meta';
+          const tm = document.createElement('span');
+          tm.className = 'msg-contact-time tabular';
+          tm.textContent = 'Baru saja';
+          metaWrap.appendChild(tm);
 
-        tTitle.value = '';
-        tDesc.value = '';
-        if (ticketModal && typeof window.closeActiveModal === 'function') window.closeActiveModal(ticketModal);
-        switchTenantView('tickets', true);
-        if (window.showToast) window.showToast(`Tiket #${tid} dikirim dengan pemantauan ${slaLabel}.`, 'brand', false);
+          rowBtn.append(avWrap, mainWrap, metaWrap);
+          listWrap.prepend(rowBtn);
+
+          activeTicketId = tid;
+          renderActiveTicket(true);
+          filterTicketsList();
+          syncUnreadCounter();
+          syncDashboardTicketSummary();
+
+          tTitle.value = '';
+          tDesc.value = '';
+          if (ticketModal && typeof window.closeActiveModal === 'function') window.closeActiveModal(ticketModal);
+          switchTenantView('tickets', true);
+          rowBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+          if (window.showToast) window.showToast(`Tiket #${tid} dikirim dengan pemantauan ${slaLabel}.`, 'brand', false);
+        }, 450);
       });
     }
 
     renderActiveTicket(false);
     filterTicketsList();
-    syncDashboardTicketSummary(TICKETS[activeTicketId]);
+    syncDashboardTicketSummary();
     syncUnreadCounter();
   }
 
@@ -10429,11 +12123,13 @@ function initTenantPortalPage() {
 
       const gName = document.getElementById('guest-name-input');
       const gNik = document.getElementById('guest-nik-input');
+      const gRelationWrap = document.getElementById('guest-relation-wrap');
+      const gRelationVal = document.getElementById('guest-relation-value');
       const gDateVal = document.getElementById('guest-date-value');
       const gDateTrigger = document.getElementById('guest-date-trigger');
       let firstInvalid = null;
 
-      [gName, gNik, gDateVal].forEach(inp => {
+      [gName, gNik, gRelationVal, gDateVal].forEach(inp => {
         if (!inp) return;
         const bad = validateRequiredField(inp);
         if (bad && !firstInvalid) firstInvalid = bad;
@@ -10445,12 +12141,13 @@ function initTenantPortalPage() {
 
       if (firstInvalid) {
         (firstInvalid === gDateVal && gDateTrigger ? gDateTrigger : firstInvalid).focus();
-        if (window.showToast) window.showToast('Harap lengkapi data tamu dan tanggal check-in.', 'error', true);
+        if (window.showToast) window.showToast('Harap lengkapi identitas tamu, hubungan, dan tanggal check-in.', 'error', true);
         return;
       }
 
       const rawNik = gNik.value.replace(/\D/g, '');
       const maskedNik = `${rawNik.slice(0, 4)}********${rawNik.slice(-4)}`;
+      const relationText = gRelationVal?.value?.trim() || '';
       const nights = Math.max(1, Number(nightsInput?.value || 1));
       const { freeUsedNow, surcharge, needsApproval } = computeGuestPricing(nights);
       const dateDisp = document.getElementById('guest-date-display')?.value || gDateVal.value;
@@ -10480,6 +12177,7 @@ function initTenantPortalPage() {
 
         const tdStatus = document.createElement('td');
         tdStatus.setAttribute('data-label', 'Status');
+        tdStatus.className = 'align-right';
         const stBadge = document.createElement('span');
         stBadge.className = `badge ${needsApproval ? 'badge-error' : 'badge-brand'} badge-sm`;
         const dot = document.createElement('span');
@@ -10554,6 +12252,28 @@ function initTenantPortalPage() {
       }
 
       guestForm.reset();
+      if (gRelationWrap) {
+        const relHidden = gRelationWrap.querySelector('.select-value');
+        const relDisplay = gRelationWrap.querySelector('.select-display');
+        const relTrigger = gRelationWrap.querySelector('.select-trigger');
+        if (relHidden) relHidden.value = '';
+        if (relDisplay) relDisplay.value = '';
+        gRelationWrap.classList.remove('has-value', 'is-open');
+        if (relTrigger) relTrigger.classList.remove('has-value', 'has-error');
+        gRelationWrap.querySelectorAll('.select-option').forEach(opt => {
+          opt.classList.remove('is-selected');
+          opt.setAttribute('aria-selected', 'false');
+        });
+      }
+      const gDateWrap = document.getElementById('tenant-guest-datepicker');
+      if (gDateWrap) {
+        const dDisp = gDateWrap.querySelector('.datepicker-display');
+        const dSr = gDateWrap.querySelector('.datepicker-sr-value');
+        if (dDisp) dDisp.value = '';
+        if (dSr) dSr.textContent = '';
+        if (gDateVal) gDateVal.value = '';
+        if (gDateTrigger) gDateTrigger.classList.remove('has-value', 'has-error');
+      }
       if (nightsInput) nightsInput.value = '1';
       const valSpan = nightsStepper?.querySelector('[data-stepper-val]');
       const decBtn = nightsStepper?.querySelector('[data-stepper-dec]');
@@ -11964,9 +13684,54 @@ function initStaffPortalPage() {
   }
 
   // SCR-020 Contracts & Skip-Out
+  const contractScanMap = {
+    'c-101': {
+      title: 'Siti Rahma (+ Maya Lestari) • Kamar 101',
+      fileName: 'Kontrak-KTR-CIL-2026-101-Signed.pdf',
+      status: 'uploaded'
+    },
+    'c-102': {
+      title: 'Rina Novita • Kamar 102',
+      fileName: getContractScanRecord().fileName,
+      status: getContractScanRecord().status
+    },
+    'c-202': {
+      title: 'Dewi Kartika • Kamar 202',
+      fileName: '',
+      status: 'pending'
+    }
+  };
   const contractListEl = document.getElementById('staff-contract-list');
+  const scanTargetTitleEl = document.getElementById('staff-scan-target-title');
+  const scanCurrentFileEl = document.getElementById('staff-scan-current-file');
+  const scanUploadForm = document.getElementById('staff-contract-scan-form');
+  const scanPdfInput = document.getElementById('staff-scan-pdf-input');
+  const scanUploadBox = document.getElementById('staff-scan-upload-box');
+  const scanNotesInput = document.getElementById('staff-scan-notes');
+
   if (contractListEl) {
+    const c102Row = contractListEl.querySelector('[data-contract-id="c-102"]');
+    const c102Sub = c102Row && c102Row.querySelector('[data-contract-scan-sub]');
+    if (c102Sub && contractScanMap['c-102'].status === 'uploaded') {
+      c102Sub.textContent = `Arsip scan: Scan PDF tersimpan • ${contractScanMap['c-102'].fileName}`;
+    }
+
     contractListEl.addEventListener('click', (e) => {
+      const uploadBtn = e.target.closest('[data-staff-contract-upload]');
+      if (uploadBtn) {
+        const cId = uploadBtn.getAttribute('data-staff-contract-upload');
+        state.scanTargetContractId = cId;
+        const meta = contractScanMap[cId];
+        if (scanTargetTitleEl && meta) scanTargetTitleEl.textContent = meta.title;
+        if (scanCurrentFileEl && meta) {
+          scanCurrentFileEl.textContent = meta.status === 'uploaded' && meta.fileName
+            ? `Arsip aktif: ${meta.fileName}`
+            : 'Status: Menunggu unggahan scan PDF bertanda tangan basah';
+        }
+        if (scanUploadForm) scanUploadForm.reset();
+        return;
+      }
+
       const renewBtn = e.target.closest('[data-staff-contract-renew]');
       if (renewBtn) {
         const row = renewBtn.closest('[data-contract-id]');
@@ -12018,6 +13783,77 @@ function initStaffPortalPage() {
       if (window.closeActiveModal) window.closeActiveModal();
       skipoutForm.reset();
       toast('Status Skip-Out & Blacklist dicatat. Deposit otomatis menutup tunggakan.', 'error', true);
+    });
+  }
+
+  if (scanUploadForm && scanPdfInput) {
+    scanUploadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const file = scanPdfInput.files && scanPdfInput.files[0];
+      const check = validateUploadFile(file, 10, 'pdf');
+      const wrapper = scanUploadBox ? scanUploadBox.closest('.input-wrapper') : null;
+      if (!check.valid) {
+        if (scanUploadBox) scanUploadBox.classList.add('has-error');
+        renderFieldError(wrapper, scanPdfInput, check.message);
+        toast(check.message, 'error', true);
+        return;
+      }
+      clearFieldError(wrapper, scanPdfInput);
+      if (scanUploadBox) scanUploadBox.classList.remove('has-error');
+
+      const targetId = state.scanTargetContractId || 'c-102';
+      const sizeStr = formatUploadSize(file.size);
+      const notesVal = scanNotesInput && scanNotesInput.value.trim()
+        ? scanNotesInput.value.trim()
+        : 'Dokumen fisik rangkap dua ditandatangani basah & bermeterai Rp 10.000.';
+      const nowLabel = new Date().toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+
+      if (contractScanMap[targetId]) {
+        contractScanMap[targetId].fileName = file.name;
+        contractScanMap[targetId].status = 'uploaded';
+      }
+
+      const row = contractListEl && contractListEl.querySelector(`[data-contract-id="${targetId}"]`);
+      if (row) {
+        const scanSub = row.querySelector('[data-contract-scan-sub]');
+        const uploadBtn = row.querySelector('[data-staff-contract-upload]');
+        if (scanSub) scanSub.textContent = `Arsip scan: Scan PDF tersimpan • ${file.name} (${sizeStr})`;
+        if (uploadBtn) uploadBtn.textContent = 'Kelola Scan PDF';
+      }
+
+      const finalizeRecord = (pdfDataUrl) => {
+        if (targetId === 'c-102') {
+          const saved = saveContractScanRecord({
+            ...getContractScanRecord(),
+            status: 'uploaded',
+            fileName: file.name,
+            fileSize: sizeStr,
+            uploadedBy: 'Budi Santoso (Manajer Cabang)',
+            uploadedAt: `${nowLabel} • Baru diunggah`,
+            notes: notesVal,
+            pdfDataUrl: pdfDataUrl || null
+          });
+          if (!saved) {
+            toast('Metadata scan tersimpan untuk sesi ini (ukuran PDF besar tidak disimpan di localStorage).', 'brand');
+          }
+        }
+        if (window.closeActiveModal) window.closeActiveModal();
+        scanUploadForm.reset();
+        toast(`Scan kontrak "${file.name}" berhasil diunggah dan tersedia untuk diunduh penghuni.`, 'success');
+      };
+
+      if (targetId === 'c-102' && file.size <= 1.5 * 1024 * 1024) {
+        const reader = new FileReader();
+        reader.onload = () => finalizeRecord(typeof reader.result === 'string' ? reader.result : null);
+        reader.onerror = () => finalizeRecord(null);
+        reader.readAsDataURL(file);
+      } else {
+        finalizeRecord(null);
+      }
     });
   }
 

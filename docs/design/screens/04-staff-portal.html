@@ -1557,8 +1557,11 @@
                 </div>
                 <div class="min-w-0">
                   <h2 class="card-title">Kontrak Aktif, Perpanjangan &amp; Skip-Out Blacklist</h2>
-                  <p class="card-subtitle">Eksekusi perpanjangan masa sewa, pengakhiran normal, atau hangus deposit akibat penghuni kabur</p>
+                  <p class="card-subtitle">Eksekusi perpanjangan masa sewa, arsip scan PDF bermeterai, check-out, atau blacklist kabur</p>
                 </div>
+              </div>
+              <div class="card-header-actions">
+                <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-staff-manager-only>Cetak Template Kontrak</a>
               </div>
             </header>
 
@@ -1570,10 +1573,12 @@
                     <div class="min-w-0">
                       <div class="card-list-title">Siti Rahma (+ Maya Lestari) &bull; Kamar 101</div>
                       <div class="card-list-sub is-urgent tabular">Menunggak 3 Hari (Rp 1.850.000 + denda Rp 75.000) &bull; Deposit Rp 1.850.000</div>
+                      <div class="card-list-sub tabular" data-contract-scan-sub>Arsip scan: Scan PDF tersimpan &bull; Kontrak-KTR-CIL-2026-101-Signed.pdf</div>
                     </div>
                   </div>
                   <div class="card-list-actions">
                     <span class="badge badge-error badge-sm" data-contract-badge><span class="badge-dot"></span>Menunggak 3 Hr</span>
+                    <button type="button" class="btn btn-secondary btn-sm" data-staff-contract-upload="c-101" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Ganti Scan PDF</button>
                     <button type="button" class="btn btn-secondary btn-sm" data-staff-contract-renew="c-101" data-staff-manager-only>Ingatkan WA</button>
                     <button type="button" class="btn btn-destructive btn-sm" data-staff-contract-skipout="c-101" data-modal-open="modal-staff-skipout" data-staff-manager-only>Skip-Out &amp; Blacklist</button>
                   </div>
@@ -1585,10 +1590,12 @@
                     <div class="min-w-0">
                       <div class="card-list-title">Rina Novita &bull; Kamar 102</div>
                       <div class="card-list-sub tabular">01 Feb 2026 &ndash; 31 Jan 2027 &bull; Deposit Rp 1.850.000 terkunci aman</div>
+                      <div class="card-list-sub tabular" data-contract-scan-sub>Arsip scan: Scan PDF tersimpan &bull; Kontrak-KTR-CIL-2026-102-Rina-Novita-Signed.pdf</div>
                     </div>
                   </div>
                   <div class="card-list-actions">
                     <span class="badge badge-dark badge-sm" data-contract-badge><span class="badge-dot"></span>Aktif</span>
+                    <button type="button" class="btn btn-secondary btn-sm" data-staff-contract-upload="c-102" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Kelola Scan PDF</button>
                     <button type="button" class="btn btn-primary btn-sm" data-staff-contract-renew="c-102" data-staff-manager-only>Perpanjang +1 Bln</button>
                     <button type="button" class="btn btn-secondary btn-sm" data-staff-contract-checkout="c-102" data-staff-manager-only>Check-Out</button>
                   </div>
@@ -1600,10 +1607,12 @@
                     <div class="min-w-0">
                       <div class="card-list-title">Dewi Kartika &bull; Kamar 202</div>
                       <div class="card-list-sub tabular">Kontrak s.d. 31 Mei 2027 &bull; Sewa Rp 2.600.000/bln &bull; Token PLN</div>
+                      <div class="card-list-sub tabular" data-contract-scan-sub>Arsip scan: Menunggu unggahan scan PDF bertanda tangan basah</div>
                     </div>
                   </div>
                   <div class="card-list-actions">
                     <span class="badge badge-brand badge-sm" data-contract-badge><span class="badge-dot"></span>Aktif</span>
+                    <button type="button" class="btn btn-secondary btn-sm" data-staff-contract-upload="c-202" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Unggah Scan PDF</button>
                     <button type="button" class="btn btn-secondary btn-sm" data-staff-contract-renew="c-202" data-staff-manager-only>Perpanjang +1 Bln</button>
                     <button type="button" class="btn btn-secondary btn-sm" data-staff-contract-checkout="c-202" data-staff-manager-only>Check-Out</button>
                   </div>
@@ -2838,6 +2847,56 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-black" data-modal-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Unggah Arsip Scan Kontrak Bermeterai PDF (SCR-020) -->
+  <div class="modal-backdrop" id="modal-staff-contract-scan" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-staff-scan-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-header-lead">
+          <div class="icon-box icon-box-md icon-box-brand is-circle" aria-hidden="true">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+          </div>
+          <div>
+            <h3 id="modal-staff-scan-title" class="modal-title">Unggah Scan Kontrak Bermeterai</h3>
+            <p class="modal-subtitle">Khusus Manajer Cabang &bull; File PDF tersedia langsung di portal penghuni</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-target-box is-whisper-target mb-3">
+          <div>
+            <div class="confirm-target-title" id="staff-scan-target-title">Rina Novita &bull; Kamar 102</div>
+            <div class="confirm-target-sub tabular" id="staff-scan-current-file">Arsip aktif: Kontrak-KTR-CIL-2026-102-Rina-Novita-Signed.pdf</div>
+          </div>
+          <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Cetak Template A4</a>
+        </div>
+
+        <form id="staff-contract-scan-form" class="card-auth-form" data-staff-validate novalidate>
+          <div class="input-wrapper">
+            <label id="lbl-staff-scan-pdf" for="staff-scan-pdf-input">File Scan Kontrak Resmi (PDF) <span class="required" aria-hidden="true">*</span></label>
+            <div class="compact-file-upload" id="staff-scan-upload-box" data-compact-upload data-max-mb="10" data-upload-kind="pdf">
+              <input id="staff-scan-pdf-input" class="sr-only" type="file" accept="application/pdf,.pdf" aria-labelledby="lbl-staff-scan-pdf">
+              <label class="btn btn-primary btn-sm" for="staff-scan-pdf-input" aria-hidden="true">Pilih File PDF</label>
+              <span class="text-caption text-muted upload-filename" data-upload-filename>Belum ada file PDF dipilih</span>
+            </div>
+            <p class="staff-contract-scan-hint">Unggah hasil scan dokumen fisik yang telah ditandatangani basah kedua pihak dan bermeterai Rp 10.000 (maks. 10 MB).</p>
+          </div>
+
+          <div class="input-wrapper mb-0">
+            <label for="staff-scan-notes">Catatan Arsip Fisik <span class="input-optional">(Opsional)</span></label>
+            <input id="staff-scan-notes" class="input-pill" type="text" value="Dokumen fisik rangkap dua ditandatangani basah &amp; bermeterai Rp 10.000." placeholder="Misal: Map Arsip Cilandak Laci B • Meterai tempel Rp 10.000">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
+        <button type="submit" form="staff-contract-scan-form" class="btn btn-primary" id="staff-scan-submit-btn">Simpan &amp; Terbitkan ke Penghuni</button>
       </div>
     </div>
   </div>
