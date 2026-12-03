@@ -15,7 +15,7 @@
 - **Lifecycle Path**: Large (Solo Coding + Advisor — requires signed `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md`)
 - **Primary Tech Stack**: TBD (dikunci di M05 · Architecture & Technical Specifications)
 - **Project Language**: Indonesian (prose) / English (code, identifiers, schema)
-- **Last Active Session Date**: 2026-12-02
+- **Last Active Session Date**: 2026-12-03
 - **Session Operator**: Solo Dev + AI Agent
 - **Momentum**:
   - **Started**: 2026-11-23
@@ -113,6 +113,7 @@
 - [x] **Blocker 1**: `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md` sudah ditandatangani oleh human (`Accepted-By: zeenn`, `Accepted-On: 2026-11-23`) — Scale Classifier exit 5 (*Capacity Override Accepted*).
   - *Owner*: User (Human)
   - *Unblocking Action*: Selesai.
+- [x] **Policy Decision (2026-12-03)**: Ketetapan Baku Tenor & Skema Sewa v0 dikunci oleh `zeenn` — tenor bulanan resmi **`1`, `3`, `6`, dan `12` Bulan** (di luar `Harian` 1–30 mlm & `Mingguan` 1–12 mgg opsional); kontrak `1/3/6/12` bulan ditagih bulanan (`1×/bln` normal + pro-rata bila masuk selain tgl 1), khusus paket promo **Tahunan Bayar di Muka (`12 Bulan`)** hemat 1 bulan (`11×` tarif di muka); perpanjangan `1–3` bulan lanjut kontrak induk tanpa TTD ulang sedangkan `6–12` bulan wajib adendum bermeterai & scan PDF. Disinkronkan ke `SCOPE_STATEMENT.md`, Batch 1, dan Batch 2 prototipe.
 
 ---
 

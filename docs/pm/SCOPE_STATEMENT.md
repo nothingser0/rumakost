@@ -13,7 +13,7 @@
 - **Document Status**: `APPROVED`
 - **Defined Project Scale**: Large (21 Must-Have P0 features; solo delivery under signed `SOLO-CAPACITY-RISK-ACCEPTANCE.md`)
 - **Elicitation Completion Date**: 2026-11-23
-- **Last Modified**: 2026-11-23
+- **Last Modified**: 2026-12-03 (Klarifikasi Aturan Baku Tenor Sewa F-05 & F-08 disetujui `zeenn`)
 
 ### Data Confidence Legend
 | Icon | Level | Meaning | Rule |
@@ -161,6 +161,7 @@
 - **Acceptance Criteria**:
   - [ ] Given a room with a monthly rate of Rp 2.000.000, when a tenant checks in on the 16th of a 30-day month under a pro-rata policy, then the server calculates the exact pro-rata charge (`DECIMAL(15,2)`) for 15 days and ignores any client-submitted price override.
   - [ ] Edge Case: Given a daily (*menginap*) stay of 3 nights, when the lease is created, then the system computes `3 × daily_rate` and generates a single stay invoice immediately.
+  - [ ] **Ketetapan Tenor & Penagihan Resmi (Locked 2026-12-03)**: Kontrak bulanan mendukung tenor **`1`, `3`, `6`, dan `12` Bulan** (di luar skema opsional `Harian` 1–30 malam & `Mingguan` 1–12 minggu). Kontrak `1`, `3`, `6`, dan `12` Bulan (mode tagih bulanan) mengunci masa sewa dan tarif pokok `1×/bulan` tanpa diskon serta ditagih bulanan (pro-rata di bulan masuk bila selain tgl 1); khusus paket promo **Tahunan Bayar di Muka (`12 Bulan`)** dibayar `11×` tarif bulanan di muka (hemat 1 bulan), dengan deposit standar `1×` tarif bulanan.
 
 #### Feature F-06: Inventaris Aset Kamar, Kunci & Handover *Before/After*
 - **User Story**: As a `Caretaker` and `Tenant`, I want to record room asset conditions, key/access card serial numbers, and timestamped photos during check-in and check-out, so that deposit deductions are backed by indisputable evidence.
@@ -179,6 +180,7 @@
 - **Acceptance Criteria**:
   - [ ] Given an approved tenant and room, when the lease is activated, then the API returns `HTTP 201`, generates `1` PDF contract containing unit terms and deposit amount, and sets room status to `Occupied`.
   - [ ] Edge Case: Given a tenant abandons the room with unpaid invoices, when `Owner` executes a `Skip-Out (Kabur)` termination, then the API returns `HTTP 200`, closes the lease, flags `100%` of unpaid balance for *Bad Debt Write-Off* review, and transitions the room to `Cleaning`.
+  - [ ] **Ketetapan Perpanjangan & Dokumen (Locked 2026-12-03)**: Baik Portal Penghuni maupun Portal Staf menyediakan pilihan tenor perpanjangan seragam **`1`, `3`, `6`, dan `12` Bulan** (maks. komitmen 1 tahun ke depan). Perpanjangan `1` & `3` Bulan otomatis melanjutkan kontrak induk tanpa tanda tangan ulang, sedangkan `6` & `12` Bulan wajib menerbitkan Adendum bermeterai Rp 10.000 & unggahan scan PDF.
 
 #### Feature F-09: Manajemen Tamu Menginap (*Overnight Guest*)
 - **User Story**: As a `Tenant` or `Caretaker`, I want to register overnight guests with automatic free-night quota tracking and per-night surcharge billing, so that guest stays are transparent and billed fairly.
