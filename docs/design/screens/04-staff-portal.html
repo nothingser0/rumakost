@@ -256,13 +256,16 @@
            SCR-014: Dashboard Operasional Cabang
            ================================================================== -->
       <section class="portal-stack" data-staff-view="dashboard" aria-label="Dashboard Operasional Cabang">
-        <!-- Row 1: 3 Primary KPI Cards (CMP-11 2A — Agregat 3 Cabang untuk Manajer / 1 Cabang untuk Penjaga Kos) -->
+        <!-- Master Bento Grid: Left 3-Col Area (1,2,3 / 4,5 / 8) + Right Full-Height Column (6 / 7) -->
+        <div class="staff-mgr-bento-master">
+          <div class="staff-mgr-bento-left">
+            <!-- Row 1: 3 Primary KPI Cards (CMP-11 2A — Agregat 3 Cabang untuk Manajer / 1 Cabang untuk Penjaga Kos) -->
         <div class="kpi-grid-3">
           <article class="card-base kpi-card">
             <div class="kpi-gauge-head">
               <div class="kpi-gauge-title-wrap">
                 <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 7v14M21 7v14M9 21V3h6v18"/></svg>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
                 </div>
                 <span class="kpi-gauge-title" id="staff-kpi-occ-title">Okupansi 3 Cabang</span>
               </div>
@@ -273,10 +276,10 @@
 
             <div class="kpi-gauge-body">
               <div class="kpi-gauge-metric">
-                <span class="kpi-gauge-sub tabular" id="staff-kpi-occ-sub">Dari 66 Unit Kelolaan</span>
+                <span class="kpi-gauge-sub tabular" id="staff-kpi-occ-sub">Dari 66 kamar</span>
                 <div class="kpi-gauge-val-row">
                   <span class="kpi-gauge-val tabular" id="staff-kpi-occ-val">60</span>
-                  <span class="kpi-gauge-unit">kamar</span>
+                  <span class="kpi-gauge-unit" id="staff-kpi-occ-unit">terisi</span>
                 </div>
               </div>
 
@@ -286,9 +289,9 @@
               </div>
             </div>
 
-            <div class="kpi-seg-trend tabular">
+            <div class="kpi-seg-trend tabular" id="staff-kpi-occ-trend" hidden>
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-              <span id="staff-kpi-occ-foot">3 Siap Huni &bull; 1 Cleaning &bull; 1 Dipesan &bull; 1 Servis</span>
+              <span id="staff-kpi-occ-foot">3 kamar siap huni</span>
             </div>
           </article>
 
@@ -296,7 +299,7 @@
             <div class="kpi-gauge-head">
               <div class="kpi-gauge-title-wrap">
                 <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
                 </div>
                 <span class="kpi-gauge-title" id="staff-kpi-mid-title">Konversi Booking Nov</span>
               </div>
@@ -307,10 +310,10 @@
 
             <div class="kpi-gauge-body">
               <div class="kpi-gauge-metric">
-                <span class="kpi-gauge-sub tabular" id="staff-kpi-mid-sub">Dari 18 Survei Cabang</span>
+                <span class="kpi-gauge-sub tabular" id="staff-kpi-mid-sub">Dari 18 survei</span>
                 <div class="kpi-gauge-val-row">
                   <span class="kpi-gauge-val tabular" id="staff-kpi-meter-val">12</span>
-                  <span class="kpi-gauge-unit" id="staff-kpi-mid-unit">kamar</span>
+                  <span class="kpi-gauge-unit" id="staff-kpi-mid-unit">booking</span>
                 </div>
               </div>
 
@@ -320,16 +323,16 @@
               </div>
             </div>
 
-            <div class="kpi-seg-trend tabular">
+            <div class="kpi-seg-trend tabular" id="staff-kpi-mid-trend" hidden>
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span id="staff-kpi-meter-foot">1 Hold DP Aktif &bull; 2 Jadwal Survei &bull; 2 Siap Kontrak</span>
+              <span id="staff-kpi-meter-foot">Stabil 67% vs bulan lalu</span>
             </div>
           </article>
 
           <article class="card-base kpi-card">
             <div class="kpi-gauge-head">
               <div class="kpi-gauge-title-wrap">
-                <div class="icon-box icon-box-sm icon-box-error is-circle" aria-hidden="true">
+                <div class="icon-box icon-box-sm icon-box-error is-circle" id="staff-kpi-ticket-icon" aria-hidden="true">
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 </div>
                 <span class="kpi-gauge-title" id="staff-kpi-ticket-title">Eskalasi &amp; Approval</span>
@@ -341,31 +344,29 @@
 
             <div class="kpi-gauge-body">
               <div class="kpi-gauge-metric">
-                <span class="kpi-gauge-sub tabular" id="staff-kpi-ticket-sub">1 dari 5 Item Lewat SLA</span>
+                <span class="kpi-gauge-sub tabular" id="staff-kpi-ticket-sub">Dari 5 antrean</span>
                 <div class="kpi-gauge-val-row">
-                  <span class="kpi-gauge-val tabular" id="staff-kpi-ticket-val">5</span>
-                  <span class="kpi-gauge-unit" id="staff-kpi-ticket-unit">item</span>
+                  <span class="kpi-gauge-val tabular" id="staff-kpi-ticket-val">1</span>
+                  <span class="kpi-gauge-unit" id="staff-kpi-ticket-unit">lewat SLA</span>
                 </div>
               </div>
 
-              <div class="kpi-gauge-visual" id="staff-kpi-ticket-gauge" data-arc-gauge="20" data-arc-tone="error" role="img" aria-label="20 persen atau 1 dari 5 item eskalasi dan persetujuan lewat batas SLA">
+              <div class="kpi-gauge-visual" id="staff-kpi-ticket-gauge" data-arc-gauge="20" data-arc-tone="error" role="img" aria-label="20 persen atau 1 dari 5 item eskalasi lewat batas SLA">
                 <svg class="kpi-gauge-svg" viewBox="0 0 132 68" aria-hidden="true"></svg>
                 <span class="kpi-gauge-pct tabular" id="staff-kpi-ticket-pill">20%</span>
               </div>
             </div>
 
-            <div class="kpi-seg-trend is-error tabular" id="staff-kpi-ticket-trend">
+            <div class="kpi-seg-trend is-error tabular" id="staff-kpi-ticket-trend" hidden>
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              <span id="staff-kpi-ticket-foot">1 SLA Urgent &bull; 1 Hold DP &bull; 3 Approval</span>
+              <span id="staff-kpi-ticket-foot">1 tiket lewat batas SLA</span>
             </div>
           </article>
         </div>
 
-        <!-- Row 2: Estify Asymmetric Operations Grid (Left ~60% / Right ~40%) -->
-        <div class="portal-estify-grid">
-          <!-- Left Column -->
-          <div class="portal-stack">
-            <!-- CMP-25 HatchedBarChart: Survei Masuk vs Konversi Booking/Kontrak 3 Cabang -->
+            <!-- Row 2 Left (ROL-03 Manajer Cabang): 4 (Chart 2-col) + 5 (Hero 1-col) -->
+            <div class="staff-mgr-bento-mid" data-staff-manager-only>
+              <!-- CMP-25 HatchedBarChart: Survei Masuk vs Konversi Booking/Kontrak 3 Cabang -->
             <article class="card-base" data-hatched-chart data-hatched-mode="pipeline" data-staff-manager-only data-hatched-prefix-a="Survei" data-hatched-prefix-b="Booking" data-hatched-name-a="Survei Masuk" data-hatched-name-b="Booking & Kontrak">
               <header class="card-header">
                 <div class="card-header-left">
@@ -409,7 +410,7 @@
                   <div class="hatched-plot">
                     <div class="hatched-gridlines" aria-hidden="true">
                       <span class="hatched-gridline"></span>
-                      <span class="hatched-gridline is-target"></span>
+                      <span class="hatched-gridline"></span>
                       <span class="hatched-gridline"></span>
                       <span class="hatched-gridline"></span>
                       <span class="hatched-gridline"></span>
@@ -433,14 +434,70 @@
                   </span>
                   <span class="card-legend-item">
                     <span class="card-legend-dot is-brand"></span>
-                    Booking / kontrak jadi
+                    Booking jadi
                   </span>
                 </div>
-                <span class="text-caption text-muted tabular" id="staff-pipeline-foot">Target 20 survei / bln &bull; Konversi Nov 67%</span>
+                <span class="text-caption text-muted tabular" id="staff-pipeline-foot">Konversi Nov: 67%</span>
               </footer>
             </article>
 
-            <!-- Action Hub A (ROL-03 Manajer Cabang): Antrean Keputusan, Approval & Eskalasi 3 Kos -->
+              <!-- Box 5: Property Card Vertikal + Carousel 3 Cabang (ROL-03 Manajer Cabang) -->
+            <article class="card-base staff-prop-carousel-card" data-hero-carousel data-staff-manager-only>
+              <div class="staff-prop-media">
+                <span class="badge badge-brand badge-sm staff-prop-occ-badge">
+                  <span class="badge-dot"></span>
+                  <span data-hero-field="occupancyBadge">Okupansi 83%</span>
+                </span>
+
+                <img class="hero-pop-cutout staff-prop-img" src="../../../assets/images/branch-cilandak-photo.jpg" alt="Foto eksterior Rumakost Cilandak Executive" loading="lazy">
+              </div>
+
+              <div class="hero-pop-dots staff-prop-dots" role="tablist" aria-label="Pilih cabang properti kelolaan Manajer Cabang">
+                <button type="button" class="hero-pop-dot is-active" role="tab" aria-selected="true" tabindex="0" aria-label="Cabang 1: Rumakost Cilandak Executive" data-hero-slide="0"></button>
+                <button type="button" class="hero-pop-dot" role="tab" aria-selected="false" tabindex="-1" aria-label="Cabang 2: Rumakost Kemang Residence" data-hero-slide="1"></button>
+                <button type="button" class="hero-pop-dot" role="tab" aria-selected="false" tabindex="-1" aria-label="Cabang 3: Rumakost Menteng Signature" data-hero-slide="2"></button>
+              </div>
+
+              <div class="staff-prop-body">
+                <div class="staff-prop-head-row">
+                  <div class="staff-prop-head-info">
+                    <div class="staff-prop-loc">
+                      <svg class="hero-pop-pin" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                      <span data-hero-field="location">Cilandak, Jakarta Selatan</span>
+                    </div>
+
+                    <h2 class="staff-prop-title">
+                      <span data-hero-field="titleLine1">Rumakost Cilandak</span>
+                      <span data-hero-field="titleLine2">Executive</span>
+                    </h2>
+                  </div>
+
+                  <button type="button" class="circle-arrow-btn on-header" data-hero-cta data-staff-nav="rooms" data-hero-branch-name="Rumakost Cilandak Executive" aria-label="Buka inventaris kamar Rumakost Cilandak Executive">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </button>
+                </div>
+
+                <p class="staff-prop-sub tabular">
+                  <strong data-hero-field="occupiedStrong">20 / 24</strong>
+                  <span data-hero-field="roomSub">Kamar Terisi &bull; 1 Siap Huni</span>
+                </p>
+
+                <div class="staff-prop-caretaker">
+                  <div class="staff-prop-caretaker-row">
+                    <span class="staff-prop-caretaker-label">Penjaga:</span>
+                    <strong class="staff-prop-caretaker-name" data-hero-field="caretakerName">Pak Joko</strong>
+                  </div>
+                  <span class="badge badge-brand badge-sm staff-prop-note-pill tabular">
+                    <span data-hero-field="pendingNote">1 Urgent SLA &bull; 1 Hold DP</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+            </div>
+
+            <!-- Row 3 Left (ROL-03 Manajer Cabang): 8 (Antrean Keputusan Full-Width) -->
+            <div class="staff-mgr-bento-wide" data-staff-manager-only>
+              <!-- Action Hub A (ROL-03 Manajer Cabang): Antrean Keputusan, Approval & Eskalasi 3 Kos -->
             <article class="card-base" data-staff-manager-only>
               <header class="card-header">
                 <div class="card-header-left">
@@ -467,7 +524,7 @@
                         <div class="notice-card-desc">Kebocoran pipa Kmr 201 lewat SLA +45 mnt; putuskan eskalasi &amp; setujui nota suku cadang dari Pak Joko.</div>
                       </div>
                     </div>
-                    <button type="button" class="btn btn-destructive btn-sm notice-card-action" data-staff-nav="tickets" data-staff-sub-jump="detail" data-staff-ticket-pick="TK-201">Setujui</button>
+                    <button type="button" class="btn btn-destructive btn-sm notice-card-action staff-mgr-urgent-btn" data-staff-nav="tickets" data-staff-sub-jump="detail" data-staff-ticket-pick="TK-201">Setujui</button>
                   </div>
 
                   <div class="notice-card is-brand">
@@ -476,8 +533,8 @@
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                       </div>
                       <div class="notice-card-body">
-                        <div class="notice-card-title">Keputusan Hold DP #BK-041 Kmr 104 Sisa 12 Jam (Cilandak)</div>
-                        <div class="notice-card-desc">Prospek Nadia Putri lolos screening; pastikan konfirmasi DP atau lepas hold sebelum auto-expire.</div>
+                        <div class="notice-card-title">Hold DP #BK-041 &bull; Kmr 104</div>
+                        <div class="notice-card-desc">Cilandak &bull; Nadia Putri lolos screening, sisa 12 jam konfirmasi DP.</div>
                       </div>
                     </div>
                     <button type="button" class="btn btn-secondary btn-sm notice-card-action" data-staff-nav="bookings" data-staff-booking-pick="BK-041">Tinjau Hold</button>
@@ -489,8 +546,8 @@
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                       </div>
                       <div class="notice-card-body">
-                        <div class="notice-card-title">Otorisasi Tamu &gt; 3 Malam (Cilandak Kmr 202)</div>
-                        <div class="notice-card-desc">Dewi Kartika mendaftarkan kunjungan keluarga 4 malam; menunggu persetujuan Manajer Cabang.</div>
+                        <div class="notice-card-title">Otorisasi Tamu &gt; 3 Malam</div>
+                        <div class="notice-card-desc">Cilandak Kmr 202 &bull; Kunjungan keluarga Dewi Kartika (4 malam).</div>
                       </div>
                     </div>
                     <button type="button" class="btn btn-secondary btn-sm notice-card-action" data-staff-nav="tenants" data-staff-sub-jump="guests" data-staff-guest-pick="202">Putuskan</button>
@@ -502,8 +559,8 @@
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                       </div>
                       <div class="notice-card-body">
-                        <div class="notice-card-title">Verifikasi e-KTP &amp; Kontrak Suite K-08 (Kemang)</div>
-                        <div class="notice-card-desc">Calon penghuni selesai survei; periksa e-KTP penuh &amp; terbitkan kontrak sewa digital.</div>
+                        <div class="notice-card-title">Verifikasi e-KTP &bull; Suite K-08</div>
+                        <div class="notice-card-desc">Kemang &bull; Prospek selesai survei, terbitkan kontrak sewa digital.</div>
                       </div>
                     </div>
                     <button type="button" class="btn btn-secondary btn-sm notice-card-action" data-staff-nav="tenants" data-staff-sub-jump="directory">Cek e-KTP</button>
@@ -515,8 +572,8 @@
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
                       </div>
                       <div class="notice-card-body">
-                        <div class="notice-card-title">Konfirmasi Perpanjangan Kontrak H-5 (Menteng)</div>
-                        <div class="notice-card-desc">1 kontrak akan berakhir 5 hari lagi; jadwalkan perpanjangan sewa atau handover check-out.</div>
+                        <div class="notice-card-title">Perpanjangan Kontrak H-5</div>
+                        <div class="notice-card-desc">Menteng &bull; 1 kontrak berakhir 5 hari lagi, jadwalkan lanjut atau keluar.</div>
                       </div>
                     </div>
                     <button type="button" class="btn btn-secondary btn-sm notice-card-action" data-staff-nav="tenants" data-staff-sub-jump="contracts" data-staff-contract-pick="c-M201">Kelola Kontrak</button>
@@ -525,15 +582,19 @@
               </div>
 
               <footer class="card-footer">
-                <span class="text-caption text-muted">Prioritas lintas 3 kos &bull; Scroll bila &gt; 5 item</span>
+                <span class="text-caption text-muted">5 prioritas aktif lintas 3 kos</span>
                 <div class="flex items-center gap-2 flex-wrap">
                   <button type="button" class="btn btn-secondary btn-sm" data-staff-nav="tickets" data-staff-sub-jump="announcements">Siarkan Pengumuman</button>
                   <button type="button" class="btn btn-solid-dark btn-sm" data-staff-nav="tenants" data-staff-sub-jump="onboarding">+ Onboarding Baru</button>
                 </div>
               </footer>
             </article>
+            </div>
 
-            <!-- Action Hub B (ROL-05 Penjaga Kos): Tugas Lapangan 1 Cabang Cilandak -->
+            <!-- Caretaker Operations Grid (ROL-05 Penjaga Kos) -->
+            <div class="portal-estify-grid" data-staff-caretaker-only hidden>
+              <div class="portal-stack">
+                <!-- Action Hub B (ROL-05 Penjaga Kos): Tugas Lapangan 1 Cabang Cilandak -->
             <article class="card-base" data-staff-caretaker-only hidden>
               <header class="card-header">
                 <div class="card-header-left">
@@ -605,202 +666,9 @@
                 </div>
               </footer>
             </article>
-          </div>
-
-          <!-- Right Column -->
-          <div class="portal-stack">
-            <!-- CMP-21 HeroOrangePropertyCard: Carousel 3 Bangunan Beda (ROL-03) / Fokus 1 Cabang (ROL-05), Zero Nominal Rp -->
-            <article class="card-base hero-pop-card" data-hero-carousel data-staff-manager-only>
-              <svg class="hero-pop-sky-backdrop" aria-hidden="true" viewBox="0 0 600 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="staffHeroWarmGlow" cx="72%" cy="62%" r="48%">
-                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
-                    <stop offset="55%" stop-color="#FFFBF7" stop-opacity="0.45"/>
-                    <stop offset="100%" stop-color="#FFF7ED" stop-opacity="0"/>
-                  </radialGradient>
-                </defs>
-                <rect width="600" height="220" fill="url(#staffHeroWarmGlow)"/>
-                <path d="M260 128 C288 128 302 108 328 108 C344 108 355 114 364 110 C378 92 404 86 426 98 C442 82 472 80 492 94 C512 88 534 94 548 112 C572 112 588 126 600 138 L600 220 L195 220 C215 186 232 128 260 128 Z" fill="#FFFFFF" fill-opacity="0.62"/>
-                <path d="M0 176 C36 164 68 170 96 154 C128 136 164 148 196 162 C232 146 268 150 302 168 C338 150 384 156 420 172 C464 152 522 158 600 178 L600 220 L0 220 Z" fill="#FFFFFF" fill-opacity="0.72"/>
-              </svg>
-
-              <div class="hero-pop-header">
-                <div class="hero-pop-topbar">
-                  <div class="hero-pop-loc">
-                    <svg class="hero-pop-pin" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
-                    <span data-hero-field="location">Cilandak, Jakarta Selatan</span>
-                  </div>
-                  <span class="badge badge-brand badge-sm hero-pop-status-pill"><span class="badge-dot"></span><span data-hero-field="occupancyBadge">Okupansi 83%</span></span>
-                </div>
-                <div class="hero-pop-mainhead">
-                  <div class="hero-pop-title-col">
-                    <h2 class="hero-pop-title"><span data-hero-field="titleLine1">Rumakost Cilandak</span><br><span data-hero-field="titleLine2">Executive</span></h2>
-                    <p class="hero-pop-sub tabular"><strong data-hero-field="occupiedStrong">20 / 24</strong> <span data-hero-field="roomSub">Kamar Terisi &bull; 1 Siap Huni</span></p>
-                  </div>
-
-                  <div class="hero-pop-kpi" data-staff-manager-only>
-                    <span class="hero-pop-kpi-label" data-hero-field="caretakerLabel">Penjaga Lapangan</span>
-                    <div class="hero-pop-kpi-val" data-hero-field="caretakerName">Pak Joko</div>
-                    <span class="badge badge-neutral badge-sm hero-pop-note-pill tabular">
-                      <span data-hero-field="pendingNote">1 Urgent SLA &bull; 1 Hold DP</span>
-                    </span>
-                  </div>
-                </div>
               </div>
-
-              <div class="hero-pop-stage" aria-hidden="true">
-                <svg class="hero-pop-clouds" aria-hidden="true" viewBox="0 0 600 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M0 156 C55 122 108 134 152 108 C196 82 248 96 296 72 C346 48 408 66 456 42 C504 20 554 34 600 18 L600 220 L0 220 Z" fill="#FFF7ED" fill-opacity="0.14"/>
-                  <path d="M120 220 C175 162 232 178 286 144 C338 112 390 132 444 98 C498 66 552 84 600 58 L600 220 Z" fill="#FFFFFF" fill-opacity="0.12"/>
-                </svg>
-              </div>
-              <img class="hero-pop-cutout" src="../../../assets/images/hero-kost-building.png" width="578" height="432" alt="Render bangunan Rumakost Cilandak Executive" loading="lazy">
-
-              <div class="hero-pop-left-stack">
-                <div class="hero-pop-tenants">
-                  <div class="avatar-group" aria-label="Ringkasan penghuni cabang">
-                    <div class="avatar avatar-sm" data-avatar-initials="RN">
-                      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" width="32" height="32" alt="Foto penghuni Rina Novita" loading="lazy">
-                    </div>
-                    <div class="avatar avatar-sm" data-avatar-initials="RM">
-                      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" width="32" height="32" alt="Foto penghuni Raka Mahendra" loading="lazy">
-                    </div>
-                    <div class="avatar avatar-sm" data-avatar-initials="DK">
-                      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" width="32" height="32" alt="Foto penghuni Dewi Kartika" loading="lazy">
-                    </div>
-                    <div class="avatar avatar-sm avatar-counter" data-hero-field="tenantCounter" aria-label="Penghuni lainnya">+17</div>
-                  </div>
-                  <span class="hero-pop-tenant-label tabular" data-hero-field="tenantSummary">20 penghuni aktif &bull; 1 siap huni</span>
-                </div>
-
-                <button type="button" class="btn btn-solid-dark hero-pop-cta" data-hero-cta data-staff-nav="rooms" data-hero-branch-name="Rumakost Cilandak Executive" aria-label="Buka inventaris kamar Rumakost Cilandak Executive">
-                  <span data-hero-field="ctaLabel">Kelola Cilandak</span>
-                  <span class="hero-pop-cta-badge" aria-hidden="true">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                  </span>
-                </button>
-
-                <div class="hero-pop-dots" role="tablist" aria-label="Pilih cabang properti kelolaan Manajer Cabang" data-staff-manager-only>
-                  <button type="button" class="hero-pop-dot is-active" role="tab" aria-selected="true" tabindex="0" aria-label="Cabang 1: Rumakost Cilandak Executive" data-hero-slide="0"></button>
-                  <button type="button" class="hero-pop-dot" role="tab" aria-selected="false" tabindex="-1" aria-label="Cabang 2: Rumakost Kemang Residence" data-hero-slide="1"></button>
-                  <button type="button" class="hero-pop-dot" role="tab" aria-selected="false" tabindex="-1" aria-label="Cabang 3: Rumakost Menteng Signature" data-hero-slide="2"></button>
-                </div>
-              </div>
-            </article>
-
-
-            <!-- Card 2 Kanan: Monitor Sub-Meter Listrik H-7 Lintas 3 Cabang (ROL-03 Manajer Cabang) -->
-            <article class="card-base staff-bento-card" data-staff-manager-only>
-              <header class="card-header">
-                <div class="card-header-left">
-                  <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                  </div>
-                  <div class="min-w-0">
-                    <h2 class="card-title">Monitor Sub-Meter H-7</h2>
-                    <p class="card-subtitle tabular">58 / 62 meter aktif (94%)</p>
-                  </div>
-                </div>
-                <button type="button" class="circle-arrow-btn on-header" data-staff-nav="meters" aria-label="Buka monitor dan otorisasi meteran cabang">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </button>
-              </header>
-
-              <div class="card-content">
-                <div class="card-bento-3">
-                  <div class="card-bento-tile is-warm">
-                    <div class="card-bento-head">
-                      <span class="card-bento-label">Cilandak</span>
-                      <span class="card-bento-pill is-brand tabular">82%</span>
-                    </div>
-                    <div>
-                      <div class="card-bento-val tabular">18 / 22</div>
-                      <div class="card-bento-sub">4 sisa (Pak Joko)</div>
-                    </div>
-                  </div>
-
-                  <div class="card-bento-tile">
-                    <div class="card-bento-head">
-                      <span class="card-bento-label">Kemang</span>
-                      <span class="card-bento-pill is-dark tabular">100%</span>
-                    </div>
-                    <div>
-                      <div class="card-bento-val tabular">22 / 22</div>
-                      <div class="card-bento-sub">Tuntas H-7</div>
-                    </div>
-                  </div>
-
-                  <div class="card-bento-tile">
-                    <div class="card-bento-head">
-                      <span class="card-bento-label">Menteng</span>
-                      <span class="card-bento-pill is-dark tabular">100%</span>
-                    </div>
-                    <div>
-                      <div class="card-bento-val tabular">18 / 18</div>
-                      <div class="card-bento-sub">Tuntas H-7</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 3 Kanan: Audit SLA, Handover & Legalitas 3 Cabang (ROL-03 Manajer Cabang) -->
-            <article class="card-base staff-bento-card" data-staff-manager-only>
-              <header class="card-header">
-                <div class="card-header-left">
-                  <div class="icon-box icon-box-sm icon-box-dark is-circle" aria-hidden="true">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                  </div>
-                  <div class="min-w-0">
-                    <h2 class="card-title">Audit SLA &amp; Legalitas Cabang</h2>
-                    <p class="card-subtitle tabular">Agregat 3 kos &bull; Bulan berjalan</p>
-                  </div>
-                </div>
-                <button type="button" class="circle-arrow-btn on-header" data-staff-nav="tenants" data-staff-sub-jump="rtrw" aria-label="Buka laporan wajib lapor RT RW dan legalitas cabang">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </button>
-              </header>
-
-              <div class="card-content">
-                <div class="card-bento-3">
-                  <div class="card-bento-tile">
-                    <div class="card-bento-head">
-                      <span class="card-bento-label">SLA</span>
-                      <span class="card-bento-pill is-error tabular">1 Eskalasi</span>
-                    </div>
-                    <div>
-                      <div class="card-bento-val tabular">11 / 12</div>
-                      <div class="card-bento-sub tabular">Rata-rata 1,8 jam</div>
-                    </div>
-                  </div>
-
-                  <div class="card-bento-tile">
-                    <div class="card-bento-head">
-                      <span class="card-bento-label">Handover</span>
-                      <span class="card-bento-pill is-dark tabular">93%</span>
-                    </div>
-                    <div>
-                      <div class="card-bento-val tabular">14 / 15</div>
-                      <div class="card-bento-sub">Terkunci permanen</div>
-                    </div>
-                  </div>
-
-                  <div class="card-bento-tile">
-                    <div class="card-bento-head">
-                      <span class="card-bento-label">e-KTP</span>
-                      <span class="card-bento-pill is-dark tabular">98%</span>
-                    </div>
-                    <div>
-                      <div class="card-bento-val tabular">59 / 60</div>
-                      <div class="card-bento-sub">Siap lapor RT/RW</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-
-            <!-- Operational Branch Focus (ROL-05 Penjaga Kos) -->
+              <div class="portal-stack">
+                <!-- Operational Branch Focus (ROL-05 Penjaga Kos) -->
             <article class="card-base staff-branch-card staff-branch-hero-orange" id="staff-branch-overview-card" data-staff-caretaker-only hidden>
               <header class="card-header staff-branch-hero-head">
                 <div class="card-header-left">
@@ -843,7 +711,7 @@
               </div>
             </article>
 
-            <!-- CMP-25 BuildingConditionMeters (ROL-05 Penjaga Kos: Kondisi Fasilitas 1 Cabang) -->
+                <!-- CMP-25 BuildingConditionMeters (ROL-05 Penjaga Kos: Kondisi Fasilitas 1 Cabang) -->
             <article class="card-base" data-staff-caretaker-only hidden>
               <header class="card-header">
                 <div class="card-header-left">
@@ -908,6 +776,158 @@
 
               <footer class="card-footer is-borderless">
                 <button type="button" class="btn btn-solid-dark w-full" data-staff-nav="tickets">Detail Maintenance &amp; SLA</button>
+              </footer>
+            </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Full-Height Column (ROL-03 Manajer Cabang): 6 (Segmented Ops/Audit) + 7 (Survei & Hold DP) -->
+          <div class="staff-mgr-bento-right" data-staff-manager-only>
+            <!-- Box 6: Unified Segmented Card (Monitor Sub-Meter H-7 | Audit SLA & Legalitas) -->
+            <article class="card-base staff-bento-card staff-mgr-ops-card" id="staff-mgr-ops-card" data-staff-manager-only>
+              <header class="card-header">
+                <div class="card-header-left">
+                  <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="m9 14 2 2 4-4"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="card-title" id="staff-mgr-ops-title">Operasional &amp; Audit</h2>
+                    <p class="card-subtitle tabular" id="staff-mgr-ops-sub">58 / 62 meter aktif (94%)</p>
+                  </div>
+                </div>
+                <button type="button" class="circle-arrow-btn on-header" id="staff-mgr-ops-arrow" data-staff-nav="meters" aria-label="Buka monitor dan otorisasi meteran cabang">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </button>
+              </header>
+
+              <div class="card-content">
+                <div class="btn-group is-compact staff-mgr-ops-switch" role="tablist" aria-label="Pilih ringkasan operasional atau audit">
+                  <button type="button" class="btn-group-item active" role="tab" aria-selected="true" data-mgr-ops-tab="meter">Sub-Meter H-7</button>
+                  <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-mgr-ops-tab="audit">Audit &amp; SLA</button>
+                </div>
+
+                <!-- Panel 1: Monitor Sub-Meter H-7 (Compact Status Rows) -->
+                <div class="staff-mgr-meter-list" data-mgr-ops-panel="meter">
+                  <div class="staff-mgr-meter-row is-brand">
+                    <div class="staff-mgr-meter-top">
+                      <span class="staff-mgr-meter-branch">Cilandak</span>
+                      <span class="badge badge-brand badge-sm tabular">4 Sisa</span>
+                    </div>
+                    <div class="staff-mgr-meter-sub tabular">18 / 22 meter &bull; Pak Joko</div>
+                  </div>
+
+                  <div class="staff-mgr-meter-row">
+                    <div class="staff-mgr-meter-top">
+                      <span class="staff-mgr-meter-branch">Kemang</span>
+                      <span class="badge badge-dark badge-sm tabular">Tuntas</span>
+                    </div>
+                    <div class="staff-mgr-meter-sub tabular">22 / 22 meter terdata</div>
+                  </div>
+
+                  <div class="staff-mgr-meter-row">
+                    <div class="staff-mgr-meter-top">
+                      <span class="staff-mgr-meter-branch">Menteng</span>
+                      <span class="badge badge-dark badge-sm tabular">Tuntas</span>
+                    </div>
+                    <div class="staff-mgr-meter-sub tabular">18 / 18 meter terdata</div>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Audit SLA & Legalitas Cabang -->
+                <div class="card-bento-3" data-mgr-ops-panel="audit" hidden>
+                  <div class="card-bento-tile">
+                    <div class="card-bento-head">
+                      <span class="card-bento-label">SLA Tiket</span>
+                      <span class="card-bento-pill is-error tabular">1 Eskalasi</span>
+                    </div>
+                    <div>
+                      <div class="card-bento-val tabular">11 / 12</div>
+                      <div class="card-bento-sub tabular">Rata-rata 1,8 jam</div>
+                    </div>
+                  </div>
+
+                  <div class="card-bento-tile">
+                    <div class="card-bento-head">
+                      <span class="card-bento-label">Handover</span>
+                      <span class="card-bento-pill is-dark tabular">93%</span>
+                    </div>
+                    <div>
+                      <div class="card-bento-val tabular">14 / 15</div>
+                      <div class="card-bento-sub tabular">Kmr 103 pasca keluar</div>
+                    </div>
+                  </div>
+
+                  <div class="card-bento-tile">
+                    <div class="card-bento-head">
+                      <span class="card-bento-label">e-KTP &amp; RT/RW</span>
+                      <span class="card-bento-pill is-dark tabular">100%</span>
+                    </div>
+                    <div>
+                      <div class="card-bento-val tabular">60 / 60</div>
+                      <div class="card-bento-sub tabular">Siap lapor domisili</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="card-footer is-recessed">
+                <span class="text-caption text-muted tabular" id="staff-mgr-ops-foot-text">Batas catat: 25 Nov (H-7)</span>
+              </footer>
+            </article>
+
+            <!-- Box 7: Jadwal Survei & Hold DP Aktif (ROL-03 Manajer Cabang) -->
+            <article class="card-base staff-mgr-booking-card" data-staff-manager-only>
+              <header class="card-header">
+                <div class="card-header-left">
+                  <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="card-title">Survei &amp; Hold DP Aktif</h2>
+                    <p class="card-subtitle tabular">4 prospek berjalan lintas cabang</p>
+                  </div>
+                </div>
+              </header>
+
+              <div class="card-content">
+                <div class="staff-mgr-booking-list">
+                  <button type="button" class="staff-mgr-booking-item is-brand" data-staff-nav="bookings" data-staff-booking-pick="BK-041">
+                    <div class="staff-mgr-booking-top">
+                      <span class="staff-mgr-booking-name">Nadia Putri &bull; #BK-041</span>
+                      <span class="badge badge-brand badge-sm tabular">Hold 12 Jam</span>
+                    </div>
+                    <div class="staff-mgr-booking-meta tabular">Cilandak Kmr 104 &bull; Masuk 02 Des</div>
+                  </button>
+
+                  <button type="button" class="staff-mgr-booking-item" data-staff-nav="bookings" data-staff-booking-pick="BK-K09">
+                    <div class="staff-mgr-booking-top">
+                      <span class="staff-mgr-booking-name">Farhan Akbar &bull; #BK-K09</span>
+                      <span class="badge badge-dark badge-sm tabular">Siap Kontrak</span>
+                    </div>
+                    <div class="staff-mgr-booking-meta tabular">Kemang Kmr K-109 &bull; DP Terverifikasi</div>
+                  </button>
+
+                  <button type="button" class="staff-mgr-booking-item" data-staff-nav="bookings">
+                    <div class="staff-mgr-booking-top">
+                      <span class="staff-mgr-booking-name">Survei Suite K-08</span>
+                      <span class="badge badge-neutral badge-sm tabular">Hari Ini 14:00</span>
+                    </div>
+                    <div class="staff-mgr-booking-meta tabular">Kemang &bull; Dipandu Pak Hendra</div>
+                  </button>
+
+                  <button type="button" class="staff-mgr-booking-item" data-staff-nav="bookings">
+                    <div class="staff-mgr-booking-top">
+                      <span class="staff-mgr-booking-name">Survei Kmr M-105</span>
+                      <span class="badge badge-neutral badge-sm tabular">Besok 10:30</span>
+                    </div>
+                    <div class="staff-mgr-booking-meta tabular">Menteng &bull; Dipandu Pak Darmo</div>
+                  </button>
+                </div>
+              </div>
+
+              <footer class="card-footer is-borderless">
+                <button type="button" class="btn btn-solid-dark w-full" data-staff-nav="bookings">Kelola Pipeline Booking</button>
               </footer>
             </article>
           </div>

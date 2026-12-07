@@ -3293,8 +3293,8 @@ function initHeroBranchCarousels() {
       pendingNote: '1 Urgent SLA • 1 Hold DP',
       tenantCounter: '+17',
       tenantSummary: '20 penghuni aktif • 1 siap huni',
-      image: '../../../assets/images/hero-kost-building.png',
-      imageAlt: 'Render bangunan Rumakost Cilandak Executive'
+      image: '../../../assets/images/branch-cilandak-photo.jpg',
+      imageAlt: 'Foto eksterior Rumakost Cilandak Executive'
     },
     {
       name: 'Rumakost Kemang Residence',
@@ -3307,11 +3307,11 @@ function initHeroBranchCarousels() {
       roomSub: 'Kamar Terisi • 2 Siap Huni',
       caretakerLabel: 'Penjaga Lapangan',
       caretakerName: 'Pak Hendra',
-      pendingNote: '1 KYC e-KTP • 2 Siap Huni',
+      pendingNote: '1 KYC e-KTP',
       tenantCounter: '+19',
       tenantSummary: '22 penghuni aktif • 2 siap huni',
-      image: '../../../assets/images/hero-kemang-building.png',
-      imageAlt: 'Render bangunan Rumakost Kemang Residence'
+      image: '../../../assets/images/branch-kemang-photo.jpg',
+      imageAlt: 'Foto eksterior Rumakost Kemang Residence'
     },
     {
       name: 'Rumakost Menteng Signature',
@@ -3321,20 +3321,22 @@ function initHeroBranchCarousels() {
       titleLine1: 'Rumakost Menteng',
       titleLine2: 'Signature',
       occupiedStrong: '18 / 18',
-      roomSub: 'Kamar Terisi • Penuh',
+      roomSub: 'Kamar Terisi',
       caretakerLabel: 'Penjaga Lapangan',
       caretakerName: 'Pak Darmo',
-      pendingNote: '1 Kontrak H-5 • Penuh',
+      pendingNote: '1 Kontrak H-5',
       tenantCounter: '+15',
       tenantSummary: '18 penghuni aktif • Penuh terisi',
-      image: '../../../assets/images/hero-menteng-building.png',
-      imageAlt: 'Render bangunan Rumakost Menteng Signature'
+      image: '../../../assets/images/branch-menteng-photo.jpg',
+      imageAlt: 'Foto eksterior Rumakost Menteng Signature'
     }
   ];
 
   document.querySelectorAll('[data-hero-carousel]').forEach(card => {
     const dots = Array.from(card.querySelectorAll('[data-hero-slide]'));
     const dotsWrap = card.querySelector('.hero-pop-dots');
+    const prevBtn = card.querySelector('[data-hero-prev]');
+    const nextBtn = card.querySelector('[data-hero-next]');
     const ctaBtn = card.querySelector('[data-hero-cta]');
     const buildingImg = card.querySelector('.hero-pop-cutout');
     if (!dots.length) return;
@@ -3421,7 +3423,20 @@ function initHeroBranchCarousels() {
         const idx = Number(dot.getAttribute('data-hero-slide'));
         if (!Number.isNaN(idx)) {
           activateSlide(idx, false);
-          restartAutoSlide();
+          if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        activateSlide(activeIndex - 1, false);
+        restartAutoSlide();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        activateSlide(activeIndex + 1, false);
+        restartAutoSlide();
+      });
+    }
+
+    restartAutoSlide();
         }
       });
 
@@ -3644,8 +3659,8 @@ function initHatchedCharts() {
       const footEl = isPipeline ? document.getElementById('staff-pipeline-foot') : null;
       if (footEl) {
         footEl.textContent = currentMode === 'quarterly'
-          ? 'Target 20 survei / bln \u2022 Rata-rata konversi 66%'
-          : 'Target 20 survei / bln \u2022 Konversi Nov 67%';
+          ? 'Rata-rata konversi: 66%'
+          : 'Konversi Nov: 67%';
       }
 
       syncActive(pinnedIdx);
@@ -15414,50 +15429,42 @@ function initStaffPortalPage() {
     });
   }
 
-  /* Tabbed Ops/Audit Bento Card (Sub-Meter H-7 | Audit & RT/RW) */
-  const opsAuditTabs = Array.from(document.querySelectorAll('[data-ops-audit-tab]'));
-  const opsAuditPanels = Array.from(document.querySelectorAll('[data-ops-audit-panel]'));
-  const opsAuditArrow = document.getElementById('staff-ops-audit-arrow');
-  const opsAuditFootText = document.getElementById('staff-ops-audit-foot-text');
-  const opsAuditFootCta = document.getElementById('staff-ops-audit-foot-cta');
-  const switchOpsAuditTab = (tabKey) => {
+  /* Segmented Ops & Audit Card (Sub-Meter H-7 | Audit & SLA) */
+  const mgrOpsTabs = Array.from(document.querySelectorAll('[data-mgr-ops-tab]'));
+  const mgrOpsPanels = Array.from(document.querySelectorAll('[data-mgr-ops-panel]'));
+  const mgrOpsSub = document.getElementById('staff-mgr-ops-sub');
+  const mgrOpsArrow = document.getElementById('staff-mgr-ops-arrow');
+  const mgrOpsFootText = document.getElementById('staff-mgr-ops-foot-text');
+  const switchMgrOpsTab = (tabKey) => {
     const isAudit = tabKey === 'audit';
-    opsAuditTabs.forEach(tab => {
-      const active = tab.getAttribute('data-ops-audit-tab') === tabKey;
+    mgrOpsTabs.forEach(tab => {
+      const active = tab.getAttribute('data-mgr-ops-tab') === tabKey;
       tab.classList.toggle('active', active);
       tab.setAttribute('aria-selected', active ? 'true' : 'false');
     });
-    opsAuditPanels.forEach(panel => {
-      const match = panel.getAttribute('data-ops-audit-panel') === tabKey;
-      panel.hidden = !match;
+    mgrOpsPanels.forEach(panel => {
+      panel.hidden = panel.getAttribute('data-mgr-ops-panel') !== tabKey;
     });
-    if (opsAuditArrow) {
-      opsAuditArrow.setAttribute('data-staff-nav', isAudit ? 'tenants' : 'meters');
+    if (mgrOpsSub) {
+      mgrOpsSub.textContent = isAudit ? 'Agregat 3 kos \u2022 Bulan berjalan' : '58 / 62 meter aktif (94%)';
+    }
+    if (mgrOpsArrow) {
+      mgrOpsArrow.setAttribute('data-staff-nav', isAudit ? 'tenants' : 'meters');
       if (isAudit) {
-        opsAuditArrow.setAttribute('data-staff-sub-jump', 'rtrw');
-        opsAuditArrow.setAttribute('title', 'Buka laporan wajib lapor RT/RW dan legalitas cabang');
-        opsAuditArrow.setAttribute('aria-label', 'Buka laporan wajib lapor RT RW dan legalitas cabang');
+        mgrOpsArrow.setAttribute('data-staff-sub-jump', 'rtrw');
+        mgrOpsArrow.setAttribute('aria-label', 'Buka laporan wajib lapor RT RW dan legalitas cabang');
       } else {
-        opsAuditArrow.removeAttribute('data-staff-sub-jump');
-        opsAuditArrow.setAttribute('title', 'Buka monitor dan otorisasi meteran cabang');
-        opsAuditArrow.setAttribute('aria-label', 'Buka monitor dan otorisasi meteran cabang');
+        mgrOpsArrow.removeAttribute('data-staff-sub-jump');
+        mgrOpsArrow.setAttribute('aria-label', 'Buka monitor dan otorisasi meteran cabang');
       }
     }
-    if (opsAuditFootText) {
-      opsAuditFootText.textContent = isAudit
-        ? 'Audit handover & wajib lapor RT/RW aktif'
-        : 'Batas catat sub-meter H-7: 25 Nov 2026';
-    }
-    if (opsAuditFootCta) {
-      opsAuditFootCta.textContent = isAudit ? 'Wajib Lapor RT/RW \u2192' : 'Kelola Meteran \u2192';
-      opsAuditFootCta.setAttribute('data-staff-nav', isAudit ? 'tenants' : 'meters');
-      if (isAudit) opsAuditFootCta.setAttribute('data-staff-sub-jump', 'rtrw');
-      else opsAuditFootCta.removeAttribute('data-staff-sub-jump');
+    if (mgrOpsFootText) {
+      mgrOpsFootText.textContent = isAudit ? 'Wajib lapor RT/RW aktif' : 'Batas catat: 25 Nov (H-7)';
     }
   };
-  opsAuditTabs.forEach(tab => {
+  mgrOpsTabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      switchOpsAuditTab(tab.getAttribute('data-ops-audit-tab') || 'meter');
+      switchMgrOpsTab(tab.getAttribute('data-mgr-ops-tab') || 'meter');
     });
   });
 
@@ -15653,6 +15660,8 @@ function initStaffPortalPage() {
       rm.status === 'archived'
     )).length;
 
+    const setKpiHidden = (id, isHidden) => { const el = document.getElementById(id); if (el) el.hidden = isHidden; };
+
     if (isManager) {
       const totalUnits = Math.max(0, 66 + countExtra() - countArchivedInitial());
       const occUnits = 60 + countExtra(null, 'occupied');
@@ -15660,12 +15669,19 @@ function initStaffPortalPage() {
       const cleanUnits = Math.max(0, 1 + countExtra(null, 'cleaning'));
       const bookUnits = Math.max(0, 1 + countExtra(null, 'booked'));
       const maintUnits = Math.max(0, 1 + countExtra(null, 'maintenance'));
+      const inProgressUnits = cleanUnits + bookUnits + maintUnits;
       const occPct = totalUnits > 0 ? Math.round((occUnits / totalUnits) * 100) : 0;
 
+      ['staff-kpi-occ-sub', 'staff-kpi-mid-sub', 'staff-kpi-ticket-sub']
+        .forEach(id => setKpiHidden(id, false));
+      ['staff-kpi-occ-trend', 'staff-kpi-mid-trend', 'staff-kpi-ticket-trend']
+        .forEach(id => setKpiHidden(id, true));
+
       setKpiText('staff-kpi-occ-title', 'Okupansi 3 Cabang');
-      setKpiText('staff-kpi-occ-sub', `Dari ${totalUnits} Unit Kelolaan`);
+      setKpiText('staff-kpi-occ-sub', `Dari ${totalUnits} kamar`);
       setKpiText('staff-kpi-occ-val', String(occUnits));
-      setKpiText('staff-kpi-occ-foot', `${availUnits} Siap Huni \u2022 ${cleanUnits} Cleaning \u2022 ${bookUnits} Dipesan \u2022 ${maintUnits} Servis`);
+      setKpiText('staff-kpi-occ-unit', 'terisi');
+      setKpiText('staff-kpi-occ-foot', `${availUnits} kamar siap huni`);
       setGauge('staff-kpi-occ-gauge', 'staff-kpi-occ-pill', occPct, `Okupansi 3 cabang ${occPct} persen, ${occUnits} dari ${totalUnits} kamar terisi`);
       if (occArrow) {
         occArrow.setAttribute('data-staff-nav', 'rooms');
@@ -15673,10 +15689,10 @@ function initStaffPortalPage() {
       }
 
       setKpiText('staff-kpi-mid-title', 'Konversi Booking Nov');
-      setKpiText('staff-kpi-mid-sub', 'Dari 18 Survei Cabang');
+      setKpiText('staff-kpi-mid-sub', 'Dari 18 survei');
       setKpiText('staff-kpi-meter-val', '12');
-      setKpiText('staff-kpi-mid-unit', 'kamar');
-      setKpiText('staff-kpi-meter-foot', '1 Hold DP Aktif \u2022 2 Jadwal Survei \u2022 2 Siap Kontrak');
+      setKpiText('staff-kpi-mid-unit', 'booking');
+      setKpiText('staff-kpi-meter-foot', 'Stabil 67% vs bulan lalu');
       setGauge('staff-kpi-meter-gauge', 'staff-kpi-meter-pill', 67, 'Konversi booking November 67 persen, 12 kamar dari 18 survei masuk');
       if (midArrow) {
         midArrow.setAttribute('data-staff-nav', 'bookings');
@@ -15685,29 +15701,35 @@ function initStaffPortalPage() {
 
       const approvalCount = Math.max(0, state.openTickets + 3);
       const overdueCount = state.openTickets >= 2 ? 1 : 0;
-      const approvalPct = approvalCount > 0 ? Math.round((overdueCount / approvalCount) * 100) : 0;
+      const escalationPct = approvalCount > 0 ? Math.round((overdueCount / approvalCount) * 100) : 0;
       const tGauge = document.getElementById('staff-kpi-ticket-gauge');
       if (tGauge) tGauge.setAttribute('data-arc-tone', overdueCount > 0 ? 'error' : 'brand');
+      const tIcon = document.getElementById('staff-kpi-ticket-icon');
+      if (tIcon) {
+        tIcon.classList.toggle('icon-box-error', overdueCount > 0);
+        tIcon.classList.toggle('icon-box-brand', overdueCount === 0);
+      }
       setKpiText('staff-kpi-ticket-title', 'Eskalasi & Approval');
-      setKpiText('staff-kpi-ticket-sub', overdueCount > 0 ? `${overdueCount} dari ${approvalCount} Item Lewat SLA` : 'Semua Sesuai Batas SLA');
-      setKpiText('staff-kpi-ticket-val', String(approvalCount));
-      setKpiText('staff-kpi-ticket-unit', 'item');
+      setKpiText('staff-kpi-ticket-sub', `Dari ${approvalCount} antrean`);
+      setKpiText('staff-kpi-ticket-val', String(overdueCount));
+      setKpiText('staff-kpi-ticket-unit', overdueCount > 0 ? 'lewat SLA' : 'sesuai SLA');
+      if (ticketTrend) ticketTrend.classList.toggle('is-error', overdueCount > 0);
+      setKpiText('staff-kpi-ticket-foot', overdueCount > 0
+        ? `${overdueCount} tiket lewat batas SLA`
+        : 'Semua dalam batas SLA');
       setGauge(
         'staff-kpi-ticket-gauge',
         'staff-kpi-ticket-pill',
-        approvalPct,
+        escalationPct,
         overdueCount > 0
-          ? `${approvalPct} persen atau ${overdueCount} dari ${approvalCount} item eskalasi dan persetujuan lewat batas SLA`
+          ? `${escalationPct} persen atau ${overdueCount} dari ${approvalCount} item eskalasi lewat batas SLA`
           : `${approvalCount} item persetujuan aktif dalam batas SLA`
       );
       if (ticketArrow) ticketArrow.setAttribute('aria-label', 'Buka antrean tiket eskalasi dan persetujuan');
-      if (ticketTrend) ticketTrend.classList.toggle('is-error', overdueCount > 0);
-      setKpiText('staff-kpi-ticket-foot', state.openTickets >= 2
-        ? '1 SLA Urgent \u2022 1 Hold DP \u2022 3 Approval'
-        : state.openTickets === 1
-          ? '1 Tiket Dalam SLA \u2022 1 Hold DP \u2022 2 Approval'
-          : '0 Tiket Aktif \u2022 1 Hold DP \u2022 2 Approval');
     } else {
+      ['staff-kpi-occ-sub', 'staff-kpi-occ-trend', 'staff-kpi-mid-sub', 'staff-kpi-mid-trend', 'staff-kpi-ticket-sub', 'staff-kpi-ticket-trend']
+        .forEach(id => setKpiHidden(id, false));
+      setKpiText('staff-kpi-occ-unit', 'kamar');
       const remaining = Math.max(0, state.metersTarget - state.metersDone);
       const meterPct = Math.min(100, Math.round((state.metersDone / state.metersTarget) * 100));
 
