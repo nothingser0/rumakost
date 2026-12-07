@@ -18195,6 +18195,26 @@ function initStaffPortalPage() {
         });
       }
     }
+    const signStaffEl = document.getElementById('staff-handover-sign-staff');
+    const signTenantEl = document.getElementById('staff-handover-sign-tenant');
+    if (signStaffEl && signTenantEl) {
+      if (isAnyCheckout) {
+        signStaffEl.textContent = isHandoverArchived ? 'Pak Joko • Terkunci Permanen' : 'Pak Joko • Draft Pemeriksaan';
+        signTenantEl.textContent = isHandoverArchived ? `${r.tenant || 'Penghuni'} • Disetujui Bersama` : (tenantApproved ? `${r.tenant || 'Penghuni'} • Setuju` : 'Menunggu Persetujuan Penghuni');
+      } else if (isOccupied) {
+        signStaffEl.textContent = isHandoverArchived ? 'Pak Joko • Arsip Check-In' : 'Pak Joko • Siap Kunci';
+        signTenantEl.textContent = isHandoverArchived ? `${r.tenant || 'Penghuni'} • Terverifikasi Portal` : (tenantApproved ? `${r.tenant || 'Penghuni'} • Setuju` : 'Menunggu Konfirmasi Penghuni');
+      } else if (isBooked) {
+        signStaffEl.textContent = 'Siap Serah Terima Check-In';
+        signTenantEl.textContent = `${r.tenant || 'Calon Penghuni'} • Menunggu Check-In`;
+      } else if (isMaintenance) {
+        signStaffEl.textContent = 'Ditunda Selama Perbaikan';
+        signTenantEl.textContent = 'Menunggu Tiket Servis Selesai';
+      } else {
+        signStaffEl.textContent = 'Lulus 10/10 • Standby Cabang';
+        signTenantEl.textContent = 'Dibuat Saat Onboarding Penghuni';
+      }
+    }
     const afterUploadedCount = countHandoverUploadedPhotos(hoSummary.draft.uploadedPhotos && hoSummary.draft.uploadedPhotos.after);
     const setFlowStep = (idx, titleText, badgeText, badgeCls, isActiveStep) => {
       const rowEl = document.getElementById(`staff-handover-flow-row-${idx}`);
