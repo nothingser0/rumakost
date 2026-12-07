@@ -14722,6 +14722,9 @@ function initStaffPortalPage() {
     if (labelEl) {
       labelEl.textContent = resolveReturnLabel(subReturnTargets[key], cfg);
     }
+    if (key === 'meters' && state.activeView === 'meters' && typeof syncActiveStaffNav === 'function') {
+      syncActiveStaffNav('meters');
+    }
   }
 
   function resetAllSubReturnTargets() {
@@ -14853,17 +14856,15 @@ function initStaffPortalPage() {
     });
   }
 
-  function switchStaffView(viewKey, moveFocus = false) {
-    if (!VIEW_TITLES[viewKey]) return;
-    state.activeView = viewKey;
-    navViews.forEach(sec => {
-      sec.hidden = sec.getAttribute('data-staff-view') !== viewKey;
-    });
-    if (headerBar) headerBar.classList.add('is-dashboard-clean');
-    if (pageHeading) pageHeading.textContent = VIEW_TITLES[viewKey];
-    document.title = `${VIEW_TITLES[viewKey]} — Rumakost`;
+  function resolveEffectiveStaffNav(viewKey) {
+    if (viewKey === 'meters' && state.role === 'manager') {
+      return subReturnTargets.meters && subReturnTargets.meters.type === 'dashboard' ? 'dashboard' : 'rooms';
+    }
+    return viewKey;
+  }
 
-    const effectiveNavKey = viewKey;
+  function syncActiveStaffNav(viewKey) {
+    const effectiveNavKey = resolveEffectiveStaffNav(viewKey);
     navTriggers.forEach(btn => {
       if (btn.classList.contains('nav-brand')) return;
       const isMatch = btn.getAttribute('data-staff-nav') === effectiveNavKey;
@@ -14873,6 +14874,18 @@ function initStaffPortalPage() {
         if (btn.classList.contains('nav-pill')) btn.setAttribute('tabindex', isMatch && !btn.hidden ? '0' : '-1');
       }
     });
+  }
+
+  function switchStaffView(viewKey, moveFocus = false) {
+    if (!VIEW_TITLES[viewKey]) return;
+    state.activeView = viewKey;
+    navViews.forEach(sec => {
+      sec.hidden = sec.getAttribute('data-staff-view') !== viewKey;
+    });
+    if (headerBar) headerBar.classList.add('is-dashboard-clean');
+    if (pageHeading) pageHeading.textContent = VIEW_TITLES[viewKey];
+    document.title = `${VIEW_TITLES[viewKey]} — Rumakost`;
+    syncActiveStaffNav(viewKey);
 
     if (mobileDrawer && !mobileDrawer.hidden) {
       mobileDrawer.hidden = true;
@@ -15488,12 +15501,27 @@ function initStaffPortalPage() {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-  const searchWrap = document.getElementById('staff-global-search-wrap');
   const searchBtn = document.getElementById('staff-global-search-btn');
-  const searchPopover = document.getElementById('staff-global-search-popover');
+  const searchModal = document.getElementById('staff-global-search-modal');
+  const searchCloseBtn = document.getElementById('staff-global-search-close');
   const searchInput = document.getElementById('staff-global-search-input');
   const searchResults = document.getElementById('staff-global-search-results');
-  if (searchWrap && searchBtn && searchPopover && searchInput && searchResults) {
+  const searchCountEl = document.getElementById('staff-global-search-count');
+  if (searchBtn && searchModal && searchInput && searchResults) {
+    let activeCmdIdx = 0;
+
+    const syncActiveCmdItem = (nextIdx) => {
+      const rows = Array.from(searchResults.querySelectorAll('.staff-cmd-item'));
+      if (!rows.length) { activeCmdIdx = -1; return; }
+      activeCmdIdx = ((nextIdx % rows.length) + rows.length) % rows.length;
+      rows.forEach((row, idx) => {
+        const isActive = idx === activeCmdIdx;
+        row.classList.toggle('is-active', isActive);
+        row.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) row.scrollIntoView({ block: 'nearest' });
+      });
+    };
+
     const renderQuickSearchResults = (rawQuery) => {
       const q = String(rawQuery || '').trim().toLowerCase();
       const isManager = state.role === 'manager';
@@ -15508,7 +15536,7 @@ function initStaffPortalPage() {
             kind: 'room',
             id: roomId,
             title: rm.title,
-            sub: `${rm.tenant || 'Kosong'} \u2022 ${rm.branch.toUpperCase()}`,
+            sub: `${rm.tenant || 'Kosong'} • ${rm.branch.toUpperCase()}`,
             badge: rm.badge || 'Aktif',
             badgeClass: rm.badgeClass || 'badge badge-neutral badge-sm',
             sortKey: q ? 0 : (rm.status === 'available' || rm.status === 'cleaning' ? 0 : 1)
@@ -15533,25 +15561,32 @@ function initStaffPortalPage() {
       });
       items.sort((a, b) => a.sortKey - b.sortKey);
       const top = items.slice(0, 8);
+      if (searchCountEl) searchCountEl.textContent = `${top.length} hasil`;
       if (!top.length) {
-        searchResults.innerHTML = `<div class="notif-popover-empty">Tidak ada kamar atau penghuni yang cocok dengan "${escapeHtml(rawQuery)}".</div>`;
+        searchResults.innerHTML = `<div class="staff-cmd-empty">Tidak ada kamar atau penghuni yang cocok dengan "${escapeHtml(rawQuery)}".</div>`;
+        activeCmdIdx = -1;
         return;
       }
-      searchResults.innerHTML = top.map(item => `
-        <button type="button" class="notif-item is-clickable staff-quick-search-item" data-qs-kind="${item.kind}" data-qs-id="${escapeHtml(item.id)}">
-          <div class="notif-item-main">
-            <div class="notif-item-title">${escapeHtml(item.title)}</div>
-            <div class="notif-item-desc tabular">${escapeHtml(item.sub)}</div>
-          </div>
+      const roomIconSvg = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></svg>';
+      const tenantIconSvg = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+      searchResults.innerHTML = top.map((item, idx) => `
+        <button type="button" role="option" aria-selected="${idx === 0 ? 'true' : 'false'}" class="staff-cmd-item${idx === 0 ? ' is-active' : ''}" data-qs-kind="${item.kind}" data-qs-id="${escapeHtml(item.id)}">
+          <span class="staff-cmd-item-icon" aria-hidden="true">${item.kind === 'room' ? roomIconSvg : tenantIconSvg}</span>
+          <span class="staff-cmd-item-body">
+            <span class="staff-cmd-item-title">${escapeHtml(item.title)}</span>
+            <span class="staff-cmd-item-sub tabular">${escapeHtml(item.sub)}</span>
+          </span>
           <span class="${item.badgeClass}">${escapeHtml(item.badge)}</span>
         </button>
       `).join('');
+      activeCmdIdx = 0;
     };
 
     const closeQuickSearch = (restoreFocus = false) => {
-      searchWrap.classList.remove('is-open');
-      searchPopover.hidden = true;
+      searchModal.classList.remove('is-open');
+      searchModal.setAttribute('aria-hidden', 'true');
       searchBtn.setAttribute('aria-expanded', 'false');
+      if (document.body.classList) document.body.classList.remove('modal-open');
       if (restoreFocus) searchBtn.focus();
     };
 
@@ -15563,23 +15598,18 @@ function initStaffPortalPage() {
         const t = w.querySelector('[data-notif-popover-trigger]');
         if (t) t.setAttribute('aria-expanded', 'false');
       });
-      searchWrap.classList.add('is-open');
-      searchPopover.hidden = false;
+      searchModal.classList.add('is-open');
+      searchModal.setAttribute('aria-hidden', 'false');
       searchBtn.setAttribute('aria-expanded', 'true');
+      if (document.body.classList) document.body.classList.add('modal-open');
       renderQuickSearchResults(searchInput.value);
-      window.requestAnimationFrame(() => searchInput.focus());
+      window.requestAnimationFrame(() => {
+        searchInput.focus();
+        searchInput.select();
+      });
     };
 
-    searchBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (searchWrap.classList.contains('is-open')) closeQuickSearch(false);
-      else openQuickSearch();
-    });
-
-    searchInput.addEventListener('input', () => renderQuickSearchResults(searchInput.value));
-
-    searchResults.addEventListener('click', (e) => {
-      const btn = e.target.closest('.staff-quick-search-item');
+    const selectQuickSearchItem = (btn) => {
       if (!btn) return;
       const kind = btn.getAttribute('data-qs-kind');
       const targetId = btn.getAttribute('data-qs-id');
@@ -15591,16 +15621,53 @@ function initStaffPortalPage() {
         switchStaffView('tenants');
         if (typeof renderTenantDetail === 'function') renderTenantDetail(targetId);
       }
+    };
+
+    searchBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (searchModal.classList.contains('is-open')) closeQuickSearch(false);
+      else openQuickSearch();
     });
 
-    document.addEventListener('click', (e) => {
-      if (searchWrap.classList.contains('is-open') && !e.target.closest('#staff-global-search-wrap')) {
-        closeQuickSearch(false);
+    if (searchCloseBtn) {
+      searchCloseBtn.addEventListener('click', () => closeQuickSearch(true));
+    }
+
+    searchModal.addEventListener('click', (e) => {
+      if (e.target === searchModal) closeQuickSearch(true);
+    });
+
+    searchInput.addEventListener('input', () => renderQuickSearchResults(searchInput.value));
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        syncActiveCmdItem(activeCmdIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        syncActiveCmdItem(activeCmdIdx - 1);
+      } else if (e.key === 'Enter') {
+        const rows = Array.from(searchResults.querySelectorAll('.staff-cmd-item'));
+        const target = rows[activeCmdIdx] || rows[0];
+        if (target) {
+          e.preventDefault();
+          selectQuickSearchItem(target);
+        }
       }
     });
 
+    searchResults.addEventListener('click', (e) => {
+      selectQuickSearchItem(e.target.closest('.staff-cmd-item'));
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && searchWrap.classList.contains('is-open')) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (searchModal.classList.contains('is-open')) closeQuickSearch(true);
+        else openQuickSearch();
+        return;
+      }
+      if (e.key === 'Escape' && searchModal.classList.contains('is-open')) {
         e.stopPropagation();
         closeQuickSearch(true);
       }
@@ -15899,6 +15966,7 @@ function initStaffPortalPage() {
     const branch = state.role === 'caretaker' ? 'cilandak' : (roomBranchVal ? roomBranchVal.value : 'all');
     const floor = roomFloorVal ? roomFloorVal.value : 'all';
     const counts = { all: 0, available: 0, occupied: 0, booked: 0, cleaning: 0, maintenance: 0, archived: 0 };
+    const branchOcc = { cilandak: { occ: 0, act: 0 }, kemang: { occ: 0, act: 0 }, menteng: { occ: 0, act: 0 } };
     const matchedTiles = [];
 
     roomGrid.querySelectorAll('.room-tile').forEach(tile => {
@@ -15906,6 +15974,10 @@ function initStaffPortalPage() {
       const tStatus = tile.getAttribute('data-status') || '';
       const tFloor = tile.getAttribute('data-floor') || '';
       const tSearch = (tile.getAttribute('data-search') || tile.textContent || '').toLowerCase();
+      if (tStatus !== 'archived' && Object.prototype.hasOwnProperty.call(branchOcc, tBranch)) {
+        branchOcc[tBranch].act += 1;
+        if (tStatus === 'occupied') branchOcc[tBranch].occ += 1;
+      }
       const baseMatch =
         (branch === 'all' || tBranch === branch) &&
         (floor === 'all' || tFloor === floor) &&
@@ -15934,23 +16006,15 @@ function initStaffPortalPage() {
     });
 
     const visibleMetricEl = document.getElementById('staff-rooms-visible-metric');
+    const defaultBranch = state.role === 'caretaker' ? 'cilandak' : 'all';
+    const hasRoomFilter = Boolean(q || branch !== defaultBranch || floor !== 'all' || activeRoomStatus !== 'all');
     if (visibleMetricEl) {
-      const activeTotal = Math.max(0, counts.all - counts.archived);
-      const occPct = activeTotal > 0 ? Math.round((counts.occupied / activeTotal) * 100) : 0;
-      const strongCount = document.createElement('strong');
-      if (displayedCount < visible) {
-        strongCount.textContent = `${displayedCount} dari ${visible} unit`;
-      } else {
-        strongCount.textContent = visible === counts.all ? `${visible} unit` : `${visible} dari ${counts.all} unit`;
+      visibleMetricEl.hidden = !hasRoomFilter;
+      if (hasRoomFilter) {
+        const strongCount = document.createElement('strong');
+        strongCount.textContent = displayedCount < visible ? `${displayedCount}/${visible} unit cocok` : `${visible} unit cocok`;
+        visibleMetricEl.replaceChildren(strongCount);
       }
-      const strongOcc = document.createElement('strong');
-      strongOcc.textContent = `${occPct}%`;
-      visibleMetricEl.replaceChildren(
-        document.createTextNode('Menampilkan '),
-        strongCount,
-        document.createTextNode(' • Okupansi '),
-        strongOcc
-      );
     }
 
     if (roomsPaginationBar) {
@@ -16090,7 +16154,7 @@ function initStaffPortalPage() {
     }
     if (r.status === 'maintenance') {
       const ticketLabel = ext.ticketId ? `#${ext.ticketId}` : 'Perbaikan';
-      const slaLabel = /lewat sla/i.test(`${ext.ticketBadge || ''} ${ext.ticketSummary || ''}`) ? 'Lewat SLA' : 'Servis Unit';
+      const slaLabel = /lewat sla/i.test(`${ext.ticketBadge || ''} ${ext.ticketSummary || ''}`) ? 'Lewat SLA 26j' : 'Servis Unit';
       chips.push({ text: ticketLabel, tone: '', optional: false });
       if (kwhMatch) chips.push({ text: meterChip, tone: '', optional: true });
       chips.push({ text: slaLabel, tone: 'is-error', optional: false });
@@ -16141,8 +16205,18 @@ function initStaffPortalPage() {
 
   function renderRoomTileChips(chipsEl, roomId, r, ext) {
     if (!chipsEl) return;
+    const rawChips = buildRoomTileChips(roomId, r, ext);
+    const reqCount = rawChips.filter(c => !c.optional).length;
+    let optBudget = Math.max(0, 3 - reqCount);
+    const cappedChips = rawChips
+      .filter(c => {
+        if (!c.optional) return true;
+        if (optBudget > 0) { optBudget -= 1; return true; }
+        return false;
+      })
+      .slice(0, 3);
     chipsEl.replaceChildren(
-      ...buildRoomTileChips(roomId, r, ext).map(({ text, tone, optional }) => {
+      ...cappedChips.map(({ text, tone, optional }) => {
         const chip = document.createElement('span');
         chip.className = tone ? `room-tile-chip ${tone}` : 'room-tile-chip';
         if (optional) chip.setAttribute('data-chip-optional', 'true');
@@ -16730,6 +16804,12 @@ function initStaffPortalPage() {
     setText('staff-room-detail-tenant', r.tenant);
     setText('staff-room-tenant-sub', ext.tenantSub);
     setText('staff-room-detail-phone', ext.phone);
+    const waLinkEl = document.getElementById('staff-room-wa-link');
+    if (waLinkEl) {
+      const waDigits = String(ext.phone || '').replace(/\D/g, '').replace(/^0/, '62');
+      waLinkEl.hidden = waDigits.length < 9;
+      if (waDigits.length >= 9) waLinkEl.href = `https://wa.me/${waDigits}`;
+    }
     setText('staff-room-detail-email', ext.email);
     setText('staff-room-detail-origin', ext.originCity);
     setText('staff-room-detail-emergency', ext.emergency);
@@ -17020,7 +17100,9 @@ function initStaffPortalPage() {
 
     const toMeterBtn = document.getElementById('staff-room-to-meter');
     if (toMeterBtn) {
-      toMeterBtn.textContent = state.role === 'manager' ? 'Meteran' : 'Catat';
+      const isMgrMeter = state.role === 'manager';
+      toMeterBtn.textContent = isMgrMeter ? 'Riwayat' : 'Catat';
+      toMeterBtn.classList.toggle('is-neutral', isMgrMeter);
     }
 
     const moreMenuWrap = document.getElementById('staff-room-more-menu-wrap');
@@ -21921,7 +22003,8 @@ function initStaffPortalPage() {
         }
         return false;
       }
-      if (ROOMS[numVal]) {
+      const isDuplicateRoom = Object.keys(ROOMS).some(k => k.trim().toLowerCase() === numVal.toLowerCase());
+      if (isDuplicateRoom) {
         if (newRoomNumInput) {
           renderFieldError(newRoomNumInput.closest('.input-wrapper'), getFormFieldTarget(newRoomNumInput), `Nomor kamar ${numVal} sudah terdaftar.`);
           newRoomNumInput.focus();
@@ -21959,6 +22042,11 @@ function initStaffPortalPage() {
     newRoomForm.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && activeNewRoomStep === 1 && e.target && e.target.tagName === 'INPUT') {
         e.preventDefault();
+        if (e.target.id === 'staff-new-room-custom-asset-name') {
+          const addBtn = document.getElementById('staff-new-room-custom-asset-btn');
+          if (addBtn) addBtn.click();
+          return;
+        }
         if (validateNewRoomStep1()) setNewRoomStep(2);
       }
     });
@@ -21987,7 +22075,17 @@ function initStaffPortalPage() {
         box.setAttribute('aria-hidden', 'true');
         const txt = document.createElement('span');
         txt.textContent = rawName;
-        lbl.append(cb, box, txt);
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'staff-custom-asset-remove';
+        delBtn.setAttribute('aria-label', `Hapus aset ${rawName}`);
+        delBtn.innerHTML = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+        delBtn.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          lbl.remove();
+        });
+        lbl.append(cb, box, txt, delBtn);
         newRoomAssetsWrap.appendChild(lbl);
         newRoomCustomAssetIn.value = '';
         newRoomCustomAssetIn.focus();
@@ -22068,15 +22166,15 @@ function initStaffPortalPage() {
       const cleanSerialCode = num.replace(/[^a-zA-Z0-9]/g, '').toUpperCase() || 'NEW';
       const selectedAssets = Array.from(newRoomForm.querySelectorAll('input[name="new_room_asset"]:checked')).map(cb => {
         const [assetName, assetPrefix] = String(cb.value || '').split('|');
-        return [assetName || 'Aset Kamar', 'Prima', `${assetPrefix || 'AST'}-${cleanSerialCode}`];
+        return [assetName || 'Aset Kamar', 'Baik', `${assetPrefix || 'AST'}-${cleanSerialCode}`];
       });
       const finalAssets = selectedAssets.length
         ? selectedAssets
-        : [['AC Split 1 PK', 'Prima', `AC-${cleanSerialCode}`], ['Kasur & Dipan', 'Prima', `BD-${cleanSerialCode}`]];
+        : [['AC Split 1 PK', 'Baik', `AC-${cleanSerialCode}`], ['Kasur & Dipan', 'Baik', `BD-${cleanSerialCode}`]];
       const customKey = newRoomKeyInput ? newRoomKeyInput.value.trim() : '';
       const resolvedKey = customKey || `2 Kunci Fisik + #RFID-884${cleanSerialCode}`;
 
-      if (ROOMS[num]) {
+      if (Object.keys(ROOMS).some(k => k.trim().toLowerCase() === num.toLowerCase())) {
         toast(`Nomor kamar ${num} sudah terdaftar.`, 'error', true);
         return;
       }
@@ -29867,25 +29965,18 @@ function initStaffPortalPage() {
     const totalKwh = isManager ? state.metersTotalKwh + 5680 : state.metersTotalKwh;
     const estJt = ((totalKwh * 1700) / 1000000).toFixed(2).replace('.', ',');
 
-    setText('staff-meter-kpi-title', isManager ? 'Progres H-7 (3 Cabang)' : 'Progres Catat Nov 2026');
-    setText('staff-meter-kpi-sub', `Target ${targetVal} Meter Aktif (H-7)`);
+    setText('staff-meter-kpi-title', isManager ? 'Progres H-7' : 'Progres Catat');
+    setText('staff-meter-kpi-sub', `Target ${targetVal} Meter`);
     setText('staff-meter-progress', String(doneVal));
     setText('staff-meter-progress-unit', `/ ${targetVal} kmr`);
     setText('staff-meter-pending-count', `${remVal} Tertunda`);
     setText('staff-meter-kpi-pill', `${pctVal}%`);
-    setText(
-      'staff-meter-kpi-foot',
-      isManager
-        ? `${pctVal}% selesai dicatat Penjaga Kos dengan bukti foto`
-        : 'Foto angka meteran otomatis masuk lampiran invoice'
-    );
-    setText('staff-meter-usage-title', isManager ? 'Total Listrik (3 Cabang)' : 'Total Listrik Cilandak');
+    setText('staff-meter-usage-title', isManager ? 'Total Listrik' : 'Listrik Cilandak');
     setText('staff-meter-total-kwh', totalKwh.toLocaleString('id-ID'));
-    setText('staff-meter-usage-foot', `Setara tagihan listrik penghuni Rp ${estJt} Jt`);
     setText(
       'staff-meter-log-sub',
       isManager
-        ? 'Input rutin dilakukan Penjaga Kos; Manajer audit foto & ingatkan'
+        ? 'Riwayat pembacaan kWh & bukti foto per unit'
         : 'Pilih kamar tertunda untuk mencatat angka meter dan unggah foto'
     );
 
@@ -29904,7 +29995,10 @@ function initStaffPortalPage() {
     const statusFilter = state.meterStateFilter || 'all';
     const q = (meterSearchInput ? meterSearchInput.value : '').trim().toLowerCase();
     const allRows = Array.from(meterLogList.querySelectorAll('[data-meter-room]'));
+    const hasMeterFilter = Boolean(q || (isManager && branchFilter !== 'all') || statusFilter !== 'all');
+    const visibleLimit = hasMeterFilter ? Infinity : 5;
     let total = 0;
+    let shown = 0;
 
     allRows.forEach(row => {
       const rowState = row.getAttribute('data-meter-state') || 'pending';
@@ -29914,16 +30008,24 @@ function initStaffPortalPage() {
       const matchState = statusFilter === 'all' || rowState === statusFilter;
       const matchBranch = branchFilter === 'all' || rowBranch === branchFilter;
       const matchQuery = !q || (row.textContent || '').toLowerCase().includes(q);
-      const show = roleAllowed && matchState && matchBranch && matchQuery;
-      row.hidden = !show;
-      if (show) total += 1;
+      const matches = roleAllowed && matchState && matchBranch && matchQuery;
+      if (matches) {
+        total += 1;
+        const show = shown < visibleLimit;
+        row.hidden = !show;
+        if (show) shown += 1;
+      } else {
+        row.hidden = true;
+      }
     });
 
     const emptyBox = document.getElementById('staff-meter-empty');
     if (emptyBox) emptyBox.hidden = total > 0;
     meterLogList.hidden = total === 0;
 
+    const pageWrapEl = document.getElementById('staff-meter-page-wrap');
     const pageInfoEl = document.getElementById('staff-meter-page-info');
+    if (pageWrapEl) pageWrapEl.hidden = !hasMeterFilter;
     if (pageInfoEl) {
       pageInfoEl.textContent = `${total} unit`;
     }
@@ -30566,7 +30668,6 @@ function initStaffPortalPage() {
     const doneDesc = document.getElementById('staff-meter-auth-done-desc');
     const kpiBadge = document.getElementById('staff-meter-auth-kpi-badge');
     const kpiVal = document.getElementById('staff-meter-auth-kpi-val');
-    const kpiFoot = document.getElementById('staff-meter-auth-kpi-foot');
 
     if (meterAuthQueueTabs) {
       meterAuthQueueTabs.replaceChildren();
@@ -30597,14 +30698,12 @@ function initStaffPortalPage() {
       if (last && !last.approved) {
         if (pill) { pill.className = 'badge badge-error badge-sm'; pill.textContent = 'Ditolak'; }
         if (kpiBadge) { kpiBadge.className = 'badge badge-neutral badge-sm tabular'; kpiBadge.textContent = 'Foto Ulang'; }
-        if (kpiFoot) kpiFoot.textContent = `Kamar ${last.req.room} dikembalikan ke ${last.req.actor} untuk foto ulang`;
         if (doneTitle) doneTitle.textContent = `Permintaan Reset Meter Kamar ${last.req.room} Ditolak`;
         if (doneDesc) doneDesc.textContent = 'Seluruh antrean selesai ditinjau; notifikasi foto ulang telah dikirim ke Penjaga Kos.';
       } else {
         const refRoom = last ? `Kamar ${last.req.room}` : 'Semua Unit';
         if (pill) { pill.className = 'badge badge-dark badge-sm'; pill.textContent = 'Tuntas'; }
         if (kpiBadge) { kpiBadge.className = 'badge badge-dark badge-sm tabular'; kpiBadge.textContent = 'Tuntas'; }
-        if (kpiFoot) kpiFoot.textContent = 'Seluruh pengajuan reset meter selesai diverifikasi';
         if (doneTitle) doneTitle.textContent = last ? `Reset Meter ${refRoom} Disetujui` : 'Semua Antrean Reset Meter Tuntas';
         if (doneDesc) {
           doneDesc.textContent = last
@@ -30625,20 +30724,11 @@ function initStaffPortalPage() {
     const estCost = req.next * 1700;
 
     setText('staff-meter-auth-unit', `Kamar ${req.room} • ${req.tenant} (${req.branchLabel})`);
-    const sumEl = document.getElementById('staff-meter-auth-summary');
-    if (sumEl) {
-      sumEl.replaceChildren(
-        document.createTextNode('Meter lama '),
-        Object.assign(document.createElement('strong'), { textContent: `${prevStr} kWh` }),
-        document.createTextNode(' → Meter baru '),
-        Object.assign(document.createElement('strong'), { textContent: `${newStr} kWh` }),
-        document.createTextNode(` (+${req.next} kWh)`)
-      );
-    }
-    setText('staff-meter-auth-actor', `Diajukan: ${req.actor} • Alasan: Meteran fisik diganti baru (reset 0)`);
+    setText('staff-meter-auth-summary', 'Pengajuan penggantian unit meteran fisik baru');
+    setText('staff-meter-auth-actor', `Diajukan oleh ${req.actor}`);
     setText('staff-meter-auth-prev-row', `${prevStr} kWh`);
-    setText('staff-meter-auth-new-row', `${newStr} kWh (Reset Nol)`);
-    setText('staff-meter-auth-est-row', `${formatIdr(estCost)} (${req.next} kWh × Rp 1.700)`);
+    setText('staff-meter-auth-new-row', `${newStr} kWh`);
+    setText('staff-meter-auth-est-row', `+${req.next} kWh`);
 
     if (pill) {
       pill.className = 'badge badge-error badge-sm tabular';
@@ -30647,11 +30737,6 @@ function initStaffPortalPage() {
     if (kpiBadge) {
       kpiBadge.className = 'badge badge-error badge-sm tabular';
       kpiBadge.textContent = `${total} Perlu Cek`;
-    }
-    if (kpiFoot) {
-      kpiFoot.textContent = total > 1
-        ? `Kamar ${req.room} (+${total - 1} unit lain) menunggu verifikasi`
-        : `Kamar ${req.room} menunggu persetujuan Manajer`;
     }
   }
 
@@ -30779,7 +30864,7 @@ function initStaffPortalPage() {
         existingRow.classList.remove('is-brand');
         const sub = existingRow.querySelector('[data-meter-meta]');
         const badge = existingRow.querySelector('[data-meter-status-badge]');
-        if (sub) sub.textContent = `${req.branchLabel} • ${prevStr} → ${newStr} kWh (Reset Disetujui) • ${estCost} • Oleh ${req.actor} (Baru saja)`;
+        if (sub) sub.textContent = `${req.branchLabel} • ${prevStr} → ${newStr} kWh (Reset Disetujui) • Oleh ${req.actor} (Baru saja)`;
         if (badge) {
           badge.className = 'badge badge-dark badge-sm';
           badge.replaceChildren(createBadge('Terkunci', 'badge badge-dark badge-sm').firstChild, document.createTextNode('Terkunci'));
@@ -30797,7 +30882,7 @@ function initStaffPortalPage() {
         row.setAttribute('data-meter-reading', readingLabel);
         row.setAttribute('data-meter-bill', estCost);
         row.setAttribute('data-meter-actor', `${req.actor} • Disetujui Manajer (Baru saja)`);
-        row.innerHTML = `<div class="card-list-main"><div class="min-w-0"><div class="card-list-title">Kamar ${req.room} &bull; ${req.tenant}</div><div class="card-list-sub tabular" data-meter-meta>${req.branchLabel} &bull; ${prevStr} &rarr; ${newStr} kWh (Reset Disetujui) &bull; ${estCost} &bull; Oleh ${req.actor} (Baru saja)</div></div></div><div class="card-list-actions"><span class="badge badge-dark badge-sm" data-meter-status-badge><span class="badge-dot"></span>Terkunci</span><button type="button" class="btn btn-secondary btn-sm" data-modal-open="modal-staff-meter-zoom">Foto</button></div>`;
+        row.innerHTML = `<div class="card-list-main"><div class="min-w-0"><div class="card-list-title">Kamar ${req.room} &bull; ${req.tenant}</div><div class="card-list-sub tabular" data-meter-meta>${req.branchLabel} &bull; ${prevStr} &rarr; ${newStr} kWh (Reset Disetujui) &bull; Oleh ${req.actor} (Baru saja)</div></div></div><div class="card-list-actions"><span class="badge badge-dark badge-sm" data-meter-status-badge><span class="badge-dot"></span>Terkunci</span><button type="button" class="btn btn-secondary btn-sm" data-modal-open="modal-staff-meter-zoom">Foto</button></div>`;
         meterLogList.prepend(row);
       }
       const optTitle = document.querySelector(`#staff-meter-room-listbox .select-option[data-value="${req.room}"] .option-title`);
@@ -30895,8 +30980,11 @@ function initStaffPortalPage() {
       if (remindBtn) {
         const roomCode = remindBtn.getAttribute('data-staff-meter-remind');
         const row = remindBtn.closest('[data-meter-room]');
+        const waMsg = `Halo Pak Joko, mohon segera lengkapi pencatatan & foto bukti sub-meter listrik Kamar ${roomCode}. Terima kasih.`;
+        const waUrl = buildStaffWaHref('081234567890', waMsg);
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
         markMeterRowReminded(row, roomCode);
-        toast(`Pengingat catat meteran Kamar ${roomCode} dikirim ke Penjaga Kos (Pak Joko).`, 'brand');
+        toast(`Membuka WhatsApp (wa.me) ke Pak Joko untuk Kamar ${roomCode}.`, 'brand');
         return;
       }
       const pickBtn = e.target.closest('[data-staff-meter-pick]');
@@ -31038,7 +31126,7 @@ function initStaffPortalPage() {
           row.classList.remove('is-brand');
           const sub = row.querySelector('[data-meter-meta]');
           const badge = row.querySelector('[data-meter-status-badge]');
-          if (sub) sub.textContent = `Cilandak • ${readingLabel} • ${formatIdr(est)} • Oleh Pak Joko (Baru saja)`;
+          if (sub) sub.textContent = `Cilandak • ${readingLabel} • Oleh Pak Joko (Baru saja)`;
           if (badge) {
             badge.className = 'badge badge-dark badge-sm';
             badge.replaceChildren(createBadge('Terkunci', 'badge badge-dark badge-sm').firstChild, document.createTextNode('Terkunci'));
