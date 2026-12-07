@@ -38,7 +38,7 @@
 
 | Screen ID | Route / URL | Screen Title | Purpose & Primary Capability | Layout Shell | Priority | RBAC Guard |
 |:---|:---|:---|:---|:---|:---:|:---|
-| **SCR-014** | `/staff/dashboard` | Dashboard Operasional Cabang | KPI okupansi harian, tagihan jatuh tempo hari ini, tiket terbuka, checklist turnover harian | Top-Nav Staff | P0 | Branch Manager, Caretaker |
+| **SCR-014** | `/staff/dashboard` | Dashboard Operasional Cabang | Ringkasan operasional sesuai peran: agregat okupansi cabang, konversi survei/booking, antrean keputusan manajerial & kepatuhan SLA/sub-meter/legal (Branch Manager) vs tugas harian & kondisi fasilitas 1 cabang (Caretaker) | Top-Nav Staff | P0 | Branch Manager, Caretaker |
 | **SCR-015** | `/staff/rooms` | Inventaris Kamar Cabang | Grid interaktif status kamar (Terisi, Kosong, Perbaikan, Dipesan), filter lantai & tipe | Top-Nav Staff | P0 | Branch Manager, Caretaker |
 | **SCR-016** | `/staff/rooms/:id` | Detail Kamar & Aset | Daftar inventaris aset (AC, kasur, smart door), log riwayat penghuni, status kebersihan | Top-Nav Staff | P0 | Branch Manager, Caretaker |
 | **SCR-017** | `/staff/tenants` | Direktori Penghuni Cabang | Tabel penghuni aktif, nomor kamar, kontak darurat terverifikasi, tanggal jatuh tempo | Top-Nav Staff | P0 | Branch Manager, Caretaker |

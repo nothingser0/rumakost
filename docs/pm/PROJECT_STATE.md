@@ -9,13 +9,13 @@
 ## 1. Project Metadata
 
 - **Project Name**: Rumakost (Enterprise-Grade Multi-Property Boarding House & Coliving PMS)
-- **Current Active Module**: M04 · UI/UX & Prototyping (Stage 4 Batch 1 ACC — Siap Review `04-staff-portal.html`)
+- **Current Active Module**: M04 · UI/UX & Prototyping (Stage 4 Batch 1 ACC; `SCR-014` Dashboard Manager Cabang selaras & siap ACC — Lanjut Review `SCR-015`–`SCR-031`)
 - **Scale**: large
 - **Delivery**: portfolio
 - **Lifecycle Path**: Large (Solo Coding + Advisor — requires signed `docs/pm/SOLO-CAPACITY-RISK-ACCEPTANCE.md`)
 - **Primary Tech Stack**: TBD (dikunci di M05 · Architecture & Technical Specifications)
 - **Project Language**: Indonesian (prose) / English (code, identifiers, schema)
-- **Last Active Session Date**: 2026-12-03
+- **Last Active Session Date**: 2026-12-07
 - **Session Operator**: Solo Dev + AI Agent
 - **Momentum**:
   - **Started**: 2026-11-23
@@ -125,7 +125,7 @@
 1. **Completed & Active in M04**:
    - Stage 1–3: `docs/design/inspiration/notes.md`, `assets/logo/` SVG suite, `docs/specs/LOGO_DESIGN_BRIEF.md`, `docs/specs/SITEMAP.md` (57 screens), `docs/harness-root/DESIGN.md`, `docs/specs/COMPONENT_REQUIREMENTS.md` (`CMP-01`–`CMP-27` **LOCKED**), dan showcase Tier 1–3 (`components/`, `composites/`, `organisms/`).
    - Stage 4 Batch 1 (**DONE / ACC 2026-12-02**, 13/57 screens): `01-public-landing.html` (`SCR-001` dengan navbar Floating White Pill + adaptive scroll backdrop), `02-auth-portal.html` (`SCR-002`–`SCR-005`), `legal-privacy.html`, `legal-terms.html`, serta `03-tenant-portal.html` (`SCR-006`–`SCR-013`, termasuk overlay radius navbar portal, penghapusan tautan Beranda Publik dari menu profil tenant, penyelarasan grid 2×2 equal-height `SCR-013` dengan toggle siaran WhatsApp cabang + info tujuan notifikasi, template cetak `docs/design/templates/surat-perjanjian-sewa.html`, dan perbaikan hoisting `setBadge`). Kanvas portal & komponen global dikunci pada **Clean Flat `#F4F5F7`** (`body[data-auth-portal]` mempertahankan backdrop gradien halus khusus Auth).
-   - Stage 4 Batch 2 (**SIAP REVIEW**, 18/57 screens): `04-staff-portal.html` (`SCR-014`–`SCR-031` draf tersimpan di repo dan siap ditinjau pada sesi berikutnya).
+   - Stage 4 Batch 2 (**DALAM REVIEW**, 18/57 screens): `04-staff-portal.html` (`SCR-014` Dashboard Manager Cabang & pemisahan RBAC Caretaker telah diselaraskan dan lolos audit `04-staff-portal.html` 0 violations; `SCR-015`–`SCR-031` siap review lanjutan).
 2. **Remaining M04 Screens (26/57)**:
    - Branch Finance Portal (`SCR-032`–`SCR-036`)
    - Owner Executive Portal (`SCR-037`–`SCR-047`)
