@@ -2921,7 +2921,10 @@ function initPopoverMenus() {
       if (isItemDisabled(item)) return;
       const msg = item.getAttribute('data-menu-toast');
       const tone = item.getAttribute('data-menu-tone') || (item.classList.contains('is-destructive') ? 'error' : 'neutral');
-      closeMenu(true);
+      const opensModalOrNav = item.hasAttribute('data-modal-open') ||
+        item.hasAttribute('data-staff-contract-transfer') ||
+        item.hasAttribute('data-staff-contract-checkout');
+      closeMenu(!opensModalOrNav);
       if (msg && window.showToast) {
         window.showToast(msg, tone, tone === 'error');
       }
@@ -2971,8 +2974,7 @@ function initPopoverMenus() {
     });
 
     items.forEach(item => {
-      item.addEventListener('click', (e) => {
-        e.stopPropagation();
+      item.addEventListener('click', () => {
         activateItem(item);
       });
 
@@ -14706,6 +14708,7 @@ function initStaffPortalPage() {
     if (target.type === 'rtrw') return 'Kembali ke Wajib Lapor RT/RW';
     if (target.type === 'board') return 'Kembali ke Inventaris Kamar';
     if (target.type === 'tenants_directory') return 'Kembali ke Daftar Penghuni';
+    if (target.type === 'bookings') return 'Kembali ke Pipeline Booking';
     if (target.type === 'handover') return 'Kembali ke Checklist Handover';
     return cfg ? cfg.defaultLabel : 'Kembali';
   }
@@ -14816,6 +14819,15 @@ function initStaffPortalPage() {
       switchStaffView('tenants', true);
       activateTenantTab('rtrw');
       window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+    if (target.type === 'bookings') {
+      switchStaffView('bookings', true);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (target.bookingId) {
+        const bRow = document.querySelector(`#staff-booking-list [data-booking-id="${target.bookingId}"]`);
+        if (bRow && !bRow.hidden) spotlightNavTarget(bRow);
+      }
       return;
     }
     if (target.type === 'tenants_directory') {
@@ -15254,6 +15266,7 @@ function initStaffPortalPage() {
       const currentTenant = TENANTS[state.selectedTenantId];
       if (!currentTenant || currentTenant.branch !== 'cilandak') {
         renderTenantDetail('t-102');
+  filterTenants();
       }
       const guestHostVal = document.getElementById('staff-guest-tenant-val');
       if (guestHostVal && !/^Cilandak/i.test(guestHostVal.value || '')) {
@@ -18401,7 +18414,7 @@ function initStaffPortalPage() {
         cb.checked = Boolean(checks[i]);
         cb.disabled = !isCaretaker;
         const row = cb.closest('.checklist-row');
-        if (row) row.classList.toggle('is-locked', !isCaretaker);
+        if (row) { row.classList.toggle('is-locked', !isCaretaker); row.classList.remove('is-exception', 'is-blocked'); }
         if (tSubEls[i]) {
           if (i < 8) {
             tSubEls[i].textContent = cb.checked
@@ -18423,10 +18436,10 @@ function initStaffPortalPage() {
       }
       if (tGateStrip) tGateStrip.classList.remove('is-error');
       if (tCompleteBtn) {
-        tCompleteBtn.disabled = !isCaretaker;
-        tCompleteBtn.setAttribute('data-turnover-action', isCaretaker ? 'complete' : 'readonly');
-        tCompleteBtn.className = isCaretaker ? 'btn btn-primary' : 'btn btn-secondary is-locked-action';
-        tCompleteBtn.textContent = isCaretaker ? 'Tandai Kamar Siap Huni' : 'Dikerjakan Penjaga Kos';
+        tCompleteBtn.disabled = false; tCompleteBtn.setAttribute('data-turnover-action', isCaretaker ? 'complete' : 'remind'); tCompleteBtn.className = isCaretaker ? 'btn btn-primary' : 'btn btn-secondary'; tCompleteBtn.textContent = isCaretaker ? 'Tandai Kamar Siap Huni' : 'Ingatkan Penjaga Kos';
+
+
+
       }
     } else if (isMaintenance) {
       tItems.forEach((cb, i) => {
@@ -18434,12 +18447,12 @@ function initStaffPortalPage() {
         cb.checked = ok;
         cb.disabled = true;
         const row = cb.closest('.checklist-row');
-        if (row) row.classList.add('is-locked');
+        if (row) { row.classList.add('is-locked'); row.classList.remove('is-exception', 'is-blocked'); }
         if (tSubEls[i]) {
           if (i === 5) {
-            tSubEls[i].textContent = `Tertunda • Kebocoran pipa wastafel (${ext.ticketId ? `#${ext.ticketId}` : 'Servis'})`;
+            if (row) row.classList.add('is-blocked'); tSubEls[i].textContent = `Tertunda • Kebocoran pipa wastafel (${ext.ticketId ? `#${ext.ticketId}` : 'Servis'})`;
           } else if (i === 9) {
-            tSubEls[i].textContent = `Menunggu perbaikan ${ext.ticketId ? `#${ext.ticketId}` : ''} selesai`;
+            if (row) row.classList.add('is-blocked'); tSubEls[i].textContent = `Menunggu perbaikan ${ext.ticketId ? `#${ext.ticketId}` : ''} selesai`;
           } else {
             tSubEls[i].textContent = `${picName} • Terverifikasi pra-servis`;
           }
@@ -18452,10 +18465,10 @@ function initStaffPortalPage() {
       }
       if (tGateStrip) tGateStrip.classList.add('is-error');
       if (tCompleteBtn) {
-        tCompleteBtn.disabled = true;
-        tCompleteBtn.setAttribute('data-turnover-action', 'locked');
-        tCompleteBtn.className = 'btn btn-secondary is-locked-action';
-        tCompleteBtn.textContent = 'Selesaikan Perbaikan Dulu';
+        
+        
+        
+        tCompleteBtn.disabled = false; tCompleteBtn.setAttribute('data-turnover-action', 'open-detail'); tCompleteBtn.className = 'btn btn-secondary'; tCompleteBtn.textContent = 'Lihat Detail Tiket';
       }
     } else {
       const hasAcRoutine = routineAssets.some(([nm]) => String(nm).toLowerCase().includes('ac'));
@@ -18463,10 +18476,10 @@ function initStaffPortalPage() {
         cb.checked = true;
         cb.disabled = true;
         const row = cb.closest('.checklist-row');
-        if (row) row.classList.add('is-locked');
+        if (row) { row.classList.add('is-locked'); row.classList.remove('is-exception', 'is-blocked'); }
         if (tSubEls[i]) {
           if (i === 4 && isOccupied && hasAcRoutine) {
-            tSubEls[i].textContent = 'Terverifikasi awal • Jadwal cuci AC rutin berjalan';
+            tSubEls[i].textContent = 'Terverifikasi awal • Jadwal cuci AC rutin berjalan'; if (row) row.classList.add('is-exception');
           } else if (i === 9) {
             tSubEls[i].textContent = isOccupied
               ? 'Arsip foto check-in terverifikasi'
@@ -18497,10 +18510,10 @@ function initStaffPortalPage() {
           tCompleteBtn.className = 'btn btn-secondary';
           tCompleteBtn.textContent = 'Kembalikan ke Pembersihan';
         } else {
-          tCompleteBtn.disabled = true;
-          tCompleteBtn.setAttribute('data-turnover-action', 'locked');
-          tCompleteBtn.className = 'btn btn-secondary is-locked-action';
-          tCompleteBtn.textContent = 'Lulus Housekeeping 10/10';
+          
+          
+          
+          tCompleteBtn.disabled = false; tCompleteBtn.setAttribute('data-turnover-action', 'export'); tCompleteBtn.className = 'btn btn-secondary'; tCompleteBtn.textContent = 'Unduh Laporan Kebersihan';
         }
       }
     }
@@ -18531,7 +18544,40 @@ function initStaffPortalPage() {
           ? `Tertunda tiket ${ext.ticketId ? `#${ext.ticketId}` : 'servis'}`
           : isAvailable
             ? 'Siap huni • Bisa dijadwalkan ulang'
-            : 'Arsip 10/10 terverifikasi';
+            : isBooked ? 'Siap check-in • Lulus inspeksi' : 'Arsip check-in terkunci';
+    }
+    const tNoteBox = document.getElementById('staff-turnover-note-box');
+    const tNoteBadge = document.getElementById('staff-turnover-note-badge');
+    const tNoteText = document.getElementById('staff-turnover-note-text');
+    if (tNoteBox && tNoteBadge && tNoteText) {
+      tNoteBox.classList.remove('is-warn', 'is-error');
+      if (isMaintenance) {
+        tNoteBox.classList.add('is-error');
+        tNoteBadge.className = 'badge badge-error badge-sm';
+        tNoteBadge.textContent = 'Blocker Tiket';
+        tNoteText.textContent = `Perbaikan ${ext.ticketId ? `#${ext.ticketId}` : 'teknis'} sedang berlangsung; poin #6 dan #10 otomatis terkunci hingga tiket ditutup.`;
+      } else if (isCleaning) {
+        tNoteBadge.className = 'badge badge-brand badge-sm';
+        tNoteBadge.textContent = 'Dalam Proses';
+        tNoteText.textContent = `${picName} sedang menyelesaikan poin akhir. Unit siap dibuka setelah 10/10 poin dan foto #10 terverifikasi.`;
+      } else if (routineAssets.length > 0) {
+        tNoteBox.classList.add('is-warn');
+        tNoteBadge.className = 'badge badge-brand badge-sm';
+        tNoteBadge.textContent = 'Jadwal Rutin';
+        tNoteText.textContent = `${routineAssets[0][0]} masuk jadwal perawatan berkala (${routineAssets[0][1]}); kelulusan 10/10 tetap valid.`;
+      } else if (isBooked) {
+        tNoteBadge.className = 'badge badge-dark badge-sm';
+        tNoteBadge.textContent = 'Siap Check-In';
+        tNoteText.textContent = 'Unit lulus 10/10 sebelum Hold DP dan siap diserahterimakan saat tanggal check-in.';
+      } else if (isAvailable) {
+        tNoteBadge.className = 'badge badge-brand badge-sm';
+        tNoteBadge.textContent = 'Siap Onboarding';
+        tNoteText.textContent = 'Tidak ada temuan kerusakan; unit siap menerima penghuni baru atau dijadwalkan bersih ulang.';
+      } else {
+        tNoteBadge.className = 'badge badge-neutral badge-sm';
+        tNoteBadge.textContent = 'Aman';
+        tNoteText.textContent = 'Seluruh 10 poin kebersihan dan kesiapan unit terverifikasi tanpa temuan kerusakan.';
+      }
     }
     if (typeof syncTurnoverProgress === 'function') syncTurnoverProgress();
     if (typeof syncParkingFromRoom === 'function') syncParkingFromRoom(roomId);
@@ -20424,7 +20470,7 @@ function initStaffPortalPage() {
     const isSettled = isDone && !isCleaning;
 
     if (turnoverPctEl) turnoverPctEl.textContent = `${pct}%`;
-    if (turnoverCountEl) turnoverCountEl.textContent = `${checked} dari ${total} selesai`;
+    if (turnoverCountEl) turnoverCountEl.textContent = isSettled ? 'Arsip Terverifikasi' : `${checked} dari ${total} selesai`;
     if (turnoverBadgeEl) {
       const dot = document.createElement('span');
       dot.className = 'badge-dot';
@@ -20456,7 +20502,7 @@ function initStaffPortalPage() {
       zonePillEl.textContent = isMaint
         ? `${total - checked} poin tertunda`
         : isDone
-          ? '10/10 Terverifikasi'
+          ? 'Terverifikasi'
           : `${total - checked} poin tersisa`;
     }
 
@@ -20465,7 +20511,7 @@ function initStaffPortalPage() {
       gateStatusEl.textContent = isMaint
         ? `Tertunda • ${ext.ticketId ? `#${ext.ticketId}` : 'Servis'}`
         : isSettled
-          ? 'Lulus 10/10 Checklist'
+          ? 'Memenuhi Syarat Siap Huni'
           : isDone
             ? (isCaretaker ? 'Siap Tandai Siap Huni' : `Siap Dikonfirmasi ${picName}`)
             : `Menunggu ${total - checked} poin akhir`;
@@ -20514,7 +20560,7 @@ function initStaffPortalPage() {
     const turnoverPhotoActions = document.getElementById('staff-turnover-photo-actions');
     const canUploadPhoto = isCleaning && isCaretaker;
     if (turnoverPhotoActions) {
-      turnoverPhotoActions.classList.toggle('is-readonly-archive', !canUploadPhoto);
+      turnoverPhotoActions.hidden = photoDone && !canUploadPhoto; turnoverPhotoActions.classList.toggle('is-readonly-archive', !canUploadPhoto);
     }
     if (turnoverVerifyPhotoBtn) {
       turnoverVerifyPhotoBtn.hidden = !canUploadPhoto;
@@ -20632,7 +20678,9 @@ function initStaffPortalPage() {
         moveRoomToCleaning(roomId);
         return;
       }
-      if (action === 'complete') {
+      if (action === 'remind') { const r = ROOMS[roomId]; const pic = r && r.branch === 'menteng' ? 'Pak Darmo' : (r && r.branch === 'kemang' ? 'Rudi' : 'Pak Joko'); toast(`Pengingat penyelesaian housekeeping 10-poin untuk ${r ? r.title : `Kamar ${roomId}`} dikirim ke ${pic}.`, 'success'); return; }
+      if (action === 'open-detail') { activateRoomTab('detail'); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+      if (action === 'export') { const r = ROOMS[roomId]; toast(`Laporan audit kebersihan 10-poin ${r ? r.title : `Kamar ${roomId}`} siap diunduh (PDF).`, 'success'); return; } if (action === 'complete') {
         completeRoomTurnover(roomId);
       }
     });
@@ -23949,8 +23997,9 @@ function initStaffPortalPage() {
     }
 
     if (tenantListEl) {
+      const shouldHighlight = Boolean((tenantDetailModal && tenantDetailModal.classList.contains('is-open')) || state.tenantDetailRowActive);
       tenantListEl.querySelectorAll('[data-tenant-id]').forEach(row => {
-        const match = row.getAttribute('data-tenant-id') === tenantId;
+        const match = shouldHighlight && row.getAttribute('data-tenant-id') === tenantId;
         row.classList.toggle('is-brand', match);
         row.classList.toggle('is-row-selected', match);
       });
@@ -24247,16 +24296,25 @@ function initStaffPortalPage() {
     const q = (tenantSearchInput ? tenantSearchInput.value : '').trim().toLowerCase();
     const branch = state.role === 'caretaker' ? 'cilandak' : (tenantBranchVal ? tenantBranchVal.value : 'all');
     let count = 0;
+    const statusCounts = { all: 0, active: 0, due: 0, blacklist: 0 };
     tenantListEl.querySelectorAll('[data-tenant-id]').forEach(row => {
       const rBranch = row.getAttribute('data-branch') || 'cilandak';
       const st = row.getAttribute('data-tenant-status') || '';
       const txt = (row.getAttribute('data-tenant-search') || row.textContent || '').toLowerCase();
-      const ok =
-        (branch === 'all' || rBranch === branch) &&
-        (activeTenantFilter === 'all' || st === activeTenantFilter) &&
-        (!q || txt.includes(q));
+      const matchesBranchAndQuery = (branch === 'all' || rBranch === branch) && (!q || txt.includes(q));
+      if (matchesBranchAndQuery) {
+        statusCounts.all += 1;
+        if (st === 'active' || st === 'due' || st === 'blacklist') statusCounts[st] += 1;
+      }
+      const ok = matchesBranchAndQuery && (activeTenantFilter === 'all' || st === activeTenantFilter);
       row.hidden = !ok;
       if (ok) count += 1;
+    });
+    document.querySelectorAll('[data-staff-tenant-filter-count]').forEach(el => {
+      const key = el.getAttribute('data-staff-tenant-filter-count');
+      if (key && Object.prototype.hasOwnProperty.call(statusCounts, key)) {
+        el.textContent = String(statusCounts[key]);
+      }
     });
     const bMeta = BRANCH_META[branch] || BRANCH_META.all;
     if (tenantsCountEl) tenantsCountEl.textContent = `${count} penghuni`;
@@ -24312,9 +24370,22 @@ function initStaffPortalPage() {
       if (!row) return;
       const tId = (triggerBtn && triggerBtn.getAttribute('data-staff-tenant-open')) || row.getAttribute('data-tenant-id');
       state.tenantDetailSource = null;
+      state.tenantDetailRowActive = true;
       renderTenantDetail(tId);
       if (window.openModalById && tenantDetailModal && !tenantDetailModal.classList.contains('is-open')) {
         window.openModalById('modal-staff-tenant-detail', triggerBtn || row);
+      }
+    });
+  }
+
+  if (tenantDetailModal) {
+    tenantDetailModal.addEventListener('modal:closed', () => {
+      if (reopenTenantDetailAfterKtp || reopenTenantDetailAfterAddons) return;
+      state.tenantDetailRowActive = false;
+      if (tenantListEl) {
+        tenantListEl.querySelectorAll('[data-tenant-id]').forEach(row => {
+          row.classList.remove('is-brand', 'is-row-selected');
+        });
       }
     });
   }
@@ -24352,7 +24423,111 @@ function initStaffPortalPage() {
     });
   }
 
+  const ktpCardViewEl = document.getElementById('staff-modal-ktp-card-view');
+  const ktpModalTitleEl = document.getElementById('modal-staff-ktp-title');
+  const ktpModalSubtitleEl = document.getElementById('staff-modal-ktp-subtitle');
+  const ktpEditBtn = document.getElementById('staff-modal-ktp-edit-btn');
+  const ktpCloseBtn = document.getElementById('staff-modal-ktp-close-btn');
+  const ktpEditFormEl = document.getElementById('staff-modal-ktp-edit-form');
+  const ktpEditCancelBtn = document.getElementById('staff-modal-ktp-edit-cancel-btn');
+  const ktpEditSaveBtn = document.getElementById('staff-modal-ktp-edit-save-btn');
+  const ktpEditNikInput = document.getElementById('staff-modal-ktp-edit-nik');
+  const ktpEditOriginInput = document.getElementById('staff-modal-ktp-edit-origin');
+  const ktpEditFileInput = document.getElementById('staff-modal-ktp-edit-file');
+  const ktpEditFilenameEl = document.getElementById('staff-modal-ktp-edit-filename');
+
+  function toggleKtpEditMode(editing) {
+    const isEdit = Boolean(editing);
+    if (ktpCardViewEl) ktpCardViewEl.hidden = isEdit;
+    if (ktpEditFormEl) ktpEditFormEl.hidden = !isEdit;
+    if (ktpEditBtn) ktpEditBtn.hidden = isEdit;
+    if (ktpCloseBtn) ktpCloseBtn.hidden = isEdit;
+    if (ktpEditCancelBtn) ktpEditCancelBtn.hidden = !isEdit;
+    if (ktpEditSaveBtn) ktpEditSaveBtn.hidden = !isEdit;
+    if (ktpModalTitleEl) {
+      ktpModalTitleEl.textContent = isEdit ? 'Perbarui Dokumen e-KTP' : 'Pratinjau Dokumen e-KTP';
+    }
+    if (ktpModalSubtitleEl) {
+      ktpModalSubtitleEl.textContent = isEdit
+        ? 'Perbarui NIK, kota asal, atau unggah foto e-KTP terbaru penghuni.'
+        : 'Akses khusus Manajer Cabang • Tercatat di log pemeriksaan data';
+    }
+    if (isEdit) {
+      const t = TENANTS[state.selectedTenantId];
+      if (ktpEditNikInput) ktpEditNikInput.value = t ? (t.nikFull || '') : '';
+      if (ktpEditOriginInput) ktpEditOriginInput.value = t ? (t.originCity || '') : '';
+      if (ktpEditFileInput) ktpEditFileInput.value = '';
+      if (ktpEditFilenameEl) ktpEditFilenameEl.textContent = 'Biarkan kosong jika hanya ubah NIK / kota asal (JPG/PNG maks. 5 MB)';
+      const ktpDropZoneEl = document.getElementById('staff-modal-ktp-upload-box');
+      if (ktpDropZoneEl) ktpDropZoneEl.classList.remove('has-file', 'is-error', 'is-dragover');
+      if (ktpEditFormEl) clearFormErrors(ktpEditFormEl);
+    }
+  }
+
+  if (ktpEditBtn) {
+    ktpEditBtn.addEventListener('click', () => {
+      if (state.role !== 'manager') return;
+      toggleKtpEditMode(true);
+      if (ktpEditNikInput) ktpEditNikInput.focus();
+    });
+  }
+  if (ktpEditCancelBtn) {
+    ktpEditCancelBtn.addEventListener('click', () => {
+      toggleKtpEditMode(false);
+    });
+  }
+  if (ktpEditFormEl) {
+    ktpEditFormEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (state.role !== 'manager') return;
+      clearFormErrors(ktpEditFormEl);
+      const t = TENANTS[state.selectedTenantId];
+      if (!t) return;
+      const nikVal = (ktpEditNikInput ? ktpEditNikInput.value : '').replace(/\D/g, '');
+      const originVal = (ktpEditOriginInput ? ktpEditOriginInput.value : '').trim();
+      if (!/^\d{16}$/.test(nikVal)) {
+        if (ktpEditNikInput) {
+          renderFieldError(ktpEditNikInput.closest('.input-wrapper'), ktpEditNikInput, 'NIK e-KTP harus terdiri dari tepat 16 digit angka.');
+          ktpEditNikInput.focus();
+        }
+        return;
+      }
+      if (!originVal) {
+        if (ktpEditOriginInput) {
+          renderFieldError(ktpEditOriginInput.closest('.input-wrapper'), ktpEditOriginInput, 'Kota asal sesuai e-KTP wajib diisi.');
+          ktpEditOriginInput.focus();
+        }
+        return;
+      }
+      t.nikFull = nikVal;
+      t.nik = `${nikVal.slice(0, 4)}••••••••${nikVal.slice(-4)}`;
+      t.originCity = originVal;
+      const newFile = ktpEditFileInput && ktpEditFileInput.files && ktpEditFileInput.files[0];
+      if (newFile) {
+        t.ktpSrc = URL.createObjectURL(newFile);
+      }
+      const bMeta = BRANCH_META[t.branch || 'cilandak'] || BRANCH_META.cilandak;
+      const nikDispEl = document.getElementById('staff-modal-ktp-nik');
+      const roomDispEl = document.getElementById('staff-modal-ktp-room');
+      if (nikDispEl) nikDispEl.textContent = t.nikFull;
+      if (roomDispEl) roomDispEl.textContent = `${t.originCity} • ${bMeta.label}`;
+      if (ktpPhotoImgEl && t.ktpSrc) ktpPhotoImgEl.src = t.ktpSrc;
+      t.history = t.history || [];
+      t.history.unshift({
+        title: 'Dokumen e-KTP Diperbarui',
+        sub: newFile ? 'Foto e-KTP & identitas kependudukan diperbarui Manajer Cabang' : 'Data NIK / kota asal e-KTP diperbarui Manajer Cabang',
+        status: 'Tercatat',
+        tone: 'badge-neutral'
+      });
+      renderTenantDetail(state.selectedTenantId);
+      toggleKtpEditMode(false);
+      setKtpCardRevealed(false);
+      toast(`Dokumen e-KTP ${t.name} berhasil diperbarui.`, 'success');
+    });
+  }
+
   function openKtpPreviewModal({ name, nik, roomMetaText, ktpSrc, branchLabel, opener }) {
+    toggleKtpEditMode(false);
     const setKtpTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     if (name) setKtpTxt('staff-modal-ktp-name', name);
     if (nik) setKtpTxt('staff-modal-ktp-nik', nik);
@@ -24396,6 +24571,7 @@ function initStaffPortalPage() {
 
   if (ktpPreviewModal) {
     ktpPreviewModal.addEventListener('modal:closed', () => {
+      toggleKtpEditMode(false);
       setKtpCardRevealed(false);
       if (reopenTenantDetailAfterKtp) {
         reopenTenantDetailAfterKtp = false;
@@ -24886,7 +25062,6 @@ function initStaffPortalPage() {
       })
       .sort((a, b) => priorityRank(a) - priorityRank(b));
     setKpi('staff-contract-attention-pill', priorityRows.length > 0 ? `${priorityRows.length} Perlu Aksi` : 'Semua Aman');
-    setKpi('staff-contract-priority-hint', priorityRows.length > 4 ? 'Klik kartu untuk fokus • Gulir' : 'Klik kartu untuk fokus');
     if (contractQuickUnscannedBtn) {
       contractQuickUnscannedBtn.textContent = `Filter Belum Scan (${unscannedCount})`;
     }
@@ -24908,6 +25083,10 @@ function initStaffPortalPage() {
       const scan = row.getAttribute('data-scan-status') || '';
       const rawTitle = (row.querySelector('.card-list-title') && row.querySelector('.card-list-title').textContent) || cId;
       const [tenantPart, roomPart] = rawTitle.split('•').map(s => s.trim());
+      const compactTenant = (tenantPart || rawTitle).replace(/\s*\(\+\s*([^)]+)\)/, (_, rest) => {
+        const extraCount = rest.split(',').filter(Boolean).length || 1;
+        return ` (+${extraCount})`;
+      });
       const roomLabel = roomPart || `Kamar ${rId}`;
       const periodText = (row.querySelector('[data-contract-period-sub]') && row.querySelector('[data-contract-period-sub]').textContent) || '';
       const tempoMatch = periodText.match(/\((?:Tempo\s+)?(H-\d+)\)/i);
@@ -24932,7 +25111,7 @@ function initStaffPortalPage() {
 
       const title = document.createElement('div');
       title.className = 'staff-contracts-priority-title';
-      title.textContent = tenantPart || rawTitle;
+      title.textContent = compactTenant;
 
       const sub = document.createElement('div');
       sub.className = 'staff-contracts-priority-sub tabular';
@@ -26960,7 +27139,7 @@ function initStaffPortalPage() {
       const file = onbKtpInput.files && onbKtpInput.files[0];
       const lbl = document.getElementById('staff-onb-ktp-filename');
       if (!file) {
-        if (lbl) lbl.textContent = 'Belum ada foto dipilih';
+        if (lbl) lbl.textContent = 'Wajib melampirkan foto e-KTP asli penghuni (JPG/PNG maks. 5 MB)';
         return;
       }
       const check = validateUploadFile(file, 5);
@@ -27070,46 +27249,71 @@ function initStaffPortalPage() {
 
     const renewBtn = document.createElement('button');
     renewBtn.type = 'button';
-    renewBtn.className = 'staff-contract-link';
+    renewBtn.className = 'popover-menu-item';
+    renewBtn.setAttribute('role', 'menuitem');
     renewBtn.setAttribute('data-staff-contract-renew', contractId);
     renewBtn.setAttribute('data-modal-open', 'modal-staff-contract-renew');
-    renewBtn.setAttribute('data-staff-manager-only', '');
     renewBtn.textContent = 'Perpanjang';
+
+    const moreWrap = document.createElement('div');
+    moreWrap.className = 'popover-menu-wrapper is-align-right';
+    moreWrap.setAttribute('data-staff-manager-only', '');
+
+    const moreTrigger = document.createElement('button');
+    moreTrigger.type = 'button';
+    moreTrigger.className = 'btn btn-secondary btn-sm';
+    moreTrigger.setAttribute('data-popover-menu-trigger', '');
+    moreTrigger.setAttribute('aria-haspopup', 'menu');
+    moreTrigger.setAttribute('aria-expanded', 'false');
+    moreTrigger.setAttribute('aria-label', 'Aksi kontrak lainnya');
+    moreTrigger.textContent = 'Lainnya';
+
+    const moreMenu = document.createElement('div');
+    moreMenu.className = 'popover-menu';
+    moreMenu.setAttribute('role', 'menu');
 
     const transferBtn = document.createElement('button');
     transferBtn.type = 'button';
-    transferBtn.className = 'staff-contract-link';
+    transferBtn.className = 'popover-menu-item';
+    transferBtn.setAttribute('role', 'menuitem');
     transferBtn.setAttribute('data-staff-contract-transfer', contractId);
-    transferBtn.setAttribute('data-staff-manager-only', '');
     transferBtn.textContent = 'Pindah Kamar';
 
     const coBtn = document.createElement('button');
     coBtn.type = 'button';
-    coBtn.className = 'staff-contract-link';
+    coBtn.className = 'popover-menu-item';
+    coBtn.setAttribute('role', 'menuitem');
     coBtn.setAttribute('data-staff-contract-checkout', contractId);
-    coBtn.setAttribute('data-staff-manager-only', '');
     coBtn.textContent = 'Check-Out';
 
     const printLink = document.createElement('a');
     printLink.href = templateUrl || '../templates/surat-perjanjian-sewa.html';
     printLink.target = '_blank';
     printLink.rel = 'noopener noreferrer';
-    printLink.className = 'staff-contract-link';
+    printLink.className = 'popover-menu-item';
+    printLink.setAttribute('role', 'menuitem');
     printLink.setAttribute('data-staff-contract-print', contractId);
-    printLink.setAttribute('data-staff-manager-only', '');
     printLink.textContent = 'Cetak PDF';
+
+    const menuDivider = document.createElement('div');
+    menuDivider.className = 'popover-menu-divider';
+    menuDivider.setAttribute('role', 'separator');
 
     const skipBtn = document.createElement('button');
     skipBtn.type = 'button';
-    skipBtn.className = 'staff-contract-link is-danger';
+    skipBtn.className = 'popover-menu-item is-destructive';
+    skipBtn.setAttribute('role', 'menuitem');
     skipBtn.setAttribute('data-staff-contract-skipout', contractId);
     skipBtn.setAttribute('data-modal-open', 'modal-staff-skipout');
-    skipBtn.setAttribute('data-staff-manager-only', '');
     skipBtn.textContent = 'Skip-Out';
 
-    actions.append(uploadBtn, renewBtn, transferBtn, coBtn, printLink, skipBtn);
+    moreMenu.append(renewBtn, transferBtn, coBtn, printLink, menuDivider, skipBtn);
+    moreWrap.append(moreTrigger, moreMenu);
+
+    actions.append(uploadBtn, moreWrap);
     row.append(head, actions);
     contractListEl.prepend(row);
+    if (typeof initPopoverMenus === 'function') initPopoverMenus();
     filterContracts();
   }
 
@@ -27437,6 +27641,7 @@ function initStaffPortalPage() {
 
           const tdAction = document.createElement('td');
           tdAction.setAttribute('data-label', 'Aksi');
+          tdAction.className = 'align-right';
           const detailBtn = document.createElement('button');
           detailBtn.type = 'button';
           detailBtn.className = 'btn btn-secondary btn-sm';
@@ -27665,65 +27870,80 @@ function initStaffPortalPage() {
         if (typeof renderRtrwTable === 'function') renderRtrwTable();
 
         // Reset onboarding form cleanly to next available room
-        onboardingForm.reset();
-        onbDepositEdited = false;
-        if (onbBranchVal) onbBranchVal.value = 'all';
-        onbBranchPills.forEach(p => {
-          const isAll = p.getAttribute('data-onb-branch') === 'all';
-          p.classList.toggle('active', isAll);
-          p.setAttribute('aria-selected', isAll ? 'true' : 'false');
-        });
-        if (onbSchemeVal) onbSchemeVal.value = 'monthly';
-        const monthlyRadio = onbSchemeRadios.find(r => r.value === 'monthly');
-        if (monthlyRadio) monthlyRadio.checked = true;
-        if (onbTenorVal) onbTenorVal.value = '1';
-        onbTenorPills.forEach(p => {
-          const isOne = p.getAttribute('data-onb-tenor') === '1';
-          p.classList.toggle('active', isOne);
-          p.setAttribute('aria-checked', isOne ? 'true' : 'false');
-        });
-        const pendingRadio = onbPayRadios.find(r => r.value === 'pending');
-        if (pendingRadio) pendingRadio.checked = true;
-        syncSchemeDurationUi('monthly');
-        resetStaffDatepicker('staff-onb-checkin-datepicker', '2026-12-15', 'Selasa, 15 Des 2026');
-        if (onbCotenantToggle) onbCotenantToggle.checked = false;
-        if (onbExtraList) onbExtraList.replaceChildren();
-        if (onbCotenantWrap) onbCotenantWrap.hidden = true;
-        if (onbParkToggle) onbParkToggle.checked = false;
-        if (onbAddonsToggle) onbAddonsToggle.checked = false;
-        onbAddonsChecks.forEach(cb => { cb.checked = false; });
-        onbCustomAddonItems = [];
-        if (onbAddonCustomName) onbAddonCustomName.value = '';
-        if (onbAddonCustomFee) onbAddonCustomFee.value = '';
-        syncOnboardingParkingUi();
-        syncOnboardingAddonsUi();
-        const lbl = document.getElementById('staff-onb-ktp-filename');
-        if (lbl) lbl.textContent = 'Belum ada foto dipilih';
-        if (payRefInput) payRefInput.value = '';
-        if (onbBookingVal) onbBookingVal.value = '';
-        if (onbBookingSearch) onbBookingSearch.value = '';
-        onbBookingQuery = '';
-        if (onbBookingWrap) onbBookingWrap.classList.remove('has-value');
-        if (onbBookingTrigger) onbBookingTrigger.classList.remove('has-value');
-        if (onbBookingBar) onbBookingBar.classList.remove('is-linked');
-        if (onbBookingClear) onbBookingClear.hidden = true;
-        renderOnboardingBookingOptions('');
-        renderOnboardingRoomOptions();
-        if (onbRoomVal) onbRoomVal.value = '';
-        if (onbRoomSearch) onbRoomSearch.value = '';
-        onbRoomQuery = '';
-        if (onbRoomWrap) onbRoomWrap.classList.remove('has-value');
-        if (onbRoomTrigger) onbRoomTrigger.classList.remove('has-value');
-        if (onbRoomClear) onbRoomClear.hidden = true;
-        syncOnboardingRoomContext(null);
-        syncDefaultDeposit(null, 'monthly');
-        updateOnboardingCalc();
+        resetOnboardingFormState();
 
         if (window.openModalById && onbSuccessModal) {
           window.openModalById('modal-staff-onb-success', document.getElementById('staff-onb-submit-btn'));
         }
         toast(`Kontrak ${contractRef} untuk ${displayName} (${roomMeta.room.title}) resmi terbit.`, 'success');
       });
+    });
+  }
+
+  function resetOnboardingFormState() {
+    if (!onboardingForm) return;
+    onboardingForm.reset();
+    clearFormErrors(onboardingForm);
+    onbDepositEdited = false;
+    if (onbBranchVal) onbBranchVal.value = 'all';
+    onbBranchPills.forEach(p => {
+      const isAll = p.getAttribute('data-onb-branch') === 'all';
+      p.classList.toggle('active', isAll);
+      p.setAttribute('aria-selected', isAll ? 'true' : 'false');
+    });
+    if (onbSchemeVal) onbSchemeVal.value = 'monthly';
+    const monthlyRadio = onbSchemeRadios.find(r => r.value === 'monthly');
+    if (monthlyRadio) monthlyRadio.checked = true;
+    if (onbTenorVal) onbTenorVal.value = '1';
+    onbTenorPills.forEach(p => {
+      const isOne = p.getAttribute('data-onb-tenor') === '1';
+      p.classList.toggle('active', isOne);
+      p.setAttribute('aria-checked', isOne ? 'true' : 'false');
+    });
+    const pendingRadio = onbPayRadios.find(r => r.value === 'pending');
+    if (pendingRadio) pendingRadio.checked = true;
+    syncSchemeDurationUi('monthly');
+    resetStaffDatepicker('staff-onb-checkin-datepicker', '2026-12-15', 'Selasa, 15 Des 2026');
+    if (onbCotenantToggle) onbCotenantToggle.checked = false;
+    if (onbExtraList) onbExtraList.replaceChildren();
+    if (onbCotenantWrap) onbCotenantWrap.hidden = true;
+    if (onbParkToggle) onbParkToggle.checked = false;
+    if (onbAddonsToggle) onbAddonsToggle.checked = false;
+    onbAddonsChecks.forEach(cb => { cb.checked = false; });
+    onbCustomAddonItems = [];
+    if (onbAddonCustomName) onbAddonCustomName.value = '';
+    if (onbAddonCustomFee) onbAddonCustomFee.value = '';
+    syncOnboardingParkingUi();
+    syncOnboardingAddonsUi();
+    const lbl = document.getElementById('staff-onb-ktp-filename');
+    if (lbl) lbl.textContent = 'Wajib melampirkan foto e-KTP asli penghuni (JPG/PNG maks. 5 MB)';
+    if (onbKtpUpload) onbKtpUpload.classList.remove('has-file', 'has-error', 'is-dragover');
+    if (payRefInput) payRefInput.value = '';
+    if (onbBookingVal) onbBookingVal.value = '';
+    if (onbBookingSearch) onbBookingSearch.value = '';
+    onbBookingQuery = '';
+    if (onbBookingWrap) onbBookingWrap.classList.remove('has-value');
+    if (onbBookingTrigger) onbBookingTrigger.classList.remove('has-value');
+    if (onbBookingBar) onbBookingBar.classList.remove('is-linked');
+    if (onbBookingClear) onbBookingClear.hidden = true;
+    renderOnboardingBookingOptions('');
+    renderOnboardingRoomOptions();
+    if (onbRoomVal) onbRoomVal.value = '';
+    if (onbRoomSearch) onbRoomSearch.value = '';
+    onbRoomQuery = '';
+    if (onbRoomWrap) onbRoomWrap.classList.remove('has-value');
+    if (onbRoomTrigger) onbRoomTrigger.classList.remove('has-value');
+    if (onbRoomClear) onbRoomClear.hidden = true;
+    syncOnboardingRoomContext(null);
+    syncDefaultDeposit(null, 'monthly');
+    updateOnboardingCalc();
+  }
+
+  const onbResetBtn = document.getElementById('staff-onb-reset-btn');
+  if (onbResetBtn) {
+    onbResetBtn.addEventListener('click', () => {
+      resetOnboardingFormState();
+      toast('Formulir onboarding dikosongkan.', 'neutral');
     });
   }
 
@@ -28869,6 +29089,8 @@ function initStaffPortalPage() {
     const q = (guestSearchInput ? guestSearchInput.value : '').trim().toLowerCase();
     const branch = state.role === 'caretaker' ? 'cilandak' : ((guestBranchVal && guestBranchVal.value) || 'all');
     let visible = 0;
+    let filteredPending = 0;
+    let filteredOverstay = 0;
 
     guestListEl.querySelectorAll('.card-list-row[data-guest-id]').forEach(row => {
       const roleAllowed = state.role === 'manager' || !row.hasAttribute('data-staff-manager-only');
@@ -28877,17 +29099,34 @@ function initStaffPortalPage() {
       const coIso = row.getAttribute('data-guest-checkout-iso') || '';
       const rSearch = (row.getAttribute('data-guest-search') || row.textContent || '').toLowerCase();
       const matchBranch = branch === 'all' || rBranch === branch;
+      const matchSearch = !q || rSearch.includes(q);
+      if (roleAllowed && matchBranch && matchSearch) {
+        if (rStatus === 'pending') filteredPending += 1;
+        if (rStatus === 'active' && coIso && coIso < '2026-12-03') filteredOverstay += 1;
+      }
       let matchStatus = true;
       if (activeGuestStatusFilter === 'overstay') {
         matchStatus = rStatus === 'active' && Boolean(coIso && coIso < '2026-12-03');
       } else if (activeGuestStatusFilter !== 'all') {
         matchStatus = rStatus === activeGuestStatusFilter;
       }
-      const matchSearch = !q || rSearch.includes(q);
       const show = roleAllowed && matchBranch && matchStatus && matchSearch;
       row.hidden = !show;
       if (show) visible += 1;
     });
+
+    const filterBadge = document.getElementById('staff-guest-filter-pending-badge');
+    if (filterBadge) {
+      filterBadge.textContent = String(filteredPending);
+      filterBadge.className = `badge-counter ${filteredPending > 0 ? 'badge-brand' : 'badge-neutral'} badge-sm tabular`;
+      filterBadge.hidden = false;
+    }
+    const overstayFilterBadge = document.getElementById('staff-guest-filter-overstay-badge');
+    if (overstayFilterBadge) {
+      overstayFilterBadge.textContent = String(filteredOverstay);
+      overstayFilterBadge.className = `badge-counter ${filteredOverstay > 0 ? 'badge-error' : 'badge-neutral'} badge-sm tabular`;
+      overstayFilterBadge.hidden = false;
+    }
 
     if (guestVisibleCountEl) guestVisibleCountEl.textContent = `${visible} catatan`;
     if (guestEmptyEl) guestEmptyEl.hidden = visible > 0;
@@ -29163,9 +29402,25 @@ function initStaffPortalPage() {
           const main = document.createElement('div');
           main.className = 'card-list-main';
           const av = document.createElement('span');
-          av.className = 'avatar avatar-md avatar-initials-brand';
-          av.setAttribute('data-avatar-initials', initials);
-          av.textContent = initials;
+          av.className = 'icon-box icon-box-md icon-box-neutral is-circle';
+          av.setAttribute('aria-hidden', 'true');
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const userSvg = document.createElementNS(svgNS, 'svg');
+          userSvg.setAttribute('aria-hidden', 'true');
+          userSvg.setAttribute('width', '18');
+          userSvg.setAttribute('height', '18');
+          userSvg.setAttribute('viewBox', '0 0 24 24');
+          userSvg.setAttribute('fill', 'none');
+          userSvg.setAttribute('stroke', 'currentColor');
+          userSvg.setAttribute('stroke-width', '2');
+          const p = document.createElementNS(svgNS, 'path');
+          p.setAttribute('d', 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2');
+          const c = document.createElementNS(svgNS, 'circle');
+          c.setAttribute('cx', '12');
+          c.setAttribute('cy', '7');
+          c.setAttribute('r', '4');
+          userSvg.append(p, c);
+          av.appendChild(userSvg);
           const box = document.createElement('div');
           box.className = 'min-w-0';
           const title = document.createElement('div');
@@ -29187,8 +29442,8 @@ function initStaffPortalPage() {
           sub1.append(sub1Main, billSpan);
           const sub2 = document.createElement('div');
           sub2.className = 'card-list-sub tabular';
-          const recorderLabel = state.role === 'manager' ? 'Dicatat Manajer Cabang' : 'Dicatat Penjaga Kos (Loket)';
-          sub2.textContent = `${recorderLabel} • NIK ${maskedNik} • WA ${gPhone} • ${ktpChecked ? 'e-KTP terverifikasi' : 'Menunggu cek e-KTP fisik'}`;
+          const recorderLabel = state.role === 'manager' ? 'Manajer Cabang' : 'Loket Penjaga Kos';
+          sub2.textContent = `${recorderLabel} • NIK ${maskedNik} • WA ${gPhone}`;
           box.append(title, sub1, sub2);
           main.append(av, box);
 
@@ -29433,7 +29688,7 @@ function initStaffPortalPage() {
       rtAddr: 'Jl. Cilandak KKO Gg. Melati No. 4, Jakarta Selatan',
       waPhone: '6281299004402',
       history: [
-        { title: 'Rekap November 2026', sub: '01 Nov 2026 • 4 Orang Dilaporkan', status: 'Terkirim', tone: 'badge-dark' },
+        { title: 'Rekap November 2026', sub: '01 Nov 2026 • 4 Orang Dilaporkan', status: 'Terkirim', tone: 'badge-brand' },
         { title: 'Rekap Oktober 2026', sub: '02 Okt 2026 • 5 Orang Dilaporkan', status: 'Arsip', tone: 'badge-neutral' },
         { title: 'Rekap September 2026', sub: '01 Sep 2026 • 5 Orang Dilaporkan', status: 'Arsip', tone: 'badge-neutral' },
         { title: 'Rekap Agustus 2026', sub: '02 Agu 2026 • 5 Orang Dilaporkan', status: 'Arsip', tone: 'badge-neutral' },
@@ -29450,7 +29705,7 @@ function initStaffPortalPage() {
       rtAddr: 'Jl. Kemang Timur Dalam No. 9, Jakarta Selatan',
       waPhone: '6281377882211',
       history: [
-        { title: 'Rekap November 2026', sub: '01 Nov 2026 • 2 Orang Dilaporkan', status: 'Terkirim', tone: 'badge-dark' },
+        { title: 'Rekap November 2026', sub: '01 Nov 2026 • 2 Orang Dilaporkan', status: 'Terkirim', tone: 'badge-brand' },
         { title: 'Rekap Oktober 2026', sub: '03 Okt 2026 • 2 Orang Dilaporkan', status: 'Arsip', tone: 'badge-neutral' },
         { title: 'Rekap September 2026', sub: '02 Sep 2026 • 2 Orang Dilaporkan', status: 'Arsip', tone: 'badge-neutral' },
         { title: 'Rekap Agustus 2026', sub: '01 Agu 2026 • 2 Orang Dilaporkan', status: 'Arsip', tone: 'badge-neutral' }
@@ -29466,7 +29721,7 @@ function initStaffPortalPage() {
       rtAddr: 'Jl. Cut Meutia Gg. II No. 12, Jakarta Pusat',
       waPhone: '6281144559901',
       history: [
-        { title: 'Rekap November 2026', sub: '01 Nov 2026 • 5 Orang Dilaporkan', status: 'Terkirim', tone: 'badge-dark' },
+        { title: 'Rekap November 2026', sub: '01 Nov 2026 • 5 Orang Dilaporkan', status: 'Terkirim', tone: 'badge-brand' },
         { title: 'Rekap Oktober 2026', sub: '02 Okt 2026 • 5 Orang Dilaporkan', status: 'Arsip', tone: 'badge-neutral' },
         { title: 'Rekap September 2026', sub: '01 Sep 2026 • 4 Orang Dilaporkan', status: 'Arsip', tone: 'badge-neutral' },
         { title: 'Rekap Agustus 2026', sub: '02 Agu 2026 • 4 Orang Dilaporkan', status: 'Arsip', tone: 'badge-neutral' }
@@ -29511,15 +29766,15 @@ function initStaffPortalPage() {
     if (!tr) return;
     const badge = tr.querySelector('[data-rtrw-status-badge]');
     if (badge) {
-      badge.className = 'badge badge-dark badge-sm';
-      badge.replaceChildren(createBadge('Sudah Lapor', 'badge badge-dark badge-sm').firstChild, document.createTextNode('Sudah Lapor'));
+      badge.className = 'badge badge-neutral badge-sm';
+      badge.replaceChildren(createBadge('Sudah Lapor', 'badge badge-neutral badge-sm').firstChild, document.createTextNode('Sudah Lapor'));
       badge.removeAttribute('data-rtrw-status-badge');
     }
     const actionCell = tr.querySelector('td[data-label="Aksi"]');
     if (actionCell) {
       const doneSpan = document.createElement('span');
       doneSpan.className = 'text-caption text-muted';
-      doneSpan.textContent = 'Tercatat';
+      doneSpan.textContent = '—';
       actionCell.replaceChildren(doneSpan);
     }
     const tenantRef = tr.getAttribute('data-tenant-ref');
@@ -29565,6 +29820,7 @@ function initStaffPortalPage() {
     let pendingPeople = 0;
     let allPendingPeople = 0;
     let visibleRows = 0;
+    let visiblePeople = 0;
 
     document.querySelectorAll('#staff-rtrw-tbody tr').forEach(tr => {
       const rBranch = tr.getAttribute('data-branch') || 'cilandak';
@@ -29583,14 +29839,16 @@ function initStaffPortalPage() {
       const searchMatch = !q || (tr.textContent || '').toLowerCase().includes(q);
       const showRow = branchMatch && statusMatch && searchMatch;
       tr.hidden = !showRow;
-      if (showRow) visibleRows += 1;
+      if (showRow) {
+        visibleRows += 1;
+        visiblePeople += occ;
+      }
     });
 
     const setEl = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     setEl('staff-rtrw-total', `${totalPeople} Orang`);
     setEl('staff-rtrw-complete', `${Math.max(0, totalPeople - pendingPeople)} Orang`);
     setEl('staff-rtrw-pending', `${pendingPeople} Orang`);
-    setEl('staff-rtrw-visible-count', `${visibleRows} data`);
     setEl('staff-rtrw-area-sub', meta.areaSub);
     setEl('staff-rtrw-rt-name', meta.rtName);
     setEl('staff-rtrw-rt-meta', meta.rtMeta);
@@ -29605,6 +29863,7 @@ function initStaffPortalPage() {
 
     const markAllBtn = document.getElementById('staff-rtrw-mark-submitted');
     if (markAllBtn) {
+      delete markAllBtn.dataset.confirmArmed;
       markAllBtn.disabled = pendingPeople === 0;
       markAllBtn.textContent = pendingPeople > 0
         ? `Tandai Semua Cabang Ini Sudah Lapor (${pendingPeople})`
@@ -29650,16 +29909,25 @@ function initStaffPortalPage() {
   if (rtrwTbodyEl) {
     rtrwTbodyEl.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-rtrw-mark-one]');
-      if (!btn) return;
-      const tr = btn.closest('tr');
-      const { area } = getActiveRtrwMeta();
-      const nameText = tr?.querySelector('.table-primary-cell')?.textContent?.trim() || 'Penghuni';
-      markRtrwRowReported(tr, area);
-      if (state.selectedTenantId && TENANTS[state.selectedTenantId]) {
-        renderTenantDetail(state.selectedTenantId);
+      if (btn) {
+        const tr = btn.closest('tr');
+        const { area } = getActiveRtrwMeta();
+        const nameText = tr?.querySelector('.table-primary-cell')?.textContent?.trim() || 'Penghuni';
+        markRtrwRowReported(tr, area);
+        if (state.selectedTenantId && TENANTS[state.selectedTenantId]) {
+          renderTenantDetail(state.selectedTenantId);
+        }
+        renderRtrwTable();
+        toast(`${nameText} ditandai sudah dilaporkan ke ${area}.`, 'success');
+        return;
       }
-      renderRtrwTable();
-      toast(`${nameText} ditandai sudah dilaporkan ke ${area}.`, 'success');
+      const tr = e.target.closest('tr[data-tenant-ref]');
+      const tenantRef = tr && tr.getAttribute('data-tenant-ref');
+      if (tenantRef && TENANTS[tenantRef]) {
+        activateTenantTab('directory');
+        renderTenantDetail(tenantRef);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     });
   }
 
@@ -29733,8 +30001,8 @@ function initStaffPortalPage() {
         link.remove();
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
         const noteEl = document.getElementById('staff-rtrw-last-export');
-        if (noteEl) noteEl.textContent = `Terakhir diekspor (CSV • ${area}): Baru saja • Seluruh teks sel CSV sudah diamankan dari rumus spreadsheet.`;
-        toast(`Berkas wajib-lapor-${slug}.csv berhasil diunduh dengan proteksi rumus sel.`, 'success');
+        if (noteEl) noteEl.textContent = `Terakhir diekspor (CSV • ${area}): Baru saja • Format CSV siap dibuka di Excel & Google Sheets.`;
+        toast(`Berkas wajib-lapor-${slug}.csv berhasil diunduh.`, 'success');
       });
     });
   }
@@ -29784,9 +30052,27 @@ function initStaffPortalPage() {
   }
 
   const rtrwMarkBtn = document.getElementById('staff-rtrw-mark-submitted');
+  let rtrwConfirmTimer = null;
   if (rtrwMarkBtn) {
     rtrwMarkBtn.addEventListener('click', () => {
       const { branch, area } = getActiveRtrwMeta();
+      if (rtrwMarkBtn.dataset.confirmArmed !== 'true') {
+        const pendingRows = Array.from(document.querySelectorAll(`#staff-rtrw-tbody tr[data-branch="${branch}"]`))
+          .filter(tr => tr.getAttribute('data-rtrw-departed') !== 'true' && tr.querySelector('[data-rtrw-status-badge]'));
+        const pendingCount = pendingRows.reduce((sum, tr) => sum + Number(tr.getAttribute('data-occupants') || 1), 0);
+        if (pendingCount === 0) return;
+        rtrwMarkBtn.dataset.confirmArmed = 'true';
+        rtrwMarkBtn.textContent = `Klik Sekali Lagi untuk Konfirmasi (${pendingCount} Orang)`;
+        window.clearTimeout(rtrwConfirmTimer);
+        rtrwConfirmTimer = window.setTimeout(() => {
+          if (rtrwMarkBtn.dataset.confirmArmed === 'true') {
+            renderRtrwTable();
+          }
+        }, 4000);
+        return;
+      }
+      window.clearTimeout(rtrwConfirmTimer);
+      delete rtrwMarkBtn.dataset.confirmArmed;
       let branchPeople = 0;
       document.querySelectorAll(`#staff-rtrw-tbody tr[data-branch="${branch}"]`).forEach(tr => {
         if (tr.getAttribute('data-rtrw-departed') === 'true') return;
@@ -29800,7 +30086,7 @@ function initStaffPortalPage() {
           title: 'Rekap Desember 2026',
           sub: `Hari ini • ${branchPeople} Orang Dilaporkan`,
           status: 'Terkirim',
-          tone: 'badge-dark'
+          tone: 'badge-brand'
         };
         if (RTRW_META[branch].history[0]?.title === 'Rekap Desember 2026') {
           RTRW_META[branch].history[0] = entry;
@@ -31747,11 +32033,30 @@ function initStaffPortalPage() {
       });
     }
     if (bookingsEmptyEl) bookingsEmptyEl.hidden = visibleBookings > 0;
-    if (bkHoldCountEl) bkHoldCountEl.textContent = String(activeHoldCount);
+    if (bkHoldCountEl) bkHoldCountEl.textContent = String(readyOnboardCount);
+    const bkHoldUnitEl = document.getElementById('staff-bk-hold-unit');
+    if (bkHoldUnitEl) bkHoldUnitEl.textContent = `/ ${activeHoldCount} hold`;
     if (bkHoldPillEl) {
-      bkHoldPillEl.textContent = pendingDpVerifyCount > 0
-        ? `${pendingDpVerifyCount} Menunggu Verifikasi DP`
-        : (activeHoldCount > 0 ? 'Semua DP Terverifikasi' : 'Tidak Ada Hold');
+      if (activeHoldCount === 0) {
+        bkHoldPillEl.textContent = 'Kosong';
+      } else {
+        bkHoldPillEl.textContent = pendingDpVerifyCount > 0
+          ? `${pendingDpVerifyCount} Pending`
+          : 'Terverifikasi';
+      }
+    }
+    const bkHoldSubEl = document.getElementById('staff-bk-hold-sub');
+    if (bkHoldSubEl) {
+      bkHoldSubEl.textContent = activeHoldCount === 0
+        ? 'Belum ada hold aktif'
+        : 'Siap onboarding';
+    }
+    const bkHoldGaugeEl = document.getElementById('staff-bk-hold-gauge');
+    if (bkHoldGaugeEl) {
+      const pct = activeHoldCount > 0 ? Math.round((readyOnboardCount / activeHoldCount) * 100) : 0;
+      bkHoldGaugeEl.setAttribute('data-arc-gauge', String(pct));
+      bkHoldGaugeEl.setAttribute('aria-label', `Rasio Hold DP siap onboarding ${pct} persen atau ${readyOnboardCount} dari ${activeHoldCount} hold`);
+      if (typeof renderSegmentedArcSvg === 'function') renderSegmentedArcSvg(bkHoldGaugeEl);
     }
     if (bkScreeningCountEl) bkScreeningCountEl.textContent = String(readyOnboardCount);
 
@@ -31773,8 +32078,8 @@ function initStaffPortalPage() {
     if (surveyCountEl) surveyCountEl.textContent = String(pendingSurveys);
     if (surveyBranchSubEl) {
       surveyBranchSubEl.textContent = branch === 'all'
-        ? 'Kunjungan tatap muka di Semua Cabang'
-        : `Kunjungan tatap muka di ${bMeta.label}`;
+        ? 'Semua Cabang'
+        : bMeta.short;
     }
   }
 
@@ -32073,6 +32378,7 @@ function initStaffPortalPage() {
 
   if (bookingListEl) {
     bookingListEl.addEventListener('click', (e) => {
+      if (state.role !== 'manager') return;
       const onboardBtn = e.target.closest('[data-staff-booking-onboard]');
       if (onboardBtn) {
         const bkId = onboardBtn.getAttribute('data-staff-booking-onboard');
@@ -32092,6 +32398,7 @@ function initStaffPortalPage() {
         switchStaffView('tenants', true);
         activateTenantTab('onboarding');
         applyOnboardingBooking(bkId);
+        setSubReturnTarget('tenants_onboarding', { type: 'bookings', bookingId: bkId });
         window.scrollTo({ top: 0, behavior: 'auto' });
         toast(`Data calon penghuni #${bkId} (${bk.name}) ditarik ke formulir Onboarding.`, 'brand');
         return;
@@ -32117,9 +32424,39 @@ function initStaffPortalPage() {
           if (window.openModalById) window.openModalById('modal-staff-booking-cancel', expBtn);
           return;
         }
-        releaseBookingHoldRow(bkId, { badgeText: 'Hold Dilepas', disposition: 'expired' });
-        toast(`Hold kamar untuk #${bkId} dilepas; unit kembali Siap Huni.`, 'neutral');
+        const bMeta = BRANCH_META[(bk && bk.branch) || 'cilandak'] || BRANCH_META.cilandak;
+        const rObj = bk ? ROOMS[bk.roomId] : null;
+        const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        const relIdIn = document.getElementById('staff-bk-release-id');
+        if (relIdIn) relIdIn.value = bkId;
+        setText('staff-bk-release-target', `#${bkId} • ${(bk && bk.name) || 'Prospek'}`);
+        setText('staff-bk-release-sub', `${bMeta.short} • ${rObj ? rObj.title : `Kamar ${(bk && bk.roomId) || '-'}`} • DP Belum Terverifikasi`);
+        const relReasonIn = document.getElementById('staff-bk-release-reason');
+        if (relReasonIn) relReasonIn.value = '';
+        if (window.openModalById) window.openModalById('modal-staff-booking-release', expBtn);
       }
+    });
+  }
+
+  const bookingReleaseForm = document.getElementById('staff-booking-release-form');
+  if (bookingReleaseForm) {
+    bookingReleaseForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (state.role !== 'manager') return;
+      if (!validateFormControls(bookingReleaseForm)) return;
+      const bkId = (document.getElementById('staff-bk-release-id') || {}).value || '';
+      const reason = (document.getElementById('staff-bk-release-reason') || {}).value.trim();
+
+      withSubmitSpinner(bookingReleaseForm, () => {
+        releaseBookingHoldRow(bkId, {
+          badgeText: 'Hold Dilepas',
+          disposition: 'expired',
+          subText: `Unit dilepas kembali ke Siap Huni • ${reason}`
+        });
+        if (window.closeActiveModal) window.closeActiveModal();
+        bookingReleaseForm.reset();
+        toast(`Hold kamar untuk #${bkId} dilepas; unit kembali Siap Huni.`, 'neutral');
+      });
     });
   }
 
@@ -32162,6 +32499,7 @@ function initStaffPortalPage() {
   if (bookingCancelForm) {
     bookingCancelForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (state.role !== 'manager') return;
       if (!validateFormControls(bookingCancelForm)) return;
       const bkId = (document.getElementById('staff-bk-cancel-id') || {}).value || '';
       const dispEl = bookingCancelForm.querySelector('input[name="staff_bk_cancel_disposition"]:checked');
@@ -32194,6 +32532,7 @@ function initStaffPortalPage() {
 
   if (surveyListEl) {
     surveyListEl.addEventListener('click', (e) => {
+      if (state.role !== 'manager') return;
       const doneBtn = e.target.closest('[data-staff-survey-done]');
       if (doneBtn) {
         const row = doneBtn.closest('[data-survey-id]');
@@ -32203,12 +32542,35 @@ function initStaffPortalPage() {
           badge.textContent = 'Survei Selesai';
         }
         doneBtn.disabled = true;
+        doneBtn.hidden = true;
         const holdBtn = row && row.querySelector('[data-staff-survey-hold]');
         if (holdBtn) holdBtn.hidden = false;
+        const rejectBtn = row && row.querySelector('[data-staff-survey-reject]');
+        if (rejectBtn) rejectBtn.hidden = false;
         syncBookingPipelineView();
         syncDashboardBranchFilter(state.dashboardBranch);
         syncDashboardRoleKpis();
-        toast('Kunjungan survei selesai. Manajer dapat menerbitkan Hold DP 48-Jam.', 'success');
+        toast('Kunjungan survei selesai. Manajer dapat menerbitkan Hold DP 48-Jam atau menolak screening.', 'success');
+        return;
+      }
+
+      const rejectBtn = e.target.closest('[data-staff-survey-reject]');
+      if (rejectBtn) {
+        const row = rejectBtn.closest('[data-survey-id]');
+        if (!row) return;
+        const svId = row.getAttribute('data-survey-id') || '';
+        const sName = row.getAttribute('data-prospect-name') || 'Prospek Survei';
+        const sBranch = row.getAttribute('data-branch') || 'cilandak';
+        const sRoomId = row.getAttribute('data-room-id') || '';
+        const bMeta = BRANCH_META[sBranch] || BRANCH_META.cilandak;
+        const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        const idIn = document.getElementById('staff-sv-reject-id');
+        if (idIn) idIn.value = svId;
+        setText('staff-sv-reject-target', sName);
+        setText('staff-sv-reject-sub', `${bMeta.short} • ${sRoomId ? `Kamar ${sRoomId}` : 'Unit Pilihan'}`);
+        const reasonIn = document.getElementById('staff-sv-reject-reason');
+        if (reasonIn) reasonIn.value = '';
+        if (window.openModalById) window.openModalById('modal-staff-survey-reject', rejectBtn);
         return;
       }
 
@@ -32237,10 +32599,45 @@ function initStaffPortalPage() {
     });
   }
 
+  const surveyRejectForm = document.getElementById('staff-survey-reject-form');
+  if (surveyRejectForm) {
+    surveyRejectForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (state.role !== 'manager') return;
+      if (!validateFormControls(surveyRejectForm)) return;
+      const svId = (document.getElementById('staff-sv-reject-id') || {}).value || '';
+      const reason = (document.getElementById('staff-sv-reject-reason') || {}).value.trim();
+
+      withSubmitSpinner(surveyRejectForm, () => {
+        const row = surveyListEl && surveyListEl.querySelector(`[data-survey-id="${svId}"]`);
+        const badge = row && row.querySelector('[data-survey-badge]');
+        if (badge) {
+          badge.className = 'badge badge-error badge-sm';
+          badge.textContent = 'Screening Ditolak';
+        }
+        if (row) {
+          const subEl = row.querySelector('.card-list-sub');
+          if (subEl && reason) subEl.textContent = `${subEl.textContent} • Ditolak: ${reason}`;
+          row.classList.remove('is-brand');
+          row.querySelectorAll('[data-staff-survey-done], [data-staff-survey-hold], [data-staff-survey-reject]').forEach(btn => {
+            btn.hidden = true;
+          });
+        }
+        syncBookingPipelineView();
+        syncDashboardBranchFilter(state.dashboardBranch);
+        syncDashboardRoleKpis();
+        if (window.closeActiveModal) window.closeActiveModal();
+        surveyRejectForm.reset();
+        toast('Calon penghuni ditandai tidak lolos screening beserta alasannya.', 'neutral');
+      });
+    });
+  }
+
   const bookingCreateForm = document.getElementById('staff-booking-form');
   if (bookingCreateForm) {
     bookingCreateForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (state.role !== 'manager') return;
       if (!validateFormControls(bookingCreateForm)) return;
 
       const roomId = (document.getElementById('staff-booking-form-room-val') || {}).value || '';
@@ -32370,6 +32767,7 @@ function initStaffPortalPage() {
   if (surveyForm) {
     surveyForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (state.role !== 'manager') return;
       if (!validateFormControls(surveyForm)) return;
 
       withSubmitSpinner(surveyForm, () => {
@@ -32422,7 +32820,13 @@ function initStaffPortalPage() {
           hBtn.setAttribute('data-staff-survey-hold', svId);
           hBtn.hidden = true;
           hBtn.textContent = 'Buat Hold DP';
-          acts.append(b, dBtn, hBtn);
+          const rBtn = document.createElement('button');
+          rBtn.type = 'button';
+          rBtn.className = 'btn btn-secondary btn-sm';
+          rBtn.setAttribute('data-staff-survey-reject', svId);
+          rBtn.hidden = true;
+          rBtn.textContent = 'Tolak Screening';
+          acts.append(b, dBtn, hBtn, rBtn);
           row.append(main, acts);
           surveyListEl.prepend(row);
           syncBookingPipelineView();

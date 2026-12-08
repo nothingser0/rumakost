@@ -566,6 +566,7 @@
                     <button type="button" class="btn btn-secondary btn-sm notice-card-action" data-staff-nav="tenants" data-staff-sub-jump="contracts" data-staff-contract-pick="c-M201">Kelola Kontrak</button>
                   </div>
                 </div>
+
               </div>
 
               <footer class="card-footer">
@@ -643,6 +644,7 @@
                     <p class="empty-state-desc">Tiket urgent, checklist turnover, dan pencatatan sub-meter Cilandak hari ini sudah beres.</p>
                   </div>
                 </div>
+
               </div>
 
               <footer class="card-footer">
@@ -1951,6 +1953,7 @@
                     </div>
                   </div>
                 </div>
+
               </div>
 
               <footer class="card-footer">
@@ -2151,6 +2154,7 @@
                     </div>
                   </div>
                 </div>
+
               </div>
 
               <footer class="card-footer">
@@ -2192,7 +2196,7 @@
                 <span class="badge badge-neutral badge-sm tabular" id="staff-turnover-badge"><span class="badge-dot"></span>Proses 8 / 10</span>
               </header>
 
-              <div class="card-content">
+              <div class="card-content ui-scroll">
                 <div class="staff-turnover-zone">
                   <div class="staff-turnover-zone-head">
                     <span class="staff-handover-section-label">Zona 1 &bull; Sanitasi, Linen &amp; Area Tidur (Poin 1&ndash;4)</span>
@@ -2249,7 +2253,7 @@
                 <span class="badge badge-neutral badge-sm tabular" id="staff-turnover-count">8 dari 10 selesai</span>
               </header>
 
-              <div class="card-content">
+              <div class="card-content ui-scroll">
                 <div class="checklist-hero-band" id="staff-turnover-hero">
                   <div class="checklist-hero-head">
                     <div class="checklist-hero-stat">
@@ -2271,6 +2275,16 @@
                       <div class="condition-track"><div class="condition-fill is-brand" id="staff-turnover-fill-z3"></div></div>
                       <span class="turnover-zone-cap tabular" id="staff-turnover-cap-z3">Final 0/2</span>
                     </div>
+                  </div>
+                </div>
+
+                <div class="staff-turnover-audit-wrap">
+                  <div class="staff-handover-section-label staff-handover-deposit-label">Ringkasan Audit Kebersihan</div>
+                  <div class="card-kv-rows mt-2">
+                    <div class="card-kv-row"><span class="card-kv-label">Petugas Pemeriksa</span><span class="card-kv-val tabular" id="staff-turnover-pic">Pak Joko (Caretaker) &bull; Cilandak</span></div>
+                    <div class="card-kv-row"><span class="card-kv-label">Status Gate 10-Poin</span><span class="card-kv-val tabular" id="staff-turnover-gate-status">Menunggu 2 poin akhir</span></div>
+                    <div class="card-kv-row"><span class="card-kv-label">Kondisi Aset Unit</span><span class="card-kv-val tabular" id="staff-turnover-asset-note">4 aset terawat &bull; Siap pakai</span></div>
+                    <div class="card-kv-row"><span class="card-kv-label">Kunci &amp; Kartu Akses</span><span class="card-kv-val tabular" id="staff-turnover-key-note">Di Loket (#RFID-884103)</span></div>
                   </div>
                 </div>
 
@@ -2299,6 +2313,9 @@
                     <div class="proof-media-box contract-photo-card">
                       <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=640&h=400&fit=crop" width="640" height="400" alt="Dokumentasi foto jendela, ventilasi, dan kesiapan akhir unit" loading="lazy">
                       <span class="badge badge-overlay badge-sm tabular">Ruang &amp; Ventilasi</span>
+                      <button type="button" class="circle-arrow-btn on-photo proof-zoom-btn" data-modal-open="modal-staff-handover-photos" data-staff-handover-open-index="2" aria-label="Buka galeri foto ruang dan ventilasi" title="Buka Galeri">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                      </button>
                       <button type="button" class="badge badge-dark badge-sm contract-photo-more-pill tabular" id="staff-turnover-photo-more-btn" data-modal-open="modal-staff-handover-photos" data-staff-handover-open-index="3" aria-label="Lihat semua 6 foto dokumentasi kebersihan kamar">+3 Foto Lainnya</button>
                     </div>
                   </div>
@@ -2312,14 +2329,14 @@
                   </div>
                 </div>
 
-                <div class="staff-turnover-audit-wrap">
-                  <div class="staff-handover-section-label staff-handover-deposit-label">Ringkasan Audit Kebersihan</div>
-                  <div class="card-kv-rows mt-2">
-                    <div class="card-kv-row"><span class="card-kv-label">Petugas Pemeriksa</span><span class="card-kv-val tabular" id="staff-turnover-pic">Pak Joko (Caretaker) &bull; Cilandak</span></div>
-                    <div class="card-kv-row"><span class="card-kv-label">Status Gate 10-Poin</span><span class="card-kv-val tabular" id="staff-turnover-gate-status">Menunggu 2 poin akhir</span></div>
-                    <div class="card-kv-row"><span class="card-kv-label">Kondisi Aset Unit</span><span class="card-kv-val tabular" id="staff-turnover-asset-note">4 aset terawat &bull; Siap pakai</span></div>
-                    <div class="card-kv-row"><span class="card-kv-label">Kunci &amp; Kartu Akses</span><span class="card-kv-val tabular" id="staff-turnover-key-note">Di Loket (#RFID-884103)</span></div>
+                <div class="staff-turnover-note-box" id="staff-turnover-note-box">
+                  <div class="staff-turnover-note-head">
+                    <span class="staff-handover-section-label">Catatan &amp; Tindak Lanjut Unit</span>
+                    <span class="badge badge-neutral badge-sm" id="staff-turnover-note-badge">Aman</span>
                   </div>
+                  <p class="staff-turnover-note-text" id="staff-turnover-note-text">
+                    Seluruh 10 poin kebersihan dan kesiapan unit terverifikasi tanpa temuan kerusakan.
+                  </p>
                 </div>
               </div>
 
@@ -2605,7 +2622,7 @@
       <section class="portal-stack" data-staff-view="tenants" aria-label="Direktori Penghuni, KYC, Onboarding, Kontrak, Tamu dan RT/RW" hidden>
         <!-- Sub-view SCR-017 & SCR-018: Direktori Penghuni (Full Table) & Slide-Over Detail KYC -->
         <div class="portal-stack" data-staff-tenants-panel="directory">
-          <article class="table-card">
+          <article class="table-card" id="staff-tenant-table-card">
             <div class="table-toolbar is-stacked">
               <div class="table-head-summary">
                 <div class="card-header-left">
@@ -2667,10 +2684,10 @@
                   </div>
 
                   <div class="btn-group is-compact" role="tablist" aria-label="Filter status penghuni">
-                    <button type="button" class="btn-group-item active" role="tab" aria-selected="true" data-staff-tenant-filter="all">Semua</button>
-                    <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-staff-tenant-filter="active">Aktif</button>
-                    <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-staff-tenant-filter="due">Jatuh Tempo</button>
-                    <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-staff-tenant-filter="blacklist">Blacklist</button>
+                    <button type="button" class="btn-group-item active" role="tab" aria-selected="true" data-staff-tenant-filter="all">Semua <span class="staff-filter-count" data-staff-tenant-filter-count="all">11</span></button>
+                    <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-staff-tenant-filter="active">Aktif <span class="staff-filter-count" data-staff-tenant-filter-count="active">7</span></button>
+                    <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-staff-tenant-filter="due">Jatuh Tempo <span class="staff-filter-count" data-staff-tenant-filter-count="due">3</span></button>
+                    <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-staff-tenant-filter="blacklist">Blacklist <span class="staff-filter-count" data-staff-tenant-filter-count="blacklist">1</span></button>
                   </div>
 
                   <button type="button" class="btn btn-ghost btn-sm" id="staff-tenants-quick-reset" hidden>Reset Filter</button>
@@ -2691,7 +2708,7 @@
                   </tr>
                 </thead>
                 <tbody id="staff-tenant-list">
-                  <tr class="staff-tenant-tr is-row-selected is-brand" data-tenant-id="t-102" data-branch="cilandak" data-tenant-status="active" data-tenant-search="cilandak rina novita 102 vario b 4821 syz aktif">
+                  <tr class="staff-tenant-tr" data-tenant-id="t-102" data-branch="cilandak" data-tenant-status="active" data-tenant-search="cilandak rina novita 102 vario b 4821 syz aktif">
                     <td data-label="Penghuni">
                       <div class="staff-tenant-cell-lead">
                         <span class="avatar avatar-sm" data-avatar-initials="RN"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" width="32" height="32" alt="Foto Rina Novita" loading="lazy"></span>
@@ -2980,7 +2997,10 @@
               </table>
             </div>
 
-            <div class="empty-state is-compact is-subtle staff-empty-hidden mt-3" id="staff-tenants-empty" hidden>
+            <div class="empty-state is-subtle staff-tenants-empty staff-empty-hidden" id="staff-tenants-empty" hidden>
+              <div class="icon-box icon-box-md icon-box-neutral is-circle" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+              </div>
               <div class="empty-state-content">
                 <span class="empty-state-title">Penghuni tidak ditemukan</span>
                 <span class="empty-state-desc">Ubah kata kunci pencarian atau tampilkan semua status penghuni.</span>
@@ -3004,7 +3024,9 @@
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
                 <span id="staff-onb-back-label">Kembali ke Daftar Penghuni</span>
               </button>
-              <span class="badge badge-neutral badge-sm">Onboarding &bull; Pro-Rata Otomatis</span>
+            </div>
+            <div class="staff-room-detail-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="staff-onb-reset-btn" data-staff-manager-only>Reset Formulir</button>
             </div>
           </div>
 
@@ -3239,7 +3261,7 @@
                       <span class="badge badge-neutral badge-sm tabular" id="staff-onb-capacity-badge">Kapasitas Unit: Maks. 2 Orang</span>
                     </div>
 
-                    <div class="settings-group">
+                    <div class="settings-group staff-onb-settings-group">
                       <label class="settings-row" id="staff-onb-cotenant-row">
                         <div>
                           <div class="settings-row-title" id="staff-onb-cotenant-title">Tambah Penghuni Lain / Sekamar Bersama (+Rp 350.000/org/bln)</div>
@@ -3250,17 +3272,15 @@
                           <span class="toggle-slider"></span>
                         </span>
                       </label>
-                    </div>
 
-                    <div class="staff-onb-extra-wrap staff-empty-hidden" id="staff-onb-cotenant-wrap" hidden>
-                      <div class="staff-onb-extra-list" id="staff-onb-extra-tenants-list"></div>
-                      <div class="staff-onb-extra-actions">
-                        <button type="button" class="btn btn-secondary btn-sm" id="staff-onb-add-occupant-btn" hidden>+ Tambah Penghuni Tambahan</button>
-                        <span class="text-caption text-muted tabular" id="staff-onb-occupant-counter">Total okupansi: 2 dari 2 maks.</span>
+                      <div class="staff-onb-extra-wrap staff-empty-hidden" id="staff-onb-cotenant-wrap" hidden>
+                        <div class="staff-onb-extra-list" id="staff-onb-extra-tenants-list"></div>
+                        <div class="staff-onb-extra-actions">
+                          <button type="button" class="btn btn-secondary btn-sm" id="staff-onb-add-occupant-btn" hidden>+ Tambah Penghuni Tambahan</button>
+                          <span class="text-caption text-muted tabular" id="staff-onb-occupant-counter">Total okupansi: 2 dari 2 maks.</span>
+                        </div>
                       </div>
-                    </div>
 
-                    <div class="settings-group">
                       <label class="settings-row" id="staff-onb-parking-row">
                         <div>
                           <div class="settings-row-title">Daftarkan Kendaraan &amp; Slot Parkir Awal (Opsional)</div>
@@ -3271,17 +3291,15 @@
                           <span class="toggle-slider"></span>
                         </span>
                       </label>
-                    </div>
 
-                    <div class="staff-onb-extra-wrap staff-empty-hidden" id="staff-onb-parking-wrap" hidden>
-                      <div class="staff-onb-extra-list" id="staff-onb-parking-list"></div>
-                      <div class="staff-onb-extra-actions">
-                        <button type="button" class="btn btn-secondary btn-sm" id="staff-onb-add-vehicle-btn">+ Tambah Kendaraan</button>
-                        <span class="text-caption text-muted tabular" id="staff-onb-parking-counter">1 kendaraan didaftarkan</span>
+                      <div class="staff-onb-extra-wrap staff-empty-hidden" id="staff-onb-parking-wrap" hidden>
+                        <div class="staff-onb-extra-list" id="staff-onb-parking-list"></div>
+                        <div class="staff-onb-extra-actions">
+                          <button type="button" class="btn btn-secondary btn-sm" id="staff-onb-add-vehicle-btn">+ Tambah Kendaraan</button>
+                          <span class="text-caption text-muted tabular" id="staff-onb-parking-counter">1 kendaraan didaftarkan</span>
+                        </div>
                       </div>
-                    </div>
 
-                    <div class="settings-group">
                       <label class="settings-row" id="staff-onb-addons-row">
                         <div>
                           <div class="settings-row-title">Tambah Layanan Add-On / Elektronik Awal (Opsional)</div>
@@ -3292,9 +3310,8 @@
                           <span class="toggle-slider"></span>
                         </span>
                       </label>
-                    </div>
 
-                    <div class="staff-onb-extra-wrap staff-empty-hidden" id="staff-onb-addons-wrap" hidden>
+                      <div class="staff-onb-extra-wrap staff-empty-hidden" id="staff-onb-addons-wrap" hidden>
                       <div class="staff-onb-extra-card">
                         <div class="staff-onb-extra-head">
                           <span class="staff-onb-extra-title">Pilih Layanan &amp; Elektronik Bulanan</span>
@@ -3370,23 +3387,30 @@
                         </div>
                       </div>
                     </div>
+                    </div>
 
-                    <div class="portal-split-grid is-compact">
-                      <div class="input-wrapper">
-                        <label for="staff-onb-deposit">Uang Jaminan (Deposit) <span class="required" aria-hidden="true">*</span></label>
-                        <div class="pill-input-box">
-                          <span class="pill-prefix-badge">Rp</span>
-                          <input id="staff-onb-deposit" class="tabular" type="text" inputmode="numeric" value="2.450.000" data-currency-input required data-error-msg="Nominal deposit jaminan wajib diisi.">
-                        </div>
-                        <span class="input-hint" id="staff-onb-deposit-hint">Default 1&times; sewa bulanan (Rp 0 untuk Harian).</span>
+                    <div class="input-wrapper">
+                      <label for="staff-onb-deposit">Uang Jaminan (Deposit) <span class="required" aria-hidden="true">*</span></label>
+                      <div class="pill-input-box">
+                        <span class="pill-prefix-badge">Rp</span>
+                        <input id="staff-onb-deposit" class="tabular" type="text" inputmode="numeric" value="2.450.000" data-currency-input required data-error-msg="Nominal deposit jaminan wajib diisi.">
                       </div>
-                      <div class="input-wrapper">
-                        <label id="lbl-staff-onb-ktp" for="staff-onb-ktp-input">Unggah Foto e-KTP Utama <span class="required" aria-hidden="true">*</span></label>
-                        <div class="compact-file-upload" id="staff-onb-ktp-upload" data-compact-upload data-max-mb="5">
-                          <input type="file" id="staff-onb-ktp-input" accept="image/jpeg,image/png,.jpg,.jpeg,.png" class="sr-only" required aria-labelledby="lbl-staff-onb-ktp" data-error-msg="Foto e-KTP calon penghuni wajib diunggah.">
-                          <label class="btn btn-primary btn-sm" for="staff-onb-ktp-input" aria-hidden="true">Pilih Foto</label>
-                          <span class="text-caption text-muted upload-filename" id="staff-onb-ktp-filename" data-upload-filename>Belum ada foto dipilih</span>
+                      <span class="input-hint" id="staff-onb-deposit-hint">Default 1&times; sewa bulanan (Rp 0 untuk Harian).</span>
+                    </div>
+
+                    <div class="input-wrapper">
+                      <label id="lbl-staff-onb-ktp" for="staff-onb-ktp-input">Unggah Foto e-KTP Utama <span class="required" aria-hidden="true">*</span></label>
+                      <div class="dropzone-card staff-onb-ktp-dropzone" id="staff-onb-ktp-upload" role="button" tabindex="0" aria-labelledby="lbl-staff-onb-ktp" data-dropzone="staff-onb-ktp-input" data-max-mb="5">
+                        <input type="file" id="staff-onb-ktp-input" accept="image/jpeg,image/png,.jpg,.jpeg,.png" class="sr-only" tabindex="-1" required aria-labelledby="lbl-staff-onb-ktp" data-error-msg="Foto e-KTP calon penghuni wajib diunggah.">
+                        <div class="dropzone-icon-circle" aria-hidden="true">
+                          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                         </div>
+                        <div class="dropzone-title">
+                          Tarik foto e-KTP utama ke sini atau <span class="dropzone-link">pilih berkas</span>
+                        </div>
+                        <p class="text-caption text-muted dropzone-hint" id="staff-onb-ktp-filename" data-dropzone-status>
+                          Wajib melampirkan foto e-KTP asli penghuni (JPG/PNG maks. 5 MB)
+                        </p>
                       </div>
                     </div>
 
@@ -3451,8 +3475,17 @@
                   <div class="card-kv-row" id="staff-onb-sum-extras-row" hidden><span class="card-kv-label" id="staff-onb-sum-extras-label">Parkir &amp; Add-On Awal</span><span class="card-kv-val tabular" id="staff-onb-sum-extras">Rp 0</span></div>
                   <div class="card-kv-row"><span class="card-kv-label">Uang Jaminan (Deposit)</span><span class="card-kv-val tabular" id="staff-onb-sum-deposit">Rp 2.450.000</span></div>
                   <div class="card-kv-row" id="staff-onb-sum-dp-row" hidden><span class="card-kv-label" id="staff-onb-sum-dp-label">Potongan DP Booking</span><span class="card-kv-val tabular" id="staff-onb-sum-dp">- Rp 0</span></div>
-                  <div class="card-kv-row is-total"><span class="card-kv-label">Total Tagihan Aktivasi</span><span class="card-kv-val tabular" id="staff-onb-sum-total">Rp 3.794.000</span></div>
-                  <div class="card-kv-row"><span class="card-kv-label">Status Tagihan Awal</span><span class="badge badge-neutral badge-sm" id="staff-onb-sum-pay-badge">Menunggu Pembayaran</span></div>
+                </div>
+
+                <div class="staff-onb-total-highlight">
+                  <div class="staff-onb-total-highlight-row">
+                    <span class="staff-onb-total-highlight-label">Total Tagihan Aktivasi</span>
+                    <span class="staff-onb-total-highlight-val tabular" id="staff-onb-sum-total">Rp 3.794.000</span>
+                  </div>
+                  <div class="staff-onb-total-highlight-meta">
+                    <span class="text-caption text-muted">Status Tagihan Awal</span>
+                    <span class="badge badge-neutral badge-sm" id="staff-onb-sum-pay-badge">Menunggu Pembayaran</span>
+                  </div>
                 </div>
 
                 <div class="staff-internal-note-box mt-3">
@@ -3472,7 +3505,6 @@
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
                 <span id="staff-contracts-back-label">Kembali ke Daftar Penghuni</span>
               </button>
-              <span class="badge badge-neutral badge-sm">Kontrak Sewa &bull; Perpanjangan &amp; Skip-Out</span>
             </div>
             <div class="staff-room-detail-actions">
               <button type="button" class="btn btn-secondary btn-sm" id="staff-contracts-to-onboarding" data-staff-manager-only>+ Onboarding Penghuni</button>
@@ -3560,8 +3592,13 @@
                     <div class="card-list-actions">
                       <button type="button" class="btn btn-secondary btn-sm" data-staff-contract-remind="c-101" data-staff-manager-only>Ingatkan WA</button>
                       <button type="button" class="btn btn-destructive btn-sm" data-staff-contract-skipout="c-101" data-modal-open="modal-staff-skipout" data-staff-manager-only>Skip-Out &amp; Blacklist</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-upload="c-101" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Kelola Scan</button>
-                      <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="staff-contract-link" data-staff-contract-print="c-101" data-staff-manager-only>Cetak PDF</a>
+                      <div class="popover-menu-wrapper is-align-right" data-staff-manager-only>
+                        <button type="button" class="btn btn-secondary btn-sm" data-popover-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Aksi kontrak lainnya">Lainnya</button>
+                        <div class="popover-menu" role="menu">
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-upload="c-101" data-modal-open="modal-staff-contract-scan">Kelola Scan</button>
+                          <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="popover-menu-item" role="menuitem" data-staff-contract-print="c-101">Cetak PDF</a>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -3582,10 +3619,16 @@
                     <div class="card-list-actions">
                       <button type="button" class="btn btn-primary btn-sm" data-staff-contract-renew="c-M201" data-modal-open="modal-staff-contract-renew" data-staff-manager-only>Perpanjang</button>
                       <button type="button" class="staff-contract-link" data-staff-contract-upload="c-M201" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Kelola Scan</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-transfer="c-M201" data-staff-manager-only>Pindah Kamar</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-checkout="c-M201" data-staff-manager-only>Check-Out</button>
-                      <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="staff-contract-link" data-staff-contract-print="c-M201" data-staff-manager-only>Cetak PDF</a>
-                      <button type="button" class="staff-contract-link is-danger" data-staff-contract-skipout="c-M201" data-modal-open="modal-staff-skipout" data-staff-manager-only>Skip-Out</button>
+                      <div class="popover-menu-wrapper is-align-right" data-staff-manager-only>
+                        <button type="button" class="btn btn-secondary btn-sm" data-popover-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Aksi kontrak lainnya">Lainnya</button>
+                        <div class="popover-menu" role="menu">
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-transfer="c-M201">Pindah Kamar</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-checkout="c-M201">Check-Out</button>
+                          <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="popover-menu-item" role="menuitem" data-staff-contract-print="c-M201">Cetak PDF</a>
+                          <div class="popover-menu-divider" role="separator"></div>
+                          <button type="button" class="popover-menu-item is-destructive" role="menuitem" data-staff-contract-skipout="c-M201" data-modal-open="modal-staff-skipout">Skip-Out</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -3606,10 +3649,16 @@
                     <div class="card-list-actions">
                       <button type="button" class="btn btn-primary btn-sm" data-staff-contract-renew="c-M303" data-modal-open="modal-staff-contract-renew" data-staff-manager-only>Perpanjang</button>
                       <button type="button" class="staff-contract-link" data-staff-contract-upload="c-M303" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Kelola Scan</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-transfer="c-M303" data-staff-manager-only>Pindah Kamar</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-checkout="c-M303" data-staff-manager-only>Check-Out</button>
-                      <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="staff-contract-link" data-staff-contract-print="c-M303" data-staff-manager-only>Cetak PDF</a>
-                      <button type="button" class="staff-contract-link is-danger" data-staff-contract-skipout="c-M303" data-modal-open="modal-staff-skipout" data-staff-manager-only>Skip-Out</button>
+                      <div class="popover-menu-wrapper is-align-right" data-staff-manager-only>
+                        <button type="button" class="btn btn-secondary btn-sm" data-popover-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Aksi kontrak lainnya">Lainnya</button>
+                        <div class="popover-menu" role="menu">
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-transfer="c-M303">Pindah Kamar</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-checkout="c-M303">Check-Out</button>
+                          <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="popover-menu-item" role="menuitem" data-staff-contract-print="c-M303">Cetak PDF</a>
+                          <div class="popover-menu-divider" role="separator"></div>
+                          <button type="button" class="popover-menu-item is-destructive" role="menuitem" data-staff-contract-skipout="c-M303" data-modal-open="modal-staff-skipout">Skip-Out</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -3629,11 +3678,17 @@
                     </div>
                     <div class="card-list-actions">
                       <button type="button" class="staff-contract-link" data-staff-contract-upload="c-102" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Kelola Scan</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-renew="c-102" data-modal-open="modal-staff-contract-renew" data-staff-manager-only>Perpanjang</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-transfer="c-102" data-staff-manager-only>Pindah Kamar</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-checkout="c-102" data-staff-manager-only>Check-Out</button>
-                      <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="staff-contract-link" data-staff-contract-print="c-102" data-staff-manager-only>Cetak PDF</a>
-                      <button type="button" class="staff-contract-link is-danger" data-staff-contract-skipout="c-102" data-modal-open="modal-staff-skipout" data-staff-manager-only>Skip-Out</button>
+                      <div class="popover-menu-wrapper is-align-right" data-staff-manager-only>
+                        <button type="button" class="btn btn-secondary btn-sm" data-popover-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Aksi kontrak lainnya">Lainnya</button>
+                        <div class="popover-menu" role="menu">
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-renew="c-102" data-modal-open="modal-staff-contract-renew">Perpanjang</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-transfer="c-102">Pindah Kamar</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-checkout="c-102">Check-Out</button>
+                          <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="popover-menu-item" role="menuitem" data-staff-contract-print="c-102">Cetak PDF</a>
+                          <div class="popover-menu-divider" role="separator"></div>
+                          <button type="button" class="popover-menu-item is-destructive" role="menuitem" data-staff-contract-skipout="c-102" data-modal-open="modal-staff-skipout">Skip-Out</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -3653,11 +3708,17 @@
                     </div>
                     <div class="card-list-actions">
                       <button type="button" class="staff-contract-link" data-staff-contract-upload="c-K204" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Kelola Scan</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-renew="c-K204" data-modal-open="modal-staff-contract-renew" data-staff-manager-only>Perpanjang</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-transfer="c-K204" data-staff-manager-only>Pindah Kamar</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-checkout="c-K204" data-staff-manager-only>Check-Out</button>
-                      <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="staff-contract-link" data-staff-contract-print="c-K204" data-staff-manager-only>Cetak PDF</a>
-                      <button type="button" class="staff-contract-link is-danger" data-staff-contract-skipout="c-K204" data-modal-open="modal-staff-skipout" data-staff-manager-only>Skip-Out</button>
+                      <div class="popover-menu-wrapper is-align-right" data-staff-manager-only>
+                        <button type="button" class="btn btn-secondary btn-sm" data-popover-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Aksi kontrak lainnya">Lainnya</button>
+                        <div class="popover-menu" role="menu">
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-renew="c-K204" data-modal-open="modal-staff-contract-renew">Perpanjang</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-transfer="c-K204">Pindah Kamar</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-checkout="c-K204">Check-Out</button>
+                          <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="popover-menu-item" role="menuitem" data-staff-contract-print="c-K204">Cetak PDF</a>
+                          <div class="popover-menu-divider" role="separator"></div>
+                          <button type="button" class="popover-menu-item is-destructive" role="menuitem" data-staff-contract-skipout="c-K204" data-modal-open="modal-staff-skipout">Skip-Out</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -3677,11 +3738,17 @@
                     </div>
                     <div class="card-list-actions">
                       <button type="button" class="btn btn-solid-dark btn-sm" data-staff-contract-upload="c-202" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Unggah Scan PDF</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-renew="c-202" data-modal-open="modal-staff-contract-renew" data-staff-manager-only>Perpanjang</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-transfer="c-202" data-staff-manager-only>Pindah Kamar</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-checkout="c-202" data-staff-manager-only>Check-Out</button>
-                      <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="staff-contract-link" data-staff-contract-print="c-202" data-staff-manager-only>Cetak PDF</a>
-                      <button type="button" class="staff-contract-link is-danger" data-staff-contract-skipout="c-202" data-modal-open="modal-staff-skipout" data-staff-manager-only>Skip-Out</button>
+                      <div class="popover-menu-wrapper is-align-right" data-staff-manager-only>
+                        <button type="button" class="btn btn-secondary btn-sm" data-popover-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Aksi kontrak lainnya">Lainnya</button>
+                        <div class="popover-menu" role="menu">
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-renew="c-202" data-modal-open="modal-staff-contract-renew">Perpanjang</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-transfer="c-202">Pindah Kamar</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-checkout="c-202">Check-Out</button>
+                          <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="popover-menu-item" role="menuitem" data-staff-contract-print="c-202">Cetak PDF</a>
+                          <div class="popover-menu-divider" role="separator"></div>
+                          <button type="button" class="popover-menu-item is-destructive" role="menuitem" data-staff-contract-skipout="c-202" data-modal-open="modal-staff-skipout">Skip-Out</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -3701,11 +3768,17 @@
                     </div>
                     <div class="card-list-actions">
                       <button type="button" class="staff-contract-link" data-staff-contract-upload="c-301" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Kelola Scan</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-renew="c-301" data-modal-open="modal-staff-contract-renew" data-staff-manager-only>Perpanjang</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-transfer="c-301" data-staff-manager-only>Pindah Kamar</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-checkout="c-301" data-staff-manager-only>Check-Out</button>
-                      <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="staff-contract-link" data-staff-contract-print="c-301" data-staff-manager-only>Cetak PDF</a>
-                      <button type="button" class="staff-contract-link is-danger" data-staff-contract-skipout="c-301" data-modal-open="modal-staff-skipout" data-staff-manager-only>Skip-Out</button>
+                      <div class="popover-menu-wrapper is-align-right" data-staff-manager-only>
+                        <button type="button" class="btn btn-secondary btn-sm" data-popover-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Aksi kontrak lainnya">Lainnya</button>
+                        <div class="popover-menu" role="menu">
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-renew="c-301" data-modal-open="modal-staff-contract-renew">Perpanjang</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-transfer="c-301">Pindah Kamar</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-checkout="c-301">Check-Out</button>
+                          <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="popover-menu-item" role="menuitem" data-staff-contract-print="c-301">Cetak PDF</a>
+                          <div class="popover-menu-divider" role="separator"></div>
+                          <button type="button" class="popover-menu-item is-destructive" role="menuitem" data-staff-contract-skipout="c-301" data-modal-open="modal-staff-skipout">Skip-Out</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -3725,11 +3798,17 @@
                     </div>
                     <div class="card-list-actions">
                       <button type="button" class="btn btn-solid-dark btn-sm" data-staff-contract-upload="c-K305" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Unggah Scan PDF</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-renew="c-K305" data-modal-open="modal-staff-contract-renew" data-staff-manager-only>Perpanjang</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-transfer="c-K305" data-staff-manager-only>Pindah Kamar</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-checkout="c-K305" data-staff-manager-only>Check-Out</button>
-                      <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="staff-contract-link" data-staff-contract-print="c-K305" data-staff-manager-only>Cetak PDF</a>
-                      <button type="button" class="staff-contract-link is-danger" data-staff-contract-skipout="c-K305" data-modal-open="modal-staff-skipout" data-staff-manager-only>Skip-Out</button>
+                      <div class="popover-menu-wrapper is-align-right" data-staff-manager-only>
+                        <button type="button" class="btn btn-secondary btn-sm" data-popover-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Aksi kontrak lainnya">Lainnya</button>
+                        <div class="popover-menu" role="menu">
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-renew="c-K305" data-modal-open="modal-staff-contract-renew">Perpanjang</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-transfer="c-K305">Pindah Kamar</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-checkout="c-K305">Check-Out</button>
+                          <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="popover-menu-item" role="menuitem" data-staff-contract-print="c-K305">Cetak PDF</a>
+                          <div class="popover-menu-divider" role="separator"></div>
+                          <button type="button" class="popover-menu-item is-destructive" role="menuitem" data-staff-contract-skipout="c-K305" data-modal-open="modal-staff-skipout">Skip-Out</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -3749,11 +3828,17 @@
                     </div>
                     <div class="card-list-actions">
                       <button type="button" class="btn btn-solid-dark btn-sm" data-staff-contract-upload="c-M105" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Unggah Scan PDF</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-renew="c-M105" data-modal-open="modal-staff-contract-renew" data-staff-manager-only>Perpanjang</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-transfer="c-M105" data-staff-manager-only>Pindah Kamar</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-checkout="c-M105" data-staff-manager-only>Check-Out</button>
-                      <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="staff-contract-link" data-staff-contract-print="c-M105" data-staff-manager-only>Cetak PDF</a>
-                      <button type="button" class="staff-contract-link is-danger" data-staff-contract-skipout="c-M105" data-modal-open="modal-staff-skipout" data-staff-manager-only>Skip-Out</button>
+                      <div class="popover-menu-wrapper is-align-right" data-staff-manager-only>
+                        <button type="button" class="btn btn-secondary btn-sm" data-popover-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Aksi kontrak lainnya">Lainnya</button>
+                        <div class="popover-menu" role="menu">
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-renew="c-M105" data-modal-open="modal-staff-contract-renew">Perpanjang</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-transfer="c-M105">Pindah Kamar</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-checkout="c-M105">Check-Out</button>
+                          <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="popover-menu-item" role="menuitem" data-staff-contract-print="c-M105">Cetak PDF</a>
+                          <div class="popover-menu-divider" role="separator"></div>
+                          <button type="button" class="popover-menu-item is-destructive" role="menuitem" data-staff-contract-skipout="c-M105" data-modal-open="modal-staff-skipout">Skip-Out</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -3773,11 +3858,17 @@
                     </div>
                     <div class="card-list-actions">
                       <button type="button" class="btn btn-solid-dark btn-sm" data-staff-contract-upload="c-M208" data-modal-open="modal-staff-contract-scan" data-staff-manager-only>Unggah Scan PDF</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-renew="c-M208" data-modal-open="modal-staff-contract-renew" data-staff-manager-only>Perpanjang</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-transfer="c-M208" data-staff-manager-only>Pindah Kamar</button>
-                      <button type="button" class="staff-contract-link" data-staff-contract-checkout="c-M208" data-staff-manager-only>Check-Out</button>
-                      <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="staff-contract-link" data-staff-contract-print="c-M208" data-staff-manager-only>Cetak PDF</a>
-                      <button type="button" class="staff-contract-link is-danger" data-staff-contract-skipout="c-M208" data-modal-open="modal-staff-skipout" data-staff-manager-only>Skip-Out</button>
+                      <div class="popover-menu-wrapper is-align-right" data-staff-manager-only>
+                        <button type="button" class="btn btn-secondary btn-sm" data-popover-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Aksi kontrak lainnya">Lainnya</button>
+                        <div class="popover-menu" role="menu">
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-renew="c-M208" data-modal-open="modal-staff-contract-renew">Perpanjang</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-transfer="c-M208">Pindah Kamar</button>
+                          <button type="button" class="popover-menu-item" role="menuitem" data-staff-contract-checkout="c-M208">Check-Out</button>
+                          <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="popover-menu-item" role="menuitem" data-staff-contract-print="c-M208">Cetak PDF</a>
+                          <div class="popover-menu-divider" role="separator"></div>
+                          <button type="button" class="popover-menu-item is-destructive" role="menuitem" data-staff-contract-skipout="c-M208" data-modal-open="modal-staff-skipout">Skip-Out</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -3810,9 +3901,6 @@
                   <span class="spinner spinner-md spinner-brand" aria-hidden="true"></span>
                   <span class="text-caption text-muted">Memuat daftar kontrak...</span>
                 </div>
-                <div class="staff-contracts-foot-meta tabular" id="staff-contracts-foot-meta">
-                  Gulir daftar ke bawah untuk melihat kontrak lainnya
-                </div>
               </div>
             </article>
 
@@ -3844,11 +3932,11 @@
                     <strong class="staff-contracts-kpi-val is-warn tabular" id="staff-contract-kpi-attention">2 Unit</strong>
                   </div>
                   <div class="staff-contracts-kpi-tile">
-                    <span class="staff-contracts-kpi-label">Belum Scan PDF</span>
+                    <span class="staff-contracts-kpi-label">Belum Scan</span>
                     <strong class="staff-contracts-kpi-val tabular" id="staff-contract-kpi-unscanned">1 Berkas</strong>
                   </div>
                   <div class="staff-contracts-kpi-tile">
-                    <span class="staff-contracts-kpi-label">Skip-Out Blacklist</span>
+                    <span class="staff-contracts-kpi-label">Skip-Out</span>
                     <strong class="staff-contracts-kpi-val is-error tabular" id="staff-contract-kpi-blacklist">1 Catatan</strong>
                   </div>
                 </div>
@@ -3858,9 +3946,11 @@
                     <div class="min-w-0">
                       <div class="staff-contracts-section-label">Total Deposit Terkunci</div>
                       <strong class="staff-contracts-deposit-val tabular" id="staff-contract-deposit-total">Rp 12.800.000</strong>
+                    </div>
+                    <div class="staff-contracts-deposit-right">
+                      <span class="badge badge-dark badge-sm tabular" id="staff-contract-deposit-badge">Escrow Aman</span>
                       <div class="staff-contracts-priority-sub tabular" id="staff-contract-deposit-sub">5 unit aktif &bull; 1 hangus Skip-Out</div>
                     </div>
-                    <span class="badge badge-dark badge-sm tabular" id="staff-contract-deposit-badge">Escrow Aman</span>
                   </div>
 
                   <div class="staff-contracts-archive-box">
@@ -3877,19 +3967,14 @@
                 <div class="staff-contracts-priority-section">
                   <div class="staff-contracts-section-head">
                     <div class="staff-contracts-section-label">Perlu Tindak Lanjut</div>
-                    <span class="staff-contracts-priority-sub" id="staff-contract-priority-hint">Klik untuk fokus &bull; Gulir daftar</span>
                   </div>
                   <div class="staff-contracts-priority-list" id="staff-contract-priority-list"></div>
                 </div>
 
                 <div class="staff-contracts-side-bottom">
                   <div class="staff-contracts-actions-stack" data-staff-manager-only>
-                    <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="btn btn-solid-dark btn-sm">Cetak Template A4</a>
-                    <button type="button" class="btn btn-secondary btn-sm" id="staff-contract-quick-unscanned">Filter Belum Scan (1)</button>
-                  </div>
-
-                  <div class="staff-contracts-policy-box" id="staff-contract-policy-note">
-                    <p class="staff-contracts-policy-text">Scan kontrak bermeterai Rp 10.000 wajib diunggah maks. H+3 check-in; Skip-Out menghanguskan deposit untuk menutup tunggakan.</p>
+                    <a href="../templates/surat-perjanjian-sewa.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Cetak Template A4</a>
+                    <button type="button" class="staff-contract-link" id="staff-contract-quick-unscanned">Filter Belum Scan (1)</button>
                   </div>
                 </div>
               </div>
@@ -3905,99 +3990,11 @@
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
                 <span id="staff-guests-back-label">Kembali ke Daftar Penghuni</span>
               </button>
-              <span class="badge badge-neutral badge-sm">Buku Tamu &bull; Kuota &amp; Izin &gt;3 Malam</span>
-            </div>
-            <div class="staff-room-detail-actions">
-              <span class="badge badge-brand badge-sm tabular">Gratis 2 Mlm/Bln &bull; Ekstra Rp 50.000/mlm</span>
             </div>
           </div>
 
-          <div class="kpi-grid-3 staff-guests-kpis" aria-label="Ringkasan status buku tamu">
-            <article class="card-base kpi-card is-compact">
-              <div class="kpi-gauge-head">
-                <div class="kpi-gauge-title-wrap">
-                  <div class="icon-box icon-box-sm icon-box-dark is-circle" aria-hidden="true">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                  </div>
-                  <span class="kpi-gauge-title">Menginap Malam Ini</span>
-                </div>
-                <span class="badge badge-dark badge-sm">Aktif</span>
-              </div>
-              <div class="kpi-gauge-body">
-                <div class="kpi-gauge-metric">
-                  <span class="kpi-gauge-sub" id="staff-guests-kpi-active-sub">e-KTP terverifikasi di cabang</span>
-                  <div class="kpi-gauge-val-row">
-                    <span class="kpi-gauge-val tabular" id="staff-guests-kpi-active">3</span>
-                    <span class="kpi-gauge-unit">tamu</span>
-                  </div>
-                </div>
-                <div class="kpi-gauge-visual" id="staff-guests-kpi-active-gauge" data-arc-gauge="75" data-arc-tone="dark" role="img" aria-label="Proporsi tamu aktif malam ini">
-                  <svg class="kpi-gauge-svg" viewBox="0 0 132 68" aria-hidden="true"></svg>
-                  <span class="kpi-gauge-pct tabular" id="staff-guests-kpi-active-pill">75%</span>
-                </div>
-              </div>
-              <div class="kpi-seg-trend tabular">Seluruh tamu menginap tercatat di loket cabang</div>
-            </article>
-
-            <article class="card-base kpi-card is-compact">
-              <div class="kpi-gauge-head">
-                <div class="kpi-gauge-title-wrap">
-                  <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  </div>
-                  <span class="kpi-gauge-title">Butuh Izin (&gt;3 Malam)</span>
-                </div>
-                <span class="badge badge-brand badge-sm">Antrean ACC</span>
-              </div>
-              <div class="kpi-gauge-body">
-                <div class="kpi-gauge-metric">
-                  <span class="kpi-gauge-sub">Wajib persetujuan Manajer</span>
-                  <div class="kpi-gauge-val-row">
-                    <span class="kpi-gauge-val tabular" id="staff-guests-kpi-pending">1</span>
-                    <span class="kpi-gauge-unit">pengajuan</span>
-                  </div>
-                </div>
-                <div class="kpi-gauge-visual" id="staff-guests-kpi-pending-gauge" data-arc-gauge="25" data-arc-tone="brand" role="img" aria-label="Proporsi pengajuan izin menginap lebih dari 3 malam">
-                  <svg class="kpi-gauge-svg" viewBox="0 0 132 68" aria-hidden="true"></svg>
-                  <span class="kpi-gauge-pct tabular" id="staff-guests-kpi-pending-pill">25%</span>
-                </div>
-              </div>
-              <div class="kpi-seg-trend tabular">
-                <button type="button" class="staff-guests-trend-action" id="staff-guests-kpi-pending-jump">Tinjau &amp; putuskan antrean izin &rarr;</button>
-              </div>
-            </article>
-
-            <article class="card-base kpi-card is-compact">
-              <div class="kpi-gauge-head">
-                <div class="kpi-gauge-title-wrap">
-                  <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                  </div>
-                  <span class="kpi-gauge-title">Overstay &amp; Keluar</span>
-                </div>
-                <span class="badge badge-neutral badge-sm" id="staff-guests-kpi-overstay-badge">Tepat Waktu</span>
-              </div>
-              <div class="kpi-gauge-body">
-                <div class="kpi-gauge-metric">
-                  <span class="kpi-gauge-sub tabular" id="staff-guests-kpi-checkout-sub">1 jadwal keluar hari ini</span>
-                  <div class="kpi-gauge-val-row">
-                    <span class="kpi-gauge-val tabular" id="staff-guests-kpi-overstay">0</span>
-                    <span class="kpi-gauge-unit">overstay</span>
-                  </div>
-                </div>
-                <div class="kpi-gauge-visual" id="staff-guests-kpi-overstay-gauge" data-arc-gauge="0" data-arc-tone="dark" role="img" aria-label="Rasio tamu overstay">
-                  <svg class="kpi-gauge-svg" viewBox="0 0 132 68" aria-hidden="true"></svg>
-                  <span class="kpi-gauge-pct tabular" id="staff-guests-kpi-overstay-pill">0%</span>
-                </div>
-              </div>
-              <div class="kpi-seg-trend tabular">
-                <button type="button" class="staff-guests-trend-action" id="staff-guests-kpi-overstay-chip">Denda ekstra +Rp 50rb/mlm &bull; Cek daftar &rarr;</button>
-              </div>
-            </article>
-          </div>
-
-          <div class="portal-split-grid is-wide-right">
-            <!-- Kolom Kiri: Form Catat Tamu di Loket (Penjaga Kos & Manajer Cabang) -->
+          <div class="staff-guests-bento">
+            <!-- Kolom Kiri (4): Form Catat Tamu di Loket -->
             <article class="card-base staff-guests-form-card">
               <header class="card-header">
                 <div class="card-header-left">
@@ -4006,7 +4003,7 @@
                   </div>
                   <div class="min-w-0">
                     <h2 class="card-title">Catat Tamu Menginap di Loket</h2>
-                    <p class="card-subtitle">Gratis 2 mlm/bln; &gt;3 mlm perlu ACC Manajer</p>
+                    <p class="card-subtitle">Input tamu baru oleh staf cabang</p>
                   </div>
                 </div>
               </header>
@@ -4047,7 +4044,7 @@
                       <input id="staff-guest-phone" class="input-pill tabular" type="tel" inputmode="tel" placeholder="0812xxxxxxxx" required data-error-msg="Nomor WhatsApp tamu wajib diisi.">
                     </div>
                     <div class="input-wrapper">
-                      <label for="staff-guest-relation">Hubungan dengan Penghuni <span class="required" aria-hidden="true">*</span></label>
+                      <label for="staff-guest-relation">Hubungan Tamu <span class="required" aria-hidden="true">*</span></label>
                       <input id="staff-guest-relation" class="input-pill" type="text" placeholder="Orang Tua / Saudara / Rekan" required data-error-msg="Hubungan tamu dengan penghuni wajib diisi.">
                     </div>
                   </div>
@@ -4107,199 +4104,274 @@
                   <label class="custom-checkbox" for="staff-guest-ktp-verified">
                     <input type="checkbox" id="staff-guest-ktp-verified" checked>
                     <span class="checkbox-box" aria-hidden="true"></span>
-                    <span class="text-caption">e-KTP asli tamu telah diperiksa di loket (tersensor UU PDP)</span>
+                    <span class="text-caption">e-KTP asli tamu telah diperiksa di loket</span>
                   </label>
+
+                  <div class="staff-internal-note-box">
+                    <div class="staff-internal-note-title">Aturan Kuota &amp; Izin Menginap</div>
+                    <p class="staff-internal-note-text">Gratis 2 malam/bulan per kamar; malam ekstra Rp 50.000/mlm masuk tagihan penghuni dan &gt;3 malam wajib ACC Manajer Cabang.</p>
+                  </div>
 
                   <button type="submit" class="btn btn-primary w-full" id="staff-guest-submit-btn" data-loading-text="Menyimpan buku tamu...">Simpan Catatan Buku Tamu</button>
                 </form>
               </div>
             </article>
 
-            <!-- Kolom Kanan: Daftar Tamu, Filter Cabang/Status & Approval -->
-            <article class="card-base staff-guests-list-card">
-              <div class="table-toolbar is-stacked">
-                <div class="table-head-summary">
-                  <div class="card-header-left">
-                    <div class="icon-box icon-box-sm icon-box-dark is-circle" aria-hidden="true">
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </div>
-                    <div class="min-w-0">
-                      <h2 class="card-title">Daftar Tamu &amp; Antrean Persetujuan</h2>
-                      <p class="card-subtitle" data-staff-manager-only>Pantau ajuan penghuni (Portal) &amp; catatan penjaga kos, serta ACC izin &gt;3 malam</p>
-                      <p class="card-subtitle" data-staff-caretaker-only hidden>Pantau ajuan penghuni (Portal), catatan loket cabang, &amp; jadwal check-out</p>
-                    </div>
-                  </div>
-                  <span class="table-inline-metric tabular" aria-live="polite">Menampilkan <strong id="staff-guests-visible-count">5 catatan</strong></span>
-                </div>
-
-                <div class="table-toolbar-controls">
-                  <div class="table-search-wrap">
-                    <div class="pill-input-box is-search">
-                      <span class="search-leading-icon" aria-hidden="true">
-                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                      </span>
-                      <label for="staff-guest-search" class="sr-only">Cari nama tamu, kamar, atau tuan rumah</label>
-                      <input id="staff-guest-search" type="search" placeholder="Cari tamu, kamar, penghuni..." autocomplete="off">
-                      <button type="button" class="input-icon-btn" aria-label="Hapus pencarian tamu" hidden data-search-clear="staff-guest-search">
-                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="table-filter-group">
-                    <div class="custom-select-wrapper is-pill has-value" id="staff-guest-branch-wrap" data-staff-manager-only>
-                      <div id="staff-guest-branch-trigger" class="pill-input-box select-trigger is-pill is-subtle has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="staff-guest-branch-listbox" aria-label="Filter cabang buku tamu">
-                        <span class="select-label-text">Semua Cabang</span>
-                        <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            <!-- Kolom Kanan: 3 KPI Ringkas (1, 2, 3) + Daftar Tamu (5) -->
+            <div class="staff-guests-bento-right">
+              <div class="kpi-grid-3 staff-guests-kpis" aria-label="Ringkasan status buku tamu">
+                <article class="card-base kpi-card is-compact staff-guest-kpi-compact">
+                  <div class="kpi-gauge-head">
+                    <div class="kpi-gauge-title-wrap">
+                      <div class="icon-box icon-box-sm icon-box-dark is-circle" aria-hidden="true">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                       </div>
-                      <input type="hidden" name="staff_guest_branch" class="select-value" id="staff-guest-branch-val" value="all">
-                      <div id="staff-guest-branch-listbox" class="select-popover" role="listbox" aria-label="Pilih cabang buku tamu">
-                        <div class="select-option is-selected" data-value="all" role="option" aria-selected="true"><span class="option-title">Semua Cabang</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
-                        <div class="select-option" data-value="cilandak" role="option" aria-selected="false"><span class="option-title">Cilandak Executive</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
-                        <div class="select-option" data-value="kemang" role="option" aria-selected="false"><span class="option-title">Kemang Residence</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
-                        <div class="select-option" data-value="menteng" role="option" aria-selected="false"><span class="option-title">Menteng Signature</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
-                      </div>
+                      <span class="kpi-gauge-title">Menginap</span>
                     </div>
-
-                    <div class="btn-group is-compact staff-guests-tabs" role="tablist" aria-label="Filter status buku tamu">
-                      <button type="button" class="btn-group-item active" data-staff-guest-filter="all" role="tab" aria-selected="true">Semua</button>
-                      <button type="button" class="btn-group-item" data-staff-guest-filter="pending" role="tab" aria-selected="false">Perlu ACC <span class="badge-counter badge-brand badge-sm tabular" id="staff-guest-filter-pending-badge">1</span></button>
-                      <button type="button" class="btn-group-item" data-staff-guest-filter="overstay" role="tab" aria-selected="false">Overstay <span class="badge-counter badge-error badge-sm tabular" id="staff-guest-filter-overstay-badge">1</span></button>
-                      <button type="button" class="btn-group-item" data-staff-guest-filter="active" role="tab" aria-selected="false">Menginap</button>
-                      <button type="button" class="btn-group-item" data-staff-guest-filter="history" role="tab" aria-selected="false">Riwayat</button>
+                    <span class="badge badge-dark badge-sm">Aktif</span>
+                  </div>
+                  <div class="staff-guest-kpi-body">
+                    <span class="kpi-gauge-sub" id="staff-guests-kpi-active-sub">Tamu aktif di cabang</span>
+                    <div class="kpi-gauge-val-row">
+                      <span class="kpi-gauge-val tabular" id="staff-guests-kpi-active">3</span>
+                      <span class="kpi-gauge-unit">tamu</span>
                     </div>
                   </div>
-                </div>
+                </article>
+
+                <article class="card-base kpi-card is-compact staff-guest-kpi-compact">
+                  <div class="kpi-gauge-head">
+                    <div class="kpi-gauge-title-wrap">
+                      <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      </div>
+                      <span class="kpi-gauge-title">Butuh Izin</span>
+                    </div>
+                    <span class="badge badge-brand badge-sm">&gt;3 Mlm</span>
+                  </div>
+                  <div class="staff-guest-kpi-body">
+                    <span class="kpi-gauge-sub">Menunggu ACC Manajer</span>
+                    <div class="kpi-gauge-val-row">
+                      <span class="kpi-gauge-val tabular" id="staff-guests-kpi-pending">1</span>
+                      <span class="kpi-gauge-unit">pengajuan</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card-base kpi-card is-compact staff-guest-kpi-compact">
+                  <div class="kpi-gauge-head">
+                    <div class="kpi-gauge-title-wrap">
+                      <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                      </div>
+                      <span class="kpi-gauge-title">Overstay</span>
+                    </div>
+                    <span class="badge badge-neutral badge-sm" id="staff-guests-kpi-overstay-badge">Tepat Waktu</span>
+                  </div>
+                  <div class="staff-guest-kpi-body">
+                    <span class="kpi-gauge-sub tabular" id="staff-guests-kpi-checkout-sub">1 jadwal keluar hari ini</span>
+                    <div class="kpi-gauge-val-row">
+                      <span class="kpi-gauge-val tabular" id="staff-guests-kpi-overstay">0</span>
+                      <span class="kpi-gauge-unit">tamu</span>
+                    </div>
+                  </div>
+                </article>
               </div>
 
-              <div class="card-content">
-                <div class="card-list staff-guests-scroll ui-scroll" id="staff-guest-list">
-                  <div class="card-list-row is-urgent" data-guest-id="g-6" data-branch="cilandak" data-guest-status="active" data-guest-checkout-iso="2026-12-02" data-guest-host-phone="6281177409090" data-guest-host-name="Raka Mahendra" data-guest-search="bima prasetyo rekan kuliah cilandak 301 raka mahendra 1 malam overstay terlambat keluar loket penjaga">
-                    <div class="staff-guest-row-head">
-                      <div class="card-list-main">
-                        <span class="avatar avatar-md avatar-initials-neutral" data-avatar-initials="BP">BP</span>
-                        <div class="min-w-0">
-                          <div class="card-list-title">Bima Prasetyo (Rekan Kuliah) &bull; 1 Malam</div>
-                          <div class="card-list-sub tabular">
-                            <span class="is-urgent">Cilandak &bull; Suite 301 (Raka Mahendra) &bull; 01&ndash;02 Des 2026 &bull; Lewat 1 Hari (Rp 50.000/mlm)</span>
-                            <span class="staff-guest-bill-inline" data-guest-bill-status>&bull; Potensi Tambahan Overstay</span>
-                          </div>
-                          <div class="card-list-sub tabular">Dicatat Penjaga Kos (Loket) &bull; NIK 3404 **** **** 0081 &bull; WA +62 813-9901-4422 &bull; Belum lapor keluar</div>
-                        </div>
+              <!-- Daftar Tamu (5) -->
+              <article class="card-base staff-guests-list-card">
+                <div class="table-toolbar is-stacked">
+                  <div class="table-head-summary">
+                    <div class="card-header-left">
+                      <div class="icon-box icon-box-sm icon-box-dark is-circle" aria-hidden="true">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                       </div>
-                      <span class="badge badge-error badge-sm" data-guest-badge><span class="badge-dot"></span>Overstay (+1 Hr)</span>
+                      <div class="min-w-0">
+                        <h2 class="card-title">Daftar Tamu &amp; Antrean Persetujuan</h2>
+                        <p class="card-subtitle">Antrean persetujuan izin &amp; catatan tamu cabang</p>
+                      </div>
                     </div>
-                    <div class="card-list-actions">
-                      <button type="button" class="btn btn-destructive btn-sm" data-staff-guest-remind-overstay="g-6">Ingatkan WA</button>
-                      <button type="button" class="btn btn-secondary btn-sm" data-staff-guest-checkout="g-6">Catat Check-Out</button>
-                    </div>
+                    <span class="table-inline-metric tabular" aria-live="polite">Menampilkan <strong id="staff-guests-visible-count">5 catatan</strong></span>
                   </div>
 
-                  <div class="card-list-row is-brand" data-guest-id="g-1" data-branch="cilandak" data-guest-status="pending" data-guest-pending="true" data-guest-checkout-iso="2026-12-07" data-guest-search="hendra kusuma saudara cilandak 202 dewi kartika 4 malam perlu izin portal penghuni">
-                    <div class="staff-guest-row-head">
-                      <div class="card-list-main">
-                        <span class="avatar avatar-md" data-avatar-initials="HK"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" width="40" height="40" alt="Foto Hendra Kusuma" loading="lazy"></span>
-                        <div class="min-w-0">
-                          <div class="card-list-title">Hendra Kusuma (Saudara) &bull; 4 Malam</div>
-                          <div class="card-list-sub tabular">
-                            <span>Cilandak &bull; Kamar 202 (Dewi Kartika) &bull; 03&ndash;07 Des 2026 &bull; Ekstra Rp 200.000 (Kuota 0)</span>
-                            <span class="staff-guest-bill-inline" data-guest-bill-status>&bull; Status Biaya: Menunggu ACC</span>
-                          </div>
-                          <div class="card-list-sub tabular">Diajukan Penghuni (Portal) &bull; NIK 3273 **** **** 0011 &bull; WA +62 813-4420-8810 &bull; e-KTP terverifikasi</div>
-                        </div>
+                  <div class="table-toolbar-controls">
+                    <div class="table-search-wrap">
+                      <div class="pill-input-box is-search">
+                        <span class="search-leading-icon" aria-hidden="true">
+                          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </span>
+                        <label for="staff-guest-search" class="sr-only">Cari nama tamu, kamar, atau tuan rumah</label>
+                        <input id="staff-guest-search" type="search" placeholder="Cari tamu, kamar, penghuni..." autocomplete="off">
+                        <button type="button" class="input-icon-btn" aria-label="Hapus pencarian tamu" hidden data-search-clear="staff-guest-search">
+                          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
                       </div>
-                      <span class="badge badge-brand badge-sm" data-guest-badge>Perlu Izin Manajer</span>
                     </div>
-                    <div class="card-list-actions">
-                      <button type="button" class="btn btn-primary btn-sm" data-staff-guest-approve="g-1" data-staff-manager-only>Setujui</button>
-                      <button type="button" class="btn btn-destructive btn-sm" data-staff-guest-reject="g-1" data-modal-open="modal-staff-guest-reject" data-staff-manager-only>Tolak</button>
-                    </div>
-                  </div>
 
-                  <div class="card-list-row" data-guest-id="g-2" data-branch="cilandak" data-guest-status="active" data-guest-checkout-iso="2026-12-04" data-guest-search="maya safitri kakak kandung cilandak 102 rina novita 2 malam menginap portal penghuni">
-                    <div class="staff-guest-row-head">
-                      <div class="card-list-main">
-                        <span class="avatar avatar-md" data-avatar-initials="MS"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" width="40" height="40" alt="Foto Maya Safitri" loading="lazy"></span>
-                        <div class="min-w-0">
-                          <div class="card-list-title">Maya Safitri (Kakak Kandung) &bull; 2 Malam</div>
-                          <div class="card-list-sub tabular">
-                            <span>Cilandak &bull; Kamar 102 (Rina Novita) &bull; 02&ndash;04 Des 2026 &bull; 1 mlm gratis + Rp 50.000</span>
-                            <span class="staff-guest-bill-inline" data-guest-bill-status>&bull; Masuk Invoice Des 2026</span>
-                          </div>
-                          <div class="card-list-sub tabular">Diajukan Penghuni (Portal) &bull; NIK 3273 **** **** 0009 &bull; WA +62 812-7741-9902 &bull; e-KTP terverifikasi</div>
+                    <div class="table-filter-group">
+                      <div class="custom-select-wrapper is-pill has-value" id="staff-guest-branch-wrap" data-staff-manager-only>
+                        <div id="staff-guest-branch-trigger" class="pill-input-box select-trigger is-pill is-subtle has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="staff-guest-branch-listbox" aria-label="Filter cabang buku tamu">
+                          <span class="select-label-text">Semua Cabang</span>
+                          <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                        <input type="hidden" name="staff_guest_branch" class="select-value" id="staff-guest-branch-val" value="all">
+                        <div id="staff-guest-branch-listbox" class="select-popover" role="listbox" aria-label="Pilih cabang buku tamu">
+                          <div class="select-option is-selected" data-value="all" role="option" aria-selected="true"><span class="option-title">Semua Cabang</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                          <div class="select-option" data-value="cilandak" role="option" aria-selected="false"><span class="option-title">Cilandak Executive</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                          <div class="select-option" data-value="kemang" role="option" aria-selected="false"><span class="option-title">Kemang Residence</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                          <div class="select-option" data-value="menteng" role="option" aria-selected="false"><span class="option-title">Menteng Signature</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
                         </div>
                       </div>
-                      <span class="badge badge-dark badge-sm" data-guest-badge><span class="badge-dot"></span>Menginap</span>
-                    </div>
-                    <div class="card-list-actions">
-                      <button type="button" class="btn btn-secondary btn-sm" data-staff-guest-checkout="g-2">Catat Check-Out</button>
-                    </div>
-                  </div>
 
-                  <div class="card-list-row" data-guest-id="g-3" data-branch="kemang" data-guest-status="active" data-guest-checkout-iso="2026-12-04" data-staff-manager-only data-guest-search="fajar nugroho rekan kerja kemang k-204 nabila azzahra 2 malam menginap portal penghuni">
-                    <div class="staff-guest-row-head">
-                      <div class="card-list-main">
-                        <span class="avatar avatar-md" data-avatar-initials="FN"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=80&h=80&fit=crop" width="40" height="40" alt="Foto Fajar Nugroho" loading="lazy"></span>
-                        <div class="min-w-0">
-                          <div class="card-list-title">Fajar Nugroho (Rekan Kerja) &bull; 2 Malam</div>
-                          <div class="card-list-sub tabular">Kemang &bull; Kamar K-204 (Nabila Azzahra) &bull; 02&ndash;04 Des 2026 &bull; Gratis (Kuota 2 mlm)</div>
-                          <div class="card-list-sub tabular">Diajukan Penghuni (Portal) &bull; NIK 3174 **** **** 0028 &bull; WA +62 818-5501-3340 &bull; e-KTP terverifikasi</div>
-                        </div>
+                      <div class="btn-group is-compact staff-guests-tabs" role="tablist" aria-label="Filter status buku tamu">
+                        <button type="button" class="btn-group-item active" data-staff-guest-filter="all" role="tab" aria-selected="true">Semua</button>
+                        <button type="button" class="btn-group-item" data-staff-guest-filter="pending" role="tab" aria-selected="false">Perlu ACC <span class="badge-counter badge-brand badge-sm tabular" id="staff-guest-filter-pending-badge">1</span></button>
+                        <button type="button" class="btn-group-item" data-staff-guest-filter="overstay" role="tab" aria-selected="false">Overstay <span class="badge-counter badge-error badge-sm tabular" id="staff-guest-filter-overstay-badge">1</span></button>
+                        <button type="button" class="btn-group-item" data-staff-guest-filter="active" role="tab" aria-selected="false">Menginap</button>
+                        <button type="button" class="btn-group-item" data-staff-guest-filter="history" role="tab" aria-selected="false">Riwayat</button>
                       </div>
-                      <span class="badge badge-dark badge-sm" data-guest-badge><span class="badge-dot"></span>Menginap</span>
-                    </div>
-                    <div class="card-list-actions">
-                      <button type="button" class="btn btn-secondary btn-sm" data-staff-guest-checkout="g-3">Catat Check-Out</button>
-                    </div>
-                  </div>
-
-                  <div class="card-list-row" data-guest-id="g-5" data-branch="menteng" data-guest-status="active" data-guest-checkout-iso="2026-12-03" data-staff-manager-only data-guest-search="nadia permata adik kandung menteng m-105 tasya putri 1 malam menginap loket penjaga">
-                    <div class="staff-guest-row-head">
-                      <div class="card-list-main">
-                        <span class="avatar avatar-md avatar-initials-neutral" data-avatar-initials="NP">NP</span>
-                        <div class="min-w-0">
-                          <div class="card-list-title">Nadia Permata (Adik Kandung) &bull; 1 Malam</div>
-                          <div class="card-list-sub tabular">Menteng &bull; Kamar M-105 (Tasya Putri) &bull; 02&ndash;03 Des 2026 &bull; Gratis (Kuota 1/2)</div>
-                          <div class="card-list-sub tabular">Dicatat Penjaga Kos (Loket) &bull; NIK 3171 **** **** 0042 &bull; WA +62 813-8821-1904 &bull; e-KTP terverifikasi</div>
-                        </div>
-                      </div>
-                      <span class="badge badge-dark badge-sm" data-guest-badge><span class="badge-dot"></span>Menginap</span>
-                    </div>
-                    <div class="card-list-actions">
-                      <button type="button" class="btn btn-secondary btn-sm" data-staff-guest-checkout="g-5">Catat Check-Out</button>
-                    </div>
-                  </div>
-
-                  <div class="card-list-row" data-guest-id="g-4" data-branch="cilandak" data-guest-status="history" data-guest-checkout-iso="2026-11-29" data-guest-search="andi saputra adik kandung cilandak 301 raka mahendra 1 malam sudah pulang riwayat loket penjaga">
-                    <div class="staff-guest-row-head">
-                      <div class="card-list-main">
-                        <span class="avatar avatar-md avatar-initials-neutral" data-avatar-initials="AS">AS</span>
-                        <div class="min-w-0">
-                          <div class="card-list-title">Andi Saputra (Adik Kandung) &bull; 1 Malam</div>
-                          <div class="card-list-sub tabular">Cilandak &bull; Suite 301 (Raka Mahendra) &bull; 28&ndash;29 Nov 2026 &bull; Gratis (Kuota 1/2)</div>
-                          <div class="card-list-sub tabular">Dicatat Penjaga Kos (Loket) &bull; NIK 3404 **** **** 0017 &bull; WA +62 811-7740-1122 &bull; Selesai check-out</div>
-                        </div>
-                      </div>
-                      <span class="badge badge-neutral badge-sm" data-guest-badge>Sudah Pulang</span>
                     </div>
                   </div>
                 </div>
 
-                <div class="empty-state is-compact is-subtle staff-guests-empty" id="staff-guests-empty" hidden>
-                  <div class="empty-state-content">
-                    <span class="empty-state-title">Catatan tamu tidak ditemukan</span>
-                    <span class="empty-state-desc">Ubah kata kunci pencarian atau tampilkan kembali seluruh status tamu.</span>
+                <div class="card-content">
+                  <div class="card-list staff-guests-scroll ui-scroll" id="staff-guest-list">
+                    <div class="card-list-row is-urgent" data-guest-id="g-6" data-branch="cilandak" data-guest-status="active" data-guest-checkout-iso="2026-12-02" data-guest-host-phone="6281177409090" data-guest-host-name="Raka Mahendra" data-guest-search="bima prasetyo rekan kuliah cilandak 301 raka mahendra 1 malam overstay terlambat keluar loket penjaga">
+                      <div class="staff-guest-row-head">
+                        <div class="card-list-main">
+                          <span class="icon-box icon-box-md icon-box-neutral is-circle" aria-hidden="true">
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                          </span>
+                          <div class="min-w-0">
+                            <div class="card-list-title">Bima Prasetyo (Rekan Kuliah) &bull; 1 Malam</div>
+                            <div class="card-list-sub tabular">
+                              <span class="is-urgent">Cilandak &bull; Suite 301 (Raka Mahendra) &bull; 01&ndash;02 Des 2026 &bull; Lewat 1 Hr</span>
+                              <span class="staff-guest-bill-inline" data-guest-bill-status>&bull; Denda Rp 50rb/mlm</span>
+                            </div>
+                            <div class="card-list-sub tabular">Loket Penjaga Kos &bull; NIK 3404••••0081 &bull; WA +62 813-9901-4422</div>
+                          </div>
+                        </div>
+                        <span class="badge badge-error badge-sm" data-guest-badge><span class="badge-dot"></span>Overstay (+1 Hr)</span>
+                      </div>
+                      <div class="card-list-actions">
+                        <button type="button" class="btn btn-destructive btn-sm" data-staff-guest-remind-overstay="g-6">Ingatkan WA</button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-staff-guest-checkout="g-6">Catat Check-Out</button>
+                      </div>
+                    </div>
+
+                    <div class="card-list-row is-brand" data-guest-id="g-1" data-branch="cilandak" data-guest-status="pending" data-guest-pending="true" data-guest-checkout-iso="2026-12-07" data-guest-search="hendra kusuma saudara cilandak 202 dewi kartika 4 malam perlu izin portal penghuni">
+                      <div class="staff-guest-row-head">
+                        <div class="card-list-main">
+                          <span class="avatar avatar-md" data-avatar-initials="HK"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" width="40" height="40" alt="Foto Hendra Kusuma" loading="lazy"></span>
+                          <div class="min-w-0">
+                            <div class="card-list-title">Hendra Kusuma (Saudara) &bull; 4 Malam</div>
+                            <div class="card-list-sub tabular">
+                              <span>Cilandak &bull; Kamar 202 (Dewi Kartika) &bull; 03&ndash;07 Des 2026 &bull; Ekstra Rp 200.000 (Kuota 0)</span>
+                              <span class="staff-guest-bill-inline" data-guest-bill-status>&bull; Status Biaya: Menunggu ACC</span>
+                            </div>
+                            <div class="card-list-sub tabular">Portal Penghuni &bull; NIK 3273••••0011 &bull; WA +62 813-4420-8810</div>
+                          </div>
+                        </div>
+                        <span class="badge badge-brand badge-sm" data-guest-badge>Perlu Izin Manajer</span>
+                      </div>
+                      <div class="card-list-actions">
+                        <button type="button" class="btn btn-primary btn-sm" data-staff-guest-approve="g-1" data-staff-manager-only>Setujui</button>
+                        <button type="button" class="btn btn-destructive btn-sm" data-staff-guest-reject="g-1" data-modal-open="modal-staff-guest-reject" data-staff-manager-only>Tolak</button>
+                      </div>
+                    </div>
+
+                    <div class="card-list-row" data-guest-id="g-2" data-branch="cilandak" data-guest-status="active" data-guest-checkout-iso="2026-12-04" data-guest-search="maya safitri kakak kandung cilandak 102 rina novita 2 malam menginap portal penghuni">
+                      <div class="staff-guest-row-head">
+                        <div class="card-list-main">
+                          <span class="avatar avatar-md" data-avatar-initials="MS"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" width="40" height="40" alt="Foto Maya Safitri" loading="lazy"></span>
+                          <div class="min-w-0">
+                            <div class="card-list-title">Maya Safitri (Kakak Kandung) &bull; 2 Malam</div>
+                            <div class="card-list-sub tabular">
+                              <span>Cilandak &bull; Kamar 102 (Rina Novita) &bull; 02&ndash;04 Des 2026 &bull; 1 mlm gratis + Rp 50.000</span>
+                              <span class="staff-guest-bill-inline" data-guest-bill-status>&bull; Masuk Invoice Des 2026</span>
+                            </div>
+                            <div class="card-list-sub tabular">Portal Penghuni &bull; NIK 3273••••0009 &bull; WA +62 812-7741-9902</div>
+                          </div>
+                        </div>
+                        <span class="badge badge-dark badge-sm" data-guest-badge><span class="badge-dot"></span>Menginap</span>
+                      </div>
+                      <div class="card-list-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" data-staff-guest-checkout="g-2">Catat Check-Out</button>
+                      </div>
+                    </div>
+
+                    <div class="card-list-row" data-guest-id="g-3" data-branch="kemang" data-guest-status="active" data-guest-checkout-iso="2026-12-04" data-staff-manager-only data-guest-search="fajar nugroho rekan kerja kemang k-204 nabila azzahra 2 malam menginap portal penghuni">
+                      <div class="staff-guest-row-head">
+                        <div class="card-list-main">
+                          <span class="avatar avatar-md" data-avatar-initials="FN"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=80&h=80&fit=crop" width="40" height="40" alt="Foto Fajar Nugroho" loading="lazy"></span>
+                          <div class="min-w-0">
+                            <div class="card-list-title">Fajar Nugroho (Rekan Kerja) &bull; 2 Malam</div>
+                            <div class="card-list-sub tabular">Kemang &bull; Kamar K-204 (Nabila Azzahra) &bull; 02&ndash;04 Des 2026 &bull; Gratis (Kuota 2 mlm)</div>
+                            <div class="card-list-sub tabular">Portal Penghuni &bull; NIK 3174••••0028 &bull; WA +62 818-5501-3340</div>
+                          </div>
+                        </div>
+                        <span class="badge badge-dark badge-sm" data-guest-badge><span class="badge-dot"></span>Menginap</span>
+                      </div>
+                      <div class="card-list-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" data-staff-guest-checkout="g-3">Catat Check-Out</button>
+                      </div>
+                    </div>
+
+                    <div class="card-list-row" data-guest-id="g-5" data-branch="menteng" data-guest-status="active" data-guest-checkout-iso="2026-12-03" data-staff-manager-only data-guest-search="nadia permata adik kandung menteng m-105 tasya putri 1 malam menginap loket penjaga">
+                      <div class="staff-guest-row-head">
+                        <div class="card-list-main">
+                          <span class="icon-box icon-box-md icon-box-neutral is-circle" aria-hidden="true">
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                          </span>
+                          <div class="min-w-0">
+                            <div class="card-list-title">Nadia Permata (Adik Kandung) &bull; 1 Malam</div>
+                            <div class="card-list-sub tabular">Menteng &bull; Kamar M-105 (Tasya Putri) &bull; 02&ndash;03 Des 2026 &bull; Gratis (Kuota 1/2)</div>
+                            <div class="card-list-sub tabular">Loket Penjaga Kos &bull; NIK 3171••••0042 &bull; WA +62 813-8821-1904</div>
+                          </div>
+                        </div>
+                        <span class="badge badge-dark badge-sm" data-guest-badge><span class="badge-dot"></span>Menginap</span>
+                      </div>
+                      <div class="card-list-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" data-staff-guest-checkout="g-5">Catat Check-Out</button>
+                      </div>
+                    </div>
+
+                    <div class="card-list-row" data-guest-id="g-4" data-branch="cilandak" data-guest-status="history" data-guest-checkout-iso="2026-11-29" data-guest-search="andi saputra adik kandung cilandak 301 raka mahendra 1 malam sudah pulang riwayat loket penjaga">
+                      <div class="staff-guest-row-head">
+                        <div class="card-list-main">
+                          <span class="icon-box icon-box-md icon-box-neutral is-circle" aria-hidden="true">
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                          </span>
+                          <div class="min-w-0">
+                            <div class="card-list-title">Andi Saputra (Adik Kandung) &bull; 1 Malam</div>
+                            <div class="card-list-sub tabular">Cilandak &bull; Suite 301 (Raka Mahendra) &bull; 28&ndash;29 Nov 2026 &bull; Gratis (Kuota 1/2)</div>
+                            <div class="card-list-sub tabular">Loket Penjaga Kos &bull; NIK 3404••••0017 &bull; WA +62 811-7740-1122</div>
+                          </div>
+                        </div>
+                        <span class="badge badge-neutral badge-sm" data-guest-badge>Sudah Pulang</span>
+                      </div>
+                    </div>
                   </div>
-                  <div class="empty-state-actions">
-                    <button type="button" class="btn btn-secondary btn-sm" id="staff-guests-empty-reset-btn">Reset Filter</button>
+
+                  <div class="empty-state is-subtle staff-guests-empty" id="staff-guests-empty" hidden>
+                    <div class="icon-box icon-box-md icon-box-neutral is-circle" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="23" y2="14"/><line x1="23" y1="8" x2="17" y2="14"/></svg>
+                    </div>
+                    <div class="empty-state-content">
+                      <span class="empty-state-title">Catatan tamu tidak ditemukan</span>
+                      <span class="empty-state-desc">Ubah kata kunci pencarian atau tampilkan kembali seluruh status tamu.</span>
+                    </div>
+                    <div class="empty-state-actions">
+                      <button type="button" class="btn btn-secondary btn-sm" id="staff-guests-empty-reset-btn">Reset Filter</button>
+                    </div>
+                  </div>
+                  <div class="card-loading-state staff-list-loading" id="staff-guests-loading" hidden role="status" aria-live="polite">
+                    <span class="spinner spinner-md spinner-brand" aria-hidden="true"></span>
+                    <span class="text-caption text-muted">Memuat buku tamu...</span>
                   </div>
                 </div>
-                <div class="card-loading-state staff-list-loading" id="staff-guests-loading" hidden role="status" aria-live="polite">
-                  <span class="spinner spinner-md spinner-brand" aria-hidden="true"></span>
-                  <span class="text-caption text-muted">Memuat buku tamu...</span>
-                </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </div>
         </div>
 
@@ -4314,6 +4386,18 @@
               <span class="badge badge-neutral badge-sm">Wajib Lapor &bull; Domisili RT/RW</span>
             </div>
             <div class="staff-room-detail-actions">
+              <div class="custom-select-wrapper is-pill has-value" id="staff-rtrw-branch-wrap" data-staff-manager-only>
+                <div id="staff-rtrw-branch-trigger" class="pill-input-box select-trigger is-pill has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="staff-rtrw-branch-listbox" aria-label="Pilih cabang wajib lapor RT/RW">
+                  <span class="select-label-text">Cilandak (RT 04 / RW 02)</span>
+                  <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <input type="hidden" name="staff_rtrw_branch" class="select-value" id="staff-rtrw-branch-val" value="cilandak">
+                <div id="staff-rtrw-branch-listbox" class="select-popover" role="listbox" aria-label="Pilih cabang untuk laporan RT/RW">
+                  <div class="select-option is-selected" data-value="cilandak" role="option" aria-selected="true"><span class="option-title">Cilandak (RT 04 / RW 02)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="select-option" data-value="kemang" role="option" aria-selected="false"><span class="option-title">Kemang (RT 07 / RW 05)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="select-option" data-value="menteng" role="option" aria-selected="false"><span class="option-title">Menteng (RT 02 / RW 04)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                </div>
+              </div>
               <button type="button" class="btn btn-secondary btn-sm" id="staff-rtrw-to-onboarding" data-staff-manager-only>+ Onboarding Penghuni</button>
             </div>
           </div>
@@ -4337,7 +4421,6 @@
                       <p class="card-subtitle">Rekap identitas penghuni aktif bulan berjalan siap kirim ke sekretariat RT/RW cabang</p>
                     </div>
                   </div>
-                  <span class="table-inline-metric tabular" aria-live="polite">Menampilkan <strong id="staff-rtrw-visible-count">4 data</strong></span>
                 </div>
 
                 <div class="table-toolbar-controls">
@@ -4355,19 +4438,6 @@
                   </div>
 
                   <div class="table-filter-group">
-                    <div class="custom-select-wrapper is-pill has-value" id="staff-rtrw-branch-wrap">
-                      <div id="staff-rtrw-branch-trigger" class="pill-input-box select-trigger is-pill is-subtle has-value" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="staff-rtrw-branch-listbox" aria-label="Pilih cabang wajib lapor RT/RW">
-                        <span class="select-label-text">Cilandak (RT 04 / RW 02)</span>
-                        <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                      </div>
-                      <input type="hidden" name="staff_rtrw_branch" class="select-value" id="staff-rtrw-branch-val" value="cilandak">
-                      <div id="staff-rtrw-branch-listbox" class="select-popover" role="listbox" aria-label="Pilih cabang untuk laporan RT/RW">
-                        <div class="select-option is-selected" data-value="cilandak" role="option" aria-selected="true"><span class="option-title">Cilandak (RT 04 / RW 02)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
-                        <div class="select-option" data-value="kemang" role="option" aria-selected="false"><span class="option-title">Kemang (RT 07 / RW 05)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
-                        <div class="select-option" data-value="menteng" role="option" aria-selected="false"><span class="option-title">Menteng (RT 02 / RW 04)</span><svg class="select-option-checkmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
-                      </div>
-                    </div>
-
                     <div class="btn-group is-compact" role="tablist" aria-label="Filter status pelaporan RT/RW">
                       <button type="button" class="btn-group-item active" role="tab" aria-selected="true" data-staff-rtrw-filter="all">Semua</button>
                       <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-staff-rtrw-filter="pending">Belum Lapor</button>
@@ -4382,9 +4452,9 @@
                   <thead>
                     <tr>
                       <th>Kamar</th>
-                      <th>Nama Penghuni</th>
-                      <th>Kota Asal e-KTP</th>
-                      <th>Tanggal Masuk</th>
+                      <th>Penghuni</th>
+                      <th>Asal e-KTP</th>
+                      <th>Masuk</th>
                       <th>Status</th>
                       <th class="align-right">Aksi</th>
                     </tr>
@@ -4392,113 +4462,105 @@
                   <tbody id="staff-rtrw-tbody">
                     <tr data-branch="cilandak" data-occupants="2" data-tenant-ref="t-101">
                       <td data-label="Kamar" class="tabular">101</td>
-                      <td data-label="Nama Penghuni">
+                      <td data-label="Penghuni">
                         <div class="table-primary-cell">Siti Rahma &amp; Maya Lestari</div>
-                        <div class="table-sub-cell tabular">2 Penghuni &bull; e-KTP Lengkap</div>
+                        <div class="table-sub-cell tabular">2 penghuni</div>
                       </td>
-                      <td data-label="Kota Asal e-KTP">Kota Bandung, Jawa Barat</td>
-                      <td data-label="Tanggal Masuk" class="tabular">05 Agu 2026</td>
-                      <td data-label="Status"><span class="badge badge-dark badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
-                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">Tercatat</span></td>
+                      <td data-label="Asal e-KTP">Bandung, Jabar</td>
+                      <td data-label="Masuk" class="tabular">05 Agu 2026</td>
+                      <td data-label="Status"><span class="badge badge-neutral badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
+                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">&mdash;</span></td>
                     </tr>
                     <tr data-branch="cilandak" data-occupants="1" data-tenant-ref="t-102">
                       <td data-label="Kamar" class="tabular">102</td>
-                      <td data-label="Nama Penghuni">
+                      <td data-label="Penghuni">
                         <div class="table-primary-cell">Rina Novita</div>
-                        <div class="table-sub-cell tabular">1 Penghuni &bull; e-KTP Lengkap</div>
                       </td>
-                      <td data-label="Kota Asal e-KTP">Kota Cimahi, Jawa Barat</td>
-                      <td data-label="Tanggal Masuk" class="tabular">01 Feb 2026</td>
-                      <td data-label="Status"><span class="badge badge-dark badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
-                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">Tercatat</span></td>
+                      <td data-label="Asal e-KTP">Cimahi, Jabar</td>
+                      <td data-label="Masuk" class="tabular">01 Feb 2026</td>
+                      <td data-label="Status"><span class="badge badge-neutral badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
+                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">&mdash;</span></td>
                     </tr>
                     <tr data-branch="cilandak" data-occupants="1" data-tenant-ref="t-301">
                       <td data-label="Kamar" class="tabular">301</td>
-                      <td data-label="Nama Penghuni">
+                      <td data-label="Penghuni">
                         <div class="table-primary-cell">Raka Mahendra</div>
-                        <div class="table-sub-cell tabular">1 Penghuni &bull; e-KTP Lengkap</div>
                       </td>
-                      <td data-label="Kota Asal e-KTP">Kab. Sleman, DI Yogyakarta</td>
-                      <td data-label="Tanggal Masuk" class="tabular">15 Mar 2026</td>
-                      <td data-label="Status"><span class="badge badge-dark badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
-                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">Tercatat</span></td>
+                      <td data-label="Asal e-KTP">Sleman, DIY</td>
+                      <td data-label="Masuk" class="tabular">15 Mar 2026</td>
+                      <td data-label="Status"><span class="badge badge-neutral badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
+                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">&mdash;</span></td>
                     </tr>
                     <tr data-branch="cilandak" data-occupants="1" data-tenant-ref="t-202">
                       <td data-label="Kamar" class="tabular">202</td>
-                      <td data-label="Nama Penghuni">
+                      <td data-label="Penghuni">
                         <div class="table-primary-cell">Dewi Kartika</div>
-                        <div class="table-sub-cell tabular">1 Penghuni &bull; e-KTP Lengkap</div>
                       </td>
-                      <td data-label="Kota Asal e-KTP">Kota Surabaya, Jawa Timur</td>
-                      <td data-label="Tanggal Masuk" class="tabular">01 Jun 2026</td>
+                      <td data-label="Asal e-KTP">Surabaya, Jatim</td>
+                      <td data-label="Masuk" class="tabular">01 Jun 2026</td>
                       <td data-label="Status"><span class="badge badge-brand badge-sm" id="staff-rtrw-pending-badge" data-rtrw-status-badge><span class="badge-dot"></span>Menunggu Lapor</span></td>
                       <td data-label="Aksi" class="align-right"><button type="button" class="btn btn-secondary btn-sm" data-rtrw-mark-one>Tandai Lapor</button></td>
                     </tr>
                     <tr data-branch="kemang" data-occupants="1" data-tenant-ref="t-K204" hidden>
                       <td data-label="Kamar" class="tabular">K-204</td>
-                      <td data-label="Nama Penghuni">
+                      <td data-label="Penghuni">
                         <div class="table-primary-cell">Nabila Azzahra</div>
-                        <div class="table-sub-cell tabular">1 Penghuni &bull; e-KTP Lengkap</div>
                       </td>
-                      <td data-label="Kota Asal e-KTP">Kota Bogor, Jawa Barat</td>
-                      <td data-label="Tanggal Masuk" class="tabular">10 Jul 2026</td>
-                      <td data-label="Status"><span class="badge badge-dark badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
-                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">Tercatat</span></td>
+                      <td data-label="Asal e-KTP">Bogor, Jabar</td>
+                      <td data-label="Masuk" class="tabular">10 Jul 2026</td>
+                      <td data-label="Status"><span class="badge badge-neutral badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
+                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">&mdash;</span></td>
                     </tr>
                     <tr data-branch="kemang" data-occupants="1" data-tenant-ref="t-K305" hidden>
                       <td data-label="Kamar" class="tabular">K-305</td>
-                      <td data-label="Nama Penghuni">
+                      <td data-label="Penghuni">
                         <div class="table-primary-cell">Bagus Pratama</div>
-                        <div class="table-sub-cell tabular">1 Penghuni &bull; e-KTP Lengkap</div>
                       </td>
-                      <td data-label="Kota Asal e-KTP">Kota Bekasi, Jawa Barat</td>
-                      <td data-label="Tanggal Masuk" class="tabular">01 Sep 2026</td>
-                      <td data-label="Status"><span class="badge badge-dark badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
-                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">Tercatat</span></td>
+                      <td data-label="Asal e-KTP">Bekasi, Jabar</td>
+                      <td data-label="Masuk" class="tabular">01 Sep 2026</td>
+                      <td data-label="Status"><span class="badge badge-neutral badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
+                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">&mdash;</span></td>
                     </tr>
                     <tr data-branch="menteng" data-occupants="1" data-tenant-ref="t-M105" hidden>
                       <td data-label="Kamar" class="tabular">M-105</td>
-                      <td data-label="Nama Penghuni">
+                      <td data-label="Penghuni">
                         <div class="table-primary-cell">Tasya Putri</div>
-                        <div class="table-sub-cell tabular">1 Penghuni &bull; e-KTP Lengkap</div>
                       </td>
-                      <td data-label="Kota Asal e-KTP">Kota Tangerang Selatan, Banten</td>
-                      <td data-label="Tanggal Masuk" class="tabular">16 Apr 2026</td>
-                      <td data-label="Status"><span class="badge badge-dark badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
-                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">Tercatat</span></td>
+                      <td data-label="Asal e-KTP">Tangsel, Banten</td>
+                      <td data-label="Masuk" class="tabular">16 Apr 2026</td>
+                      <td data-label="Status"><span class="badge badge-neutral badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
+                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">&mdash;</span></td>
                     </tr>
                     <tr data-branch="menteng" data-occupants="1" data-tenant-ref="t-M201" hidden>
                       <td data-label="Kamar" class="tabular">M-201</td>
-                      <td data-label="Nama Penghuni">
+                      <td data-label="Penghuni">
                         <div class="table-primary-cell">Dimas Prakoso</div>
-                        <div class="table-sub-cell tabular">1 Penghuni &bull; e-KTP Lengkap</div>
                       </td>
-                      <td data-label="Kota Asal e-KTP">Kota Semarang, Jawa Tengah</td>
-                      <td data-label="Tanggal Masuk" class="tabular">09 Des 2025</td>
-                      <td data-label="Status"><span class="badge badge-dark badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
-                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">Tercatat</span></td>
+                      <td data-label="Asal e-KTP">Semarang, Jateng</td>
+                      <td data-label="Masuk" class="tabular">09 Des 2025</td>
+                      <td data-label="Status"><span class="badge badge-neutral badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
+                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">&mdash;</span></td>
                     </tr>
                     <tr data-branch="menteng" data-occupants="2" data-tenant-ref="t-M208" hidden>
                       <td data-label="Kamar" class="tabular">M-208</td>
-                      <td data-label="Nama Penghuni">
+                      <td data-label="Penghuni">
                         <div class="table-primary-cell">Larasati &amp; Nadira</div>
-                        <div class="table-sub-cell tabular">2 Penghuni &bull; e-KTP Lengkap</div>
+                        <div class="table-sub-cell tabular">2 penghuni</div>
                       </td>
-                      <td data-label="Kota Asal e-KTP">Kota Malang, Jawa Timur</td>
-                      <td data-label="Tanggal Masuk" class="tabular">12 Mei 2026</td>
-                      <td data-label="Status"><span class="badge badge-dark badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
-                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">Tercatat</span></td>
+                      <td data-label="Asal e-KTP">Malang, Jatim</td>
+                      <td data-label="Masuk" class="tabular">12 Mei 2026</td>
+                      <td data-label="Status"><span class="badge badge-neutral badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
+                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">&mdash;</span></td>
                     </tr>
                     <tr data-branch="menteng" data-occupants="1" data-tenant-ref="t-M303" hidden>
                       <td data-label="Kamar" class="tabular">M-303</td>
-                      <td data-label="Nama Penghuni">
+                      <td data-label="Penghuni">
                         <div class="table-primary-cell">Kevin Sanjaya</div>
-                        <div class="table-sub-cell tabular">1 Penghuni &bull; e-KTP Lengkap</div>
                       </td>
-                      <td data-label="Kota Asal e-KTP">Kota Medan, Sumatera Utara</td>
-                      <td data-label="Tanggal Masuk" class="tabular">05 Jan 2026</td>
-                      <td data-label="Status"><span class="badge badge-dark badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
-                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">Tercatat</span></td>
+                      <td data-label="Asal e-KTP">Medan, Sumut</td>
+                      <td data-label="Masuk" class="tabular">05 Jan 2026</td>
+                      <td data-label="Status"><span class="badge badge-neutral badge-sm"><span class="badge-dot"></span>Sudah Lapor</span></td>
+                      <td data-label="Aksi" class="align-right"><span class="text-caption text-muted">&mdash;</span></td>
                     </tr>
                   </tbody>
                 </table>
@@ -4518,7 +4580,7 @@
                 <span class="text-caption text-muted">Memuat daftar wajib lapor...</span>
               </div>
 
-              <p class="input-hint mt-2" id="staff-rtrw-last-export">Terakhir diekspor: 01 Nov 2026 &bull; Ekspor CSV mengamankan awalan =, +, -, @ dari injeksi rumus spreadsheet.</p>
+              <p class="input-hint mt-2" id="staff-rtrw-last-export">Terakhir diekspor: 01 Nov 2026 &bull; Format CSV siap dibuka di Excel &amp; Google Sheets.</p>
             </article>
 
             <!-- Kolom Kanan (35%): Panel Kepatuhan, Kontak RT/RW, Ekspor & Riwayat -->
@@ -4533,7 +4595,6 @@
                     <p class="card-subtitle" id="staff-rtrw-area-sub">RT 04 / RW 02 &bull; Kel. Cilandak Timur</p>
                   </div>
                 </div>
-                <span class="badge badge-brand badge-sm tabular" id="staff-rtrw-status-pill">1 Belum Lapor</span>
               </header>
 
               <div class="card-content staff-rtrw-side-body">
@@ -4561,11 +4622,20 @@
 
                 <div class="staff-rtrw-actions-stack">
                   <div class="staff-rtrw-export-pair">
-                    <button type="button" class="btn btn-primary" id="staff-rtrw-export-csv" data-loading-text="Menyiapkan CSV...">Unduh CSV</button>
-                    <button type="button" class="btn btn-secondary" id="staff-rtrw-export-pdf" data-loading-text="Menyiapkan PDF...">Unduh PDF</button>
+                    <button type="button" class="btn btn-secondary" id="staff-rtrw-export-csv" data-loading-text="Menyiapkan CSV...">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      <span>Unduh CSV</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="staff-rtrw-export-pdf" data-loading-text="Menyiapkan PDF...">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                      <span>Unduh PDF</span>
+                    </button>
                   </div>
-                  <button type="button" class="btn btn-secondary w-full" id="staff-rtrw-wa-btn">Kirim Ringkasan ke WA Pak RT</button>
-                  <button type="button" class="btn btn-solid-dark w-full" id="staff-rtrw-mark-submitted">Tandai Semua Cabang Ini Sudah Lapor</button>
+                  <button type="button" class="btn btn-secondary w-full" id="staff-rtrw-wa-btn">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    <span>Kirim Ringkasan ke WA Pak RT</span>
+                  </button>
+                  <button type="button" class="btn btn-primary w-full" id="staff-rtrw-mark-submitted">Tandai Semua Cabang Ini Sudah Lapor</button>
                 </div>
 
                 <div class="staff-rtrw-history">
@@ -4576,7 +4646,7 @@
                         <div class="staff-rtrw-history-title">Rekap November 2026</div>
                         <div class="text-caption text-muted tabular">01 Nov 2026 &bull; 4 Orang Dilaporkan</div>
                       </div>
-                      <span class="badge badge-dark badge-sm">Terkirim</span>
+                      <span class="badge badge-brand badge-sm">Terkirim</span>
                     </div>
                     <div class="staff-rtrw-history-item">
                       <div>
@@ -5725,54 +5795,53 @@
           </div>
         </div>
 
-        <div class="kpi-grid-3">
-          <article class="card-base kpi-card">
-            <div class="kpi-gauge-head">
-              <div class="kpi-gauge-title-wrap"><span class="kpi-gauge-title">Hold DP 48-Jam Aktif</span></div>
-              <span class="badge badge-brand badge-sm tabular" id="staff-bk-hold-pill">1 Menunggu Verifikasi DP</span>
-            </div>
-            <div class="kpi-gauge-body">
-              <div class="kpi-gauge-metric">
-                <span class="kpi-gauge-sub">Unit terkunci sementara; verifikasi transfer oleh Finance</span>
-                <div class="kpi-gauge-val-row"><span class="kpi-gauge-val tabular" id="staff-bk-hold-count">2</span><span class="kpi-gauge-unit">hold</span></div>
-              </div>
-            </div>
-          </article>
+        <div class="staff-bookings-bento">
+          <div class="staff-bookings-bento-left">
+            <div class="kpi-grid-2">
+              <article class="card-base kpi-card">
+                <div class="kpi-gauge-head">
+                  <div class="kpi-gauge-title-wrap">
+                    <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <span class="kpi-gauge-title">Hold DP</span>
+                  </div>
+                  <span class="badge badge-brand badge-sm tabular" id="staff-bk-hold-pill">1 Pending</span>
+                </div>
+                <div class="kpi-gauge-body">
+                  <div class="kpi-gauge-metric">
+                    <span class="kpi-gauge-sub" id="staff-bk-hold-sub">Siap onboarding</span>
+                    <div class="kpi-gauge-val-row"><span class="kpi-gauge-val tabular" id="staff-bk-hold-count">1</span><span class="kpi-gauge-unit" id="staff-bk-hold-unit">/ 2 hold</span></div>
+                  </div>
+                  <div class="kpi-gauge-visual" id="staff-bk-hold-gauge" data-arc-gauge="50" data-arc-tone="brand" role="img" aria-label="Rasio Hold DP siap onboarding 50 persen atau 1 dari 2 hold"></div>
+                </div>
+              </article>
 
-          <article class="card-base kpi-card">
-            <div class="kpi-gauge-head">
-              <div class="kpi-gauge-title-wrap"><span class="kpi-gauge-title">Jadwal Survei Aktif</span></div>
-              <span class="badge badge-dark badge-sm tabular">Terjadwal</span>
+              <article class="card-base kpi-card">
+                <div class="kpi-gauge-head">
+                  <div class="kpi-gauge-title-wrap">
+                    <div class="icon-box icon-box-sm icon-box-neutral is-circle" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <span class="kpi-gauge-title">Survei</span>
+                  </div>
+                  <span class="badge badge-dark badge-sm tabular">Terjadwal</span>
+                </div>
+                <div class="kpi-gauge-body">
+                  <div class="kpi-gauge-metric">
+                    <span class="kpi-gauge-sub" id="staff-survey-branch-sub">Semua Cabang</span>
+                    <div class="kpi-gauge-val-row"><span class="kpi-gauge-val tabular" id="staff-survey-count">6</span><span class="kpi-gauge-unit">sesi</span></div>
+                  </div>
+                </div>
+              </article>
             </div>
-            <div class="kpi-gauge-body">
-              <div class="kpi-gauge-metric">
-                <span class="kpi-gauge-sub" id="staff-survey-branch-sub">Kunjungan tatap muka di Semua Cabang</span>
-                <div class="kpi-gauge-val-row"><span class="kpi-gauge-val tabular" id="staff-survey-count">2</span><span class="kpi-gauge-unit">sesi</span></div>
-              </div>
-            </div>
-          </article>
 
-          <article class="card-base kpi-card">
-            <div class="kpi-gauge-head">
-              <div class="kpi-gauge-title-wrap"><span class="kpi-gauge-title">Screening &amp; Approval</span></div>
-              <span class="badge badge-neutral badge-sm">Manajer / Pemilik</span>
-            </div>
-            <div class="kpi-gauge-body">
-              <div class="kpi-gauge-metric">
-                <span class="kpi-gauge-sub">Persetujuan calon penghuni sebelum mengunci unit</span>
-                <div class="kpi-gauge-val-row"><span class="kpi-gauge-val tabular" id="staff-screening-count">1</span><span class="kpi-gauge-unit">siap masuk</span></div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="portal-split-grid">
-          <article class="card-base">
-            <header class="card-header">
-              <div class="card-header-left">
-                <h2 class="card-title">Antrean Booking Hold DP 48-Jam &amp; Screening</h2>
-              </div>
-            </header>
+            <article class="card-base staff-bookings-hold-card">
+              <header class="card-header">
+                <div class="card-header-left">
+                  <h2 class="card-title">Antrean Booking Hold DP 48-Jam &amp; Screening</h2>
+                </div>
+              </header>
 
             <div class="card-content">
               <div class="staff-bookings-scroll ui-scroll">
@@ -5898,13 +5967,14 @@
               </div>
             </div>
           </article>
+          </div>
 
-          <article class="card-base">
+          <article class="card-base staff-bookings-survey-card">
             <header class="card-header">
               <div class="card-header-left">
                 <h2 class="card-title">Jadwal Kunjungan Survei Cabang</h2>
               </div>
-              <button type="button" class="btn btn-primary btn-sm" id="staff-open-new-survey-btn" data-modal-open="modal-staff-new-survey">+ Jadwal Survei</button>
+              <button type="button" class="btn btn-solid-dark btn-sm" id="staff-open-new-survey-btn" data-modal-open="modal-staff-new-survey">+ Jadwal Survei</button>
             </header>
 
             <div class="card-content">
@@ -5921,6 +5991,7 @@
                       <span class="badge badge-brand badge-sm" data-survey-badge>Terjadwal</span>
                       <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-done="sv-1">Selesai Survei</button>
                       <button type="button" class="btn btn-primary btn-sm" data-staff-survey-hold="sv-1" hidden>Buat Hold DP</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-reject="sv-1" hidden>Tolak Screening</button>
                     </div>
                   </div>
 
@@ -5935,6 +6006,7 @@
                       <span class="badge badge-brand badge-sm" data-survey-badge>Terjadwal</span>
                       <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-done="sv-2">Selesai Survei</button>
                       <button type="button" class="btn btn-primary btn-sm" data-staff-survey-hold="sv-2" hidden>Buat Hold DP</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-reject="sv-2" hidden>Tolak Screening</button>
                     </div>
                   </div>
 
@@ -5949,6 +6021,7 @@
                       <span class="badge badge-brand badge-sm" data-survey-badge>Terjadwal</span>
                       <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-done="sv-3">Selesai Survei</button>
                       <button type="button" class="btn btn-primary btn-sm" data-staff-survey-hold="sv-3" hidden>Buat Hold DP</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-reject="sv-3" hidden>Tolak Screening</button>
                     </div>
                   </div>
 
@@ -5963,6 +6036,7 @@
                       <span class="badge badge-brand badge-sm" data-survey-badge>Terjadwal</span>
                       <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-done="sv-4">Selesai Survei</button>
                       <button type="button" class="btn btn-primary btn-sm" data-staff-survey-hold="sv-4" hidden>Buat Hold DP</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-reject="sv-4" hidden>Tolak Screening</button>
                     </div>
                   </div>
 
@@ -5977,6 +6051,7 @@
                       <span class="badge badge-brand badge-sm" data-survey-badge>Terjadwal</span>
                       <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-done="sv-5">Selesai Survei</button>
                       <button type="button" class="btn btn-primary btn-sm" data-staff-survey-hold="sv-5" hidden>Buat Hold DP</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-reject="sv-5" hidden>Tolak Screening</button>
                     </div>
                   </div>
 
@@ -5991,6 +6066,7 @@
                       <span class="badge badge-brand badge-sm" data-survey-badge>Terjadwal</span>
                       <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-done="sv-6">Selesai Survei</button>
                       <button type="button" class="btn btn-primary btn-sm" data-staff-survey-hold="sv-6" hidden>Buat Hold DP</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-staff-survey-reject="sv-6" hidden>Tolak Screening</button>
                     </div>
                   </div>
 
@@ -7323,21 +7399,21 @@
                 <span class="card-kv-label">Kendaraan &amp; Parkir</span>
                 <div class="staff-kyc-rtrw-val">
                   <span class="card-kv-val tabular" id="staff-kyc-vehicle">Honda Vario (B 4821 SYZ) &bull; Slot #M-04</span>
-                  <button type="button" class="btn btn-secondary btn-sm" id="staff-kyc-to-parking-btn">Kelola Parkir</button>
+                  <button type="button" class="staff-contract-link" id="staff-kyc-to-parking-btn">Kelola Parkir</button>
                 </div>
               </div>
               <div class="card-kv-row">
                 <span class="card-kv-label">Layanan &amp; Elektronik</span>
                 <div class="staff-kyc-rtrw-val">
                   <span class="card-kv-val tabular" id="staff-kyc-addons">Laundry 15 kg (+Rp 120.000/bln)</span>
-                  <button type="button" class="btn btn-secondary btn-sm" id="staff-kyc-to-addons-btn" data-staff-manager-only>Kelola Add-on</button>
+                  <button type="button" class="staff-contract-link" id="staff-kyc-to-addons-btn" data-staff-manager-only>Kelola Add-on</button>
                 </div>
               </div>
               <div class="card-kv-row">
                 <span class="card-kv-label">Wajib Lapor RT/RW</span>
                 <div class="staff-kyc-rtrw-val">
                   <span class="card-kv-val" id="staff-kyc-rtrw">Lengkap &bull; Dilaporkan 03 Feb 2026</span>
-                  <button type="button" class="btn btn-secondary btn-sm" id="staff-kyc-to-rtrw-btn" data-staff-manager-only hidden>Buka Rekap RT/RW</button>
+                  <button type="button" class="staff-contract-link" id="staff-kyc-to-rtrw-btn" data-staff-manager-only hidden>Buka Rekap RT/RW</button>
                 </div>
               </div>
             </div>
@@ -7409,43 +7485,76 @@
         </button>
       </div>
       <div class="modal-body ui-scroll">
-        <div class="staff-ktp-card">
-          <div class="staff-ktp-card-head">
-            <span class="staff-ktp-card-title">Arsip e-KTP Terenkripsi</span>
-            <div class="staff-room-inline-actions">
-              <span class="badge badge-brand badge-sm">Terverifikasi Asli</span>
-              <button type="button" class="btn btn-secondary btn-sm staff-ktp-toggle-btn" id="staff-modal-ktp-hide-btn" hidden>Sembunyikan</button>
-            </div>
-          </div>
-          <div class="staff-ktp-card-body-wrap">
-            <div class="staff-ktp-card-body is-blurred" id="staff-modal-ktp-body">
-              <img id="staff-modal-ktp-img" class="staff-ktp-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=180&h=220&fit=crop" width="84" height="106" alt="Pasfoto e-KTP penghuni" loading="lazy">
-              <div class="staff-ktp-fields">
-                <div class="staff-ktp-field-row">
-                  <span class="staff-ktp-field-label">NIK Kependudukan</span>
-                  <span class="staff-ktp-field-val is-nik kyc-mono tabular" id="staff-modal-ktp-nik">3273014408980004</span>
-                </div>
-                <div class="staff-ktp-field-row">
-                  <span class="staff-ktp-field-label">Nama &amp; Unit Hunian</span>
-                  <span class="staff-ktp-field-val" id="staff-modal-ktp-name">Rina Novita &bull; Kamar 102</span>
-                </div>
-                <div class="staff-ktp-field-row">
-                  <span class="staff-ktp-field-label">Kota Asal &amp; Cabang</span>
-                  <span class="staff-ktp-field-val is-meta" id="staff-modal-ktp-room">Kota Cimahi, Jawa Barat &bull; Cilandak Executive</span>
-                </div>
+        <div id="staff-modal-ktp-card-view">
+          <div class="staff-ktp-card">
+            <div class="staff-ktp-card-head">
+              <span class="staff-ktp-card-title">Arsip e-KTP Terenkripsi</span>
+              <div class="staff-room-inline-actions">
+                <span class="badge badge-brand badge-sm">Terverifikasi Asli</span>
+                <button type="button" class="btn btn-secondary btn-sm staff-ktp-toggle-btn" id="staff-modal-ktp-hide-btn" hidden>Sembunyikan</button>
               </div>
             </div>
-            <div class="staff-ktp-card-shield" id="staff-modal-ktp-shield">
-              <span class="staff-ktp-card-shield-label">Data &amp; Foto e-KTP Disamarkan (UU PDP)</span>
-              <button type="button" class="btn btn-solid-dark btn-sm staff-ktp-toggle-btn" id="staff-modal-ktp-toggle-btn" aria-pressed="false">Show Data &amp; Foto</button>
+            <div class="staff-ktp-card-body-wrap">
+              <div class="staff-ktp-card-body is-blurred" id="staff-modal-ktp-body">
+                <img id="staff-modal-ktp-img" class="staff-ktp-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=180&h=220&fit=crop" width="84" height="106" alt="Pasfoto e-KTP penghuni" loading="lazy">
+                <div class="staff-ktp-fields">
+                  <div class="staff-ktp-field-row">
+                    <span class="staff-ktp-field-label">NIK Kependudukan</span>
+                    <span class="staff-ktp-field-val is-nik kyc-mono tabular" id="staff-modal-ktp-nik">3273014408980004</span>
+                  </div>
+                  <div class="staff-ktp-field-row">
+                    <span class="staff-ktp-field-label">Nama &amp; Unit Hunian</span>
+                    <span class="staff-ktp-field-val" id="staff-modal-ktp-name">Rina Novita &bull; Kamar 102</span>
+                  </div>
+                  <div class="staff-ktp-field-row">
+                    <span class="staff-ktp-field-label">Kota Asal &amp; Cabang</span>
+                    <span class="staff-ktp-field-val is-meta" id="staff-modal-ktp-room">Kota Cimahi, Jawa Barat &bull; Cilandak Executive</span>
+                  </div>
+                </div>
+              </div>
+              <div class="staff-ktp-card-shield" id="staff-modal-ktp-shield">
+                <span class="staff-ktp-card-shield-label">Data &amp; Foto e-KTP Disamarkan (UU PDP)</span>
+                <button type="button" class="btn btn-solid-dark btn-sm staff-ktp-toggle-btn" id="staff-modal-ktp-toggle-btn" aria-pressed="false">Show Data &amp; Foto</button>
+              </div>
+            </div>
+            <div class="staff-ktp-watermark tabular" id="staff-modal-ktp-watermark">ARSIP RUMAKOST CILANDAK &bull; DIAKSES BUDI SANTOSO (UU PDP)</div>
+          </div>
+          <p class="input-hint mt-2">Dokumen e-KTP ini disamarkan otomatis dan menampilkan foto asli penghuni secara sementara lewat tautan terenkripsi pribadi.</p>
+        </div>
+
+        <form id="staff-modal-ktp-edit-form" hidden novalidate>
+          <div class="portal-split-grid is-compact">
+            <div class="input-wrapper">
+              <label for="staff-modal-ktp-edit-nik">NIK Kependudukan <span class="required" aria-hidden="true">*</span></label>
+              <input id="staff-modal-ktp-edit-nik" class="input-pill tabular" type="text" inputmode="numeric" maxlength="16" placeholder="16 digit NIK" required aria-required="true">
+            </div>
+            <div class="input-wrapper">
+              <label for="staff-modal-ktp-edit-origin">Kota Asal (Sesuai e-KTP) <span class="required" aria-hidden="true">*</span></label>
+              <input id="staff-modal-ktp-edit-origin" class="input-pill" type="text" placeholder="Contoh: Kota Bandung, Jawa Barat" required aria-required="true">
             </div>
           </div>
-          <div class="staff-ktp-watermark tabular" id="staff-modal-ktp-watermark">ARSIP RUMAKOST CILANDAK &bull; DIAKSES BUDI SANTOSO (UU PDP)</div>
-        </div>
-        <p class="input-hint mt-2">Dokumen e-KTP ini disamarkan otomatis dan menampilkan foto asli penghuni secara sementara lewat tautan terenkripsi pribadi.</p>
+          <div class="input-wrapper mb-0">
+            <label id="lbl-staff-modal-ktp-file" for="staff-modal-ktp-edit-file">Unggah Foto e-KTP Baru <span class="input-optional">(Opsional)</span></label>
+            <div class="dropzone-card" id="staff-modal-ktp-upload-box" role="button" tabindex="0" aria-labelledby="lbl-staff-modal-ktp-file" data-dropzone="staff-modal-ktp-edit-file" data-max-mb="5">
+              <input type="file" id="staff-modal-ktp-edit-file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" class="sr-only" tabindex="-1">
+              <div class="dropzone-icon-circle" aria-hidden="true">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div class="dropzone-title">
+                Tarik foto e-KTP ke sini atau <span class="dropzone-link">pilih berkas</span>
+              </div>
+              <p class="text-caption text-muted dropzone-hint" id="staff-modal-ktp-edit-filename" data-dropzone-status>
+                Biarkan kosong jika hanya ubah NIK / kota asal (JPG/PNG maks. 5 MB)
+              </p>
+            </div>
+          </div>
+        </form>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-solid-dark" data-modal-close>Tutup Dokumen</button>
+        <button type="button" class="btn btn-secondary" id="staff-modal-ktp-edit-btn" data-staff-manager-only>Perbarui e-KTP</button>
+        <button type="button" class="btn btn-solid-dark" id="staff-modal-ktp-close-btn" data-modal-close>Tutup Dokumen</button>
+        <button type="button" class="btn btn-secondary" id="staff-modal-ktp-edit-cancel-btn" hidden>Batal</button>
+        <button type="submit" class="btn btn-primary" id="staff-modal-ktp-edit-save-btn" form="staff-modal-ktp-edit-form" hidden>Simpan e-KTP</button>
       </div>
     </div>
   </div>
@@ -7840,6 +7949,88 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-modal-close>Tutup</button>
         <button type="submit" form="staff-booking-cancel-form" class="btn btn-destructive-solid" data-loading-text="Memproses pembatalan...">Lepas Unit &amp; Catat Keputusan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4C-2: Konfirmasi Lepas Hold DP Belum Terverifikasi (SCR-029 — ROL-03) -->
+  <div class="modal-backdrop" id="modal-staff-booking-release" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-staff-booking-release-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-header-lead">
+          <div class="icon-box icon-box-md icon-box-brand is-circle" aria-hidden="true">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <h3 id="modal-staff-booking-release-title" class="modal-title">Lepas Hold DP 48-Jam</h3>
+            <p class="modal-subtitle">Unit akan dibuka kembali ke status Siap Huni agar bisa dipesan prospek lain.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body ui-scroll">
+        <div class="confirm-target-box mb-3">
+          <div>
+            <div class="confirm-target-title" id="staff-bk-release-target">#BK-041 &bull; Nadia Putri</div>
+            <div class="confirm-target-sub tabular" id="staff-bk-release-sub">Cilandak &bull; Kamar 104 &bull; DP Belum Terverifikasi</div>
+          </div>
+          <span class="badge badge-brand badge-sm">Hold 48-Jam</span>
+        </div>
+
+        <form id="staff-booking-release-form" class="card-auth-form" data-staff-validate novalidate>
+          <input type="hidden" id="staff-bk-release-id" value="">
+          <div class="input-wrapper mb-0">
+            <label for="staff-bk-release-reason">Alasan Pelepasan Hold <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="staff-bk-release-reason" class="textarea-rounded" rows="2" maxlength="220" placeholder="Contoh: Calon penghuni mengonfirmasi batal / tidak merespons menjelang batas 48 jam." required data-error-msg="Alasan pelepasan hold wajib diisi."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
+        <button type="submit" form="staff-booking-release-form" class="btn btn-primary" data-loading-text="Melepas hold unit...">Lepas Hold &amp; Buka Unit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4D: Konfirmasi & Alasan Penolakan Screening Survei (SCR-029 — ROL-03) -->
+  <div class="modal-backdrop" id="modal-staff-survey-reject" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-staff-survey-reject-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-header-lead">
+          <div class="icon-box icon-box-md icon-box-error is-circle" aria-hidden="true">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div>
+            <h3 id="modal-staff-survey-reject-title" class="modal-title">Tolak Screening Calon Penghuni</h3>
+            <p class="modal-subtitle">Catat alasan penolakan sebagai arsip audit Manajer Cabang.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body ui-scroll">
+        <div class="confirm-target-box mb-3">
+          <div>
+            <div class="confirm-target-title" id="staff-sv-reject-target">Prospek Survei</div>
+            <div class="confirm-target-sub tabular" id="staff-sv-reject-sub">Cabang &bull; Kamar</div>
+          </div>
+          <span class="badge badge-neutral badge-sm">Survei Selesai</span>
+        </div>
+
+        <form id="staff-survey-reject-form" class="card-auth-form" data-staff-validate novalidate>
+          <input type="hidden" id="staff-sv-reject-id" value="">
+          <div class="input-wrapper mb-0">
+            <label for="staff-sv-reject-reason">Alasan Penolakan Screening <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="staff-sv-reject-reason" class="textarea-rounded" rows="3" maxlength="220" placeholder="Contoh: Tidak menyepakati jam bertamu / kapasitas kamar maksimal 1 orang." required data-error-msg="Alasan penolakan screening wajib diisi."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
+        <button type="submit" form="staff-survey-reject-form" class="btn btn-destructive-solid" data-loading-text="Menyimpan keputusan...">Tolak Screening</button>
       </div>
     </div>
   </div>
