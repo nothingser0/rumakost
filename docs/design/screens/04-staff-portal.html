@@ -2997,14 +2997,22 @@
               </table>
             </div>
 
-            <div class="empty-state is-subtle staff-tenants-empty staff-empty-hidden" id="staff-tenants-empty" hidden>
-              <div class="icon-box icon-box-md icon-box-neutral is-circle" aria-hidden="true">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+            <div class="empty-state staff-empty-hidden" id="staff-tenants-empty" hidden>
+              <div class="empty-visual" aria-hidden="true">
+                <svg aria-hidden="true" width="88" height="60" viewBox="0 0 88 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="9" width="68" height="42" rx="8" fill="#FFFFFF"/>
+                  <circle cx="21" cy="21" r="4" fill="#CBD5E1"/>
+                  <rect x="29" y="19" width="24" height="4" rx="2" fill="#E2E8F0"/>
+                  <circle cx="21" cy="34" r="4" fill="#E2E8F0"/>
+                  <rect x="29" y="32" width="18" height="4" rx="2" fill="#F1F5F9"/>
+                  <circle cx="62" cy="38" r="10" fill="#000000"/>
+                  <circle cx="61" cy="37" r="3.75" stroke="#FFFFFF" stroke-width="1.6"/>
+                  <line x1="63.8" y1="39.8" x2="66" y2="42" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
               </div>
-              <div class="empty-state-content">
-                <span class="empty-state-title">Penghuni tidak ditemukan</span>
-                <span class="empty-state-desc">Ubah kata kunci pencarian atau tampilkan semua status penghuni.</span>
-              </div>
+              <span class="empty-state-eyebrow">Hasil Filter &bull; 0 Penghuni</span>
+              <h3 class="empty-state-title">Penghuni Tidak Ditemukan</h3>
+              <p class="empty-state-desc">Ubah kata kunci pencarian atau tampilkan semua status penghuni untuk melihat daftar penghuni aktif.</p>
               <div class="empty-state-actions">
                 <button type="button" class="btn btn-secondary btn-sm" id="staff-tenants-reset-btn">Reset Filter</button>
               </div>
@@ -3574,7 +3582,7 @@
               </div>
 
               <div class="card-content">
-                <div class="card-list staff-contracts-scroll" id="staff-contract-list">
+                <div class="card-list staff-contracts-scroll ui-scroll" id="staff-contract-list">
                   <div class="card-list-row is-urgent" data-contract-id="c-101" data-room-id="101" data-tenant-id="t-101" data-branch="cilandak" data-contract-status="overdue" data-scan-status="uploaded" data-end-date="2026-12-01" data-deposit-val="1850000" data-arrears-val="1925000">
                     <div class="staff-contract-row-head">
                       <div class="card-list-main">
@@ -5245,9 +5253,10 @@
               </div>
             </div>
 
-            <div class="staff-rooms-floating-row">
-              <div class="btn-group is-canvas-track" role="tablist" aria-label="Filter prioritas tiket">
+            <div class="staff-rooms-floating-row staff-ticket-filter-row">
+              <div class="btn-group is-compact is-canvas-track" role="tablist" aria-label="Filter prioritas tiket">
                 <button type="button" class="btn-group-item active" role="tab" aria-selected="true" data-staff-ticket-filter="all">Semua (7)</button>
+                <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-staff-ticket-filter="pending_acc">Perlu ACC (1)</button>
                 <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-staff-ticket-filter="urgent">Lewat SLA (1)</button>
                 <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-staff-ticket-filter="open">Berjalan (1)</button>
                 <button type="button" class="btn-group-item" role="tab" aria-selected="false" data-staff-ticket-filter="resolved">Selesai (5)</button>
@@ -5269,7 +5278,7 @@
             </header>
 
             <div class="card-content">
-              <div class="card-list" id="staff-ticket-list">
+              <div class="card-list ui-scroll" id="staff-ticket-list">
                 <div class="card-list-row is-interactive is-urgent" data-ticket-id="TK-201" data-ticket-state="urgent" data-ticket-cat="air" data-ticket-branch="cilandak">
                   <div class="card-list-main">
                     <div class="icon-box icon-box-md icon-box-error" aria-hidden="true">
@@ -5277,12 +5286,12 @@
                     </div>
                     <div class="min-w-0">
                       <div class="card-list-title">#TK-201 &bull; Kebocoran Pipa Kamar 201</div>
-                      <div class="card-list-sub is-urgent tabular" data-tk-list-sub>Cabang Cilandak &bull; Dilaporkan 09:00 WIB &bull; Penanggung Jawab: Pak Joko (Penjaga Kos)</div>
+                      <div class="card-list-sub is-urgent tabular" data-tk-list-sub>Cabang Cilandak &bull; Dilaporkan 09:00 WIB &bull; Pak Joko &bull; Nota Rp 65.000 menunggu ACC</div>
                     </div>
                   </div>
                   <div class="card-list-actions">
                     <span class="badge badge-error is-solid badge-sm tabular" data-tk-list-badge><span class="badge-dot"></span>Lewat SLA +45 mnt</span>
-                    <button type="button" class="btn btn-destructive btn-sm" data-staff-ticket-open="TK-201">Tangani &amp; Struk</button>
+                    <button type="button" class="btn btn-destructive btn-sm" data-staff-ticket-open="TK-201">Tinjau &amp; Setujui</button>
                   </div>
                 </div>
 
@@ -5409,8 +5418,19 @@
               </button>
               <span class="badge badge-neutral badge-sm">Detail Tiket &bull; Nota Material &amp; Chat</span>
             </div>
+            <div class="staff-rooms-floating-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="staff-ticket-prev-btn" aria-label="Tiket sebelumnya">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                <span>Sebelumnya</span>
+              </button>
+              <span class="text-caption text-muted tabular" id="staff-ticket-pager-pos">1 / 7</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="staff-ticket-next-btn" aria-label="Tiket berikutnya">
+                <span>Berikutnya</span>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
           </div>
-          <div class="portal-split-grid">
+          <div class="portal-split-grid is-wide-left">
             <article class="card-base">
               <header class="card-header">
                 <div class="card-header-left">
@@ -5419,17 +5439,17 @@
                   </div>
                   <div class="min-w-0">
                     <h2 class="card-title" id="staff-tk-detail-title">#TK-201 &bull; Kebocoran Pipa Kamar 201</h2>
-                    <p class="card-subtitle tabular" id="staff-tk-detail-sub">Dilaporkan Kamar 201 &bull; Penanggung Jawab: Pak Joko</p>
+                    <p class="card-subtitle tabular" id="staff-tk-detail-sub">Kamar 201 &bull; Cabang Cilandak</p>
                   </div>
                 </div>
                 <span class="badge badge-error badge-sm tabular" id="staff-tk-detail-sla"><span class="badge-dot"></span>Lewat SLA +45 mnt</span>
               </header>
 
-              <div class="card-content">
+              <div class="card-content ui-scroll">
                 <div class="staff-ticket-assign-band mb-3">
                   <div>
                     <span class="staff-ticket-assign-label">Petugas Penanggung Jawab</span>
-                    <div class="staff-ticket-assign-name" id="staff-tk-assignee-readonly">Pak Joko (Penjaga Kos)</div>
+                    <div class="staff-ticket-assign-name" id="staff-tk-assignee-readonly" data-staff-caretaker-only hidden>Pak Joko (Penjaga Kos)</div>
                   </div>
                   <div class="staff-ticket-assign-control" data-staff-manager-only>
                     <div class="custom-select-wrapper is-pill has-value" id="staff-tk-assignee-wrap">
@@ -5454,8 +5474,12 @@
                     <span class="badge badge-overlay badge-sm">Foto Sebelum</span>
                   </div>
                   <div class="proof-media-box">
-                    <img id="staff-tk-after-img" src="../../../assets/images/ticket-faucet-after.jpg" width="800" height="600" alt="Foto contoh standar hasil perbaikan" loading="lazy">
-                    <span class="badge badge-overlay badge-sm" id="staff-tk-after-badge">Referensi Hasil</span>
+                    <img id="staff-tk-after-img" src="../../../assets/images/ticket-faucet-after.jpg" width="800" height="600" alt="Foto hasil perbaikan" loading="lazy" hidden>
+                    <span class="badge badge-overlay badge-sm" id="staff-tk-after-badge" hidden>Foto Sesudah</span>
+                    <div class="staff-tk-after-empty" id="staff-tk-after-empty">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                      <span>Belum ada foto hasil</span>
+                    </div>
                   </div>
                 </div>
 
@@ -5470,11 +5494,36 @@
                   <li class="timeline-item is-active" id="staff-tk-step-work">
                     <span class="timeline-marker" aria-hidden="true"></span>
                     <div class="timeline-body">
-                      <div class="timeline-head"><span class="timeline-title">Pengerjaan &amp; Lampiran Struk Material</span><span class="timeline-time tabular" id="staff-tk-step-time">Menunggu Nota</span></div>
-                      <p class="timeline-desc">Setiap pengeluaran pembelian suku cadang wajib melampirkan foto nota resmi.</p>
+                      <div class="timeline-head"><span class="timeline-title">Pengerjaan &amp; Bukti Penyelesaian</span><span class="timeline-time tabular" id="staff-tk-step-time">Menunggu Nota</span></div>
+                      <p class="timeline-desc">Wajib lampirkan foto hasil perbaikan; jika ada pembelian material (&gt; Rp 0), sertakan foto struk resmi.</p>
                     </div>
                   </li>
                 </ol>
+
+                <div class="notice-card is-brand" id="staff-tk-approval-box" hidden>
+                  <div class="notice-card-body">
+                    <div class="notice-card-title" id="staff-tk-approval-title">Pengajuan Nota Penjaga Kos &bull; Rp 65.000</div>
+                    <div class="notice-card-desc" id="staff-tk-approval-desc">Diajukan oleh Pak Joko (Penjaga Kos): Seal karet PVC 1/2 inci + isolatip pipa (&le; Rp 250.000, wewenang Manajer Cabang).</div>
+                    <div class="staff-tk-approval-thumbs" id="staff-tk-approval-thumbs" aria-label="Lampiran foto nota dan hasil perbaikan"></div>
+                    <div class="staff-tk-approval-actions" data-staff-manager-only>
+                      <button type="button" class="btn btn-primary btn-sm" id="staff-tk-approve-caretaker-btn">Setujui Nota &amp; Tutup Tiket</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="staff-tk-reject-caretaker-btn">Tolak &amp; Minta Revisi</button>
+                    </div>
+                    <p class="text-caption text-muted mt-2" id="staff-tk-approval-caretaker-note" data-staff-caretaker-only hidden>Menunggu persetujuan Manajer Cabang atas nota yang telah Anda ajukan.</p>
+                  </div>
+                </div>
+
+                <div class="notice-card is-neutral mb-3" id="staff-tk-status-box" hidden>
+                  <div class="notice-card-lead">
+                    <div class="icon-box icon-box-sm icon-box-neutral" id="staff-tk-status-icon" aria-hidden="true">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
+                    <div class="notice-card-body">
+                      <div class="notice-card-title" id="staff-tk-status-title">Menunggu Revisi Nota Penjaga Kos</div>
+                      <div class="notice-card-desc" id="staff-tk-status-desc">Menunggu Penjaga Kos mengunggah ulang foto struk yang valid.</div>
+                    </div>
+                  </div>
+                </div>
 
                 <form id="staff-ticket-expense-form" class="card-auth-form" data-staff-validate novalidate>
                   <div class="input-wrapper">
@@ -5483,13 +5532,13 @@
                       <span class="pill-prefix-badge">Rp</span>
                       <input id="staff-tk-cost-input" class="tabular" type="text" inputmode="numeric" value="65.000" data-currency-input placeholder="0 jika tanpa biaya">
                     </div>
-                    <span class="input-hint" id="staff-tk-threshold-note">Otorisasi biaya: &le; Rp 250.000 disetujui cabang; &gt; Rp 250.000 butuh persetujuan Pemilik.</span>
+                    <span class="input-hint" id="staff-tk-threshold-note">Isi 0 jika tanpa biaya (cukup foto hasil). &le; Rp 250.000 disetujui cabang; &gt; Rp 250.000 butuh ACC Pemilik.</span>
                   </div>
 
                   <div class="input-wrapper">
-                    <label id="lbl-staff-tk-receipt" for="staff-tk-receipt-input">Foto Struk Pembelian / Hasil Perbaikan <span class="required" aria-hidden="true">*</span></label>
+                    <label id="lbl-staff-tk-receipt" for="staff-tk-receipt-input">Foto Hasil Perbaikan / Struk Belanja <span class="required" aria-hidden="true">*</span></label>
                     <div class="compact-file-upload" id="staff-tk-receipt-upload" data-compact-upload data-max-mb="5">
-                      <input type="file" id="staff-tk-receipt-input" accept="image/jpeg,image/png,.jpg,.jpeg,.png" class="sr-only" required aria-labelledby="lbl-staff-tk-receipt" data-error-msg="Foto struk atau dokumentasi hasil perbaikan wajib diunggah.">
+                      <input type="file" id="staff-tk-receipt-input" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple class="sr-only" required aria-labelledby="lbl-staff-tk-receipt" data-error-msg="Foto hasil perbaikan atau struk belanja wajib diunggah.">
                       <label class="btn btn-primary btn-sm" for="staff-tk-receipt-input" aria-hidden="true">Pilih Foto</label>
                       <span class="text-caption text-muted upload-filename" id="staff-tk-receipt-label" data-upload-filename>Belum ada foto dipilih</span>
                     </div>
@@ -5525,7 +5574,7 @@
               </header>
 
               <div class="card-content staff-chat-card-body">
-                <div class="msg-thread-log" id="staff-tk-chat-log" aria-live="polite">
+                <div class="msg-thread-log ui-scroll" id="staff-tk-chat-log" aria-live="polite">
                   <div class="msg-bubble-wrap is-incoming">
                     <div class="msg-bubble">Permisi Pak, pipa bawah wastafel Kamar 201 menetes terus saat kran dibuka. Mohon bantuannya ya.</div>
                     <span class="msg-bubble-meta tabular">Kamar 201 &bull; 09:00 WIB</span>
@@ -5578,6 +5627,16 @@
 
               <div class="card-content">
                 <form id="staff-broadcast-form" class="card-auth-form" data-staff-validate novalidate>
+                  <div class="input-wrapper">
+                    <span class="staff-field-label" id="lbl-staff-bc-templates">Template Siaran Cepat</span>
+                    <div class="btn-group is-compact" id="staff-bc-templates" role="group" aria-labelledby="lbl-staff-bc-templates">
+                      <button type="button" class="btn-group-item" data-bc-template="toren">Toren &amp; Air</button>
+                      <button type="button" class="btn-group-item" data-bc-template="ac">Servis AC</button>
+                      <button type="button" class="btn-group-item" data-bc-template="fogging">Fogging</button>
+                      <button type="button" class="btn-group-item" data-bc-template="h3">Tagihan H-3</button>
+                    </div>
+                  </div>
+
                   <div class="input-wrapper">
                     <label for="staff-bc-title">Judul Pengumuman <span class="required" aria-hidden="true">*</span></label>
                     <input id="staff-bc-title" class="input-pill" type="text" placeholder="Contoh: Pemeliharaan Toren Air &amp; Jadwal Sedot Toren" required data-error-msg="Judul pengumuman wajib diisi.">
@@ -5640,6 +5699,18 @@
                     </label>
                   </div>
 
+                  <div class="notice-card is-neutral" id="staff-bc-preview-strip" aria-live="polite">
+                    <div class="notice-card-lead">
+                      <div class="icon-box icon-box-sm icon-box-brand is-circle" aria-hidden="true">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                      </div>
+                      <div class="notice-card-body">
+                        <div class="notice-card-title tabular" id="staff-bc-preview-title">Estimasi: 60 Penghuni Aktif (Semua Cabang)</div>
+                        <div class="notice-card-desc" id="staff-bc-preview-desc">Saluran: Papan Info Portal Penghuni &amp; WhatsApp Cabang</div>
+                      </div>
+                    </div>
+                  </div>
+
                   <button type="submit" class="btn btn-primary btn-lg w-full" id="staff-bc-send-btn" data-loading-text="Menerbitkan pengumuman...">Terbitkan Pengumuman Cabang</button>
                 </form>
               </div>
@@ -5672,7 +5743,7 @@
                   <a class="btn btn-solid-dark btn-sm notice-card-action" id="staff-bc-fallback-link" href="https://wa.me/6281288402190?text=Info%20Cabang%20Rumakost%20Cilandak" target="_blank" rel="noopener noreferrer">Kirim via wa.me</a>
                 </div>
 
-                <div class="card-list" id="staff-broadcast-history">
+                <div class="card-list ui-scroll" id="staff-broadcast-history">
                   <div class="card-list-row">
                     <div class="card-list-main">
                       <div class="min-w-0">
@@ -5723,6 +5794,27 @@
                       <div class="min-w-0">
                         <div class="card-list-title">Pembaruan Kredensial Wi-Fi Lantai 1–3</div>
                         <div class="card-list-sub tabular">04 Nov 2026 &bull; Cabang Kemang &bull; Seluruh Penghuni Aktif &bull; Dibaca 21/22 penghuni</div>
+                      </div>
+                    </div>
+                    <span class="badge badge-dark badge-sm"><span class="badge-dot"></span>Terkirim</span>
+                  </div>
+                  <div class="card-list-row is-brand">
+                    <div class="card-list-main">
+                      <div class="min-w-0">
+                        <div class="card-list-title">Pengingat Tagihan Jatuh Tempo H-3 (Desember)</div>
+                        <div class="card-list-sub tabular">01 Nov 2026 &bull; Semua Cabang &bull; Penghuni Jatuh Tempo / H-3 &bull; Jalur WA otomatis tertunda (1 antrean)</div>
+                      </div>
+                    </div>
+                    <div class="card-list-actions">
+                      <span class="badge badge-brand badge-sm"><span class="badge-dot"></span>Fallback WA</span>
+                      <a class="btn btn-solid-dark btn-sm" href="https://wa.me/6281288402190?text=%5BSemua%20Cabang%20%E2%80%A2%20Penghuni%20Jatuh%20Tempo%20%2F%20H-3%5D%20Pengingat%20Tagihan%20Jatuh%20Tempo%20H-3" target="_blank" rel="noopener noreferrer">Kirim via wa.me</a>
+                    </div>
+                  </div>
+                  <div class="card-list-row">
+                    <div class="card-list-main">
+                      <div class="min-w-0">
+                        <div class="card-list-title">Jadwal Servis AC Berkala &amp; Inspeksi Filter</div>
+                        <div class="card-list-sub tabular">28 Okt 2026 &bull; Cabang Menteng &bull; Penjaga Kos &amp; Staf Lapangan &bull; Terkirim via WhatsApp Internal</div>
                       </div>
                     </div>
                     <span class="badge badge-dark badge-sm"><span class="badge-dot"></span>Terkirim</span>
@@ -5961,8 +6053,10 @@
                   </div>
                 </div>
                 <div class="empty-state is-compact is-subtle mt-3" id="staff-bookings-empty" hidden>
-                  <span class="empty-state-title">Belum ada hold DP di cabang ini</span>
-                  <p class="empty-state-desc">Buat hold baru setelah calon penghuni lulus survei dan screening.</p>
+                  <div class="empty-state-content">
+                    <span class="empty-state-title">Belum ada hold DP di cabang ini</span>
+                    <span class="empty-state-desc">Buat hold baru setelah calon penghuni lulus survei dan screening.</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -6097,8 +6191,10 @@
                   </div>
                 </div>
                 <div class="empty-state is-compact is-subtle mt-3" id="staff-surveys-empty" hidden>
-                  <span class="empty-state-title">Belum ada jadwal survei di cabang ini</span>
-                  <p class="empty-state-desc">Tambahkan jadwal kunjungan calon penghuni melalui tombol di atas.</p>
+                  <div class="empty-state-content">
+                    <span class="empty-state-title">Belum ada jadwal survei di cabang ini</span>
+                    <span class="empty-state-desc">Tambahkan jadwal kunjungan calon penghuni melalui tombol di atas.</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -6139,7 +6235,7 @@
 
               <div class="card-content">
                 <div class="card-kv-rows">
-                  <div class="card-kv-row"><span class="card-kv-label">Cabang Penugasan</span><span class="card-kv-val" id="staff-prof-branch">Cilandak Executive (24 Unit)</span></div>
+                  <div class="card-kv-row"><span class="card-kv-label">Cabang Penugasan</span><span class="card-kv-val" id="staff-prof-branch">3 Cabang (Cilandak, Kemang, Menteng)</span></div>
                   <div class="card-kv-row"><span class="card-kv-label">Jadwal Tugas</span><span class="card-kv-val tabular" id="staff-prof-shift">Senin &ndash; Sabtu &bull; 08:00 &ndash; 17:00 WIB</span></div>
                   <div class="card-kv-row"><span class="card-kv-label">Cakupan Kewenangan</span><span class="card-kv-val" id="staff-prof-scope">Penuh Cabang (Kontrak, e-KTP, RT/RW, Hold DP)</span></div>
                 </div>
@@ -6157,6 +6253,25 @@
                   <div class="card-kv-row"><span class="card-kv-label">Pemilik (Otorisasi PIN)</span><span class="card-kv-val tabular">Bpk. Aditya &bull; +62 811-9000-4411</span></div>
                   <div class="card-kv-row"><span class="card-kv-label">Teknisi AC &amp; Plumbing</span><span class="card-kv-val tabular">CV Sejuk Mandiri &bull; +62 813-7722-9100</span></div>
                   <div class="card-kv-row"><span class="card-kv-label">Sekretariat RT 04 / RW 02</span><span class="card-kv-val tabular">Bpk. Suryadi &bull; +62 812-1044-8822</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card-base" id="staff-prof-caretakers-card" data-staff-manager-only="true">
+              <header class="card-header">
+                <div class="card-header-left">
+                  <div class="min-w-0">
+                    <h2 class="card-title">Penjaga Kos Bertugas</h2>
+                    <p class="card-subtitle">Koordinasi lapangan per cabang (akses akun dikelola Pemilik)</p>
+                  </div>
+                </div>
+                <span class="badge badge-neutral badge-sm tabular">3 Aktif</span>
+              </header>
+              <div class="card-content">
+                <div class="card-kv-rows">
+                  <div class="card-kv-row"><span class="card-kv-label">Pak Joko &bull; Cilandak</span><span class="card-kv-val tabular">07:00&ndash;19:00 &bull; +62 812-3456-7890</span></div>
+                  <div class="card-kv-row"><span class="card-kv-label">Pak Hendra &bull; Kemang</span><span class="card-kv-val tabular">07:00&ndash;19:00 &bull; +62 812-7788-2211</span></div>
+                  <div class="card-kv-row"><span class="card-kv-label">Pak Darmo &bull; Menteng</span><span class="card-kv-val tabular">08:00&ndash;20:00 &bull; +62 813-5544-9900</span></div>
                 </div>
               </div>
             </article>
@@ -7123,6 +7238,46 @@
     </div>
   </div>
 
+  <!-- Modal 1H: Konfirmasi Keputusan Nota & Alih PIC Tiket (SCR-025) -->
+  <div class="modal-backdrop" id="modal-staff-ticket-decision" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="staff-tk-decision-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-header-lead">
+          <div class="icon-box icon-box-md icon-box-brand is-circle" id="staff-tk-decision-icon" aria-hidden="true">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div>
+            <h3 id="staff-tk-decision-title" class="modal-title">Setujui Nota &amp; Tutup Tiket</h3>
+            <p class="modal-subtitle" id="staff-tk-decision-sub">Pastikan rincian nota dan bukti perbaikan sudah sesuai sebelum menutup tiket.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body ui-scroll">
+        <div class="confirm-target-box mb-3">
+          <div>
+            <div class="confirm-target-title" id="staff-tk-decision-target">#TK-201 &bull; Rp 65.000</div>
+            <div class="confirm-target-sub tabular" id="staff-tk-decision-target-sub">Diajukan oleh Pak Joko (Penjaga Kos)</div>
+          </div>
+          <span class="badge badge-brand badge-sm" id="staff-tk-decision-badge">Wewenang Cabang</span>
+        </div>
+
+        <form id="staff-tk-decision-form" class="card-auth-form" data-staff-validate novalidate>
+          <div class="input-wrapper mb-0" id="staff-tk-decision-reason-wrap">
+            <label for="staff-tk-decision-reason" id="staff-tk-decision-reason-label">Catatan Verifikasi (Opsional) <span class="required" aria-hidden="true" id="staff-tk-decision-req" hidden>*</span></label>
+            <textarea id="staff-tk-decision-reason" class="textarea-rounded" rows="2" maxlength="220" placeholder="Contoh: Struk sesuai, perbaikan sudah dicek..." data-error-msg="Alasan wajib diisi."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
+        <button type="submit" form="staff-tk-decision-form" class="btn btn-primary" id="staff-tk-decision-submit">Ya, Setujui &amp; Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal 1G: Buat Tiket Servis Kamar dari Detail Unit (SCR-016 / F-16) -->
   <div class="modal-backdrop" id="modal-staff-new-ticket" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="staff-new-tk-modal-title">
     <div class="modal-content is-lg">
@@ -7869,7 +8024,7 @@
                   <span class="pill-prefix-badge">Rp</span>
                   <input id="staff-booking-dp" class="tabular" type="text" inputmode="numeric" value="500.000" data-currency-input required data-error-msg="Nominal DP minimal Rp 100.000.">
                 </div>
-                <span class="input-hint">Verifikasi transfer dilakukan tim Finance; hangus otomatis 48 jam bila belum lunas.</span>
+                <span class="input-hint">Default 30% tarif bulanan (dapat diedit); verifikasi oleh Finance, hangus 48 jam bila belum lunas.</span>
               </div>
             </div>
           </div>
